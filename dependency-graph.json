@@ -6790,6 +6790,10 @@
    "pds/random-variables#def-range"
   ],
   [
+   "pds/joint-conditional#cor-joint-density-mass-marginal",
+   "pds/joint-conditional#def-joint-density-mass"
+  ],
+  [
    "pds/joint-conditional#def-cond-density",
    "mds/measures-integrals#def-integral"
   ],
@@ -6923,10 +6927,6 @@
   ],
   [
    "pds/joint-conditional#def-marginal",
-   "pds/probability-basics#def-event"
-  ],
-  [
-   "pds/joint-conditional#def-marginal",
    "pds/random-variables#def-distribution"
   ],
   [
@@ -6952,10 +6952,6 @@
   [
    "pds/joint-conditional#thm-cond-distribution-integral",
    "mds/indicator-functions#def-indicator-function"
-  ],
-  [
-   "pds/joint-conditional#thm-cond-distribution-integral",
-   "mds/measures-integrals#def-absolutely-integrable"
   ],
   [
    "pds/joint-conditional#thm-cond-distribution-integral",
@@ -6992,6 +6988,22 @@
   [
    "pds/joint-conditional#thm-marginal-density",
    "mds/calculus-double-integrals#thm-fubini-tonelli"
+  ],
+  [
+   "pds/joint-conditional#thm-marginal-density",
+   "pds/joint-conditional#def-joint-pdf"
+  ],
+  [
+   "pds/joint-conditional#thm-marginal-pmf",
+   "pds/joint-conditional#def-joint-pmf"
+  ],
+  [
+   "pds/joint-conditional#thm-marginal-pmf",
+   "pds/joint-conditional#def-jointly-distributed"
+  ],
+  [
+   "pds/joint-conditional#thm-marginal-pmf",
+   "pds/joint-conditional#def-marginal"
   ],
   [
    "pds/joint-conditional#thm-no-joint-density-diagonal",
@@ -8535,7 +8547,23 @@
   ],
   [
    "pds/probability-basics#thm-total-prob",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "pds/probability-basics#thm-total-prob",
+   "pds/probability-basics#def-mutually-exclusive"
+  ],
+  [
+   "pds/probability-basics#thm-total-prob",
    "pds/probability-basics#def-partition"
+  ],
+  [
+   "pds/probability-basics#thm-total-prob",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/probability-basics#thm-total-prob",
+   "pds/probability-basics#def-sample-space"
   ],
   [
    "pds/probability-basics#thm-total-prob-1",

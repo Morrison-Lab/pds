@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 17:16:03 (PST)
+Last modified: 2026-12-31 17:50:22 (PST)
 
 # 1 Defining probabilities
 
@@ -440,7 +440,7 @@ Last modified: 2026-12-31 17:16:03 (PST)
 
 > **NOTE:**
 >
-> **Example 21 (Odds that a car in the Auto data is American)** In the Auto data of [Example 7](#exm-random-experiment), let $A$ be the [event](#def-event) that a car [chosen at random](#def-random-choice) is American, which the data code as `origin == 1`. Its [probability](#def-probability) is the fraction of American cars, as in [Example 20](#exm-random-choice-auto), and its [odds](#def-odds) follow from [Definition 14](#def-odds):
+> **Example 21 (Odds that a car in the Auto data is American)** In the Auto data of [Example 7](#exm-random-experiment), let $A$ be the [event](#def-event) that a car [chosen at random](#def-random-choice) is American, which the data code as `origin == 1`. Its [probability](#def-probability) is the [fraction](https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction) of American cars, as in [Example 20](#exm-random-choice-auto), and its [odds](#def-odds) follow from [Definition 14](#def-odds):
 >
 > ``` downlit
 > auto <- read.csv("data/auto.csv")
@@ -509,7 +509,7 @@ Last modified: 2026-12-31 17:16:03 (PST)
 > && \text{(} \tfrac{a}{b} \cdot b = a \text{)}
 > \end{aligned}$$
 >
-> The second step applies [Lemma 2](#lem-complement-from-odds).
+> The second equality applies [Lemma 2](#lem-complement-from-odds).
 
 > **NOTE:**
 >
@@ -528,7 +528,7 @@ Last modified: 2026-12-31 17:16:03 (PST)
 
 > **NOTE:**
 >
-> **Definition 15 (Log-odds (also called the logit))** The **log-odds**, also called the **logit**, of an [event](#def-event) $A$ with [probability](#def-probability) $\mathbb{P}(A) \in (0, 1)$ are the natural logarithm of its [odds](#def-odds) [\[12\]](#ref-wikipedia_logit):
+> **Definition 15 (Log-odds (also called the logit))** The **log-odds**, also called the **logit**, of an [event](#def-event) $A$ with [probability](#def-probability) $\mathbb{P}(A) \in (0, 1)$ are the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of its [odds](#def-odds) [\[12\]](#ref-wikipedia_logit):
 >
 > $$\eta\stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{\omega\right\}\mathclose{}} = {\operatorname{log}\mathopen{}\left\{\frac{\mathbb{P}(A)}{1 - \mathbb{P}(A)}\right\}\mathclose{}} \in \mathbb{R}.$$
 
@@ -578,7 +578,7 @@ Last modified: 2026-12-31 17:16:03 (PST)
 >
 > Both ways give 0.6.
 
-[Figure 1](#fig-prob-odds-log-odds) shows these conversions together. Its lower left arrow is [Lemma 3](#lem-prob-from-odds), and its lower right arrow undoes the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) in [Definition 15](#def-log-odds).
+[Figure 1](#fig-prob-odds-log-odds) shows these conversions together. Its bottom left arrow is [Lemma 3](#lem-prob-from-odds), and its bottom right arrow undoes the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) in [Definition 15](#def-log-odds).
 
 > **NOTE:**
 >
@@ -592,7 +592,7 @@ Last modified: 2026-12-31 17:16:03 (PST)
 > }^{{\operatorname{logit}\mathopen{}\left\{\pi\right\}\mathclose{}}}
 > \eta$$
 >
-> Figure 1: The [probability](#def-probability) $\pi= \mathbb{P}(A)$, [odds](#def-odds) $\omega$, and [log-odds](#def-log-odds) $\eta$ of an [event](#def-event) $A$. The upper arrows convert each quantity into the next, and the lower arrows convert back. Composing the two upper arrows gives the [logit function](#def-log-odds), which takes $\pi$ to $\eta$. Composing the two lower arrows gives the [expit](https://morrison-lab.github.io/mcs/chapters/functions.html#def-logistic-function), also called the logistic function, which takes $\eta$ back to $\pi$.
+> Figure 1: The [probability](#def-probability) $\pi= \mathbb{P}(A)$, [odds](#def-odds) $\omega$, and [log-odds](#def-log-odds) $\eta$ of an [event](#def-event) $A$. The upper arrows convert each quantity into the next, and the bottom arrows convert back. Composing the two upper arrows gives the [logit function](#def-log-odds), which takes $\pi$ to $\eta$. Composing the two bottom arrows gives the [expit](https://morrison-lab.github.io/mcs/chapters/functions.html#def-logistic-function), also called the [logistic function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-logistic-function), which takes $\eta$ back to $\pi$.
 
 # 3 Conditional probability
 
@@ -606,7 +606,9 @@ Last modified: 2026-12-31 17:16:03 (PST)
 
 > **NOTE:**
 >
-> *Remark*. Geometrically and computationally, conditioning on an event $B$ can be viewed as *slicing* the sample space to retain only the outcomes compatible with $B$, and then *renormalizing* the remaining probabilities (dividing by $\Pr(B)$) so that they sum to 1 [\[15, Sec. 2.7.4\]](#ref-ross-probsim).
+> *Remark*.
+>
+> Geometrically and computationally, [conditioning](#def-conditional-prob) on an [event](#def-event) $B$ can be viewed as *slicing* the [sample space](#def-sample-space) to retain only the [outcomes](#def-experiment-outcome) compatible with $B$, and then *renormalizing* the remaining [probabilities](#def-probability) (dividing by $\Pr(B)$) so that they [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) to 1 [\[15, Sec. 2.7.4\]](#ref-ross-probsim).
 
 > **NOTE:**
 >
@@ -756,7 +758,7 @@ Last modified: 2026-12-31 17:16:03 (PST)
 
 > **NOTE:**
 >
-> *Proof*. For $n = 2$, the statement is [Theorem 5](#thm-law-conditional-prob). Suppose it holds for $n - 1$ [events](#def-event), and let $B = A_1 \cap \dots \cap A_{n-1}$. Then $\Pr(B) > 0$, so [Theorem 5](#thm-law-conditional-prob) applies to $A_n$ and $B$:
+> *Proof*. For $n = 2$, the [statement](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-proposition) is [Theorem 5](#thm-law-conditional-prob). Suppose it holds for $n - 1$ [events](#def-event), and let $B = A_1 \cap \dots \cap A_{n-1}$. Then $\Pr(B) > 0$, so [Theorem 5](#thm-law-conditional-prob) applies to $A_n$ and $B$:
 >
 > $$\begin{aligned}
 > \Pr(A_1 \cap \dots \cap A_n)
@@ -790,13 +792,15 @@ Last modified: 2026-12-31 17:16:03 (PST)
 
 > **NOTE:**
 >
-> **Theorem 7 (Law of total probability)** If $B_1, B_2, \ldots$ is a [partition](#def-partition) of the sample space, then for any event $A$ [\[16\]](#ref-wikipedia_law_of_total_probability):
+> **Theorem 7 (Law of total probability)**
 >
-> $$\Pr(A) = \sum_{i=1}^{\infty} \Pr(A \cap B_i)$$
+> If $B_1, B_2, \ldots$ is a [partition](#def-partition) of the [sample space](#def-sample-space), then the [probability](#def-probability) $\Pr(A)$ of any [event](#def-event) $A$ is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the probabilities $\Pr(A \cap B_i)$ [\[16\]](#ref-wikipedia_law_of_total_probability):
+>
+> $$\Pr(A) = \sum_{i=1}^{\infty} \Pr(A \cap B_i) \tag{16}$$
 
 > **NOTE:**
 >
-> *Proof*. Since $B_1, B_2, \ldots$ partition the sample space, the events $A \cap B_1, A \cap B_2, \ldots$ are mutually exclusive and their union is $A$. By [countable additivity](https://morrison-lab.github.io/mds/measures-additivity.html#def-countable-additivity):
+> *Proof*. Since $B_1, B_2, \ldots$ [partition](#def-partition) the [sample space](#def-sample-space), the [events](#def-event) $A \cap B_1, A \cap B_2, \ldots$ are [mutually exclusive](#def-mutually-exclusive) and their [union](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union) is $A$. By [countable additivity](https://morrison-lab.github.io/mds/measures-additivity.html#def-countable-additivity):
 >
 > $$\begin{aligned}
 > \Pr(A)
@@ -810,7 +814,7 @@ Last modified: 2026-12-31 17:16:03 (PST)
 >
 > Let $A$ be an [event](#def-event), and let $B_1, B_2, \ldots$ be a [partition of](#def-partition) the [sample space](#def-sample-space), with [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) or infinitely many parts, whose events each have a positive [probability](#def-probability). The probability of $A$ is the [sum](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-infinite-sum) of its [conditional probabilities](#def-conditional-prob) given the parts, each times the probability of its part:
 >
-> $$\Pr(A) = \sum_{i} {{\Pr\mathopen{}\left(A \mid B_i\right)\mathclose{}}} \cdot\Pr(B_i) \tag{16}$$
+> $$\Pr(A) = \sum_{i} {{\Pr\mathopen{}\left(A \mid B_i\right)\mathclose{}}} \cdot\Pr(B_i) \tag{17}$$
 
 > **NOTE:**
 >
@@ -821,7 +825,7 @@ Last modified: 2026-12-31 17:16:03 (PST)
 > &= \sum_{i} \Pr(A \cap B_i) && \text{(law of total probability)}
 > \\&= \sum_{i} {{\Pr\mathopen{}\left(A \mid B_i\right)\mathclose{}}} \cdot\Pr(B_i) && \text{(law of conditional probability)}
 > \end{aligned}
-> \tag{17}$$
+> \tag{18}$$
 
 > **NOTE:**
 >
@@ -829,7 +833,7 @@ Last modified: 2026-12-31 17:16:03 (PST)
 >
 > Let $A$ and $B$ be [events](#def-event) that both have a positive [probability](#def-probability). The [conditional probability](#def-conditional-prob) of $A$ given $B$ is the conditional probability of $B$ given $A$, times the probability of $A$, divided by the probability of $B$ [\[17\]](#ref-wikipedia_bayes_theorem):
 >
-> $${{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} = \frac{{{\Pr\mathopen{}\left(B \mid A\right)\mathclose{}}} \cdot\Pr(A)}{\Pr(B)} \tag{18}$$
+> $${{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} = \frac{{{\Pr\mathopen{}\left(B \mid A\right)\mathclose{}}} \cdot\Pr(A)}{\Pr(B)} \tag{19}$$
 
 > **NOTE:**
 >
@@ -844,7 +848,7 @@ Last modified: 2026-12-31 17:16:03 (PST)
 > &= \frac{{{\Pr\mathopen{}\left(B \mid A\right)\mathclose{}}} \cdot\Pr(A)}{\Pr(B)}
 > && \text{(law of conditional probability)}
 > \end{aligned}
-> \tag{19}$$
+> \tag{20}$$
 
 > **NOTE:**
 >
@@ -854,7 +858,7 @@ Last modified: 2026-12-31 17:16:03 (PST)
 >
 > Choose a person [at random](#def-random-choice). Let $D$ be the [event](#def-event) that the person has the disease, let ${+}$ be the event that the test is positive, and let ${-}= \neg {+}$ be the event that the test is negative. The given [probabilities](#def-probability) are:
 >
-> $${{\Pr\mathopen{}\left({+} \mid D\right)\mathclose{}}} = 0.99, \qquad {{\Pr\mathopen{}\left({-} \mid\neg D\right)\mathclose{}}} = 0.99, \qquad \Pr(D) = 0.07 \tag{20}$$
+> $${{\Pr\mathopen{}\left({+} \mid D\right)\mathclose{}}} = 0.99, \qquad {{\Pr\mathopen{}\left({-} \mid\neg D\right)\mathclose{}}} = 0.99, \qquad \Pr(D) = 0.07 \tag{21}$$
 >
 > Every test is either positive or negative, so the [conditional probabilities](#def-conditional-prob) of ${+}$ and ${-}$ given $\neg D$ add to 1. The conditional probability of a positive test given no disease is therefore:
 >
@@ -867,7 +871,7 @@ Last modified: 2026-12-31 17:16:03 (PST)
 > &= 0.01
 > && \text{(subtract)}
 > \end{aligned}
-> \tag{21}$$
+> \tag{22}$$
 >
 > [Theorem 8](#thm-total-prob-conditional) gives the probability of a positive test, because $D$ and $\neg D$ are a [partition of](#def-partition) the [sample space](#def-sample-space):
 >
@@ -882,7 +886,7 @@ Last modified: 2026-12-31 17:16:03 (PST)
 > &= 0.0786
 > && \text{(add)}
 > \end{aligned}
-> \tag{22}$$
+> \tag{23}$$
 >
 > [Theorem 9](#thm-bayes) then gives the conditional probability of the disease given a positive test:
 >
@@ -897,7 +901,7 @@ Last modified: 2026-12-31 17:16:03 (PST)
 > &\approx 0.88
 > && \text{(divide)}
 > \end{aligned}
-> \tag{23}$$
+> \tag{24}$$
 >
 > The test is right for 99% of the people in each group, but only about 88% of the people who test positive have the disease, because few people have it. [Figure 4](#fig-exm-bayes) shows the same numbers as counts.
 >
@@ -940,7 +944,7 @@ Last modified: 2026-12-31 17:16:03 (PST)
 >
 > Let $A$ and $B$ be [events](#def-event), where $B$ is evidence about whether $A$ [occurs](#def-occurs). The **prior probability** of $A$, or **prior**, is the [probability](#def-probability) of $A$ before the evidence is taken into account [\[18\]](#ref-wiktionary_prior_probability), [\[19\]](#ref-wikipedia_prior_probability):
 >
-> $$\text{prior probability of } A \stackrel{\text{def}}{=}\Pr(A) \tag{24}$$
+> $$\text{prior probability of } A \stackrel{\text{def}}{=}\Pr(A) \tag{25}$$
 
 > **NOTE:**
 >
@@ -948,7 +952,7 @@ Last modified: 2026-12-31 17:16:03 (PST)
 >
 > Let $A$ and $B$ be [events](#def-event), where $B$ is evidence about whether $A$ [occurs](#def-occurs) and has a positive [probability](#def-probability). The **posterior probability** of $A$, or **posterior**, is the [conditional probability](#def-conditional-prob) of $A$ given the evidence [\[20\]](#ref-wiktionary_posterior_probability), [\[21\]](#ref-wikipedia_posterior_probability):
 >
-> $$\text{posterior probability of } A \stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} \tag{25}$$
+> $$\text{posterior probability of } A \stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} \tag{26}$$
 
 > **NOTE:**
 >
@@ -967,7 +971,7 @@ Last modified: 2026-12-31 17:16:03 (PST)
 > &\approx 0.0008
 > && \text{(divide)}
 > \end{aligned}
-> \tag{26}$$
+> \tag{27}$$
 >
 > A positive test raises the [probability](#def-probability) of the disease from 7% to about 88%, and a negative test reduces it to less than 0.1%. [Figure 5](#fig-prior-posterior) compares the three probabilities.
 >
@@ -1033,11 +1037,11 @@ Last modified: 2026-12-31 17:16:03 (PST)
 > &= {{\Pr\mathopen{}\left(B \mid A\right)\mathclose{}}} \cdot\Pr(A)
 > && \text{(definition, times } \Pr(A) \text{)}
 > \end{aligned}
-> \tag{27}$$
+> \tag{28}$$
 >
 > Dividing both sides by $\Pr(B)$ gives [Bayes’ theorem](#thm-bayes):
 >
-> $${{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} = \frac{{{\Pr\mathopen{}\left(B \mid A\right)\mathclose{}}} \cdot\Pr(A)}{\Pr(B)} \tag{28}$$
+> $${{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} = \frac{{{\Pr\mathopen{}\left(B \mid A\right)\mathclose{}}} \cdot\Pr(A)}{\Pr(B)} \tag{29}$$
 >
 > The two [conditional probabilities](#def-conditional-prob) exist because $\Pr(A)$ and $\Pr(B)$ are positive, and the solution uses no other assumption.
 >
@@ -1048,13 +1052,13 @@ Last modified: 2026-12-31 17:16:03 (PST)
 > - $\Pr(A)$ is the [prior probability](#def-prior-probability) of $A$.
 > - $\Pr(B)$ is the [probability](#def-probability) of the evidence.
 >
-> [Equation 28](#eq-bayes) also shows how the [posterior](#def-posterior-probability) changes when one factor changes and the others stay fixed. A larger [prior](#def-prior-probability) or a larger likelihood raises the posterior, and a larger probability of the evidence reduces it.
+> [Equation 29](#eq-bayes) also shows how the [posterior](#def-posterior-probability) changes when one factor changes and the others stay fixed. A larger [prior](#def-prior-probability) or a larger likelihood raises the posterior, and a larger probability of the evidence reduces it.
 
 > **NOTE:**
 >
 > **Exercise 2 (A test that is right 99% of the time)** A screening test for a disease is positive for $99\%$ of people who have it and negative for $99\%$ of people who do not. One person in a thousand has the disease.
 >
-> A randomly screened person tests positive. What is the probability that they have the disease? Guess first, then compute it with [Equation 28](#eq-bayes).
+> A randomly screened person tests positive. What is the [probability](#def-probability) that they have the disease? Guess first, then compute it with [Equation 29](#eq-bayes).
 
 > **NOTE:**
 >
@@ -1062,9 +1066,9 @@ Last modified: 2026-12-31 17:16:03 (PST)
 >
 > Let $S$ be the [event](#def-event) that the person has the disease, and let ${+}$ be the event that the test is positive. The three given numbers are:
 >
-> $${{\Pr\mathopen{}\left({+} \mid S\right)\mathclose{}}} = 0.99, \qquad {{\Pr\mathopen{}\left({+} \mid\neg S\right)\mathclose{}}} = 0.01, \qquad \Pr(S) = 0.001 \tag{29}$$
+> $${{\Pr\mathopen{}\left({+} \mid S\right)\mathclose{}}} = 0.99, \qquad {{\Pr\mathopen{}\left({+} \mid\neg S\right)\mathclose{}}} = 0.01, \qquad \Pr(S) = 0.001 \tag{30}$$
 >
-> [Equation 28](#eq-bayes) needs the [probability](#def-probability) $\Pr({+})$ of a positive test. [Theorem 8](#thm-total-prob-conditional) gives it, with one part for the people who have the disease and one for the people who do not:
+> [Equation 29](#eq-bayes) needs the [probability](#def-probability) $\Pr({+})$ of a positive test. [Theorem 8](#thm-total-prob-conditional) gives it, with one part for the people who have the disease and one for the people who do not:
 >
 > $$\begin{aligned}
 > &\Pr({+})
@@ -1077,7 +1081,7 @@ Last modified: 2026-12-31 17:16:03 (PST)
 > &= 0.01098
 > && \text{(add)}
 > \end{aligned}
-> \tag{30}$$
+> \tag{31}$$
 >
 > The [conditional probability](#def-conditional-prob) of the disease given a positive test is then:
 >
@@ -1090,7 +1094,7 @@ Last modified: 2026-12-31 17:16:03 (PST)
 > &\approx 0.0902
 > && \text{(divide)}
 > \end{aligned}
-> \tag{31}$$
+> \tag{32}$$
 >
 > About **9%**, not the 99% most people guess.
 >
@@ -1172,7 +1176,7 @@ brFP = (brN - brSick) * (1 - brSpec)
 > })
 > ```
 >
-> Figure 6: The chance of disease after a positive test, as counts out of 100,000 people screened and as a function of the prevalence.
+> Figure 6: The chance of disease after a positive test, as counts out of 100,000 people screened and as a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of the prevalence.
 
 > **TIP:**
 >
@@ -1180,7 +1184,7 @@ brFP = (brN - brSick) * (1 - brSpec)
 
 > **TIP:**
 >
-> The University of Washington’s [CSE 312](https://courses.cs.washington.edu/courses/cse312/20su/) materials and videos by Alex Tsun teach probability and statistics for computing, and cover counting, conditional probability and Bayes’ rule from a computer science viewpoint.
+> The University of Washington’s [CSE 312](https://courses.cs.washington.edu/courses/cse312/20su/) materials and videos by Alex Tsun teach [probability](#def-probability) and statistics for computing, and cover counting, [conditional probability](#def-conditional-prob) and Bayes’ rule from a [computer science](https://morrison-lab.github.io/mcs/index.html#def-computer-science) viewpoint.
 
 > **NOTE:**
 >
@@ -1206,7 +1210,7 @@ brFP = (brN - brSick) * (1 - brSpec)
 
 > **TIP:**
 >
-> - [MATH 341, Probability and Statistical Inference](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164353) covers [probability](#def-probability) for [discrete](random-variables.llms.md#def-discrete-rv) and [continuous](random-variables.llms.md#def-continuous-rv) [distributions](random-variables.llms.md#def-distribution), then [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) and hypothesis testing.
+> - [MATH 341, Probability and Statistical Inference](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164353) covers [probability](#def-probability) for [discrete](random-variables.llms.md#def-discrete-rv) and [continuous](random-variables.llms.md#def-continuous-rv) [distributions](random-variables.llms.md#def-distribution), then [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) and [hypothesis testing](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests).
 > - [EECE 346, Probability and Statistics for Electrical and Computer Engineering](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=166947) covers [probability](#def-probability) models, [conditional probability](#def-conditional-prob), [Bayes’ theorem](#thm-bayes), and [random variables](random-variables.llms.md#def-random-variable), with applications in electrical and computer engineering.
 
 # Definitions on this page
