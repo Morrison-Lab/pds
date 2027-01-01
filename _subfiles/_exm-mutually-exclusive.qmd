@@ -1,12 +1,15 @@
 :::{#exm-mutually-exclusive}
 #### Low and high rolls
+<!-- no-figure: the events are small sets of die rolls, and the text lists them in full -->
 
 In @exm-sample-space,
 the [events](#def-event) "the roll is at most 2", $\set{1, 2}$,
 and "the roll is at least 5", $\set{5, 6}$,
-are [mutually exclusive](#def-mutually-exclusive): no roll is in both.
+are [mutually exclusive](#def-mutually-exclusive):
+no roll is in both.
 The events "the roll is even", $\set{2, 4, 6}$,
 and "the roll is at most 2", $\set{1, 2}$,
-are not mutually exclusive: a roll of 2 is in both.
+are not mutually exclusive:
+a roll of 2 is in both.
 
 :::

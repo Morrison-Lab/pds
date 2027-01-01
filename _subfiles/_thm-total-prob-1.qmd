@@ -11,7 +11,8 @@ $$\Pr(A) + \Pr(\neg A) = 1$$
 
 By @prp-complement-partition,
 the [events](#def-event) $A$ and $\neg A$ are a [partition](#def-partition) of $\samplespace$,
-so they are [disjoint](@mcs:def-disjoint-sets), and their [union](@mcs:def-union) is $\samplespace$.
+so they are [disjoint](@mcs:def-disjoint-sets),
+and their [union](@mcs:def-union) is $\samplespace$.
 
 $$
 \ba
