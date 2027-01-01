@@ -14,7 +14,7 @@ because the sample [mean](https://morrison-lab.github.io/lads/linear-algebra-vec
 (@thm-clt),
 and the normal approximation puts the chance of a miss at about
 `{r} signif(normal_approx, 2)`.
-Chebyshev's [inequality](@mcs:def-inequality) must hold for every [distribution](#def-distribution), as in
-@exm-chebyshev-auto.
+Chebyshev's [inequality](@mcs:def-inequality) must hold for every [distribution](#def-distribution),
+as in @exm-chebyshev-auto.
 
 :::
