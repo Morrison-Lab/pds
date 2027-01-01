@@ -5,7 +5,8 @@
 
 Let $X$ be a [random variable](#def-random-variable) with [CDF](#def-cdf) $\cdf$ and [quantile function](#def-quantile-function) $\quantile$.
 For a level $p$ in $(0, 1)$ and a [real number](@mcs:def-real-numbers) $t$,
-the [quantile](#def-quantile-function) $\quantilef{p}$ is at most $t$ [exactly when](@mcs:def-iff) $p$ is at most $\cdff{t}$:
+the [quantile](#def-quantile-function) $\quantilef{p}$ is at most $t$
+[exactly when](@mcs:def-iff) $p$ is at most $\cdff{t}$:
 
 $$
 \paren{\quantilef{p} \le t} \iff \paren{p \le \cdff{t}}
@@ -18,7 +19,9 @@ $$ {#eq-quantile-cdf}
 Let $S$ be the [set](@mcs:def-set) $\setbuild{s}{\cdff{s} \ge p}$,
 whose [infimum](@mds:def-infimum) is $\quantilef{p}$.
 This infimum is a number,
-because $\cdff{s}$ approaches $1$ as $s$ grows and $0$ as $s$ falls, as @thm-cdf-properties shows.
+because $\cdff{s}$ approaches $1$ as $s$ grows
+and approaches $0$ as $s$ falls,
+as @thm-cdf-properties shows.
 
 **From right to left.**
 If $p \le \cdff{t}$, then $t$ is in $S$,

@@ -16,7 +16,8 @@ $$
 $$ {#eq-exm-quantile-symbols}
 
 Each piece is as long as the probability of its symbol.
-For example, $U = 0.62$ gives the symbol 2, as @fig-quantile-transform-symbols shows.
+For example, $U = 0.62$ gives the symbol 2,
+as @fig-quantile-transform-symbols shows.
 
 :::{#fig-quantile-transform-symbols}
 
