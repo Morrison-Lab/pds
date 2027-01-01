@@ -1,10 +1,11 @@
 ::: {#exm-tower-list}
-#### The number of heads in three flips
+#### The expected number of heads after one flip
 <!-- check-literal-math-letters: ignore-file -->
 <!-- Y is the number of heads. -->
 <!-- no-figure: one short calculation checks the two sides of an equation -->
 
-Flip a fair coin three times.
+Flip a fair coin three times,
+where the flips are [independent](#def-indpt).
 Let $\Rvar_\iobs$ be $1$ if flip $\iobs$ shows heads, and $0$ otherwise.
 Let $Y \eqdef \Rvar_1 + \Rvar_2 + \Rvar_3$ be the number of heads.
 
@@ -23,9 +24,9 @@ $$
 \\&= \condE{\Rvar_1 + \Rvar_2 + \tfrac{1}{2}}{\Rvar_1}
 && \text{(@eq-exm-tower-list-two)}
 \\&= \Rvar_1 + \condE{\Rvar_2}{\Rvar_1} + \tfrac{1}{2}
-&& \text{(linearity)}
+&& \text{(linearity, } \Rvar_1 \text{ is known)}
 \\&= \Rvar_1 + \tfrac{1}{2} + \tfrac{1}{2}
-&& \text{(the flips are independent)}
+&& \text{(independent flips)}
 \\&= \Rvar_1 + 1
 && \text{(add)}
 \ea

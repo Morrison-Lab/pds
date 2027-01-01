@@ -1,7 +1,7 @@
 ::: {#thm-tower-list}
 #### Conditioning on more of the variables first changes nothing
 <!-- check-literal-math-letters: ignore-file -->
-<!-- h is any function of the variables, Y is its value, k, m and n are numbers of variables, U, V and W are groups of the variables, u, v and w are their values, and S is a set of values of U. -->
+<!-- h is any function of the variables, Y is its value, k, m and n are numbers of variables, U, V and W are groups of the variables, and u, v and w are their values. -->
 
 Let $\dsn{\Rvar}$ be [jointly distributed random variables](#def-jointly-distributed).
 Each is [discrete](#def-discrete-rv) or [continuous](#def-continuous-rv).
@@ -19,7 +19,7 @@ $k \le m$ and $m \le n$.
 
 The [conditional expectation of $Y$ given](#def-cond-expectation-general) the first $m$ variables
 is itself a [random variable](#def-random-variable).
-Its [conditional expectation](#def-cond-expectation) given the first $k$ variables
+Its conditional expectation given the first $k$ variables <!-- check-term-links: allow: the same definition is linked two lines above -->
 is that of $Y$ given those $k$ variables,
 with [probability](#def-probability) 1:
 
@@ -27,13 +27,6 @@ $$
 \condE{\condE{Y}{\Rvar_1, \ldots, \Rvar_m}}{\Rvar_1, \ldots, \Rvar_k}
 = \condE{Y}{\Rvar_1, \ldots, \Rvar_k}
 $$ {#eq-tower-list}
-
-The mean of the conditional expectation given the first $m$ variables
-is the mean of $Y$:
-
-$$
-\E{\condE{Y}{\Rvar_1, \ldots, \Rvar_m}} = \E{Y}
-$$ {#eq-tower-list-mean}
 
 :::
 
@@ -56,12 +49,23 @@ do the same for $W$.
 
 Choose a value $u$ of $U$ where $\pf{U = u}$ is positive and less than infinity
 and $\condE{\abs{Y}}{U = u}$ is less than infinity.
-As in the [proofs](@mcs:def-proof) of @thm-lie and @thm-conditional-lie,
-$U$ takes such a value with [probability](#def-probability) 1.
-In the same way,
-$\pf{U = u,\, V = v}$ is positive and less than infinity for [almost every](@mds:def-almost-everywhere) $v$
-that adds to the integral over $v$.
-@cor-fubini-joint lets us write an integral over $v$ and $w$ as an [iterated integral](@mds:def-iterated-integral):
+The [proof](@mcs:def-proof) of @thm-lie-list shows that $U$ takes such a value with [probability](#def-probability) 1.
+With $u$ fixed,
+let $g$ be this [function](@mcs:def-function) of $v$ and $w$:
+
+$$
+g(v, w) \eqdef h(u, v, w) \cd \frac{\pf{U = u,\, V = v,\, W = w}}{\pf{U = u}}
+$$ {#eq-tower-list-integrand}
+
+The integral of $\abs{g}$ is $\condE{\abs{Y}}{U = u}$,
+which is less than infinity.
+So @thm-fubini-tonelli-measure applies to $g$,
+and the integral of $\abs{g(v, w)}$ over $w$ is less than infinity for [almost every](@mds:def-almost-everywhere) $v$.
+For almost every $v$ where $\pf{U = u,\, V = v}$ is positive,
+$\condE{Y}{U = u,\, V = v}$ is therefore defined.
+Where $\pf{U = u,\, V = v}$ is $0$,
+$g(v, w)$ is $0$ for almost every $w$,
+so these values add nothing:
 
 $$
 \ba
@@ -71,30 +75,14 @@ $$
 \\&= \int \paren{\int h(u, v, w) \cd \frac{\pf{U = u,\, V = v,\, W = w}}{\pf{U = u,\, V = v}}\, \diffl\measure_W(w)}
 \\&\qquad \cd \frac{\pf{U = u,\, V = v}}{\pf{U = u}}\, \diffl\measure_V(v)
 && \text{(definition)}
-\\&= \int \int h(u, v, w) \cd \frac{\pf{U = u,\, V = v,\, W = w}}{\pf{U = u}}\, \diffl\measure_W(w)\, \diffl\measure_V(v)
+\\&= \int \int g(v, w)\, \diffl\measure_W(w)\, \diffl\measure_V(v)
 && \text{(cancel)}
 \\&= \condE{Y}{U = u}
-&& \text{(definition)}
+&& \text{(Fubini)}
 \ea
 $$ {#eq-tower-list-proof}
 
 The two sides are equal at every such $u$,
 so they are equal as [random variables](#def-random-variable) with probability 1.
-
-For the [mean](#def-expectation),
-take $k = m$, so that $U$ is $(\Rvar_1, \ldots, \Rvar_m)$.
-Let $S$ be the [set](@mcs:def-set) of values $u$ chosen above:
-
-$$
-\ba
-&\E{\condE{Y}{U}}
-\\&= \int_{S} \condE{Y}{U = u} \cd \pf{U = u}\, \diffl\measure_U(u)
-&& \text{(LOTUS)}
-\\&= \int_{S} \int h(u, w) \cd \pf{U = u,\, W = w}\, \diffl\measure_W(w)\, \diffl\measure_U(u)
-&& \text{(definition, cancel)}
-\\&= \E{Y}
-&& \text{(Fubini)}
-\ea
-$$ {#eq-tower-list-mean-proof}
 
 :::

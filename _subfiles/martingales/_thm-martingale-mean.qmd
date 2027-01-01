@@ -1,8 +1,11 @@
 ::: {#thm-martingale-mean}
 #### Every term of a martingale has the same mean
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n is any number of variables. -->
 
 Let $\martingale{0}, \martingale{1}, \ldots$ be a [martingale](#def-martingale),
-where the variables $\Rvar_1, \Rvar_2, \ldots$ meet the [conditions](@mcs:def-predicate) of @thm-tower-list.
+where [for every](@mcs:def-universal-quantifier) $n$
+the variables $\dsn{\Rvar}$ have a [density](#def-density-measure) $\pdf$ as in @thm-lie-list.
 Then the [mean](#def-expectation) of every term $\martingale{\iobs}$ is the first term, $\martingale{0}$:
 
 $$
@@ -22,9 +25,9 @@ $$
 \ba
 \E{\martingale{\iobs}}
 &= \E{\condE{\martingale{\iobs}}{\Rvar_1, \ldots, \Rvar_{\iobs - 1}}}
-&& \text{(@thm-tower-list)} \\
+&& \text{(@thm-lie-list)} \\
 &= \E{\martingale{\iobs - 1}}
-&& \text{(martingale)}
+&& \text{(@eq-def-martingale)}
 \ea
 $$ {#eq-martingale-mean-proof}
 

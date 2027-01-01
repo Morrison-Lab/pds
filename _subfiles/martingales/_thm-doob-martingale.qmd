@@ -3,10 +3,11 @@
 <!-- check-literal-math-letters: ignore-file -->
 <!-- h is any function of the variables, Y is its value, and m and n are numbers of variables. -->
 
-Let $\dsn{\Rvar}$ and $Y = h(\dsn{\Rvar})$ meet the [conditions](@mcs:def-predicate) of @thm-tower-list.
+Let $\dsn{\Rvar}$ and $Y = h(\dsn{\Rvar})$ be as in @thm-lie-list.
 Then the [Doob martingale](#def-doob-martingale) $\martingale{0}, \ldots, \martingale{n}$ of $Y$ is a [martingale](#def-martingale):
 given the variables seen so far,
-the [conditional expectation](#def-cond-expectation-general) $\condE{\cdot}{\cdot}$ of each next term is the current term, with [probability](#def-probability) 1:
+the [conditional expectation](#def-cond-expectation-general) $\condE{\cdot}{\cdot}$ of each next term is the current term,
+with [probability](#def-probability) 1 and for each $\iobs$ from $1$ to $n$:
 
 $$
 \condE{\martingale{\iobs}}{\Rvar_1, \ldots, \Rvar_{\iobs - 1}} = \martingale{\iobs - 1}
@@ -16,7 +17,7 @@ $$ {#eq-doob-martingale}
 
 ::: proof
 
-Each $\martingale{\iobs}$ is a [function](@mcs:def-function) of $\Rvar_1, \ldots, \Rvar_\iobs$.
+Each $\martingale{\iobs}$ with $\iobs \ge 1$ is a [measurable function](@mds:def-measurable-function) of $\Rvar_1, \ldots, \Rvar_\iobs$.
 The [mean](#def-expectation) of its [absolute value](@mds:def-absolute-value) is less than infinity:
 
 $$
@@ -27,7 +28,7 @@ $$
 &\le \E{\condE{\abs{Y}}{\Rvar_1, \ldots, \Rvar_\iobs}}
 && \text{(} \abs{\cdot} \text{ of an integral)} \\
 &= \E{\abs{Y}}
-&& \text{(@eq-tower-list-mean)} \\
+&& \text{(@thm-lie-list)} \\
 &< \infty
 && \text{(given)}
 \ea
@@ -35,7 +36,7 @@ $$ {#eq-doob-finite-mean}
 
 For $\iobs = 1$,
 the [martingale](#def-martingale) equation is $\E{\condE{Y}{\Rvar_1}} = \E{Y}$,
-which is @eq-tower-list-mean with $m = 1$.
+which is @eq-lie-list with $m = 1$.
 For $\iobs \ge 2$:
 
 $$

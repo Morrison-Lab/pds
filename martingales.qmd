@@ -20,6 +20,17 @@ Shares, forecasts, and fair bets can all be martingales.
 
 # Conditioning on more and more variables {#sec-tower-list}
 
+@thm-lie and @thm-conditional-lie are for one or two given variables.
+This section extends them to any number of given variables.
+
+{{< include pds/_subfiles/martingales/_thm-lie-list.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/martingales/_exm-lie-list.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include pds/_subfiles/martingales/_thm-tower-list.qmd >}}
 
 {{< slidebreak >}}
@@ -37,6 +48,8 @@ Shares, forecasts, and fair bets can all be martingales.
 {{< slidebreak >}}
 
 {{< include pds/_subfiles/martingales/_def-martingale.qmd >}}
+
+{{< include pds/_subfiles/martingales/_rem-martingale-first-term.qmd >}}
 
 {{< slidebreak >}}
 
@@ -81,34 +94,6 @@ Shares, forecasts, and fair bets can all be martingales.
 {{< slidebreak >}}
 
 {{< include pds/_subfiles/martingales/_exm-doob-check.qmd >}}
-
-# Quitting a fair game {#sec-optional-stopping}
-
-{{< include pds/_subfiles/martingales/_exr-doubling-stake.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include pds/_subfiles/martingales/_sol-doubling-stake.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include pds/_subfiles/martingales/_def-stopping-time.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include pds/_subfiles/martingales/_exm-stopping-time.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include pds/_subfiles/martingales/_thm-optional-stopping.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include pds/_subfiles/martingales/_exm-optional-stopping.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include pds/_subfiles/martingales/_exm-unbounded-stopping.qmd >}}
 
 # Further reading
 

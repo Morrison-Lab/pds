@@ -3,7 +3,8 @@
 <!-- check-literal-math-letters: ignore-file -->
 <!-- Y is the number of heads. -->
 
-Flip a fair coin three times.
+Flip a fair coin three times,
+where the flips are [independent](#def-indpt).
 Let $\Rvar_\iobs$ be $1$ if flip $\iobs$ shows heads, and $0$ otherwise,
 and let $Y \eqdef \Rvar_1 + \Rvar_2 + \Rvar_3$.
 After $\iobs$ flips,

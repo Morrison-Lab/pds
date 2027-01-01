@@ -12,8 +12,10 @@ $$
 &\condE{\martingale{3}}{\Rvar_1, \Rvar_2}
 \\&= \condE{\Rvar_1 + \Rvar_2 + \Rvar_3}{\Rvar_1, \Rvar_2}
 && \text{(number of heads)}
+\\&= \Rvar_1 + \Rvar_2 + \condE{\Rvar_3}{\Rvar_1, \Rvar_2}
+&& \text{(linearity, known values)}
 \\&= \Rvar_1 + \Rvar_2 + \E{\Rvar_3}
-&& \text{(the flips are independent)}
+&& \text{(independent flips)}
 \\&= \Rvar_1 + \Rvar_2 + \tfrac{1}{2}
 && \text{(fair coin)}
 \\&= \martingale{2}

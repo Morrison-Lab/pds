@@ -1,0 +1,70 @@
+::: {#thm-lie-list}
+#### Law of iterated expectations for a list of variables: the mean of a conditional expectation is the mean
+<!-- check-literal-math-letters: ignore-file -->
+<!-- h is any function of the variables, Y is its value, m and n are numbers of variables, U and W are groups of the variables, u and w are their values, and S is a set of values of U. -->
+
+Let $\dsn{\Rvar}$ be [jointly distributed random variables](#def-jointly-distributed).
+Each is [discrete](#def-discrete-rv) or [continuous](#def-continuous-rv).
+Let $\pdf$ be a [density of](#def-density-measure) their [joint distribution](#def-joint-distribution)
+with respect to a [product measure](@mds:def-product-measure),
+with one factor for each variable:
+[counting measure](@mds:def-counting-measure) if the variable is discrete,
+and [Lebesgue measure](@mds:def-lebesgue-measure) if it is continuous.
+Let $h$ be a [measurable function](@mds:def-measurable-function) of the $n$ variables,
+and let $Y \eqdef h(\dsn{\Rvar})$,
+where the [mean](#def-expectation) of $\abs{Y}$ is less than infinity.
+Let $m$ be a [positive integer](@mcs:def-positive-integer) that is at most $n$: $m \le n$.
+Then the mean of the [conditional expectation of $Y$ given](#def-cond-expectation-general) the first $m$ variables
+is the mean of $Y$:
+
+$$
+\E{\condE{Y}{\Rvar_1, \ldots, \Rvar_m}} = \E{Y}
+$$ {#eq-lie-list}
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+Let $U \eqdef (\Rvar_1, \ldots, \Rvar_m)$ be the first $m$ variables,
+and let $W \eqdef (\Rvar_{m + 1}, \ldots, \Rvar_n)$ be the others.
+The [product measure](@mds:def-product-measure) splits in the same way,
+into $\measure_U \otimes \measure_W$.
+If $m = n$,
+leave out $W$ and the [integral](@mds:def-integral) over its values.
+
+Let $S$ be the [set](@mcs:def-set) of values $u$
+where $\pf{U = u}$ is positive and less than infinity
+and $\condE{\abs{Y}}{U = u}$ is less than infinity.
+The values outside $S$ add nothing to the integrals over $u$:
+
+- Where $\pf{U = u} = 0$, the integral of $\pf{U = u,\, W = w}$ over $w$ is $0$,
+  so $\pf{U = u,\, W = w} = 0$ for [almost every](@mds:def-almost-everywhere) $w$.
+- The values with $\pf{U = u} = \infty$ have [measure $0$](@mds:def-measure-zero),
+  because the integral of $\pf{U = u}$ is $1$.
+- The integral of $\abs{h(u, w)} \cd \pf{U = u,\, W = w}$ over $u$ and $w$ is $\E{\abs{Y}}$,
+  which is less than infinity.
+  @thm-fubini-tonelli-measure says that its integral over $w$ is then less than infinity for almost every $u$.
+  So the other values $u$ where $\condE{\abs{Y}}{U = u} = \infty$ also have measure $0$.
+
+@thm-fubini-tonelli-measure also gives the last line:
+
+$$
+\ba
+&\E{\condE{Y}{U}}
+\\&= \int_{S} \condE{Y}{U = u} \cd \pf{U = u}\, \diffl\measure_U(u)
+&& \text{(LOTUS)}
+\\&= \int_{S} \paren{\int h(u, w) \cd \frac{\pf{U = u,\, W = w}}{\pf{U = u}}\, \diffl\measure_W(w)}
+\\&\qquad \cd \pf{U = u}\, \diffl\measure_U(u)
+&& \text{(definition)}
+\\&= \int_{S} \int h(u, w) \cd \pf{U = u,\, W = w}\, \diffl\measure_W(w)\, \diffl\measure_U(u)
+&& \text{(cancel)}
+\\&= \int \int h(u, w) \cd \pf{U = u,\, W = w}\, \diffl\measure_W(w)\, \diffl\measure_U(u)
+&& \text{(0 outside } S \text{)}
+\\&= \E{Y}
+&& \text{(Fubini)}
+\ea
+$$ {#eq-lie-list-proof}
+
+:::

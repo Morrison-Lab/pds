@@ -4,9 +4,9 @@
 <!-- h is any function of the variables, Y is its value, and n is the number of variables. -->
 
 Let $\dsn{\Rvar}$ be [jointly distributed random variables](#def-jointly-distributed),
-and let $Y \eqdef h(\dsn{\Rvar})$ be a [function](@mcs:def-function) of them,
+and let $Y \eqdef h(\dsn{\Rvar})$ be a [measurable function](@mds:def-measurable-function) of them,
 where the [mean](#def-expectation) of $\abs{Y}$ is less than infinity.
-The **Doob martingale** of $Y$ is the [sequence](@mcs:def-sequence) of its [conditional expectations](#def-cond-expectation-general)
+The **Doob martingale** of $Y$ is the [finite sequence](@mcs:def-finite-sequence) of its [conditional expectations](#def-cond-expectation-general)
 given more and more of the variables
 [@wikipedia_martingale]:
 

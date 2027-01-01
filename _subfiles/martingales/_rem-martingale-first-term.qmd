@@ -1,0 +1,8 @@
+::: {#rem-martingale-first-term}
+#### The first term can also be random
+
+Section 35 of @billingsley1995probability lets the first term be any [random variable](#def-random-variable).
+Here it is a number,
+such as the money that a player starts with.
+
+:::

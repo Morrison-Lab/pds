@@ -18,8 +18,10 @@ $$
 \martingale{\iobs} = \frac{(\iobs + 1) \cd \martingale{\iobs - 1} + \Rvar_\iobs}{\iobs + 2}
 $$ {#eq-urn-step}
 
-Given the colors so far,
-$\martingale{\iobs - 1}$ is a [constant](@mcs:def-constant),
+Each share is between $0$ and $1$,
+and the first $\iobs$ colors decide $\martingale{\iobs}$.
+Given the colors before draw $\iobs$,
+the value of $\martingale{\iobs - 1}$ is known,
 and the next ball is red with [probability](#def-probability) $\martingale{\iobs - 1}$:
 
 $$
