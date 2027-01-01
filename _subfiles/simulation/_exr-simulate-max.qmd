@@ -1,0 +1,11 @@
+::: {#exr-simulate-max}
+#### Simulating the largest of ten uniform numbers with one uniform number
+<!-- check-literal-math-letters: ignore-file -->
+<!-- M is the maximum, and U is a uniform variable. -->
+<!-- no-figure: the answer is one formula -->
+
+Let $M$ be the [largest](@mds:def-maximum) of ten [independent](#def-indpt) variables with the [uniform distribution](#def-uniform) on $\sb{0, 1}$.
+
+Find a [function](@mcs:def-function) of a single uniform variable $U$ that has the same [distribution](#def-distribution) as $M$.
+
+:::

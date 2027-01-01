@@ -104,6 +104,7 @@ website:
           - chernoff-bound.qmd
           - almost-sure-convergence.qmd
           - markov-long-run.qmd
+          - simulation.qmd
           - delta-method.qmd
       - text: "Overview"
         href: dependency-tree.qmd
@@ -178,6 +179,7 @@ website:
           - chernoff-bound.qmd
           - almost-sure-convergence.qmd
           - markov-long-run.qmd
+          - simulation.qmd
           - delta-method.qmd
       - text: "Overview"
         href: dependency-tree.qmd

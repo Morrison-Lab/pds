@@ -1,0 +1,24 @@
+::: {#exm-cdf-uniform}
+#### The CDF at a Gaussian variable is uniform, unlike the CDF at a coin flip
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is a coin flip, or a Gaussian variable. -->
+<!-- no-figure: the variable takes two values, and the text lists them -->
+
+Let $X$ be a [standard Gaussian](#def-normal) variable with [CDF](#def-cdf) $\cdf$.
+This CDF is a [continuous function](@mds:def-continuous),
+so $\cdff{X}$ has the [uniform distribution](#def-uniform) on $\sb{0, 1}$, by @thm-cdf-uniform.
+For instance, $\cdff{X}$ is at most $0.05$ with [probability](#def-probability) $0.05$.
+
+Now let $X$ be a fair coin flip with the values $0$ and $1$.
+Its CDF jumps to $0.5$ at $0$, and to $1$ at $1$.
+So $\cdff{X}$ takes only the values $0.5$ and $1$,
+each with probability $0.5$:
+
+$$
+\Prf{\cdff{X} \le 0.05} = 0 \ne 0.05
+$$ {#eq-exm-cdf-uniform}
+
+@thm-cdf-uniform does not apply here,
+because this CDF has jumps.
+
+:::

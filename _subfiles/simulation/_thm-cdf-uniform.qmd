@@ -1,0 +1,78 @@
+::: {#thm-cdf-uniform}
+#### The CDF of a variable, at the variable itself, is uniform if the CDF is continuous
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is any random variable, p and u are levels, and h, t, and x are numbers. -->
+
+Let $X$ be a [random variable](#def-random-variable) whose [CDF](#def-cdf) $\cdf$ is a [continuous function](@mds:def-continuous).
+The random variable $\cdff{X}$ has the [uniform distribution](#def-uniform) on $\sb{0, 1}$
+[@wikipedia_probability_integral_transform]:
+
+$$
+\Prf{\cdff{X} \le p} = p, \quad p \in (0, 1)
+$$ {#eq-cdf-uniform}
+
+:::
+
+::: proof
+
+Take $p$ in $(0, 1)$,
+and let $\quantile$ be the [quantile function](#def-quantile-function) of $X$.
+
+First find the [CDF](#def-cdf) at $\quantilef{p}$.
+It is at least $p$, by @lem-quantile-cdf with $t = \quantilef{p}$.
+The same [lemma](@mcs:def-lemma) shows that $\cdff{t}$ is less than $p$ at each $t < \quantilef{p}$.
+Let $t$ increase to $\quantilef{p}$.
+The CDF is a [continuous function](@mds:def-continuous),
+so its value at $\quantilef{p}$ is at most $p$.
+Together, these two facts give:
+
+$$
+\cdff{\quantilef{p}} = p
+$$ {#eq-prf-cdf-uniform-quantile}
+
+For a positive number $h$,
+the [probability](#def-probability) $\Prf{X = x}$ is at most $\cdff{x} - \cdff{x - h}$.
+This [difference](@mds:def-signed-difference) goes to $0$ with $h$,
+because the CDF has no jumps.
+So $X$ takes each single value $x$ with probability $0$:
+
+$$
+\ba
+\Prf{\cdff{X} < p}
+&= \Prf{X < \quantilef{p}}
+&& \text{(@lem-quantile-cdf)} \\
+&= \Prf{X \le \quantilef{p}}
+&& \text{(} \Prf{X = \quantilef{p}} = 0 \text{)} \\
+&= \cdff{\quantilef{p}}
+&& \text{(definition of the CDF)} \\
+&= p
+&& \text{(@eq-prf-cdf-uniform-quantile)}
+\ea
+$$ {#eq-prf-cdf-uniform}
+
+The [event](#def-event) $\set{\cdff{X} \le p}$ is at least as large as $\set{\cdff{X} < p}$.
+[For every](@mcs:def-universal-quantifier) $u$ in $(p, 1)$:
+
+$$
+\ba
+p
+&= \Prf{\cdff{X} < p}
+&& \text{(@eq-prf-cdf-uniform)} \\
+&\le \Prf{\cdff{X} \le p}
+&& \text{(a larger event)} \\
+&\le \Prf{\cdff{X} < u}
+&& \text{(a larger event)} \\
+&= u
+&& \text{(@eq-prf-cdf-uniform at } u \text{)}
+\ea
+$$ {#eq-prf-cdf-uniform-squeeze}
+
+The number $u$ can be as close to $p$ as we like,
+so the probability in the second line is $p$.
+The variable $\cdff{X}$ is always in $\sb{0, 1}$,
+and the [probability](#def-probability) that it is at most $0$ is smaller than every positive $p$,
+so this probability is $0$.
+The CDF of $\cdff{X}$ therefore agrees at every number with the CDF of the [uniform distribution](#def-uniform) on $\sb{0, 1}$,
+and the [CDF determines the distribution](#thm-cdf-characterizes).
+
+:::

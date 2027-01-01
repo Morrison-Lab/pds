@@ -1,0 +1,22 @@
+::: {#exm-quantile-cdf}
+#### The median of a coin flip and the CDF at 0
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p is a level, and t is a number. -->
+<!-- no-figure: the example checks two numbers -->
+
+A fair coin flip has the values $0$ and $1$,
+and its [CDF](#def-cdf) is $0.5$ at $0$.
+@lem-quantile-cdf with $t = 0$ says which [quantiles](#def-quantile-function) are at most $0$:
+
+$$
+\paren{\quantilef{p} \le 0} \iff \paren{p \le 0.5}, \quad p \in (0, 1)
+$$ {#eq-exm-quantile-cdf}
+
+The median is the quantile at level $0.5$,
+so it is at most $0$.
+The coin flip has no smaller value,
+so the median is $0$.
+The quantile at level $0.51$ is larger than $0$,
+so it is $1$.
+
+:::
