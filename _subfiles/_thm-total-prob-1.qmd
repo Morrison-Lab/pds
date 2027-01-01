@@ -1,9 +1,13 @@
 :::{#thm-total-prob-1}
 #### An event and its complement sum to 1
+<!-- check-literal-math-letters: ignore-file: A is an event -->
 
-For any [event](#def-event) $A$ and its [complement](#def-complement) $\neg A$:
+For any [event](#def-event) $A$,
+the [probability](#def-probability) of $A$ plus the probability of its [complement](#def-complement) $\neg A$ is one:
 
-$$\Pr(A) + \Pr(\neg A) = 1$$
+$$
+\Pr(A) + \Pr(\neg A) = 1
+$$ {#eq-total-prob-1}
 
 :::
 

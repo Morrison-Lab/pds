@@ -4,9 +4,13 @@
 
 If the [CDF](#def-cdf) $\cdf$ of a [random variable](#def-random-variable) $X$ is [continuous](@mds:def-continuous) everywhere,
 and has a continuous [derivative](@mds:def-derivative) at all but [finitely many](@mcs:def-finite-set) points,
-then $X$ is [continuous](#def-continuous-rv),
-and $\cdf'$ (given any values at the finitely many exceptional points)
-is a [density](#def-pdf) of $X$.
+then $X$ is a [continuous random variable](#def-continuous-rv),
+and $\cdf'$ (given any nonnegative values at the finitely many exceptional points)
+is a [density](#def-pdf) of $X$:
+
+$$
+\Prf{X \in \sb{a, b}} = \int_a^b \cdf'(x)\,dx \quad \text{for all } a \le b
+$$ {#eq-cdf-derivative-density}
 
 :::
 

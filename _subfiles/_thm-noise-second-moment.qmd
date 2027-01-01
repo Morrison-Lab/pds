@@ -2,10 +2,12 @@
 
 #### The second moment of mean-zero noise
 
-Let $\noise$ be a [random variable](random-variables.qmd#def-random-variable) with $\Ep[\noise] = 0$ and $\Var{\noise} = \varpar$.
-Then
+Let $\noise$ be a [random variable](#def-random-variable) with [mean](#def-expectation) $\Ep[\noise] = 0$ and [variance](#def-variance) $\Var{\noise} = \varpar$.
+Then the [second moment](#def-moment) of $\noise$ is its variance:
 
-$$\Ep[\noise^2] = \varpar$$
+$$
+\Ep[\noise^2] = \varpar
+$$ {#eq-mean-zero-noise-second-moment}
 
 :::
 

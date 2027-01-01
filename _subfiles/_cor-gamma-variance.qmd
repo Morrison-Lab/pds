@@ -1,8 +1,13 @@
 :::{#cor-gamma-variance}
 #### Variance of the gamma distribution
+<!-- check-literal-math-letters: ignore-file: T is any gamma random variable -->
 
 If $T \sim \dGamf{\shape, \rate}$,
-then $\Var{T} = \shape / \rate^2$.
+then the [variance](#def-variance) of $T$ is $\shape$ divided by the [square](@mds:def-square) of $\rate$:
+
+$$
+\Var{T} = \frac{\shape}{\rate^2}
+$$ {#eq-gamma-variance}
 
 :::
 

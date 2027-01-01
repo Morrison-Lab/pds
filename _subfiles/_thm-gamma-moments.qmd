@@ -3,9 +3,12 @@
 <!-- check-literal-math-letters: ignore-file: T is any gamma random variable, t its value, u a variable of integration, and k a whole number -->
 
 If $T \sim \dGamf{\shape, \rate}$, then [for every](@mcs:def-universal-quantifier) [integer](@mcs:def-integers) $k \ge 0$,
-the [expectation of](#def-expectation) $T^k$ is a [ratio](@mds:def-ratio) of two values of the [gamma function](@mds:def-gamma-function), divided by $\rate^k$:
+the [expectation of](#def-expectation) $T^k$ is the [gamma function](@mds:def-gamma-function) at $\shape + k$,
+divided by both the gamma function at $\shape$ and $\rate^k$:
 
-$$\E{T^k} = \frac{\gammafn(\shape + k)}{\gammafn(\shape) \, \rate^k}$$ {#eq-gamma-moments}
+$$
+\E{T^k} = \frac{\gammafn(\shape + k)}{\gammafn(\shape) \, \rate^k}
+$$ {#eq-gamma-moments}
 
 :::
 

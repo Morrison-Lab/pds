@@ -2,10 +2,12 @@
 :::{#thm-entropy-discrete-nonnegative}
 #### Entropy of a discrete random variable is nonnegative
 
-Let $X$ be a [discrete random variable](random-variables.qmd#def-discrete-rv).
-Then
+Let $X$ be a [discrete random variable](#def-discrete-rv).
+Then the [entropy](#def-entropy) of $X$ is zero or more:
 
-$$\entropyf{X} \ge 0.$$
+$$
+\entropyf{X} \ge 0
+$$ {#eq-entropy-discrete-nonnegative}
 
 :::
 

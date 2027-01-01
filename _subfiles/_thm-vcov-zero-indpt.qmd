@@ -1,10 +1,17 @@
 :::{#thm-vcov-zero-indpt}
 #### A zero off-diagonal element of the variance matrix means independence
+<!-- check-literal-math-letters: ignore-file: X_i and X_j are two entries of a random vector, i and j number them, and p counts the entries -->
 
-Let $\vX \sim \Normal_p\paren{\vecf{\mean}, \matr{\covmat}}$ with $p \ge 2$,
-and let $i \ne j$.
-The $(i, j)$ element of $\matr{\covmat}$ is zero
-[if and only if](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) $X_i$ and $X_j$ are [independent](independence.qmd#def-indpt).
+Let $\vX$ have the [multivariate Gaussian distribution](#def-mvn) $\Normal_p\paren{\vecf{\mean}, \matr{\covmat}}$ with at least two entries,
+and let $X_i$ and $X_j$ be two different entries of $\vX$.
+Then their [covariance](#def-cov) $\Covs{X_i}{X_j}$,
+the $(i, j)$ entry of the [variance matrix](#def-cov-vec-x) $\matr{\covmat}$,
+is zero
+[if and only if](@mcs:def-iff) $X_i$ and $X_j$ are [independent](#def-indpt):
+
+$$
+\paren{\Covs{X_i}{X_j} = 0} \iff \paren{X_i \ind X_j}
+$$ {#eq-vcov-zero-indpt}
 
 :::
 

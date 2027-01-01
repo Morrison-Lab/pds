@@ -1,8 +1,13 @@
 :::{#thm-moments-low-order}
 #### The second central moment is the variance
+<!-- check-literal-math-letters: ignore-file: X is any random variable, not a predictor -->
 
-If $\E{X^2} < \infty$,
-then the second [central moment](#def-central-moment) of $X$ is $\Var{X}$.
+For any [random variable](#def-random-variable) $X$ whose [second moment](#def-moment) $\E{X^2}$ is less than $\infty$,
+the second [central moment](#def-central-moment) of $X$ is its [variance](#def-variance):
+
+$$
+\E{[\devn(X)]^2} = \Var{X}
+$$ {#eq-moments-low-order}
 
 :::
 

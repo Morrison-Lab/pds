@@ -13,10 +13,14 @@ $$\Pr(X \in A) = \int_{A} \p(x)\,\mathrm{d}x$$
 ::: {#thm-zero-point-prob}
 
 #### Points have zero probability in continuous distributions
+<!-- check-literal-math-letters: ignore-file: X is any continuous random variable, x is its value, A is a set of values, and a is a number -->
 
-For any [continuous random variable](#def-continuous-rv) and any specific value $a \in \reals$:
+For any [continuous random variable](#def-continuous-rv) $X$ and any one [real number](@mcs:def-real-numbers) $a$,
+the [probability](#def-probability) that $X$ equals $a$ is zero:
 
-$$\Pr(X = a) = 0$$
+$$
+\Pr(X = a) = 0
+$$ {#eq-zero-point-prob}
 
 :::
 

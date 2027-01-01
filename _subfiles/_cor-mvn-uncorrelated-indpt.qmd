@@ -1,10 +1,17 @@
 :::{#cor-mvn-uncorrelated-indpt}
 #### For a multivariate normal vector, uncorrelated components are independent
+<!-- check-literal-math-letters: ignore-file: the X_i are the components of a random vector, i and j number them, and p counts them -->
 
-If $\vX \sim \Normal_p\paren{\vecf{\mean}, \matr{\covmat}}$,
-then $X_1, \ldots, X_p$ are [independent](#def-indpt)
-[if and only if](@mcs:def-iff) $\matr{\covmat}$ is diagonal,
-that is, if and only if $\Covs{X_i}{X_j} = 0$ for every $i \neq j$.
+Let $\vX$ have the [multivariate Gaussian distribution](#def-mvn) $\Normal_p\paren{\vecf{\mean}, \matr{\covmat}}$.
+Then its entries $X_1, \ldots, X_p$ are [independent](#def-indpt)
+[if and only if](@mcs:def-iff) the [covariance](#def-cov) $\Covs{X_i}{X_j}$ of every two different entries is zero,
+that is, if and only if $\matr{\covmat}$ is [diagonal](@lads:def-diagonal-matrix):
+
+$$
+\paren{X_1, \ldots, X_p \text{ are independent}}
+\iff
+\paren{\Covs{X_i}{X_j} = 0 \text{ for all } i \ne j}
+$$ {#eq-mvn-uncorrelated-indpt}
 
 :::
 

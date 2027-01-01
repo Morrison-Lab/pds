@@ -1,7 +1,17 @@
 :::{#thm-continuous-no-density}
 #### Some continuous random variables have no density
+<!-- check-literal-math-letters: ignore-file: X is a random variable, x is a number, and a and b are the ends of an interval -->
 
-There exist [continuous random variables](#def-continuous-rv)
-that have no [probability density function](#def-pdf).
+There is a [continuous random variable](#def-continuous-rv) $X$
+that has no [probability density function](#def-pdf).
+The [probability](#def-probability) $\Prf{X = x}$ of each single value $x$ is zero,
+but no nonnegative [function](@mcs:def-function) $\pdf$ gives the probability of every [interval](@mcs:def-interval) as its [integral](@mds:def-integral):
+
+$$
+\ba
+&\Prf{X = x} = 0 && \text{for every } x \in \reals \\
+&\Prf{X \in \sb{a, b}} \ne \int_a^b \pdf(x)\,dx && \text{for some } a \le b \text{ that depend on } \pdf
+\ea
+$$ {#eq-continuous-no-density}
 
 :::

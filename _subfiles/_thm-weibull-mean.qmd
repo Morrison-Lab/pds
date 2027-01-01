@@ -1,9 +1,13 @@
 :::{#thm-weibull-mean}
 #### Weibull mean
+<!-- check-literal-math-letters: ignore-file: T is a time to an event, and t is a time -->
 
-If $T$ has the [Weibull distribution](#def-weibull) with shape $\shape$ and rate $\rate$, then:
+If $T$ has the [Weibull distribution](#def-weibull) with shape $\shape$ and rate $\rate$, <!-- check-term-links: allow: rate is the name of a parameter here, not a rate of events -->
+then the [mean](#def-expectation) of $T$ is the [gamma function](@mds:def-gamma-function) at $1 + 1/\shape$, times $\rate$ to the [power](@mds:def-power-exponent) $-1/\shape$:
 
-$$\E{T} = \gammafn(1+1/\shape)\cdot \rate^{-1/\shape}$$
+$$
+\E{T} = \gammafn(1 + 1/\shape) \cd \rate^{-1/\shape}
+$$ {#eq-weibull-mean}
 
 :::
 

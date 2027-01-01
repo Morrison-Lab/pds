@@ -1,18 +1,33 @@
 :::{#thm-indpt-density}
 #### Independence with densities: the joint density factors
+<!-- check-literal-math-letters: ignore-file: X and Y are any two random variables, and x and y are their values -->
 
 **[Continuous](#def-continuous-rv) case.**
 [Continuous random variables](#def-continuous-rv) $X$ and $Y$
 with [densities](random-variables.qmd#def-pdf) $\p(X = x)$ and $\p(Y = y)$
 are [statistically independent](#def-indpt)
-[if and only if](@mcs:def-iff) the product $\p(X = x)\,\p(Y = y)$
-is a [joint density](joint-conditional.qmd#def-joint-pdf) of $X$ and $Y$.
+[if and only if](@mcs:def-iff) the product of their densities
+is a [joint density](joint-conditional.qmd#def-joint-pdf) of $X$ and $Y$:
+
+$$
+\ba
+&\paren{X \ind Y} \\
+&\iff \paren{\p(X = x)\,\p(Y = y) \text{ is a joint density of } X \text{ and } Y}
+\ea
+$$ {#eq-indpt-density-continuous}
 
 **Mixed case.**
 A [discrete random variable](#def-discrete-rv) $X$
 and a continuous random variable $Y$ with density $\p(Y = y)$
 are statistically independent
-if and only if the product $\P(X = x)\,\p(Y = y)$
-is a [joint density-mass function](joint-conditional.qmd#def-joint-density-mass) of $X$ and $Y$.
+if and only if the product of the [PMF](#def-pmf) of $X$ and the density of $Y$
+is a [joint density-mass function](joint-conditional.qmd#def-joint-density-mass) of $X$ and $Y$:
+
+$$
+\ba
+&\paren{X \ind Y} \\
+&\iff \paren{\P(X = x)\,\p(Y = y) \text{ is a joint density-mass function of } X \text{ and } Y}
+\ea
+$$ {#eq-indpt-density-mixed}
 
 :::

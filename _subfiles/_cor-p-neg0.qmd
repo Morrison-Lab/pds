@@ -1,9 +1,13 @@
 :::{#cor-p-neg0}
 #### Complement rule
+<!-- check-literal-math-letters: ignore-file: A is an event -->
 
-For any [event](#def-event) $A$:
+For any [event](#def-event) $A$,
+the [probability](#def-probability) of its [complement](#def-complement) $\neg A$ is one minus the probability of $A$:
 
-$$\Pr(\neg A) = 1 - \Pr(A)$$
+$$
+\Pr(\neg A) = 1 - \Pr(A)
+$$ {#eq-p-neg0}
 
 :::
 

@@ -1,7 +1,10 @@
 :::{#thm-laplace-moments}
 #### Mean and variance of the Laplace distribution
+<!-- check-literal-math-letters: ignore-file: Y is any Laplace random variable, b is its scale, U is its deviation from the mean, and u is a value of U -->
 
-If $Y \sim \dLaplacef{\mean, b}$ (@def-laplace), then
+If $Y$ has the [Laplace distribution](#def-laplace) $\dLaplacef{\mean, b}$,
+then the [mean](#def-expectation) $\E{Y}$ is $\mean$,
+and the [variance](#def-variance) $\Var{Y}$ is twice the [square](@mds:def-square) of $b$:
 
 $$\E{Y} = \mean \quad \text{and} \quad \Var{Y} = 2b^2.$$ {#eq-laplace-moments}
 

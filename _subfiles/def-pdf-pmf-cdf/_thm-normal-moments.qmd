@@ -1,8 +1,16 @@
 :::{#thm-normal-moments}
 #### The mean and variance of the normal distribution
+<!-- check-literal-math-letters: ignore-file: X is any Gaussian random variable -->
 
 If $X \sim \ndist{\mean, \ss}$ (@def-normal),
-then $X$ has [mean](expectation.qmd#def-expectation) $\E{X} = \mean$
-and [variance](variance-covariance.qmd#def-variance) $\Var{X} = \ss$.
+then the [mean](#def-expectation) of $X$ is $\mean$, <!-- check-forward-crossrefs: allow: this page introduces the distribution, and a later page defines this term -->
+and its [variance](#def-variance) is $\ss$: <!-- check-forward-crossrefs: allow: this page introduces the distribution, and a later page defines this term -->
+
+$$
+\ba
+\E{X} &= \mean \\
+\Var{X} &= \ss
+\ea
+$$ {#eq-normal-moments}
 
 :::

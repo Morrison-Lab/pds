@@ -3,10 +3,14 @@
 ::: {#lem-second-moment-variance}
 
 #### The second moment is the variance plus the squared mean
+<!-- check-literal-math-letters: ignore-file: Z is any random variable -->
 
-For any [random variable](random-variables.qmd#def-random-variable) $Z$ with $\E{Z^2} < \infty$:
+For any [random variable](#def-random-variable) $Z$ whose [square](@mds:def-square) has an [expectation](#def-expectation) $\E{Z^2}$ less than $\infty$,
+that expectation is the [variance](#def-variance) of $Z$ plus the square of the mean $\E{Z}$:
 
-$$\E{Z^2} = \var{Z} + \sqf{\E{Z}}$$
+$$
+\E{Z^2} = \Var{Z} + \sqf{\E{Z}}
+$$ {#eq-second-moment-variance}
 
 :::
 

@@ -1,7 +1,12 @@
 :::{#thm-mvn-density-integral}
 #### The multivariate normal density integrates to 1
+<!-- check-literal-math-letters: ignore-file: p counts the entries of the vector, and d is the differential -->
 
 If $\vX \sim \Normal_p\paren{\vecf{\mean}, \matr{\covmat}}$ (@def-mvn),
-then the [density](#def-pdf) in @def-mvn integrates to 1 over $\reals^p$.
+then the [density](#def-pdf) $\p(\vX = \vx)$ in @def-mvn [integrates](@mds:def-integral) to $1$ over $\reals^p$:
+
+$$
+\int_{\reals^p} \p(\vX = \vx) \, d\vx = 1
+$$ {#eq-mvn-density-integral}
 
 :::

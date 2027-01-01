@@ -1,10 +1,17 @@
 :::{#thm-binomial-moments}
 #### Mean and variance of the binomial distribution
+<!-- check-literal-math-letters: ignore-file: X is any binomial random variable, and n is its number of trials -->
 
-If $X \sim \dBinf{n, \prob}$, then:
+If $X \sim \dBinf{n, \prob}$,
+then the [mean](#def-expectation) of $X$ is $n$ times $\prob$,
+and its [variance](#def-variance) is $n$ times $\prob$ times $1 - \prob$:
 
-- $\E{X} = n\prob$
-- $\Var{X} = n\prob(1 - \prob)$
+$$
+\ba
+\E{X} &= n\prob \\
+\Var{X} &= n\prob(1 - \prob)
+\ea
+$$ {#eq-binomial-moments}
 
 :::
 

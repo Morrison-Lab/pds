@@ -1,10 +1,14 @@
 :::{#cor-cross-entropy-entropy}
 #### Entropy is the cross-entropy of a distribution with itself
+<!-- check-literal-math-letters: ignore-file: p is any mass function or density, and X is a random variable that has it -->
+<!-- check-corollary-sources: allow: it follows from the definitions of cross-entropy and entropy alone -->
 
-Let $X$ be a [random variable](random-variables.qmd#def-random-variable) with [probability mass function](random-variables.qmd#def-pmf) or [density](random-variables.qmd#def-pdf) $p$.
-Then
+Let $X$ be a [random variable](#def-random-variable) with [probability mass function](#def-pmf) or [density](#def-pdf) $p$.
+Then the [cross-entropy](#def-cross-entropy) of $p$ with itself is the [entropy](#def-entropy) of $X$:
 
-$$\crossentropyf{p}{p} = \entropyf{X}.$$
+$$
+\crossentropyf{p}{p} = \entropyf{X}
+$$ {#eq-cross-entropy-entropy}
 
 :::
 
