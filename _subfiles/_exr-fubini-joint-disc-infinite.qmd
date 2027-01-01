@@ -1,6 +1,7 @@
 :::{#exr-fubini-joint-disc-infinite}
 
 #### Both-discrete case, infinite support: joint PMF
+<!-- check-literal-math-letters: ignore-file: X and Y are two random variables, x and y are their values, and p is the probability of a failure -->
 
 Let $X$ and $Y$ be [independent](#def-indpt),
 each Geometric on
@@ -52,23 +53,23 @@ for each fixed $x$:
 
 $$
 \ba
-\E{X + Y}
-&= \sum_{x=0}^{\infty} \sum_{y=0}^{\infty} (x + y)\,\P(X = x,\, Y = y)
-&& \text{(joint-distribution form of Fubini--Tonelli)}
+&\E{X + Y}
+\\&= \sum_{x=0}^{\infty} \sum_{y=0}^{\infty} (x + y)\,\P(X = x,\, Y = y)
+&& \text{(@cor-fubini-joint)}
 \\&= \sum_{x=0}^{\infty} \sum_{y=0}^{\infty} (x + y)(1-p)^2 p^{x+y}
 && \text{(substitute the joint PMF)}
 \\&= \sum_{x=0}^{\infty} (1-p)^2 p^x \sum_{y=0}^{\infty} (x + y)\,p^y
-&& \text{(factor } (1-p)^2 p^x \text{ out of the inner sum)}
+&& \text{(factor out } (1-p)^2 p^x \text{)}
 \\&= \sum_{x=0}^{\infty} (1-p)^2 p^x
   \paren{x \sum_{y=0}^{\infty} p^y + \sum_{y=0}^{\infty} y\,p^y}
-&& \text{(split the inner sum; factor out } x \text{)}
+&& \text{(split the inner sum)}
 \\&= \sum_{x=0}^{\infty} (1-p)^2 p^x
   \paren{\frac{x}{1-p} + \frac{p}{(1-p)^2}}
 && \text{(geometric-series facts)}
 \\&= \sum_{x=0}^{\infty} p^x \sb{x(1-p) + p}
-&& \text{(multiply } (1-p)^2 \text{ into the parentheses)}
+&& \text{(multiply by } (1-p)^2 \text{)}
 \\&= (1-p) \sum_{x=0}^{\infty} x\,p^x + p \sum_{x=0}^{\infty} p^x
-&& \text{(distribute the sum over the terms; factor out the constants)}
+&& \text{(split the sum)}
 \\&= (1-p) \cd \frac{p}{(1-p)^2} + p \cd \frac{1}{1-p}
 && \text{(geometric-series facts)}
 \\&= \frac{p}{1-p} + \frac{p}{1-p}
@@ -76,7 +77,7 @@ $$
 \\&= \frac{2p}{1-p}
 && \text{(add)}
 \ea
-$$
+$$ {#eq-fubini-joint-disc-infinite-sum}
 
 As a check,
 

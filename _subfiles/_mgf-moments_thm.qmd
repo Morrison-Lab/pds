@@ -1,5 +1,6 @@
 :::{#thm-mgf-moments}
 #### Moments from the moment generating function
+<!-- check-literal-math-letters: ignore-file: X is any random variable, M its moment generating function, t the input of M, h a bound on t, and k a whole number -->
 
 If $M_X(t)$ is defined at every $t$ in some
 [open interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval) around $0$,
@@ -7,7 +8,7 @@ then for every [positive integer](https://morrison-lab.github.io/mcs/chapters/di
 the $k$-th [raw moment](#def-moment) of $X$ is the $k$-th
 [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of $M_X$ at $0$:
 
-$$\E{X^k} = M_X^{(k)}(0)$$
+$$\E{X^k} = M_X^{(k)}(0)$$ {#eq-mgf-moments}
 
 :::
 
@@ -17,7 +18,7 @@ Let $h > 0$ be such that $M_X(t)$ is defined for every $\abs{t} < h$.
 For any such $t$, the [series](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-infinite-sum)
 of the [exponential](random-variables.qmd#def-exponential) gives:
 
-$$\ef{tX} = \sum_{k=0}^{\infty} \frac{t^k X^k}{k!}$$
+$$\ef{tX} = \sum_{k=0}^{\infty} \frac{t^k X^k}{k!}$$ {#eq-mgf-moments-exponential-series}
 
 The [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of each summand
 is at most the matching summand of $\ef{\abs{tX}}$.
@@ -33,9 +34,9 @@ M_X(t)
 &= \E{\sum_{k=0}^{\infty} \frac{t^k X^k}{k!}}
 && \text{(power series of the exponential)} \\
 &= \sum_{k=0}^{\infty} \frac{t^k}{k!}\E{X^k}
-&& \text{(pass the expectation through the sum; linearity of expectation)}
+&& \text{(Fubini--Tonelli, linearity)}
 \ea
-$$
+$$ {#eq-mgf-moments-series}
 
 A [Taylor series](https://morrison-lab.github.io/mds/calculus-taylor-series.html#def-taylor-series)
 can be differentiated one summand at a time

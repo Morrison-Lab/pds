@@ -1,12 +1,13 @@
 :::{#thm-nb-poisson-limit}
 #### The negative binomial converges to the Poisson
+<!-- check-literal-math-letters: ignore-file: Y is any negative binomial variable, y its value, k counts the factors, and x is a small positive number -->
 
 Let the population [mean](expectation.qmd#def-expectation) be $\mean > 0$, and let $Y_\overdisp \sim \NegBin(\mean, \overdisp)$.
 Then for each $y \in \set{0, 1, 2, \dots}$,
 as $\overdisp \rightarrow \infty$,
 the [negative binomial](#def-nb) [PMF](#def-pmf) [converges](@mds:def-convergent-sequence) to the [Poisson](#def-poisson) [PMF](distributions.qmd#eq-pois-pmf):
 
-$$\lim_{\overdisp \rightarrow \infty} \P(Y_\overdisp = y) = \frac{\mean^{y} e^{-\mean}}{y!}$$
+$$\lim_{\overdisp \rightarrow \infty} \P(Y_\overdisp = y) = \frac{\mean^{y} e^{-\mean}}{y!}$$ {#eq-nb-poisson-limit}
 
 :::
 
@@ -23,20 +24,26 @@ $$
 \ba
 \frac{\gammafn(\overdisp + y)}{\gammafn(\overdisp) \cdot (\overdisp + \mean)^y}
 &= \frac{\gammafn(\overdisp) \prod_{k=0}^{y-1} (\overdisp + k)}{\gammafn(\overdisp) \cdot (\overdisp + \mean)^y}
-&& (\gammafn(x + 1) = x\,\gammafn(x) \text{, applied } y \text{ times}) \\
+&& \text{(product for } \gammafn(\overdisp + y) \text{)} \\
 &= \prod_{k=0}^{y-1} \frac{\overdisp + k}{\overdisp + \mean}
-&& (\text{cancel } \gammafn(\overdisp) \text{; one factor of } \overdisp + \mean \text{ per } k) \\
+&& \text{(cancel } \gammafn(\overdisp) \text{)} \\
 &= \prod_{k=0}^{y-1} \frac{1 + k/\overdisp}{1 + \mean/\overdisp}
-&& (\text{divide each numerator and denominator by } \overdisp) \\
+&& \text{(divide by } \overdisp \text{)} \\
 &\rightarrow \prod_{k=0}^{y-1} \frac{1 + 0}{1 + 0}
-&& (k/\overdisp \rightarrow 0 \text{ and } \mean/\overdisp \rightarrow 0 \text{; finitely many factors}) \\
+&& \text{(limit of each factor)} \\
 &= 1
-&& (\text{simplify})
+&& \text{(simplify)}
 \ea
-$$
+$$ {#eq-nb-poisson-limit-gamma-factor}
 
-For the third factor, write $x \eqdef \mean/\overdisp$,
-so $x \rightarrow 0$ as $\overdisp \rightarrow \infty$, and $\overdisp = \mean/x$:
+The fourth line uses that there are only $y$ factors,
+and that both $k/\overdisp$ and $\mean/\overdisp$ tend to $0$.
+
+For the third factor, let $x \eqdef \mean/\overdisp$.
+Then $\overdisp = \mean/x$,
+and $x \rightarrow 0$ as $\overdisp \rightarrow \infty$.
+The [limit](@mds:def-limit) of $\log(1 + x)/x$ as $x \rightarrow 0$ is the [derivative](@mds:def-derivative) of $\log(1 + x)$ at $x = 0$,
+which is $1$:
 
 $$
 \ba
@@ -46,11 +53,11 @@ $$
 &= -\mean \cdot \frac{\log(1 + x)}{x}
 && (\text{substitute } \overdisp = \mean/x) \\
 &\rightarrow -\mean \cdot 1
-&& (\textstyle\lim_{x \rightarrow 0} \log(1 + x)/x = 1 \text{, the derivative of } \log(1 + x) \text{ at } x = 0) \\
+&& \text{(limit of } \log(1 + x)/x \text{)} \\
 &= -\mean
 && (\text{simplify})
 \ea
-$$
+$$ {#eq-nb-poisson-limit-log-factor}
 
 so, since the [exponential function](@mds:def-exponential-function) is [continuous](@mds:def-continuous),
 $\paren{1 + \mean/\overdisp}^{-\overdisp} \rightarrow \expf{-\mean}$.
@@ -61,11 +68,11 @@ $$
 \ba
 \lim_{\overdisp \rightarrow \infty} \P(Y_\overdisp = y)
 &= \frac{\mean^y}{y!} \cdot 1 \cdot \expf{-\mean}
-&& (\text{limit of a product of convergent factors}) \\
+&& \text{(limit of a product)} \\
 &= \frac{\mean^{y} e^{-\mean}}{y!}
 && (\text{rearrange})
 \ea
-$$
+$$ {#eq-nb-poisson-limit-product}
 
 which is the $\Pois(\mean)$ [PMF](#def-pmf).
 

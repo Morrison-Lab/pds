@@ -25,9 +25,9 @@ so by @thm-mvn-density-precision with $p = 1$:
 
 $$
 \ba
-\p(X = x)
+&\p(X = x) \\
 &= \frac{\precision^{1/2}}{(2\pi)^{1/2}} \ef{-\frac{1}{2} \devof{x}{\mean} \precision \devof{x}{\mean}}
-&& \text{(substitute into the concentration-matrix form)} \\
+&& \text{(@thm-mvn-density-precision)} \\
 &= \sqrt{\frac{\precision}{2\pi}} \ef{-\frac{\precision}{2} \devof{x}{\mean}^2}
 && \text{(simplify)}
 \ea

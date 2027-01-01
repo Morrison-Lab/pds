@@ -38,7 +38,9 @@ $$
 
 because $\E{U} = 0$.
 The integrand $u^2 \cdot \frac{1}{2b}\ef{-\abs{u}/b}$ is an [even function](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-even-function),
-so
+so its integral over $\reals$ is twice its integral over the positive numbers.
+Integrate by parts twice,
+with boundary terms equal to $0$:
 
 $$
 \ba
@@ -48,11 +50,12 @@ $$
 &= \frac{1}{b} \int_0^\infty u^2 \ef{-u/b} \, du
 && \text{(multiplying the constants)} \\
 &= \frac{1}{b} \paren{2b \int_0^\infty u \ef{-u/b} \, du}
-&& \text{(integration by parts; the boundary terms are $0$)} \\
+&& \text{(integrate by parts)} \\
 &= \frac{1}{b} \paren{2b \cdot b^2}
-&& \text{(integration by parts again; the boundary terms are $0$)} \\
+&& \text{(integrate by parts)} \\
 &= 2b^2.
 && \text{(multiplying the constants)}
 \ea
-$$
+$$ {#eq-laplace-variance-proof}
+
 :::

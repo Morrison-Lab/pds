@@ -14,7 +14,7 @@ $$
 \E{S_n} &= n\mean \\
 \Var{S_n} &= n\ss
 \ea
-$$
+$$ {#eq-sum-iid-moments}
 
 :::
 
@@ -30,13 +30,13 @@ $$
 &= \E{\sumin 1 \cd X_i}
 && \text{(} 1 \cd v = v \text{)} \\
 &= \sumin 1 \cd \E{X_i}
-&& \text{(linearity of expectation for finite sums, all } a_i = 1 \text{)} \\
+&& \text{(linearity of expectation)} \\
 &= \sumin \E{X_i}
 && \text{(} 1 \cd v = v \text{)} \\
 &= n\mean
 && \text{(each } X_i \text{ has mean } \mean \text{)}
 \ea
-$$
+$$ {#eq-sum-iid-moments-mean-proof}
 
 For the [variance](#def-variance), apply the
 [variance of a linear combination](variance-covariance.qmd#thm-var-lincom)
@@ -51,16 +51,16 @@ and $\Cov{X_i, X_i} = \Var{X_i}$
 
 $$
 \ba
-\Var{S_n}
+&\Var{S_n} \\
 &= \sumin \sumn{j} \Cov{X_i, X_j}
-&& \text{(variance of a linear combination, all } a_i = 1 \text{)} \\
+&& \text{(variance of a sum)} \\
 &= \sumin \Cov{X_i, X_i} + \sum_{\substack{i, j = 1 \\ i \ne j}}^n \Cov{X_i, X_j}
-&& \text{(split off the terms with } i = j \text{)} \\
+&& \text{(split off } i = j \text{)} \\
 &= \sumin \Var{X_i} + 0
-&& \text{(covariance with itself; independent summands)} \\
+&& \text{(variance, independence)} \\
 &= n\ss
 && \text{(each } X_i \text{ has variance } \ss \text{)}
 \ea
-$$
+$$ {#eq-sum-iid-moments-variance-proof}
 
 :::

@@ -11,7 +11,7 @@ the [Rényi divergence](#def-renyi-divergence) of order $2$ is:
 
 $$
 \ba
-\renyidivf{2}{p}{q}
+&\renyidivf{2}{p}{q} \\
 &= \frac{1}{2 - 1} \log_2 \paren{\frac{(1/2)^2}{1/4} + \frac{(1/4)^2}{1/2} + \frac{(1/4)^2}{1/4}}
 && \text{(@thm-renyi-divergence-discrete)} \\
 &= \log_2 \paren{1 + \frac{1}{8} + \frac{1}{4}}

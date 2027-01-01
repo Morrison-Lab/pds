@@ -41,7 +41,7 @@ $$
 &\E{\condE{h(X, Y)}{X}}
 \\&= \int_{S} \condE{h(X, Y)}{X=x} \cd \pf{X=x}\, d\measure(x)
 && \text{(LOTUS)}
-\\&= \int_{S} \paren{\int_{\rangef{Y}} h(x, y) \cd \condp{Y=y}{X=x}\, d\measureb(y)} \cd \pf{X=x}\, d\measure(x)
+\\&= \int_{S} \int_{\rangef{Y}} h(x, y) \cd \condp{Y=y}{X=x} \cd \pf{X=x}\, d\measureb(y)\, d\measure(x)
 && \text{(expand)}
 \\&= \int_{S} \int_{\rangef{Y}} h(x, y) \cd \pf{X=x,\, Y=y}\, d\measureb(y)\, d\measure(x)
 && \text{(multiply)}

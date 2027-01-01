@@ -20,11 +20,11 @@ $$
 \ba
 \E{X}
 &= \int_{-\infty}^{\infty} x \, {\p_{\text{mix}}}(x)\,dx
-&& \text{(expectation of a continuous random variable)} \\
+&& \text{(expectation from a density)} \\
 &= \int_{-\infty}^{\infty} x \sumto{c}{K} w_c \, {\p_c}(x)\,dx
 && \text{(definition of a mixture)} \\
 &= \sumto{c}{K} w_c \int_{-\infty}^{\infty} x \, {\p_c}(x)\,dx
-&& \text{(a finite sum of integrals is the integral of the sum)} \\
+&& \text{(integral of a finite sum)} \\
 &= \sumto{c}{K} w_c \, \mean_c
 && \text{(definition of } \mean_c \text{)}
 \ea

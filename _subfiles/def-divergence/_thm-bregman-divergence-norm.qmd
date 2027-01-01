@@ -24,8 +24,9 @@ $$
 && \\
 &= t \, \tprod{\vx}{\vx} + (1 - t) \, \tprod{\vy}{\vy} - \tprod{\vz}{\vz}
 && \text{(definition of } \genfn \text{)} \\
-&= (t - t^2) \, \tprod{\vx}{\vx} - 2t(1 - t) \, \tprod{\vx}{\vy} + (1 - t - (1 - t)^2) \, \tprod{\vy}{\vy}
+&= (t - t^2) \, \tprod{\vx}{\vx} - 2t(1 - t) \, \tprod{\vx}{\vy}
 && \text{(multiply out } \tprod{\vz}{\vz} \text{)} \\
+&\quad + (1 - t - (1 - t)^2) \, \tprod{\vy}{\vy} \\
 &= t(1 - t) \paren{\tprod{\vx}{\vx} - 2 \tprod{\vx}{\vy} + \tprod{\vy}{\vy}}
 && \text{(factor out } t(1 - t) \text{)} \\
 &= t(1 - t) \, \tp{(\vx - \vy)} (\vx - \vy)
