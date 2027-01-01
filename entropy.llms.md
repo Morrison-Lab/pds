@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 00:24:24 (PST)
+Last modified: 2027-01-01 00:52:06 (PST)
 
 # 1 Surprisal
 
@@ -26,13 +26,17 @@ Last modified: 2027-01-01 00:24:24 (PST)
 >
 > $${\mathbb{s}\mathopen{}\left(x\right)\mathclose{}} \stackrel{\text{def}}{=}-\log \mathbb{P}(X=x). \tag{1}$$
 >
-> The surprisal is also called the **self-information** [\[1, p. 73\]](#ref-goodfellow2016deep) or the **information content** [\[2, p. 49\]](#ref-bishop2006prml) of $x$. With base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm), it is also called the **Shannon information content** of $x$ [\[3, Sec. 2.4\]](#ref-mackay2003information). With the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), the surprisal is measured in [nats](https://morrison-lab.github.io/itds/entropy.html#def-nat), and with [base](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) 2 in [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit). Evaluating ${\mathbb{s}\mathopen{}\left(\cdot\right)\mathclose{}}$ at the [random variable](random-variables.llms.md#def-random-variable) $X$ itself gives the random variable ${\mathbb{s}\mathopen{}\left(X\right)\mathclose{}}$, whose value is ${\mathbb{s}\mathopen{}\left(x\right)\mathclose{}}$ when $X = x$. The notation leaves the [probability mass function](random-variables.llms.md#def-pmf) of $X$ implicit.
+> The surprisal is also called the **self-information** [\[1, p. 73\]](#ref-goodfellow2016deep) or the **information content** [\[2, p. 49\]](#ref-bishop2006prml) of $x$. With base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm), it is also called the **Shannon information content** of $x$ [\[3, Sec. 2.4\]](#ref-mackay2003information). Evaluating ${\mathbb{s}\mathopen{}\left(\cdot\right)\mathclose{}}$ at the [random variable](random-variables.llms.md#def-random-variable) $X$ itself gives the random variable ${\mathbb{s}\mathopen{}\left(X\right)\mathclose{}}$, whose value is ${\mathbb{s}\mathopen{}\left(x\right)\mathclose{}}$ when $X = x$. The notation leaves the [probability mass function](random-variables.llms.md#def-pmf) of $X$ implicit.
 
 > **NOTE:**
 >
 > **Example 1 (Surprisal of the values of a biased coin flip)**
 >
 > Let $X$ be $1$ if one flip of a coin lands heads and $0$ if it lands tails, with $\mathbb{P}(X=1) = \tfrac{1}{4}$ and $\mathbb{P}(X=0) = \tfrac{3}{4}$. Using [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) to [base](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-base) 2, so that [surprisal](#def-surprisal) is measured in [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit), the surprisal of the value $1$ (heads) is ${\mathbb{s}\mathopen{}\left(1\right)\mathclose{}} = -\log_2 \tfrac{1}{4} = 2$ bits, and the surprisal of the value $0$ (tails) is ${\mathbb{s}\mathopen{}\left(0\right)\mathclose{}} = -\log_2 \tfrac{3}{4} = \log_2 \tfrac{4}{3} \approx 0.415$ bits. For a fair coin, each value of $X$ has surprisal $-\log_2 \tfrac{1}{2} = 1$ bit.
+
+> **NOTE:**
+>
+> *Remark 1* (The base of the logarithm sets the unit of surprisal). With the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), the [surprisal](#def-surprisal) is measured in [nats](https://morrison-lab.github.io/itds/entropy.html#def-nat). With [base](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) 2, it is measured in [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit).
 
 > **NOTE:**
 >
@@ -69,7 +73,7 @@ Last modified: 2027-01-01 00:24:24 (PST)
 
 > **NOTE:**
 >
-> *Remark 1* (Rarer values are more surprising). A possible value $x$ with [probability](probability-basics.llms.md#def-probability) $\mathbb{P}(X=x) = 1$ has [surprisal](#def-surprisal) $0$, and the surprisal grows without [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) as $\mathbb{P}(X=x) \to 0$.
+> *Remark 2* (Rarer values are more surprising). A possible value $x$ with [probability](probability-basics.llms.md#def-probability) $\mathbb{P}(X=x) = 1$ has [surprisal](#def-surprisal) $0$, and the surprisal grows without [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) as $\mathbb{P}(X=x) \to 0$.
 
 > **NOTE:**
 >
@@ -156,7 +160,7 @@ Last modified: 2027-01-01 00:24:24 (PST)
 
 > **NOTE:**
 >
-> *Remark 2* (The base of the logarithm is a unit). With the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), [entropy](#def-entropy) is measured in [*nats*](https://morrison-lab.github.io/itds/entropy.html#def-nat). With [base](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) 2, it is measured in [*bits*](https://morrison-lab.github.io/itds/entropy.html#def-bit). Changing the base multiplies every entropy by the same positive constant. It does not change which [distribution](random-variables.llms.md#def-distribution) has the larger entropy.
+> *Remark 3* (The base of the logarithm is a unit). With the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), [entropy](#def-entropy) is measured in [*nats*](https://morrison-lab.github.io/itds/entropy.html#def-nat). With [base](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) 2, it is measured in [*bits*](https://morrison-lab.github.io/itds/entropy.html#def-bit). Changing the base multiplies every entropy by the same positive constant. It does not change which [distribution](random-variables.llms.md#def-distribution) has the larger entropy.
 
 > **NOTE:**
 >
@@ -449,7 +453,7 @@ Last modified: 2027-01-01 00:24:24 (PST)
 
 > **NOTE:**
 >
-> *Remark 3* (Where the discrete formula comes from). Murphy [\[6, Sec. 2.8.1\]](#ref-murphy2012mlpp), p. 56 gives the [discrete](random-variables.llms.md#def-discrete-rv) form of [Theorem 1](#thm-entropy-discrete) as the [definition](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition), and notes that among [distributions](random-variables.llms.md#def-distribution) on $K$ [outcomes](probability-basics.llms.md#def-experiment-outcome) it is largest, $\log K$, for the [uniform distribution](random-variables.llms.md#def-uniform-set).
+> *Remark 4* (Where the discrete formula comes from). Murphy [\[6, Sec. 2.8.1\]](#ref-murphy2012mlpp), p. 56 gives the [discrete](random-variables.llms.md#def-discrete-rv) form of [Theorem 1](#thm-entropy-discrete) as the [definition](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition), and notes that among [distributions](random-variables.llms.md#def-distribution) on $K$ [outcomes](probability-basics.llms.md#def-experiment-outcome) it is largest, $\log K$, for the [uniform distribution](random-variables.llms.md#def-uniform-set).
 
 # Definitions on this page
 
