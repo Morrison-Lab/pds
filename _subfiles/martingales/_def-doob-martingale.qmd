@@ -8,7 +8,7 @@ and let $Y \eqdef h(\dsn{\Rvar})$ be a [measurable function](@mds:def-measurable
 where the [mean](#def-expectation) of $\abs{Y}$ is less than infinity.
 The **Doob martingale** of $Y$ is the [finite sequence](@mcs:def-finite-sequence) of its [conditional expectations](#def-cond-expectation-general)
 given more and more of the variables
-[@wikipedia_martingale]:
+[@wikipedia_doob_martingale; @wikipedia_martingale]:
 
 $$
 \ba
