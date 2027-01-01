@@ -1,7 +1,7 @@
 :::{#def-outcome}
 #### Outcome
 
-The **outcome** $\Outvar$ of a data point is the random variable whose value a [prediction](#def-prediction) tries to guess.
+The **outcome** $\Outvar$ of a data point is the [random variable](#def-random-variable) whose value a [prediction](#def-prediction) tries to guess.
 
 :::
 
@@ -10,6 +10,6 @@ The **outcome** $\Outvar$ of a data point is the random variable whose value a [
 :::{#exm-outcome}
 #### The outcome in the best-predictor exercise
 
-In @exr-best-predictor, the outcome $\Outvar$ takes the values $0$ and $2$ when the input is $0$, and the values $4$ and $6$ when the input is $1$.
+In @exr-best-predictor, the [outcome](#def-outcome) $\Outvar$ takes the values $0$ and $2$ when the input is $0$, and the values $4$ and $6$ when the input is $1$.
 
 :::

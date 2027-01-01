@@ -9,7 +9,7 @@ $$
 = \E{\sqf{\devof{Y}{\mean} + \devof{\mean}{c}}} .
 $$ {#eq-sol-constant-prediction-add-subtract}
 
-Expand the square, using the [square of a sum](https://morrison-lab.github.io/mds/algebra-sums.html#thm-square-of-a-sum):
+[Expand](@mds:def-expand-product) the square, using the [square of a sum](@mds:thm-square-of-a-sum):
 
 $$
 \E{\sqf{Y - c}}

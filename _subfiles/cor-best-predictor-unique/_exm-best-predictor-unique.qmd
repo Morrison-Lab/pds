@@ -1,7 +1,11 @@
 :::{#exm-best-predictor-unique}
 #### Uniqueness in the best-predictor exercise
+<!-- no-figure: two risk values are compared; there is no data or curve to plot -->
 
-In @exr-best-predictor, $\predfn_2\paren{\Predvar} = 4\Predvar$ differs from $\bestpredfnf{\Predvar}$ when $\Predvar = 0$, which has probability $0.5$.
-So $\predfn_2$ is not a [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer), which matches its [risk](#def-risk) $2$ being larger than $1$.
+In @exr-best-predictor, $\predfn_2\paren{\Predvar} = 4\Predvar$ differs from $\bestpredfnf{\Predvar}$
+when $\Predvar = 0$,
+which has [probability](#def-probability) $0.5$.
+So $\predfn_2$ is not a [minimizer](@mds:def-global-minimizer),
+which matches its [risk](#def-risk) $2$ being larger than $1$.
 
 :::

@@ -20,7 +20,8 @@ is the [integral](@mds:def-integral) of the values of $Y$, each weighted by its 
 
 $$\condE{Y}{X = x} = \int_{\rangef{Y}} y \cd \condp{Y = y}{X = x}\,dy$$ {#eq-cond-expectation-continuous}
 
-In each case, the conditional expectation is defined exactly when the sum or integral [converges absolutely](@mds:def-absolutely-integrable).
+In each case, the [conditional expectation](#def-cond-expectation) is defined
+[exactly when](@mcs:def-iff) the sum or integral [converges absolutely](@mds:def-absolutely-integrable).
 
 :::
 
@@ -34,7 +35,8 @@ and its [integral](@mds:def-integral) over $y$ is $\pmf{X = x}$ or $\pf{X = x}$.
 So the [conditional PMF](#def-cond-pmf) or [PDF](#def-cond-pdf) of $Y$ given $X = x$ is its [conditional density](#def-cond-density).
 With $g(y) = y$,
 [the integral against the conditional density](#thm-cond-distribution-integral) turns @eq-cond-expectation into an integral of $y$ times that conditional density,
-and one integral [converges absolutely](@mds:def-absolutely-integrable) exactly when the other does.
+and one integral [converges absolutely](@mds:def-absolutely-integrable)
+[exactly when](@mcs:def-iff) the other does.
 That integral is a [sum](@mds:def-summation) against counting measure, which gives @eq-cond-expectation-discrete,
 and an ordinary integral against Lebesgue measure, which gives @eq-cond-expectation-continuous.
 

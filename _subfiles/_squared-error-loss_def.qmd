@@ -2,7 +2,7 @@
 #### Squared error loss
 
 The **squared error loss** is the [loss function](#def-loss-function)
-that charges the square of the difference between the true value $y$ and the [prediction](#def-prediction) $\hy$:
+that charges the [square](@mds:def-square) of the [difference](@mds:def-signed-difference) between the true value $y$ and the [prediction](#def-prediction) $\hy$:
 
 $$L(y, \hy) \eqdef \sqf{y - \hy}$$
 

@@ -3,7 +3,7 @@
 
 The **squared-error risk** of a [prediction function](#def-prediction-function) $\predfn$,
 also called its **expected prediction error** [@hastie2009elements, p. 18],
-is the expected square of its [prediction error](#def-prediction-error):
+is the [expected](#def-expectation) [square](@mds:def-square) of its [prediction error](#def-prediction-error):
 
 $$\popriskf{\predfn} \eqdef \E{\sqf{\prederrf{\predfn}}}$$
 

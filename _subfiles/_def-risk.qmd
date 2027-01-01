@@ -1,9 +1,9 @@
 :::{#def-risk}
 #### Risk (expected loss)
 
-For a random variable $Y$
+For a [random variable](#def-random-variable) $Y$
 and a [prediction](#def-prediction) $\hy$
-(a constant, or a function $g(X)$ of a random input $X$),
+(a constant, or a [function](@mcs:def-function) $g(X)$ of a [random](#def-random) input $X$),
 the **risk** is the [expectation](expectation.qmd#def-expectation) of the
 [loss](#def-loss-function)
 [@wikipedia_risk_function]:
@@ -17,7 +17,7 @@ $$R \eqdef \E{L(Y, \hy)}$$
 :::{#exm-risk}
 #### Risk of a constant prediction
 
-Let $Y$ be a random variable with $\P(Y = 0) = 0.5$ and $\P(Y = 2) = 0.5$,
+Let $Y$ be a [random variable](#def-random-variable) with $\P(Y = 0) = 0.5$ and $\P(Y = 2) = 0.5$,
 and use the constant [prediction](#def-prediction) $\hy = 0$.
 The [risk](#def-risk) under [squared error loss](#def-squared-error-loss) is
 
@@ -44,7 +44,7 @@ $$
 ::: {#rem-risk-quality}
 #### Risk measures the quality of a prediction
 
-The quality of a prediction is evaluated using a [loss function](#def-loss-function)
-and its expected value, the [risk](#def-risk).
+The quality of a [prediction](#def-prediction) is evaluated using a [loss function](#def-loss-function)
+and its [expected value](#def-expectation), the [risk](#def-risk).
 
 :::

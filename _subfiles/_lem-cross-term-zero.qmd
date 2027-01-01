@@ -24,7 +24,7 @@ so the [square](@mds:def-square) of each factor has an expectation less than inf
 The [absolute value](@mds:def-absolute-value) of a product is at most half the [sum](@mds:def-summation) of the two squares,
 so it has an expectation less than infinity too.
 
-Because $\predfnf{\Predvar} - \truemeanf{\Predvar}$ is a function of $\Predvar$,
+Because $\predfnf{\Predvar} - \truemeanf{\Predvar}$ is a [function](@mcs:def-function) of $\Predvar$,
 by [the pull-out property](#thm-cond-pull-out) it factors out of the [conditional expectation](#def-cond-expectation):
 
 $$

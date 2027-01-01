@@ -2,7 +2,7 @@
 
 #### Predicting with one number
 
-A city must predict how many burglaries $Y$ a randomly chosen neighborhood will have next year,
+A city must [predict](#def-prediction) how many burglaries $Y$ a randomly chosen neighborhood will have next year,
 using no [input](#def-input) at all:
 it predicts the same number $c$ for every neighborhood.
 Let $\mean$ be the [mean](expectation.qmd#def-expectation) $\E{Y}$ of $Y$.
@@ -10,7 +10,7 @@ The [expected squared error](#def-squared-error-risk) of $c$ says how far that o
 so it is the quantity the city wants to make small.
 
 Express the expected squared error of the [prediction](#def-prediction) $c$
-as a function of $c$.
+as a [function](@mcs:def-function) of $c$.
 
 ::: {.callout-tip}
 #### Hint

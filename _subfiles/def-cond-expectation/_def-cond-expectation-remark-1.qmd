@@ -7,6 +7,6 @@ it is LOTUS applied under the [probability measure](@mds:def-probability-measure
 When $X$ and $Y$ are both discrete, let $W = h(X, Y)$.
 As @thm-cond-lotus shows, $\condE{h(X, Y)}{X = x}$ then equals $\condE{W}{X = x}$,
 so each [theorem](@mcs:def-theorem) about $\condE{W}{X}$ applies to $\condE{h(X, Y)}{X}$.
-$Y$ can also be a pair $(Y, Z)$, with the [sum](@mds:def-summation) or [integral](@mds:def-integral) taken over both.
+$Y$ can also be a [pair](@mcs:def-ordered-pair) $(Y, Z)$, with the [sum](@mds:def-summation) or [integral](@mds:def-integral) taken over both.
 
 :::

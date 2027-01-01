@@ -2,7 +2,7 @@
 #### Absolute error loss
 
 The **absolute error loss** is the [loss function](#def-loss-function)
-that charges the absolute value of the difference between the true value $y$ and the [prediction](#def-prediction) $\hy$:
+that charges the [absolute value](@mds:def-absolute-value) of the [difference](@mds:def-signed-difference) between the true value $y$ and the [prediction](#def-prediction) $\hy$:
 
 $$L(y, \hy) \eqdef \abs{y - \hy}$$
 

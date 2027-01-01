@@ -5,6 +5,6 @@
 For [absolute error loss](#def-absolute-error-loss),
 @hastie2009elements [p. 20] state that the best [prediction function](#def-prediction-function) is a median of the [conditional distribution](#def-cond-distribution),
 instead of its [mean](#def-cond-expectation).
-This statement is given here without proof.
+This [statement](@mcs:def-proposition) is given here without [proof](@mcs:def-proof).
 
 :::

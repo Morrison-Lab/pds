@@ -7,7 +7,7 @@ Continuing the [birthweight example](joint-conditional.qmd#exm-cond-pdf) and @ex
 $(X, Y)$ (gestational age, birthweight) is modeled as bivariate normal.
 The general form of the [conditional mean](#def-cond-expectation-function) derived in the [birthweight example](joint-conditional.qmd#exm-cond-pdf),
 evaluated at an arbitrary $x$ instead of just $x=`r x0`$,
-gives the conditional expectation function directly:
+gives the [conditional expectation function](#def-cond-expectation-function) directly:
 
 $$
 \ba
@@ -17,10 +17,10 @@ $$
 $$ {#eq-exm-cond-expectation-function}
 
 which is exactly the fitted regression line
-(the general algebraic identity
+(the general algebraic [identity](@mds:def-identity)
 $\mean_Y + \corpar\frac{\sdpar_Y}{\sdpar_X}(x-\mean_X) = \paren{\mean_Y - \corpar\frac{\sdpar_Y}{\sdpar_X}\mean_X} + \corpar\frac{\sdpar_Y}{\sdpar_X}x$
 is what makes the bivariate-normal conditional mean linear in $x$).
-As a check, evaluating at $x = `r x0`$ recovers @exm-cond-expectation's result:
+As a check, evaluating at $x = `r x0`$ recovers the value in @exm-cond-expectation:
 
 $$
 \truemeansubf{Y \given X}{`r x0`} = `r round(intercept, 4)` + `r round(beta, 4)` \times `r x0` = `r round(intercept + beta*x0, 2)` \text{ g}

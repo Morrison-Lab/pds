@@ -1,13 +1,13 @@
 ::: {.remark .notes}
 
-This characterization of the best predictor under squared error loss follows @hastie2009elements [Section 2.4, eq. 2.11].
-The risk identity in @thm-risk-decomposition
+This characterization of the best [prediction function](#def-prediction-function) under [squared error loss](#def-squared-error-loss) follows @hastie2009elements [Section 2.4, eq. 2.11].
+The [risk](#def-risk) [identity](@mds:def-identity) in @thm-risk-decomposition
 
 $$
 \E{\sqf{\Outvar - \predfnf{\Predvar}}} = \E{\sqf{\Outvar - \condE{\Outvar}{\Predvar}}} + \E{\sqf{\condE{\Outvar}{\Predvar} - \predfnf{\Predvar}}}
 $$ {#eq-reducible-risk-notes}
 
-shows that the total squared-error risk is the sum of the
+shows that the total [squared-error risk](#def-squared-error-risk) is the [sum](@mds:def-summation) of the
 residual risk (@def-irreducible-risk)
 and the reducible risk (@def-reducible-risk).
 @james2021islr2e [Section 2.1.1, pp. 18--19] calls the squared difference between a [prediction function](#def-prediction-function) and the [conditional mean](#def-cond-expectation-function) the "reducible error". <!-- check-term-links: allow: "reducible error" is the quoted name ISLR uses -->

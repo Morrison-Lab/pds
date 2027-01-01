@@ -3,7 +3,7 @@
 
 #### Conditional expectation from real trial and birthweight data
 
-**Discrete case.**
+**[Discrete](#def-discrete-rv) case.**
 Continuing the [vaccine trial example](#exm-cond-pmf),
 score the vaccine trial's response levels
 $\text{small} = 1$, $\text{moderate} = 2$, $\text{large} = 3$.
@@ -69,10 +69,10 @@ placebo_pmf |>
 [Conditional mean](#def-cond-expectation) response score in the placebo group (dashed line)
 :::
 
-**Continuous case.**
+**[Continuous](#def-continuous-rv) case.**
 Continuing the [birthweight example](#exm-cond-pdf),
 $Y \given X = `r x0` \sim \ndist{`r round(cond_mean, 2)`,\, `r round(cond_sd, 2)`^2}$.
-The mean of a normal distribution is its location parameter
+The mean of a [normal distribution](#def-normal) is its location parameter
 (@CaseBerg01),
 so integrating $y$ against this conditional density,
 as [the integral against the conditional density](#thm-cond-distribution-integral) allows with [Lebesgue measure](@mds:def-lebesgue-measure), gives:
@@ -88,7 +88,7 @@ $$
 $$ {#eq-cond-expectation-birthweight}
 
 matching the fitted regression line's prediction at $x=`r x0`$ weeks exactly,
-as expected since the conditional mean of a bivariate normal
+because the [conditional mean](#def-cond-expectation) in this bivariate Gaussian model <!-- check-term-links: allow: the multivariate Gaussian distribution is defined on a later page -->
 *is* the linear regression of $Y$ on $X$.
 
 @fig-cond-expectation-birthweight marks the [conditional expectation](#def-cond-expectation) on the conditional density.
