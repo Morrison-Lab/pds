@@ -1,0 +1,80 @@
+::: {#thm-gaussian-sum}
+#### The sum of two independent Gaussian variables is Gaussian
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X and Y are any two Gaussian random variables, U and V are X and Y minus their means, x is the variable of integration, s is a value of a sum, and a, b and c are variances. -->
+
+Let $X \sim \ndist{\mean_X, a}$ and $Y \sim \ndist{\mean_Y, b}$ be [independent](#def-indpt) [random variables](#def-random-variable),
+with [variances](#def-variance) $a$ and $b$.
+Then $X + Y$ has the [Gaussian distribution](#def-normal) with [mean](#def-expectation) $\mean_X + \mean_Y$ and [variance](#def-variance) $a + b$:
+
+$$
+X + Y \sim \ndist{\mean_X + \mean_Y, a + b}
+$$ {#eq-gaussian-sum}
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+Let $U \eqdef X - \mean_X$, $V \eqdef Y - \mean_Y$, and $c \eqdef a + b$.
+@thm-normal-affine gives $U \sim \ndist{0, a}$ and $V \sim \ndist{0, b}$.
+The two are [independent](#def-indpt),
+as @thm-indpt-functions shows.
+
+**[Completing the square](@mds:def-completing-the-square).**
+Put the parts with $x$ into a single term:
+
+$$
+\frac{x^2}{a} + \frac{(s - x)^2}{b}
+= \frac{s^2}{c} + \frac{c}{a b} \paren{x - \frac{a s}{c}}^2
+$$ {#eq-gaussian-sum-square}
+
+To check @eq-gaussian-sum-square,
+compare the two sides as [polynomials](@mds:def-polynomial) in $x$.
+On both sides, the [coefficient](@mds:def-polynomial-coefficient) of $x^2$ is $\tfrac{1}{a} + \tfrac{1}{b} = \tfrac{c}{a b}$.
+On both sides, the coefficient of $x$ is $-\tfrac{2 s}{b}$.
+The parts without $x$ agree too.
+On the right side they are:
+
+$$
+\ba
+\frac{s^2}{c} + \frac{c}{a b} \cd \frac{a^2 s^2}{c^2}
+&= \frac{s^2}{c} + \frac{a s^2}{b c}
+&& \text{(cancel } a \text{ and } c \text{)} \\
+&= \frac{(b + a) s^2}{b c}
+&& \text{(common denominator)} \\
+&= \frac{s^2}{b}
+&& \text{(} a + b = c \text{)}
+\ea
+$$ {#eq-gaussian-sum-constant}
+
+The left side has the same part $\tfrac{s^2}{b}$.
+
+**The [density](#def-pdf).**
+@thm-density-sum gives a [density of](#def-pdf) $U + V$:
+
+$$
+\ba
+&\pdf_{U + V}(s) \\
+&= \int_{-\infty}^{\infty} \frac{1}{\sqrt{2\pi a}} \ef{-\frac{x^2}{2a}} \cd \frac{1}{\sqrt{2\pi b}} \ef{-\frac{(s - x)^2}{2b}} \, \diffl x
+&& \text{(two Gaussian densities)} \\
+&= \frac{1}{2\pi \sqrt{a b}} \, \ef{-\frac{s^2}{2c}} \int_{-\infty}^{\infty} \ef{-\frac{c}{2 a b} \paren{x - \frac{a s}{c}}^2} \, \diffl x
+&& \text{(@eq-gaussian-sum-square)} \\
+&= \frac{1}{2\pi \sqrt{a b}} \, \ef{-\frac{s^2}{2c}} \cd \sqrt{2\pi \cd \frac{a b}{c}}
+&& \text{(Gaussian integral)} \\
+&= \frac{1}{\sqrt{2\pi c}} \, \ef{-\frac{s^2}{2c}}
+&& \text{(cancel } \sqrt{2 \pi a b} \text{)}
+\ea
+$$ {#eq-gaussian-sum-density}
+
+The second equality multiplies both sides of @eq-gaussian-sum-square by $-\tfrac{1}{2}$.
+The third equality uses @thm-normal-density with [mean](#def-expectation) $a s / c$ and [variance](#def-variance) $a b / c$.
+The last line is the density of $\ndist{0, c}$,
+so $U + V \sim \ndist{0, c}$.
+
+**The [means](#def-expectation).**
+$X + Y$ is $U + V$ plus the number $\mean_X + \mean_Y$,
+so @thm-normal-affine gives @eq-gaussian-sum.
+
+:::

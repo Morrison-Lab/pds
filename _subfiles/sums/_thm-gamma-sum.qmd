@@ -1,0 +1,44 @@
+::: {#thm-gamma-sum}
+#### The sum of two independent gamma variables with the same rate is gamma
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X and Y are any two gamma random variables, B is the beta function, x is the variable of integration, and s is a value of the sum. -->
+
+Let $X \sim \dGamf{\shape, \rate}$ and $Y \sim \dGamf{\shapeb, \rate}$ be [independent](#def-indpt) [random variables](#def-random-variable).
+Then $X + Y$ has the [gamma distribution](#def-gamma) with the same [rate](#def-event-rate) $\rate$,
+and its shape is the [sum](@mds:def-summation) $\shape + \shapeb$ of the two shapes:
+
+$$
+X + Y \sim \dGamf{\shape + \shapeb, \rate}
+$$ {#eq-gamma-sum}
+
+:::
+
+::: proof
+
+Both [densities](#def-pdf) are $0$ at every negative number,
+so for $s > 0$ only the values $x \in (0, s)$ count in @eq-density-sum:
+
+$$
+\ba
+&\pdf_{X + Y}(s) \\
+&= \int_0^s \frac{\rate^{\shape}}{\gammafn(\shape)} \, x^{\shape - 1} \ef{-\rate x}
+\\
+&\qquad \cd \frac{\rate^{\shapeb}}{\gammafn(\shapeb)} \, (s - x)^{\shapeb - 1} \ef{-\rate (s - x)} \, \diffl x
+&& \text{(two gamma densities)} \\
+&= \frac{\rate^{\shape + \shapeb} \, \ef{-\rate s}}{\gammafn(\shape)\,\gammafn(\shapeb)} \int_0^s x^{\shape - 1} (s - x)^{\shapeb - 1} \, \diffl x
+&& \text{(collect constants)} \\
+&= \frac{\rate^{\shape + \shapeb} \, \ef{-\rate s}}{\gammafn(\shape)\,\gammafn(\shapeb)} \, s^{\shape + \shapeb - 1} \, B(\shape, \shapeb)
+&& \text{(beta function)} \\
+&= \frac{\rate^{\shape + \shapeb}}{\gammafn(\shape + \shapeb)} \, s^{\shape + \shapeb - 1} \ef{-\rate s}
+&& \text{(ratio of gamma functions)}
+\ea
+$$ {#eq-prf-gamma-sum}
+
+The third equality substitutes $x = s t$,
+which turns the [integral](@mds:def-integral) into $s^{\shape + \shapeb - 1}$ times the [beta function](#def-beta-function) $B(\shape, \shapeb)$.
+The last equality is @thm-beta-function-gamma.
+For $s < 0$ the product in @eq-density-sum is $0$ [for every](@mcs:def-universal-quantifier) $x$.
+The value at $s = 0$ changes no [probability](#def-probability).
+So the [density of](#def-pdf) $X + Y$ is the one in @def-gamma with shape $\shape + \shapeb$ and [rate](#def-event-rate) $\rate$.
+
+:::

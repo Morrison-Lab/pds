@@ -1,0 +1,67 @@
+::: {#exm-gaussian-sum}
+#### Interference spreads out the received signal, which stays Gaussian
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is the signal and Y is the interference. -->
+
+Let $X \sim \ndist{0, 4}$ be the signal and $Y \sim \ndist{0, 1}$ the interference of @exr-noisy-signal.
+@thm-gaussian-sum gives the whole [distribution](#def-distribution) of what the sensor receives,
+not only its [variance](#def-variance):
+
+$$
+X + Y \sim \ndist{0, 5}
+$$ {#eq-exm-gaussian-sum}
+
+@fig-gaussian-sum shows the three [densities](#def-pdf).
+The received curve is flatter and wider than both of the others.
+
+:::{#fig-gaussian-sum}
+
+```{r}
+#| fig-alt: >-
+#|   Three bell curves centered at 0. The interference is tall and narrow,
+#|   with a peak near 0.4. The signal peaks near 0.2. The received sum is a
+#|   little lower and wider than the signal, with a peak near 0.18.
+#| fig-width: 6.5
+#| fig-height: 3.6
+
+curves <-
+  tibble::tribble(
+    ~Variable, ~variance,
+    "Signal", 4,
+    "Interference", 1,
+    "Received", 5
+  ) |>
+  tidyr::expand_grid(value = -80:80 / 10) |>
+  dplyr::mutate(
+    density = stats::dnorm(
+      value,
+      sd = sqrt(variance)
+    )
+  )
+
+value_label <- "Value"
+density_label <- "Density"
+
+curves_plot <-
+  curves |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = value,
+    y = density,
+    color = Variable,
+    linetype = Variable
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::labs(
+    x = value_label,
+    y = density_label
+  )
+
+print(curves_plot)
+```
+
+[Densities](#def-pdf) of the signal, the interference, and the received total.
+
+:::
+
+:::
