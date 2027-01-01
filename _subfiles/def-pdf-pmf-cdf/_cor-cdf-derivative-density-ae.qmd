@@ -1,17 +1,20 @@
 :::{#cor-cdf-derivative-density-ae}
 #### A CDF has its density as derivative at all but finitely many points
+<!-- check-literal-math-letters: ignore-file: X is any continuous random variable, and t is a real number -->
 
 If $X$ is a [continuous random variable](#def-continuous-rv) with [CDF](#def-cdf) $\cdf$
-and a [density](#def-pdf) $f$ that is [continuous at](@mds:def-continuous) all but [finitely many](@mcs:def-finite-set) points,
-then $\cdf$ is [differentiable](@mds:def-differentiable) with $\cdf' = f$
-at all but finitely many points.
+and a [density](#def-pdf) $\pdf$ that is [continuous at](@mds:def-continuous) all but [finitely many](@mcs:def-finite-set) [inputs](@mcs:def-argument),
+then $\cdf$ is [differentiable at](@mds:def-differentiable) all but finitely many inputs,
+and its [derivative](@mds:def-derivative) there is $\pdf$:
+
+$$\deriv{t} \cdff{t} = \pdf(t)$$ {#eq-cdf-derivative-density-ae}
 
 :::
 
 ::: proof
 
-At every point $t$ where $f$ is [continuous](@mds:def-continuous),
-@thm-cdf-derivative-is-density gives $\cdf'(t) = f(t)$,
-and by assumption those are all but [finitely many](@mcs:def-finite-set) points.
+At every $t$ where $\pdf$ is [continuous](@mds:def-continuous),
+[the derivative of the CDF is $\pdf(t)$](#thm-cdf-derivative-is-density).
+By assumption, these $t$ are all but [finitely many](@mcs:def-finite-set) [inputs](@mcs:def-argument).
 
 :::

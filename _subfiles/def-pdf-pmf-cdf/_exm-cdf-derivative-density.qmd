@@ -1,13 +1,90 @@
 :::{#exm-cdf-derivative-density}
 #### A density from a CDF with a corner
+<!-- check-literal-math-letters: ignore-file: X is a general random variable, and t is a real number -->
 
-Let $X$ have [CDF](#def-cdf) $\cdff{t} = 0$ for $t < 0$, $\cdff{t} = t^2$ for $0 \le t \le 1$,
-and $\cdff{t} = 1$ for $t > 1$.
-This $\cdf$ is [continuous](@mds:def-continuous) everywhere,
-and has a continuous [derivative](@mds:def-derivative) everywhere except $t = 1$,
-where its [slope](@mds:def-slope) drops from 2 to 0.
-By @thm-cdf-derivative-density, $X$ is continuous with [density](#def-pdf)
-$f(t) = 2t$ for $0 \le t < 1$ and $f(t) = 0$ otherwise.
+Let $X$ have this [CDF](#def-cdf):
+
+$$
+\cdff{t} = \begin{cases}
+0, & t < 0 \\
+t^2, & t \in \sb{0, 1} \\
+1, & t > 1
+\end{cases}
+$$ {#eq-exm-cdf-corner}
+
+The CDF $\cdf$ is [continuous](@mds:def-continuous) everywhere,
+and has a continuous [derivative](@mds:def-derivative) everywhere except at $t = 1$.
+There its [slope](@mds:def-slope) drops from 2 to 0.
+So $X$ is continuous,
+and [the derivative of $\cdf$ is a density](#thm-cdf-derivative-density) of $X$:
+
+$$
+\pdf(t) = \begin{cases}
+2t, & t \in [0, 1) \\
+0, & \text{otherwise}
+\end{cases}
+$$ {#eq-exm-cdf-corner-density}
+
 As a check, $\int_0^1 2t\,dt = 1$.
+
+@fig-exm-cdf-corner shows both [functions](@mcs:def-function).
+
+```{r}
+#| label: fig-exm-cdf-corner
+#| fig-cap: >-
+#|   The CDF with a corner at 1 (left) and its derivative, a density (right)
+#| fig-alt: >-
+#|   Two panels. On the left, the CDF is 0 up to 0, curves upward to 1 at 1,
+#|   where it has a corner, and stays at 1. On the right, the density is 0 up
+#|   to 0, rises in a straight line toward 2 at 1, and is 0 after 1.
+#| fig-width: 7
+#| fig-height: 3
+#| code-fold: true
+
+curve_names <- c("CDF", "Density")
+
+corner_curves <-
+  tidyr::expand_grid(
+    curve = curve_names,
+    t = -50:150 / 100
+  ) |>
+  dplyr::mutate(
+    piece = dplyr::if_else(
+      curve == "Density" & t >= 1,
+      "after",
+      "before"
+    ),
+    height = dplyr::case_when(
+      curve == "CDF" & t < 0 ~ 0,
+      curve == "CDF" & t < 1 ~ t^2,
+      curve == "CDF" ~ 1,
+      t < 0 | t >= 1 ~ 0,
+      .default = 2 * t
+    )
+  )
+
+x_label <- "Value (t)"
+height_label <- "Height"
+
+corner_plot <-
+  corner_curves |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = t,
+    y = height,
+    group = piece
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::facet_wrap(
+    "curve",
+    scales = "free_y"
+  ) +
+  ggplot2::labs(
+    x = x_label,
+    y = height_label
+  )
+
+print(corner_plot)
+```
 
 :::

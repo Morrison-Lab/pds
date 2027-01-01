@@ -1,12 +1,13 @@
 :::{#exm-exponential}
 #### Probability of an event within one time unit
+<!-- check-literal-math-letters: ignore-file: T is a general random variable and t one of its values -->
 
 Let $T$ be [exponential with rate](#def-exponential) $\rate$.
-The [probability](#def-probability) that $T$ falls in $[0, 1]$ is:
+The [probability](#def-probability) that $T$ falls in $\sb{0, 1}$ is:
 
 $$
 \ba
-\Pr(0 \le T \le 1)
+\Prf{T \in \sb{0, 1}}
 &= \int_0^1 \rate \ef{-\rate t}\,dt
 && \text{(definition of a density)} \\
 &= \sb{-\ef{-\rate t}}_{t=0}^{1}
@@ -14,8 +15,54 @@ $$
 &= 1 - \ef{-\rate}
 && \text{(evaluate at the bounds)}
 \ea
-$$
+$$ {#eq-exm-exponential}
 
-With $\rate = 0.5$, for example, $\Pr(0 \le T \le 1) = 1 - \ef{-0.5} \approx 0.393$.
+With $\rate = 0.5$, for example, $\Prf{T \in \sb{0, 1}} = 1 - \ef{-0.5} \approx 0.393$.
+@fig-exm-exponential shows that [density](#def-pdf),
+and the shaded area is this probability.
+
+```{r}
+#| label: fig-exm-exponential
+#| fig-cap: >-
+#|   The exponential density with rate 0.5.
+#|   The shaded area is the probability of a value from 0 to 1
+#| fig-alt: >-
+#|   A curve that starts at height 0.5 at time 0 and falls toward 0 as time
+#|   grows. The area under the curve from 0 to 1 is shaded.
+#| fig-width: 6
+#| fig-height: 3
+#| code-fold: true
+
+exponential_density <-
+  dplyr::tibble(time = 0:200 / 20) |>
+  dplyr::mutate(density = dexp(time, rate = 0.5))
+
+shaded_part <-
+  exponential_density |>
+  dplyr::filter(time <= 1)
+
+time_label <- "Time (t)"
+density_label <- "Density"
+
+exponential_plot <-
+  exponential_density |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = time,
+    y = density
+  ) +
+  ggplot2::geom_area(
+    data = shaded_part,
+    fill = "steelblue",
+    alpha = 0.4
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::labs(
+    x = time_label,
+    y = density_label
+  )
+
+print(exponential_plot)
+```
 
 :::

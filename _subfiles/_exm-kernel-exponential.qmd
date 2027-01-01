@@ -1,9 +1,12 @@
 :::{#exm-kernel-exponential}
 #### The kernel, normalizing constant, and mode of an exponential density
+<!-- check-literal-math-letters: ignore-file: g is the kernel of a density, c its normalizing constant and t a time -->
 
-The [exponential density with rate](#def-exponential) $\rate$ is $f(t) = \rate \ef{-\rate t}$ for $t \ge 0$, and $f(t) = 0$ for $t < 0$.
-Its [kernel](#def-kernel) is $g(t) = \ef{-\rate t}$ for $t \ge 0$, and $g(t) = 0$ for $t < 0$,
-and the [normalizing constant](#def-normalizing-constant) is
+The [exponential density with rate](#def-exponential) $\rate$ is $\pdf(t) = \rate \ef{-\rate t}$ for $t \ge 0$,
+and $\pdf(t) = 0$ for $t < 0$.
+Its [kernel](#def-kernel) is $g(t) = \ef{-\rate t}$ for $t \ge 0$,
+and $g(t) = 0$ for $t < 0$.
+The [normalizing constant](#def-normalizing-constant) is:
 
 $$
 \ba
@@ -14,12 +17,77 @@ c
 && \text{(antiderivative of } \ef{-\rate t} \text{)} \\
 &= \frac{1}{1/\rate}
 && \text{(evaluate at } \infty \text{ and } 0 \text{)} \\
-&= \rate.
+&= \rate
 && \text{(simplify)}
 \ea
-$$
+$$ {#eq-exm-kernel-exponential}
 
-The kernel is largest at $t = 0$,
-so by @thm-kernel-same-mode the [mode](#def-mode) of $f$ is $0$.
+The kernel is largest at time 0.
+The [density](#def-pdf) is a positive multiple of the kernel,
+so [the two share their modes](#thm-kernel-same-mode).
+The [mode](#def-mode) of $\pdf$ is therefore 0.
+
+@fig-kernel-exponential shows both for $\rate = 2$.
+
+```{r}
+#| label: fig-kernel-exponential
+#| fig-cap: >-
+#|   The exponential density with rate 2 and its kernel.
+#|   Both are highest at time 0,
+#|   and the density is twice as high everywhere
+#| fig-alt: >-
+#|   Two curves against time from 0 to 3.
+#|   Both fall toward 0.
+#|   The density, a solid blue line, starts at 2.
+#|   The kernel, a dashed orange line, starts at 1.
+#| fig-width: 6
+#| fig-height: 3.5
+#| code-fold: true
+
+curve_names <- c("Density", "Kernel")
+
+exponential_curves <-
+  tidyr::expand_grid(
+    time = 0:150 / 50,
+    curve = curve_names
+  ) |>
+  dplyr::mutate(
+    kernel = exp(-2 * time),
+    height = dplyr::if_else(
+      curve == "Density",
+      2 * kernel,
+      kernel
+    )
+  )
+
+curve_colors <- c(
+  "Density" = "#0072B2",
+  "Kernel" = "#D55E00"
+)
+time_label <- "Time (t)"
+height_label <- "Height"
+curve_label <- "Function"
+
+kernel_plot <-
+  exponential_curves |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = time,
+    y = height,
+    color = curve,
+    linetype = curve
+  ) +
+  ggplot2::geom_line(linewidth = 1) +
+  ggplot2::scale_color_manual(values = curve_colors) +
+  ggplot2::labs(
+    x = time_label,
+    y = height_label,
+    color = curve_label,
+    linetype = curve_label
+  ) +
+  ggplot2::theme(legend.position = "bottom")
+
+print(kernel_plot)
+```
 
 :::

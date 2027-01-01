@@ -1,17 +1,17 @@
-<!-- check-literal-math-letters: ignore-file: f is a density and g its kernel -->
+<!-- check-literal-math-letters: ignore-file: g is the kernel of a density, c a constant and x a real number -->
 ::: {#exm-kernel-linear}
 #### A kernel of a density that rises in a straight line
 
-Let $f(x) = 2x$ for $x \in [0, 1]$,
-and $f(x) = 0$ otherwise.
-The [function](@mcs:def-function) $f$ is a [density](#def-pdf),
+Let $\pdf(x) = 2x$ for $x \in \sb{0, 1}$,
+and $\pdf(x) = 0$ otherwise.
+The [function](@mcs:def-function) $\pdf$ is a [density](#def-pdf),
 because the triangle under it has area $\frac{1}{2} \cd 1 \cd 2 = 1$.
-Let $g(x) = x$ for $x \in [0, 1]$,
+Let $g(x) = x$ for $x \in \sb{0, 1}$,
 and $g(x) = 0$ otherwise.
-Then $g$ is a [kernel](#def-kernel) of $f$, with $c = 2$:
+Then $g$ is a [kernel](#def-kernel) of $\pdf$, with $c = 2$:
 
 $$
-f(x) = 2 \, g(x) \quad \text{for every } x.
+\pdf(x) = 2 \, g(x) \quad \forall x
 $$ {#eq-exm-kernel-linear}
 
 @fig-kernel-linear shows both.
@@ -32,19 +32,25 @@ but the area under it is $\frac{1}{2}$, not $1$.
 #|   a straight line from 0 to 1.
 curves <- tibble::tribble(
   ~`Function`, ~`Value of x`, ~`Height of the function`,
-  "Density f", -0.5, 0,
-  "Density f", 0, 0,
-  "Density f", 1, 2,
-  "Density f", 1, 0,
-  "Density f", 1.5, 0,
-  "Kernel g", -0.5, 0,
-  "Kernel g", 0, 0,
-  "Kernel g", 1, 1,
-  "Kernel g", 1, 0,
-  "Kernel g", 1.5, 0
+  "Density", -0.5, 0,
+  "Density", 0, 0,
+  "Density", 1, 2,
+  "Density", 1, 0,
+  "Density", 1.5, 0,
+  "Kernel", -0.5, 0,
+  "Kernel", 0, 0,
+  "Kernel", 1, 1,
+  "Kernel", 1, 0,
+  "Kernel", 1.5, 0
 )
-curve_colors <- c("Density f" = "#0072B2", "Kernel g" = "#D55E00")
-curve_types <- c("Density f" = "solid", "Kernel g" = "dashed")
+curve_colors <- c(
+  "Density" = "#0072B2",
+  "Kernel" = "#D55E00"
+)
+curve_types <- c(
+  "Density" = "solid",
+  "Kernel" = "dashed"
+)
 curves |>
   ggplot2::ggplot() +
   ggplot2::aes(
@@ -60,6 +66,6 @@ curves |>
   ggplot2::theme(legend.position = "bottom")
 ```
 
-The [density](#def-pdf) $f(x) = 2x$ on $[0, 1]$ is twice as high as its [kernel](#def-kernel) $g(x) = x$ everywhere.
+The [density](#def-pdf) $\pdf(x) = 2x$ on $\sb{0, 1}$ is twice as high as its [kernel](#def-kernel) $g(x) = x$ everywhere.
 :::
 :::

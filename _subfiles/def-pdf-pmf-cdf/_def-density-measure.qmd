@@ -1,5 +1,6 @@
 :::{#def-density-measure}
 #### Density with respect to a measure, Radon--Nikodym derivative
+<!-- check-literal-math-letters: ignore-file: X is a general random variable, x one of its values and A a set of values -->
 
 <!-- check-definition-expectation: allow -->
 <!-- The integral is the density's own defining property, Pr(X in A), not a probability-weighted average of another function, so no expectation fits. -->
@@ -9,13 +10,13 @@ on the [range of a random variable](#def-range) $X$, written $\rangef{X}$.
 A **density with respect to a measure** $\measure$,
 or **Radon--Nikodym derivative**,
 of the [distribution](#def-distribution) of $X$
-is a non-negative [measurable function](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function) $f$ on $\rangef{X}$
+is a non-negative [measurable function](@mds:def-measurable-function) $\pdf$ on $\rangef{X}$
 whose [Lebesgue integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) against $\measure$,
 not its [Riemann integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral),
 over each [measurable set](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measurable-set) $A \subseteq \rangef{X}$
 is the [probability](probability-basics.qmd#def-probability) that $X$ falls in $A$
-[@billingsley1995probability, pp. 213, 423]:
+[@billingsley1995probability, pp. 213, 423; @wikipedia_radon_nikodym_theorem]:
 
-$$\Pr(X \in A) = \int_A f(x)\,d\measure(x)$$
+$$\Pr(X \in A) = \int_A \pdf(x)\,d\measure(x)$$ {#eq-def-density-measure}
 
 :::

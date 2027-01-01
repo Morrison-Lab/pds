@@ -1,9 +1,10 @@
 :::{#thm-density-sums-to-one}
 #### Density functions integrate to 1
+<!-- check-literal-math-letters: ignore-file: X is any continuous random variable, x is one of its values, and b is the upper end of an interval -->
 
-If $X$ is a [continuous random variable](#def-continuous-rv) with [density](#def-pdf) $f$:
+The [density](#def-pdf) $\pdf$ of a [continuous random variable](#def-continuous-rv) $X$ has [integral](@mds:def-integral) 1 from $-\infty$ to $\infty$:
 
-$$\int_{-\infty}^{\infty} f(x)\, dx = 1$$
+$$\int_{-\infty}^{\infty} \pdf(x)\, dx = 1$$ {#eq-density-sums-to-one}
 
 :::
 
@@ -11,15 +12,15 @@ $$\int_{-\infty}^{\infty} f(x)\, dx = 1$$
 
 $$
 \ba
-\int_{-\infty}^{\infty} f(x)\, dx
-&= \lim_{b \to \infty} \int_{-\infty}^{b} f(x)\, dx
+\int_{-\infty}^{\infty} \pdf(x)\, dx
+&= \lim_{b \to \infty} \int_{-\infty}^{b} \pdf(x)\, dx
 && \text{(definition of an improper integral)} \\
 &= \lim_{b \to \infty} \cdff{b}
 && \text{(the CDF is the integral of the density)} \\
 &= 1
 && \text{(limit of a CDF)}
 \ea
-$$
+$$ {#eq-prf-density-sums-to-one}
 
 The last equality is @thm-cdf-properties.
 

@@ -1,5 +1,6 @@
 ::: {#rem-pmf-pdf-reference-measures}
 #### PMFs and PDFs differ in the reference measure
+<!-- check-literal-math-letters: ignore-file: X is a general random variable, A a set of values, and a and b the ends of an interval -->
 
 A [PDF](#def-pdf) plays the role of a [PMF](#def-pmf)
 with [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure)
@@ -7,9 +8,10 @@ in place of [counting measure](https://morrison-lab.github.io/mds/measures-measu
 @def-pdf integrates it with $dx$.
 @def-density-measure uses the [Lebesgue integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral),
 because the [Riemann integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) has no version against counting measure.
-Against counting measure, the Lebesgue integral of a non-negative $f$ over $A$ adds up the values of $f$ on $A$,
+Against counting measure, the Lebesgue integral of a non-negative $\pdf$ over $A$ adds up the values of $\pdf$ on $A$,
 which is how a PMF gives $\Pr(X \in A)$.
-Against Lebesgue measure, the Lebesgue integral of a non-negative $f$ over $[a, b]$ agrees with its Riemann integral whenever $f$ has one
+Against Lebesgue measure, the Lebesgue integral of a non-negative $\pdf$ over $[a, b]$ agrees with its Riemann integral
+whenever $\pdf$ has one
 ([mds](https://morrison-lab.github.io/mds/measures-integrals.html#rem-integral-nonneg-lower-sums)),
 so @def-pdf gives the same values with either one.
 If the [CDF](cumulative-distributions.qmd#def-cdf) $\cdf$ of a [random variable](#def-random-variable) is [absolutely continuous](https://en.wikipedia.org/wiki/Absolute_continuity), <!-- check-forward-crossrefs: allow: a side remark that points to the next page -->
@@ -19,7 +21,7 @@ of its [distribution](#def-distribution) against Lebesgue measure
 So a PMF and a PDF are both [densities with respect to a measure](#def-density-measure),
 for different reference measures.
 Because the two share that role,
-these notes let $f_X$ [denote](@mcs:def-denotes) either one,
+these notes let $\pdf_X$ [denote](@mcs:def-denotes) either one,
 and the [joint-distribution form of Fubini--Tonelli](fubini-tonelli.qmd#cor-fubini-joint) <!-- check-forward-crossrefs: allow: a further-reading pointer to a later page -->
 holds for a PMF, a PDF, and a density-mass [function](@mcs:def-function) alike.
 

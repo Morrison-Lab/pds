@@ -1,9 +1,10 @@
 :::{#def-pmf}
 #### Probability mass function (PMF)
+<!-- check-literal-math-letters: ignore-file: X is a general random variable and x one of its values -->
 
 If $X$ is a [discrete random variable](#def-discrete-rv),
 the **probability mass function** of $X$ at value $x$,
-[denoted](@mcs:def-denotes) $f(x)$, $f_X(x)$, $\P(x)$, $\P_X(x)$, or $\P(X=x)$,
+[denoted](@mcs:def-denotes) $\f(x)$, $\f_X(x)$, $\P(x)$, $\P_X(x)$, or $\P(X=x)$,
 is the [probability](#def-probability) that $X$ takes exactly the value $x$
 [@wikipedia_probability_mass_function]:
 

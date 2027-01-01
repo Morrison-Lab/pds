@@ -1,30 +1,30 @@
 :::{#exm-density-limit-jump}
 #### The density limit at a jump
-<!-- check-literal-math-letters: ignore-file: X is a general random variable, f its density and x one of its values -->
+<!-- check-literal-math-letters: ignore-file: X is a uniform random variable and x one of its values -->
 <!-- no-figure: the example computes one limit, which is a single number -->
 
-At a point where $f$ is not [continuous](@mds:def-continuous),
-the [limit](@mds:def-limit) can differ from the chosen value $f(x)$.
-For $X \sim \text{Uniform}(0, 1)$ with the [density](#def-pdf) $f$ of @def-uniform,
-which has $f(1) = 1$ and $f(x) = 0$ for $x > 1$,
+At an [input](@mcs:def-argument) $x$ where $\pdf$ is not [continuous](@mds:def-continuous),
+the [limit](@mds:def-limit) can differ from the chosen value $\pdf(x)$.
+For $X \sim \text{Uniform}(0, 1)$ with the [density](#def-pdf) $\pdf$ of @def-uniform,
+which has $\pdf(1) = 1$ and $\pdf(x) = 0$ for $x > 1$,
 and for $\change > 0$:
 
 $$
 \ba
-\Pr(1 \le X < 1 + \change)
-&= \Pr(1 \le X \le 1 + \change)
+&\Prf{X \in [1, 1 + \change)} \\
+&\quad = \Prf{X \in \sb{1, 1 + \change}}
 && \text{(} \Pr(X = 1 + \change) = 0 \text{)} \\
-&= \int_1^{1 + \change} f(x)\,dx
+&\quad = \int_1^{1 + \change} \pdf(x)\,dx
 && \text{(definition of the density)} \\
-&= 0
-&& \text{(} f = 0 \text{ on } (1, 1 + \change] \text{; one point does not change an integral)}
+&\quad = 0
+&& \text{(} \pdf = 0 \text{ on } (1, 1 + \change] \text{)}
 \ea
-$$
+$$ {#eq-exm-density-limit-jump}
 
-So the limit of $\Pr(1 \le X < 1 + \change) / \change$ at $x = 1$ is 0,
-although $f(1) = 1$.
-By @prp-density-limit-right-derivative,
-0 is also the right [derivative](@mds:def-derivative) of $\cdf$ at 1,
+The value at the single input 1 does not change the [integral](@mds:def-integral).
+So the limit of $\Prf{X \in [1, 1 + \change)} / \change$ at $x = 1$ is 0,
+although $\pdf(1) = 1$.
+[This limit is also the right derivative](#prp-density-limit-right-derivative) of $\cdf$ at 1,
 matching the [slope](@mds:def-slope) of 0 on the right in @exm-density-vs-CDF.
 
 :::

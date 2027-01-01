@@ -1,10 +1,11 @@
 :::{#thm-kernel-same-mode}
 #### A density and its kernel have the same modes
+<!-- check-literal-math-letters: ignore-file: X is a general random variable, x one of its values, g the kernel of its density and c a constant -->
 
-If $g$ is a [kernel of the density](#def-kernel) $f$ of a [random variable](#def-random-variable) $X$,
-then the [modes](#def-mode) of $f$ are the [elements](@mcs:def-element) of the [argmax](@mds:def-argmax) of $g$ over the [range](#def-range) of $X$:
+If $g$ is a [kernel](#def-kernel) of the [density function](#def-pdf) $\pdf$ of a [random variable](#def-random-variable) $X$,
+then the [modes](#def-mode) of $\pdf$ are the [elements](@mcs:def-element) of the [argmax](@mds:def-argmax) of $g$ over the [range of](#def-range) $X$:
 
-$$\modef{f} = \argmax_{x \in \rangef{X}} g(x).$$
+$$\modef{\pdf} = \argmax_{x \in \rangef{X}} g(x)$$ {#eq-kernel-same-mode}
 
 :::
 
@@ -12,9 +13,22 @@ $$\modef{f} = \argmax_{x \in \rangef{X}} g(x).$$
 
 ::: proof
 
-Write $f(x) = c\, g(x)$ with $c > 0$ (@def-kernel).
-By [the theorem that a positive multiple has the same argmax](https://morrison-lab.github.io/mds/algebra-basics.html#thm-argmax-positive-multiple),
-$\argmax_{x \in \rangef{X}} f(x) = \argmax_{x \in \rangef{X}} g(x)$.
-The left side is $\modef{f}$ by @def-mode.
+Because $g$ is a [kernel](#def-kernel) of $\pdf$,
+$\pdf$ is a positive multiple $c\, g$ of $g$.
+So:
+
+$$
+\ba
+\modef{\pdf}
+&= \argmax_{x \in \rangef{X}} \pdf(x)
+&& \text{(definition of the modes)} \\
+&= \argmax_{x \in \rangef{X}} c\, g(x)
+&& \text{(} g \text{ is a kernel of } \pdf \text{)} \\
+&= \argmax_{x \in \rangef{X}} g(x)
+&& \text{(positive multiple)}
+\ea
+$$ {#eq-prf-kernel-same-mode}
+
+The last equality is [the theorem that a positive multiple has the same argmax](@mds:thm-argmax-positive-multiple).
 
 :::
