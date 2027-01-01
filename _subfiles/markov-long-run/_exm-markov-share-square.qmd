@@ -17,7 +17,7 @@ $$
 \approx 0.00091
 $$ {#eq-exm-markov-share-square}
 
-The [square root](@mds:def-square-root) of this [bound](@mcs:def-bound) is about $0.03$.
-So $A_n$ typically lands within about $0.03$ of $\frac{4}{11}$.
+Take [square roots](@mds:def-square-root):
+the root-mean-square [difference](@mds:def-signed-difference) between $A_n$ and $\frac{4}{11}$ is less than about $0.03$.
 
 :::
