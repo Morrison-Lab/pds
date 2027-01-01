@@ -1,8 +1,12 @@
 ::: {.remark .notes}
+<!-- check-literal-math-letters: ignore-file: X is an indicator variable, and n is the number of draws -->
 
 Hoeffding stated the [inequality](@mcs:def-inequality) for [sums](@mds:def-summation) of [independent](#def-indpt) [bounded](@mds:def-bounded) [random variables](#def-random-variable), with different [bounds](@mcs:def-bound) for each term [@hoeffding1963].
 This page states the case of the sample mean of [IID](#def-iid) variables in $[0, 1]$,
 which is the case that bounds the gap between a sample [proportion](@mds:def-proportion) and the [probability](#def-probability) it estimates.
-For an [indicator](@mds:def-indicator-function) variable, $\mean$ is the probability of the [event](#def-event) and $\samplemean{X}{n}$ is the share of the $n$ draws in which it [occurs](#def-occurs).
+For an [indicator](@mds:def-indicator-function) variable,
+$\mean$ is the probability of the [event](#def-event)
+and $\samplemean{X}{n}$ is the share of the $n$ draws
+in which it [occurs](#def-occurs).
 
 :::

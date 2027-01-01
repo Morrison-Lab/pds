@@ -7,7 +7,8 @@
 
 Take the 392 cars in the Auto data described in @exm-clt-auto as the whole population,
 and call a car efficient if its fuel economy (`mpg`) is above $25$.
-Let $X_i = 1$ if the $i$th car drawn [at random](#def-random-choice) is efficient and $X_i = 0$ otherwise,
+Let $X_i = 1$ if the $i$th car drawn [at random](#def-random-choice) is efficient
+and $X_i = 0$ otherwise,
 so $\mean$ is the share of efficient cars and $\samplemean{X}{n}$ is the share in a sample of $n$ draws.
 Each $X_i$ lies in $[0, 1]$,
 and the draws are made with replacement,
@@ -56,7 +57,9 @@ stopifnot(
 )
 ```
 
-The simulated proportions lie below both bounds at every sample size, as they should: the bounds apply to the true [probabilities](#def-probability) these proportions estimate.
+The simulated proportions lie below both bounds at every sample size,
+as they should:
+the bounds apply to the true [probabilities](#def-probability) these proportions estimate.
 The share of efficient cars is `{r} round(mu, 3)`.
 For $n = 50$ and $n = 100$ Chebyshev's bound is the smaller of the two,
 but the Hoeffding bound falls exponentially in $n$ while the Chebyshev bound falls only like $1/n$,
