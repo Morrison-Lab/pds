@@ -41,6 +41,7 @@ At $k = 2$ the share of cars is
 against a bound of `{r} round(100 / k[2]^2)`%,
 and at $k = 3$ it is `{r} round(100 * share_beyond[3], 1)`%
 against `{r} round(100 / k[3]^2, 1)`%.
-The bound is loose because it must hold for every [distribution](#def-distribution) with this mean and [variance](#def-variance).
+The bound is loose
+because it must hold for every [distribution](#def-distribution) with this mean and [variance](#def-variance).
 
 :::
