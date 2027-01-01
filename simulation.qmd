@@ -1,0 +1,57 @@
+---
+title: "Simulating random variables"
+format:
+  html: default
+  revealjs:
+    output-file: simulation-slides.html
+  pdf:
+    output-file: simulation-handout.pdf
+  docx:
+    output-file: simulation.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+A computer draws numbers that behave like [uniform](#def-uniform) numbers between 0 and 1.
+This page turns such numbers into draws from any other [distribution](#def-distribution).
+
+# Turning a uniform number into any distribution {#sec-simulate-quantile}
+
+{{< include pds/_subfiles/simulation/_lem-quantile-cdf.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/simulation/_exm-quantile-cdf.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/simulation/_thm-quantile-transform.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/simulation/_exm-quantile-transform-symbols.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/simulation/_exm-quantile-transform-exponential.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/simulation/_exr-simulate-max.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/simulation/_sol-simulate-max.qmd >}}
+
+# Turning a variable back into a uniform number {#sec-simulate-cdf}
+
+{{< include pds/_subfiles/simulation/_thm-cdf-uniform.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/simulation/_exm-cdf-uniform.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

@@ -1,0 +1,59 @@
+::: {#lem-quantile-cdf}
+#### A quantile is at most a number exactly when its level is at most the CDF there
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is any random variable, S is a set of numbers, D is an event, p is a level, q, s, and t are numbers, and n indexes a sequence. -->
+
+Let $X$ be a [random variable](#def-random-variable) with [CDF](#def-cdf) $\cdf$ and [quantile function](#def-quantile-function) $\quantile$.
+For a level $p$ in $(0, 1)$ and a [real number](@mcs:def-real-numbers) $t$,
+the [quantile](#def-quantile-function) $\quantilef{p}$ is at most $t$
+[exactly when](@mcs:def-iff) $p$ is at most $\cdff{t}$:
+
+$$
+\paren{\quantilef{p} \le t} \iff \paren{p \le \cdff{t}}
+$$ {#eq-quantile-cdf}
+
+:::
+
+::: proof
+
+Let $S$ be the [set](@mcs:def-set) $\setbuild{s}{\cdff{s} \ge p}$,
+whose [infimum](@mds:def-infimum) is $\quantilef{p}$.
+This infimum is a number,
+because $\cdff{s}$ approaches $1$ as $s$ grows
+and approaches $0$ as $s$ falls,
+as @thm-cdf-properties shows.
+
+**From right to left.**
+If $p \le \cdff{t}$, then $t$ is in $S$,
+so the infimum of $S$ is at most $t$.
+
+**From left to right.**
+First, the set $S$ contains its infimum.
+Let $q_n \eqdef \quantilef{p} + \frac{1}{n}$.
+Some [element](@mcs:def-element) of $S$ is smaller than $q_n$,
+and $\cdf$ does not decrease,
+so $\cdff{q_n}$ is at least $p$.
+Let $D_n$ be the [event](#def-event) that $X$ is larger than $\quantilef{p}$ and at most $q_n$.
+These events decrease as $n$ grows,
+and no [outcome](#def-experiment-outcome) is in all of them.
+The [continuity of probability](#thm-continuity-probability) shows that $\Prf{D_n}$ [converges to](@mds:def-sequence-limit) $0$.
+For each $n$:
+
+$$
+\ba
+\cdff{\quantilef{p}}
+&= \cdff{q_n} - \Prf{D_n}
+&& \text{(split the event } \set{X \le q_n} \text{)} \\
+&\ge p - \Prf{D_n}
+&& \text{(} \cdff{q_n} \ge p \text{)}
+\ea
+$$ {#eq-prf-quantile-cdf}
+
+The left side does not depend on $n$,
+so it is at least $p$.
+
+Now suppose that $\quantilef{p} \le t$.
+Then $\cdff{t}$ is at least $\cdff{\quantilef{p}}$,
+which is at least $p$.
+
+:::

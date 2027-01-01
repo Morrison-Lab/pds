@@ -1,0 +1,34 @@
+::: {#thm-quantile-transform}
+#### The quantile function of a distribution, at a uniform number, has that distribution
+<!-- check-literal-math-letters: ignore-file -->
+<!-- U is a uniform variable, and t is a number. -->
+
+Let $\cdf$ be the [CDF](#def-cdf) of a [distribution](#def-distribution),
+with [quantile function](#def-quantile-function) $\quantile$,
+and let $U \sim \text{Uniform}(0, 1)$ be a [uniform](#def-uniform) variable.
+The [random variable](#def-random-variable) $\quantilef{U}$ has the CDF $\cdf$
+[@wikipedia_inverse_transform_sampling]:
+
+$$
+\Prf{\quantilef{U} \le t} = \cdff{t}, \quad t \in \reals
+$$ {#eq-quantile-transform}
+
+:::
+
+::: proof
+
+The values $0$ and $1$ of $U$ have [probability](#def-probability) $0$,
+so take $U$ in $(0, 1)$.
+For each [real number](@mcs:def-real-numbers) $t$:
+
+$$
+\ba
+\Prf{\quantilef{U} \le t}
+&= \Prf{U \le \cdff{t}}
+&& \text{(@lem-quantile-cdf)} \\
+&= \cdff{t}
+&& \text{(the uniform CDF on } \sb{0, 1} \text{)}
+\ea
+$$ {#eq-prf-quantile-transform}
+
+:::

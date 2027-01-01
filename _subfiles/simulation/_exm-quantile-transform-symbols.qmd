@@ -1,0 +1,98 @@
+::: {#exm-quantile-transform-symbols}
+#### A uniform number picks a symbol with the right probability
+<!-- check-literal-math-letters: ignore-file -->
+<!-- U is a uniform variable. -->
+
+A sender picks the symbol 1 with [probability](#def-probability) $0.5$, the symbol 2 with probability $0.3$, and the symbol 3 with probability $0.2$.
+The [CDF](#def-cdf) has the heights $0.5$, $0.8$, and $1$ at the three symbols.
+So the [quantile function](#def-quantile-function) cuts the [interval](@mcs:def-interval) from $0$ to $1$ into three pieces:
+
+$$
+\quantilef{U} = \begin{cases}
+1, & U \in (0, 0.5] \\
+2, & U \in (0.5, 0.8] \\
+3, & U \in (0.8, 1)
+\end{cases}
+$$ {#eq-exm-quantile-symbols}
+
+Each piece is as long as the probability of its symbol.
+For example, $U = 0.62$ gives the symbol 2,
+as @fig-quantile-transform-symbols shows.
+
+:::{#fig-quantile-transform-symbols}
+
+```{r}
+#| fig-alt: >-
+#|   The CDF of the symbol, with jumps to 0.5, 0.8, and 1 at the symbols 1, 2,
+#|   and 3. An arrow runs from 0.62 on the vertical axis to the jump at 2, and
+#|   a second arrow runs down from there to the symbol 2.
+#| fig-width: 6
+#| fig-height: 3.6
+#| code-fold: true
+
+symbol_steps <- tibble::tribble(
+  ~from, ~to, ~height, ~closed,
+  0, 1, 0, FALSE,
+  1, 2, 0.5, TRUE,
+  2, 3, 0.8, TRUE,
+  3, 4, 1, TRUE
+)
+symbol_dots <- dplyr::filter(symbol_steps, closed)
+symbol_gaps <- dplyr::filter(symbol_steps, to < 4)
+symbol_arrows <- tibble::tribble(
+  ~x, ~y, ~xend, ~yend,
+  0, 0.62, 2, 0.62,
+  2, 0.62, 2, 0
+)
+arrow_length <- grid::unit(0.1, "inches")
+arrow_style <- grid::arrow(length = arrow_length)
+symbol_label <- "Symbol (t)"
+height_label <- "CDF at t, or uniform number"
+
+symbol_plot <-
+  symbol_steps |>
+  ggplot2::ggplot() +
+  ggplot2::aes(y = height) +
+  ggplot2::geom_segment(
+    ggplot2::aes(
+      x = from,
+      xend = to,
+      yend = height
+    )
+  ) +
+  ggplot2::geom_point(
+    data = symbol_dots,
+    ggplot2::aes(x = from)
+  ) +
+  ggplot2::geom_point(
+    data = symbol_gaps,
+    ggplot2::aes(x = to),
+    shape = 21,
+    fill = "white"
+  ) +
+  ggplot2::geom_segment(
+    data = symbol_arrows,
+    ggplot2::aes(
+      x = x,
+      y = y,
+      xend = xend,
+      yend = yend
+    ),
+    arrow = arrow_style,
+    color = "firebrick"
+  ) +
+  ggplot2::labs(
+    x = symbol_label,
+    y = height_label
+  )
+
+print(symbol_plot)
+```
+
+The [CDF](#def-cdf) of the symbol.
+At each jump, the closed dot marks the height that the CDF takes.
+The arrows lead from the uniform number $0.62$ to the symbol 2.
+
+:::
+
+:::
