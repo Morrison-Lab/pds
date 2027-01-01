@@ -14,19 +14,19 @@ Code
 
 Published
 
-Last modified: 2026-12-31 17:50:22 (PST)
+Last modified: 2026-12-31 18:16:06 (PST)
 
 # 1 Survival functions
 
 > **NOTE:**
 >
-> **Definition 1 (Survival function (survivor function))** The **survival function** (or **survivor function**) of a random variable $T$, denoted $\mathbb{S}(t)$, is the probability that $T$ exceeds $t$ [\[1\]](#ref-wikipedia_survival_function):
+> **Definition 1 (Survival function (survivor function))** The **survival function** (or **survivor function**) of a [random variable](random-variables.llms.md#def-random-variable) $T$, [denoted](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) $\mathbb{S}(t)$, is the [probability](probability-basics.llms.md#def-probability) that $T$ exceeds $t$ [\[1\]](#ref-wikipedia_survival_function):
 >
 > $$\mathbb{S}(t) \stackrel{\text{def}}{=}\Pr(T > t)$$
 
 > **NOTE:**
 >
-> *Remark*. The name comes from time-to-event analysis: if $T$ is the time at which a participant dies, then $\mathbb{S}(t)$ is the probability that the participant is still alive at time $t$. The definition itself applies to any random variable.
+> *Remark*. The name comes from time-to-event analysis: if $T$ is the time at which a participant dies, then $\mathbb{S}(t)$ is the [probability](probability-basics.llms.md#def-probability) that the participant is still alive at time $t$. The [definition](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition) itself applies to any [random variable](random-variables.llms.md#def-random-variable).
 
 > **NOTE:**
 >
@@ -42,7 +42,7 @@ Last modified: 2026-12-31 17:50:22 (PST)
 
 > **NOTE:**
 >
-> *Proof*. The event $\{T > t\}$ is the complement of the event $\{T \le t\}$, so the [complement rule](probability-basics.llms.md#cor-p-neg0) gives:
+> *Proof*. The [event](probability-basics.llms.md#def-event) $\{T > t\}$ is the [complement](probability-basics.llms.md#def-complement) of the event $\{T \le t\}$, so the [complement rule](probability-basics.llms.md#cor-p-neg0) gives:
 >
 > $$\begin{aligned}
 > \mathbb{S}(t)
@@ -132,7 +132,7 @@ Last modified: 2026-12-31 17:50:22 (PST)
 
 > **NOTE:**
 >
-> **Example 2 (Living past age 80 in the United States)** The [life tables of the National Center for Health Statistics](https://www.cdc.gov/nchs/products/life_tables.htm) follow an imaginary group of 100,000 newborns, who die at each age as often as people in the country did that year. The table for 2022 lists how many of them are alive at each birthday [\[2\]](#ref-arias2025lifetables). This site has a copy of those counts at [`data/life-table-2022.csv`](data/life-table-2022.csv).
+> **Example 2 (Living past age 80 in the United States)** The [life tables of the National Center for Health Statistics](https://www.cdc.gov/nchs/products/life_tables.htm) follow an imaginary group of 100,000 newborns, who die at each age as often as people in the country did that year. The table for 2022 gives how many of them are alive at each birthday [\[2\]](#ref-arias2025lifetables). This site has a copy of those counts at [`data/life-table-2022.csv`](data/life-table-2022.csv).
 >
 > Let $T$ be the age at death of a newborn from this group, picked [at random](probability-basics.llms.md#def-random-choice). Suppose that nobody dies exactly on a birthday. At a whole age $t$, the [survival function](#def-surv-fn) of $T$ is the [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) of the group that is still alive:
 >
@@ -198,7 +198,7 @@ Last modified: 2026-12-31 17:50:22 (PST)
 >
 > So about 67% of those who live past 65 also live past 80.
 >
-> [Figure 2](#fig-surv-life-table) shows the whole function. It falls slowly until about age 60 and then steeply. More than half of the group is alive at age 81, and less than half at age 82.
+> [Figure 2](#fig-surv-life-table) shows the whole [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function). It falls slowly until about age 60 and then steeply. More than half of the group is alive at age 81, and less than half at age 82.
 >
 > > **NOTE:**
 > >
@@ -264,7 +264,7 @@ Last modified: 2026-12-31 17:50:22 (PST)
 >
 > **Definition 2 (Hazard function (hazard rate, hazard rate function))**
 >
-> The **hazard function** (also called the **hazard rate** or **hazard rate function**) of a continuous random variable $T$ at a value $t$ with $\Pr(T \ge t) > 0$, typically denoted ${\mathbb{h}}(t)$ or $\lambda(t)$, is the limit of the [conditional probability](probability-basics.llms.md#def-conditional-prob) that $T$ falls in an interval starting at $t$, given $T \ge t$, divided by the width of that interval, as that width shrinks to 0 [\[3\]](#ref-wikipedia_failure_rate):
+> The **hazard function** (also called the **hazard rate** or **hazard rate function**) of a [continuous random variable](random-variables.llms.md#def-continuous-rv) $T$ at a value $t$ with $\Pr(T \ge t) > 0$, typically [denoted](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) ${\mathbb{h}}(t)$ or $\lambda(t)$, is the [limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) of the [conditional probability](probability-basics.llms.md#def-conditional-prob) that $T$ falls in an [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) starting at $t$, given $T \ge t$, divided by the width of that interval, as that width shrinks to 0 [\[3\]](#ref-wikipedia_failure_rate):
 >
 > $${\mathbb{h}}(t) \stackrel{\text{def}}{=}\lim_{\Delta\downarrow 0} \frac{{{\Pr\mathopen{}\left(T \in [t, t + \Delta) \mid T \ge t\right)\mathclose{}}}}{\Delta}
 > \tag{8}$$
@@ -275,15 +275,15 @@ Last modified: 2026-12-31 17:50:22 (PST)
 >
 > Sources differ on the symbol: $\mathbb{h}(t)$ appears in Dobson and Barnett [\[4\]](#ref-dobson4e), Vittinghoff et al. [\[5\]](#ref-vittinghoff2e), Klein and Moeschberger [\[6\]](#ref-klein2003survival), and Kleinbaum and Klein [\[7\]](#ref-kleinbaum2012survival), while $\lambda(t)$ appears in Rothman et al. [\[8\]](#ref-me4) and Kalbfleisch and Prentice [\[9\]](#ref-kalbfleisch2011statistical).
 >
-> If $T$ is the time at which an event occurs, then ${\mathbb{h}}(t)$ is a rate, not a probability: for a small interval width $\Delta> 0$, ${\mathbb{h}}(t) \cdot\Delta$ is approximately the probability that the event occurs in $[t, t + \Delta)$, given that it has not occurred before $t$. Many sources write the [hazard](#def-hazard) as ${\mathbb{h}}(t) = {{\mathbb{p}\mathopen{}\left(T = t \mid T \ge t\right)\mathclose{}}}$, reading it as the [density](random-variables.llms.md#def-pdf) of $T$ at $t$ divided by $\Pr(T \ge t)$. That notation abbreviates the [limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) in [Definition 2](#def-hazard). For a discrete $T$, the analogous quantity is the [discrete-time hazard](#def-discrete-hazard).
+> If $T$ is the time at which an event occurs, then ${\mathbb{h}}(t)$ is a [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate), not a [probability](probability-basics.llms.md#def-probability): for a small [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) width $\Delta> 0$, ${\mathbb{h}}(t) \cdot\Delta$ is approximately the probability that the event occurs in $[t, t + \Delta)$, given that it has not occurred before $t$. Many sources write the [hazard](#def-hazard) as ${\mathbb{h}}(t) = {{\mathbb{p}\mathopen{}\left(T = t \mid T \ge t\right)\mathclose{}}}$, reading it as the [density](random-variables.llms.md#def-pdf) of $T$ at $t$ divided by $\Pr(T \ge t)$. That notation abbreviates the [limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) in [Definition 2](#def-hazard). For a [discrete](random-variables.llms.md#def-discrete-rv) $T$, the analogous quantity is the [discrete-time hazard](#def-discrete-hazard).
 >
-> The name “hazard” carries a connotation that the event is undesirable — death, relapse, equipment failure, and so on. When the event in question is neutral or desirable (recovery, conception, graduation, response to treatment), the same quantity ${\mathbb{h}}(t)$ is often called the **event incidence rate** instead. This terminology parallels the convention that conditional probabilities of undesirable events are called **risks**, while the same conditional probabilities for neutral or desirable events are simply called **probabilities**. The math is identical; only the name changes with the valence of the event.
+> The name “hazard” carries a connotation that the event is undesirable — death, relapse, equipment failure, and so on. When the event in question is neutral or desirable (recovery, conception, graduation, response to treatment), the same quantity ${\mathbb{h}}(t)$ is often called the **event incidence rate** instead. This terminology parallels the convention that [conditional probabilities](probability-basics.llms.md#def-conditional-prob) of undesirable events are called **risks**, while the same conditional probabilities for neutral or desirable events are simply called **probabilities**. The math is identical; only the name changes with the valence of the event.
 
 > **NOTE:**
 >
 > **Example 3 (A hazard greater than 1)**
 >
-> A [hazard](#def-hazard) can exceed $1$, just as a [density](random-variables.llms.md#def-pdf) can ([Example: Normal densities at their centers](random-variables.llms.md#exm-normal)). Let $T$ be [exponential](random-variables.llms.md#def-exponential) with rate ${\lambda}= 2$, so $\mathbb{S}(t) = \text{e}^{-2t}$ for $t \ge 0$ ([Example 1](#exm-exp-survfn)). $T$ is [continuous](random-variables.llms.md#def-continuous-rv), so $\Pr(T \ge t) = \Pr(T > t) = \mathbb{S}(t)$.
+> A [hazard](#def-hazard) can exceed $1$, just as a [density](random-variables.llms.md#def-pdf) can ([Example: Normal densities at their centers](random-variables.llms.md#exm-normal)). Let $T$ be [exponential](random-variables.llms.md#def-exponential) with [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) ${\lambda}= 2$, so $\mathbb{S}(t) = \text{e}^{-2t}$ for $t \ge 0$ ([Example 1](#exm-exp-survfn)). $T$ is [continuous](random-variables.llms.md#def-continuous-rv), so $\Pr(T \ge t) = \Pr(T > t) = \mathbb{S}(t)$.
 >
 > For $t \ge 0$ and $\Delta> 0$, $T$ is in $[t, t + \Delta)$ [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) $T \ge t$ but not $T \ge t + \Delta$. So the [conditional probability](probability-basics.llms.md#def-conditional-prob) in the hazard is:
 >
@@ -440,7 +440,7 @@ Last modified: 2026-12-31 17:50:22 (PST)
 
 > **NOTE:**
 >
-> *Remark*. Unlike the continuous-time [hazard function](#def-hazard), which is a rate and can exceed 1 ([Example 3](#exm-hazard-exceeds-one)), the discrete-time hazard is a probability.
+> *Remark*. Unlike the continuous-time [hazard function](#def-hazard), which is a [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) and can exceed 1 ([Example 3](#exm-hazard-exceeds-one)), the [discrete-time hazard](#def-discrete-hazard) is a [probability](probability-basics.llms.md#def-probability).
 
 > **NOTE:**
 >
@@ -462,7 +462,7 @@ Last modified: 2026-12-31 17:50:22 (PST)
 
 > **NOTE:**
 >
-> *Remark 1* (The range of a hazard). A hazard can exceed $1$: [Example 3](#exm-hazard-exceeds-one) has ${\mathbb{h}}(t) = 2$. Together with [Theorem 2](#thm-hazard-nonnegative), the hazards of a [continuous random variable](random-variables.llms.md#def-continuous-rv) take values in $[0, \infty)$. The [discrete-time hazard](#def-discrete-hazard) differs: it lies in $[0, 1]$ by [Corollary 1](#cor-discrete-hazard-unit-interval).
+> *Remark 1* (The range of a hazard). A [hazard](#def-hazard) can exceed $1$: [Example 3](#exm-hazard-exceeds-one) has ${\mathbb{h}}(t) = 2$. Together with [Theorem 2](#thm-hazard-nonnegative), the hazards of a [continuous random variable](random-variables.llms.md#def-continuous-rv) take values in $[0, \infty)$. The [discrete-time hazard](#def-discrete-hazard) differs: it lies in $[0, 1]$ by [Corollary 1](#cor-discrete-hazard-unit-interval).
 
 > **NOTE:**
 >
@@ -474,7 +474,7 @@ Last modified: 2026-12-31 17:50:22 (PST)
 
 > **NOTE:**
 >
-> *Proof*. The proof uses three facts. First, for $\Delta> 0$ the [event](probability-basics.llms.md#def-event) ${\mathopen{}\left\{T \in [t, t + \Delta)\right\}\mathclose{}}$ is a [subset of](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-subset) the event ${\mathopen{}\left\{T \ge t\right\}\mathclose{}}$, so the two events [occur together with the probability](probability-basics.llms.md#thm-prob-subset) of ${\mathopen{}\left\{T \in [t, t + \Delta)\right\}\mathclose{}}$. Second, $\Pr(T = t) = 0$ for a [continuous](random-variables.llms.md#def-continuous-rv) $T$, so $\Pr(T \ge t)$ equals the [survival function](#def-surv-fn), which is positive at $t$ by assumption:
+> *Proof*. The [proof](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-proof) uses three facts. First, for $\Delta> 0$ the [event](probability-basics.llms.md#def-event) ${\mathopen{}\left\{T \in [t, t + \Delta)\right\}\mathclose{}}$ is a [subset of](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-subset) the event ${\mathopen{}\left\{T \ge t\right\}\mathclose{}}$, so the two events [occur together with the probability](probability-basics.llms.md#thm-prob-subset) of ${\mathopen{}\left\{T \in [t, t + \Delta)\right\}\mathclose{}}$. Second, $\Pr(T = t) = 0$ for a [continuous](random-variables.llms.md#def-continuous-rv) $T$, so $\Pr(T \ge t)$ equals the [survival function](#def-surv-fn), which is positive at $t$ by assumption:
 >
 > $$\begin{aligned}
 > \Pr(T \ge t)
@@ -528,7 +528,7 @@ Last modified: 2026-12-31 17:50:22 (PST)
 > \end{aligned}
 > \tag{22}$$
 >
-> At $t = 0$, where $\mathbb{f}$ jumps from $0$ to ${\lambda}$, [Definition 2](#def-hazard) gives the same value directly: ${{\Pr\mathopen{}\left(T \in [0, \Delta) \mid T \ge 0\right)\mathclose{}}} / \Delta= \mathopen{}\left(1 - \text{e}^{-{\lambda}\Delta}\right)\mathclose{} / \Delta\to {\lambda}$ as $\Delta\downarrow 0$. So the exponential distribution has a constant hazard for $t \ge 0$, equal to ${\lambda}$. For $t < 0$, $\mathbb{f}(t) = 0$, so ${\mathbb{h}}(t) = 0$. [Figure 4](#fig-exp-haz) draws this hazard for ${\lambda}= 0.5$.
+> At $t = 0$, where $\mathbb{f}$ jumps from $0$ to ${\lambda}$, [Definition 2](#def-hazard) gives the same value directly: ${{\Pr\mathopen{}\left(T \in [0, \Delta) \mid T \ge 0\right)\mathclose{}}} / \Delta= \mathopen{}\left(1 - \text{e}^{-{\lambda}\Delta}\right)\mathclose{} / \Delta\to {\lambda}$ as $\Delta\downarrow 0$. So the [exponential distribution](random-variables.llms.md#def-exponential) has a constant [hazard](#def-hazard) for $t \ge 0$, equal to ${\lambda}$. For $t < 0$, $\mathbb{f}(t) = 0$, so ${\mathbb{h}}(t) = 0$. [Figure 4](#fig-exp-haz) draws this hazard for ${\lambda}= 0.5$.
 >
 > > **NOTE:**
 > >
@@ -575,13 +575,13 @@ Last modified: 2026-12-31 17:50:22 (PST)
 
 > **NOTE:**
 >
-> **Definition 4 (Cumulative hazard function)** The **cumulative hazard function** of a continuous random variable $T$, often denoted ${\mathbb{H}}(t)$ or $\Lambda(t)$, is the [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) of its [hazard function](#def-hazard) up to $t$ [\[3\]](#ref-wikipedia_failure_rate), [\[10\]](#ref-wiktionary_cumulative):
+> **Definition 4 (Cumulative hazard function)** The **cumulative hazard function** of a [continuous random variable](random-variables.llms.md#def-continuous-rv) $T$, often [denoted](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) ${\mathbb{H}}(t)$ or $\Lambda(t)$, is the [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) of its [hazard function](#def-hazard) up to $t$ [\[3\]](#ref-wikipedia_failure_rate), [\[10\]](#ref-wiktionary_cumulative):
 >
 > $${\mathbb{H}}(t) \stackrel{\text{def}}{=}\int_{u=-\infty}^{t} {\mathbb{h}}(u)\,du$$
 
 > **NOTE:**
 >
-> **Example 6 (Cumulative hazard function of an exponential distribution)** Continuing [Example 5](#exm-exp-haz), the hazard is ${\mathbb{h}}(u) = {\lambda}$ for $u \ge 0$ and $0$ for $u < 0$, so for $t \ge 0$:
+> **Example 6 (Cumulative hazard function of an exponential distribution)** Continuing [Example 5](#exm-exp-haz), the [hazard](#def-hazard) is ${\mathbb{h}}(u) = {\lambda}$ for $u \ge 0$ and $0$ for $u < 0$, so for $t \ge 0$:
 >
 > $$\begin{aligned}
 > {\mathbb{H}}(t)
@@ -593,7 +593,7 @@ Last modified: 2026-12-31 17:50:22 (PST)
 > && \text{(simplify)}
 > \end{aligned}$$
 >
-> and ${\mathbb{H}}(t) = 0$ for $t < 0$. [Figure 5](#fig-exp-cumhaz) [graphs](https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph) this function for ${\lambda}= 0.5$.
+> and ${\mathbb{H}}(t) = 0$ for $t < 0$. [Figure 5](#fig-exp-cumhaz) draws this [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) for ${\lambda}= 0.5$.
 >
 > > **NOTE:**
 > >
@@ -615,7 +615,7 @@ Last modified: 2026-12-31 17:50:22 (PST)
 > >
 > > [![Line graph of the cumulative hazard against time from -2 to 6. The line is flat at 0 until time 0, then rises in a straight line to 3 at time 6.](survival-hazard_files/figure-html/unnamed-chunk-10-1.png)](survival-hazard_files/figure-html/unnamed-chunk-10-1.png "Figure 5: Cumulative hazard function of an exponential distribution with {\lambda}= 0.5. The function is 0 until time 0 and then increases at a constant slope of 0.5.")
 > >
-> > Figure 5: [Cumulative hazard function](#def-cuhaz) of an [exponential distribution](random-variables.llms.md#def-exponential) with ${\lambda}= 0.5$. The function is $0$ until time $0$ and then increases at a constant [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) of $0.5$.
+> > Figure 5: [Cumulative hazard function](#def-cuhaz) of an [exponential distribution](random-variables.llms.md#def-exponential) with ${\lambda}= 0.5$. The [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) is $0$ until time $0$ and then increases at a constant [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) of $0.5$.
 
 > **NOTE:**
 >
@@ -660,7 +660,7 @@ Last modified: 2026-12-31 17:50:22 (PST)
 
 > **NOTE:**
 >
-> *Remark*. The form in [Corollary 2](#cor-cuhaz-nonneg), with lower limit $0$, is the form most survival-analysis texts use.
+> *Remark*. The form in [Corollary 2](#cor-cuhaz-nonneg), with [lower limit](https://morrison-lab.github.io/mds/algebra-sums.html#def-lower-upper-limits) $0$, is the form most survival-analysis texts use.
 
 > **NOTE:**
 >
@@ -691,7 +691,7 @@ Last modified: 2026-12-31 17:50:22 (PST)
 > \end{aligned}
 > \tag{28}$$
 >
-> The function $-{\operatorname{log}\mathopen{}\left\{\mathbb{S}(u)\right\}\mathclose{}}$ is continuous, because $\mathbb{S}$ is continuous for a continuous $T$, and it has derivative ${\mathbb{h}}(u)$ at all but finitely many points, so it is an antiderivative of ${\mathbb{h}}$ for the fundamental theorem of calculus. As $u \to -\infty$, $\mathbb{S}(u) \to 1$, so $-{\operatorname{log}\mathopen{}\left\{\mathbb{S}(u)\right\}\mathclose{}} \to 0$. Therefore:
+> The [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $-{\operatorname{log}\mathopen{}\left\{\mathbb{S}(u)\right\}\mathclose{}}$ is continuous, because $\mathbb{S}$ is continuous for a continuous $T$, and it has derivative ${\mathbb{h}}(u)$ at all but [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) points, so it is an [antiderivative](https://morrison-lab.github.io/mds/calculus-integration.html#def-antiderivative) of ${\mathbb{h}}$ for the fundamental [theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) of calculus. As $u \to -\infty$, $\mathbb{S}(u) \to 1$, so $-{\operatorname{log}\mathopen{}\left\{\mathbb{S}(u)\right\}\mathclose{}} \to 0$. Therefore:
 >
 > $$\begin{aligned}
 > {\mathbb{H}}(t)
@@ -720,26 +720,26 @@ Last modified: 2026-12-31 17:50:22 (PST)
 > && \text{(substitute } {\mathbb{H}}(t) = {\lambda}t \text{)}
 > \end{aligned}$$
 >
-> which matches the survival function computed directly in [Example 1](#exm-exp-survfn).
+> which matches the [survival function](#def-surv-fn) computed directly in [Example 1](#exm-exp-survfn).
 
 # 4 Conversions between the functions
 
 > **NOTE:**
 >
-> | Name | Symbols | Definition |
+> | Name | Symbols | [Definition](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition) |
 > |:---|----|----|
 > | [Probability density function (PDF)](random-variables.llms.md#def-pdf) | $\mathbb{f}(t), \mathbb{p}(t)$ | $\mathbb{f}\ge 0$ with $\int_a^b \mathbb{f}(u)\,du = {\Pr\mathopen{}\left(T \in \mathopen{}\left[a, b\right]\mathclose{}\right)\mathclose{}}$ |
 > | [Cumulative distribution function (CDF)](cumulative-distributions.llms.md#def-cdf) | ${\mathbb{F}\mathopen{}\left(t\right)\mathclose{}}$ | $\Pr(T\leq t)$ |
 > | [Survival function](#def-surv-fn) | $\mathbb{S}(t), \bar{\mathbb{F}}(t)$ | $\Pr(T > t)$ |
 > | [Hazard function](#def-hazard) | ${\mathbb{h}}(t), \lambda(t)$ | $\lim_{\Delta\downarrow 0} {{\Pr\mathopen{}\left(T \in [t, t + \Delta) \mid T \ge t\right)\mathclose{}}} / \Delta$ |
 > | [Cumulative hazard function](#def-cuhaz) | ${\mathbb{H}}(t), \Lambda(t)$ | $\int_{u=-\infty}^t {\mathbb{h}}(u)\,du$ |
-> | Log-hazard function | $\eta(t)$ | ${\operatorname{log}\mathopen{}\left\{{\mathbb{h}}(t)\right\}\mathclose{}}$ |
+> | Log-hazard [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) | $\eta(t)$ | ${\operatorname{log}\mathopen{}\left\{{\mathbb{h}}(t)\right\}\mathclose{}}$ |
 >
-> Table 1: Probability distribution functions of a continuous random variable $T$
+> Table 1: [Probability distribution](random-variables.llms.md#def-distribution) functions of a [continuous random variable](random-variables.llms.md#def-continuous-rv) $T$
 
 > **NOTE:**
 >
-> *Remark*. For a continuous random variable $T \ge 0$ whose density is continuous at all but finitely many points, the following results connect the functions in [Table 1](#tbl-prob-dist-fns):
+> *Remark*. For a [continuous random variable](random-variables.llms.md#def-continuous-rv) $T \ge 0$ whose [density](random-variables.llms.md#def-pdf) is [continuous at](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) all but [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) points, the following [results](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-result) connect the [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) in [Table 1](#tbl-prob-dist-fns):
 >
 > - [Theorem 1](#thm-survival-expressions-1)
 > - [Theorem 3](#thm-hazard-dens-surv)

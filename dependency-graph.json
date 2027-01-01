@@ -5595,10 +5595,18 @@
   ],
   [
    "pds/cumulative-distributions#cor-cdf-derivative-density-ae",
+   "pds/cumulative-distributions#def-cdf"
+  ],
+  [
+   "pds/cumulative-distributions#cor-cdf-derivative-density-ae",
    "pds/cumulative-distributions#thm-cdf-derivative-is-density"
   ],
   [
    "pds/cumulative-distributions#def-quantile-function",
+   "pds/cumulative-distributions#def-cdf"
+  ],
+  [
+   "pds/cumulative-distributions#prp-density-limit-right-derivative",
    "pds/cumulative-distributions#def-cdf"
   ],
   [
@@ -5611,7 +5619,15 @@
   ],
   [
    "pds/cumulative-distributions#thm-cdf-derivative-density",
+   "pds/cumulative-distributions#def-cdf"
+  ],
+  [
+   "pds/cumulative-distributions#thm-cdf-derivative-density",
    "pds/cumulative-distributions#thm-cdf-properties"
+  ],
+  [
+   "pds/cumulative-distributions#thm-cdf-derivative-is-density",
+   "pds/cumulative-distributions#def-cdf"
   ],
   [
    "pds/cumulative-distributions#thm-cdf-derivative-is-density",
@@ -5640,6 +5656,10 @@
   [
    "pds/cumulative-distributions#thm-density-sums-to-one",
    "pds/cumulative-distributions#thm-cdf-properties"
+  ],
+  [
+   "pds/cumulative-distributions#thm-density-vs-CDF",
+   "pds/cumulative-distributions#def-cdf"
   ],
   [
    "pds/cumulative-distributions#thm-density-vs-CDF",
@@ -9080,10 +9100,6 @@
   [
    "pds/survival-hazard#def-cuhaz",
    "pds/survival-hazard#def-hazard"
-  ],
-  [
-   "pds/survival-hazard#def-hazard",
-   "pds/probability-basics#def-conditional-prob"
   ],
   [
    "pds/survival-hazard#thm-hazard-dens-surv",
