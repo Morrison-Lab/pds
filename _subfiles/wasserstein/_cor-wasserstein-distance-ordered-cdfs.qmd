@@ -6,9 +6,9 @@
 Let $X$ and $Y$ be two [random variables](#def-random-variable)
 whose [absolute values](@mds:def-absolute-value) have finite means ($\E{\abs{X}} < \infty$ and $\E{\abs{Y}} < \infty$). <!-- check-term-links: allow: "finite" here describes a number, not a set -->
 Let $p$ and $q$ be their [distributions](#def-distribution),
-and let $F$ and $G$ be their [CDFs](#def-cdf).
-Suppose the CDF $F$ is never below the CDF $G$,
-so that $F(t) \ge G(t)$ for every $t$.
+and let $\cdf_p$ and $\cdf_q$ be their [CDFs](#def-cdf).
+Suppose the CDF $\cdf_p$ is never below the CDF $\cdf_q$,
+so that $\cdf_p(t) \ge \cdf_q(t)$ for every $t$.
 Then @thm-wasserstein-distance-cdf gives:
 
 $$
@@ -21,9 +21,9 @@ $$ {#eq-wasserstein-distance-ordered-means}
 
 The solution to @exr-wasserstein-distance-ordered-cdfs calculates the area.
 A second way uses the [coupling](#def-coupling) in the [proof](@mcs:def-proof) of @thm-wasserstein-distance-cdf.
-There, $X = \inf \setbuild{s}{F(s) \ge U}$ and $Y = \inf \setbuild{s}{G(s) \ge U}$ for the same $U$.
-Since $F(s) \ge G(s)$,
-every $s$ with $G(s) \ge U$ also has $F(s) \ge U$.
+There, $X = \inf \setbuild{s}{\cdf_p(s) \ge U}$ and $Y = \inf \setbuild{s}{\cdf_q(s) \ge U}$ for the same $U$.
+Since $\cdf_p(s) \ge \cdf_q(s)$,
+every $s$ with $\cdf_q(s) \ge U$ also has $\cdf_p(s) \ge U$.
 The [set](@mcs:def-set) for $X$ therefore contains the set for $Y$,
 so its [infimum](@mds:def-infimum) is no larger: $X \le Y$.
 This coupling attains the [Wasserstein distance](#def-wasserstein-distance):

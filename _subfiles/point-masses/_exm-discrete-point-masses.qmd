@@ -22,7 +22,7 @@ heads_masses <- tibble::tribble(
   "2", 1 / 4
 )
 heads_label <- latex2exp::TeX("Number of heads, $x$")
-weight_label <- latex2exp::TeX("Weight, $f_X(x)$")
+weight_label <- "Weight"
 
 masses_plot <-
   heads_masses |>

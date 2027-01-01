@@ -27,21 +27,21 @@ $$
 && \text{(@thm-abs-expectation)} \\
 &= \int_{\reals} \abs{\P(X \le t) - \P(Y \le t)} \, dt
 && \text{(an indicator's mean is a probability)} \\
-&= \int_{\reals} \abs{F(t) - G(t)} \, dt
+&= \int_{\reals} \abs{\cdf_p(t) - \cdf_q(t)} \, dt
 && \text{(@def-cdf)}
 \ea
 $$ {#eq-wasserstein-distance-cdf-lower}
 
 *A coupling that attains the area.*
 Let $U$ be [uniform](#def-uniform) on $(0, 1)$,
-and let $X = \inf \setbuild{s}{F(s) \ge U}$ and $Y = \inf \setbuild{s}{G(s) \ge U}$,
+and let $X = \inf \setbuild{s}{\cdf_p(s) \ge U}$ and $Y = \inf \setbuild{s}{\cdf_q(s) \ge U}$,
 the [quantile functions](#def-quantile-function) of $p$ and $q$ at the same $U$.
 
-First, the [event](#def-event) $X \le t$ is the event $U \le F(t)$.
-The [CDF](#def-cdf) $F$ is [non-decreasing](#thm-cdf-properties),
-so $\setbuild{s}{F(s) \ge U}$ is an interval that extends to $\infty$.
+First, the [event](#def-event) $X \le t$ is the event $U \le \cdf_p(t)$.
+The [CDF](#def-cdf) $\cdf_p$ is [non-decreasing](#thm-cdf-properties),
+so $\setbuild{s}{\cdf_p(s) \ge U}$ is an interval that extends to $\infty$.
 It contains its left end $X$,
-because at every $s$, $F(s + 1/n)$ decreases to $F(s)$
+because at every $s$, $\cdf_p(s + 1/n)$ decreases to $\cdf_p(s)$
 as $n$ grows:
 their [difference](@mds:def-signed-difference) is the [probability](#def-probability) of $(s, s + 1/n]$,
 and these intervals decrease to the [empty set](@mcs:def-empty-set),
@@ -49,15 +49,15 @@ so @thm-continuity-probability applies.
 Hence $t$ is in the interval
 exactly when $X \le t$.
 
-It follows that $\P(X \le t) = \P(U \le F(t)) = F(t)$,
+It follows that $\P(X \le t) = \P(U \le \cdf_p(t)) = \cdf_p(t)$,
 so $X$ has the [distribution](#def-distribution) $p$ by @thm-cdf-characterizes.
-The same reasoning with $G$ in place of $F$ shows that $Y$ has the distribution $q$.
+The same reasoning with $\cdf_q$ in place of $\cdf_p$ shows that $Y$ has the distribution $q$.
 The [pair](@mcs:def-ordered-pair) is therefore a [coupling](#def-coupling).
 
-For a fixed $t$, suppose $F(t) \ge G(t)$.
-Then $U \le G(t)$ [implies](@mcs:def-implies) $U \le F(t)$,
+For a fixed $t$, suppose $\cdf_p(t) \ge \cdf_q(t)$.
+Then $U \le \cdf_q(t)$ [implies](@mcs:def-implies) $U \le \cdf_p(t)$,
 so $\indicp{X \le t} - \indicp{Y \le t} \ge 0$ for every value of $U$.
-If $F(t) < G(t)$,
+If $\cdf_p(t) < \cdf_q(t)$,
 the difference is $\le 0$ for every value of $U$.
 Either way the difference never changes sign,
 so its mean [absolute value](@mds:def-absolute-value) equals the absolute value of its mean,

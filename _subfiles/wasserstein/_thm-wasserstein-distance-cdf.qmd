@@ -6,12 +6,12 @@
 Let $X$ and $Y$ be two [random variables](#def-random-variable)
 whose [absolute values](@mds:def-absolute-value) have finite means ($\E{\abs{X}} < \infty$ and $\E{\abs{Y}} < \infty$). <!-- check-term-links: allow: "finite" here describes a number, not a set -->
 Let $p$ and $q$ be their [distributions](#def-distribution),
-and let $F$ and $G$ be their [CDFs](#def-cdf).
-The [Wasserstein distance](#def-wasserstein-distance) between $p$ and $q$ is the area between $F$ and $G$
+and let $\cdf_p$ and $\cdf_q$ be their [CDFs](#def-cdf).
+The [Wasserstein distance](#def-wasserstein-distance) between $p$ and $q$ is the area between $\cdf_p$ and $\cdf_q$
 [@peyre2019computational, Remark 2.30]:
 
 $$
-\wassdistf{1}{p}{q} = \int_{\reals} \abs{F(t) - G(t)} \, dt
+\wassdistf{1}{p}{q} = \int_{\reals} \abs{\cdf_p(t) - \cdf_q(t)} \, dt
 $$ {#eq-wasserstein-distance-cdf}
 
 :::

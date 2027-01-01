@@ -3,13 +3,13 @@
 
 <!-- check-literal-math-letters: ignore-file -->
 
-Let $f_1$ be the [density](#def-pdf) of the [Gaussian distribution](#def-normal) $\Normal\paren{\mean_1, \ss}$,
-and let $f_2$ be the density of $\Normal\paren{\mean_2, \ss}$,
+Let $\pdf_1$ be the [density](#def-pdf) of the [Gaussian distribution](#def-normal) $\Normal\paren{\mean_1, \ss}$,
+and let $\pdf_2$ be the density of $\Normal\paren{\mean_2, \ss}$,
 with the same [variance](#def-variance) $\ss$.
-The [KL divergence](#def-kl-divergence) of $f_2$ from $f_1$, in [nats](@itds:def-nat), is:
+The [KL divergence](#def-kl-divergence) of $\pdf_2$ from $\pdf_1$, in [nats](@itds:def-nat), is:
 
 $$
-\kldivf{f_1}{f_2} = \frac{\devof{\mean_1}{\mean_2}^2}{2\ss}
+\kldivf{\pdf_1}{\pdf_2} = \frac{\devof{\mean_1}{\mean_2}^2}{2\ss}
 $$ {#eq-kl-gaussian-univariate-result}
 
 :::
