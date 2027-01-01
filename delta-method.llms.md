@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 12:24:36 (PST)
+Last modified: 2027-01-01 12:54:16 (PST)
 
 The [central limit theorem](limit-theorems.llms.md#thm-clt) describes the error of a [sample mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean). The delta method describes the error of a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of that mean, such as the [log-odds](probability-basics.llms.md#def-log-odds) of an estimated [probability](probability-basics.llms.md#def-probability).
 

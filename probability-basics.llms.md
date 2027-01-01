@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 12:24:36 (PST)
+Last modified: 2027-01-01 12:54:16 (PST)
 
 # 1 Defining probabilities
 
@@ -1221,7 +1221,11 @@ brFP = (brN - brSick) * (1 - brSpec)
 
 > **TIP:**
 >
-> Silver [\[28\]](#ref-silver2012signal), a book for a general audience, uses [Bayes’ theorem](#thm-bayes) to update forecasts in many fields as new [evidence](#sol-bayes) arrives.
+> Deisenroth et al. [\[28\]](#ref-deisenroth2020mml) covers the [probability](#def-probability) that machine learning uses in Chapter 6, from the [sample space](#def-sample-space) and [Bayes’ theorem](#thm-bayes) to the [Gaussian distribution](random-variables.llms.md#def-normal). Its authors keep [a free PDF](https://mml-book.github.io/book/mml-book.pdf) online.
+
+> **TIP:**
+>
+> Silver [\[29\]](#ref-silver2012signal), a book for a general audience, uses [Bayes’ theorem](#thm-bayes) to update forecasts in many fields as new [evidence](#sol-bayes) arrives.
 
 > **TIP:**
 >
@@ -1364,6 +1368,10 @@ K. Lange, *Applied probability*, 3rd ed. in Springer texts in statistics. Spring
 M. J. Evans and J. S. Rosenthal, *Probability and statistics: The science of uncertainty*, 2nd ed. Freeman, 2010. Available: <https://utstat.utoronto.ca/mikevans/jeffrosenthal/>
 
 \[28\]
+
+M. P. Deisenroth, A. A. Faisal, and C. S. Ong, *Mathematics for machine learning*. Cambridge University Press, 2020. doi: [10.1017/9781108679930](https://doi.org/10.1017/9781108679930).
+
+\[29\]
 
 N. Silver, *The signal and the noise: Why so many predictions fail—but some don’t*. Penguin Press, 2012. Available: <https://www.penguinrandomhouse.com/books/305826/the-signal-and-the-noise-by-nate-silver/>
 
