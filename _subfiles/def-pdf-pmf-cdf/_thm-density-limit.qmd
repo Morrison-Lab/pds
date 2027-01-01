@@ -21,7 +21,7 @@ $$
 \frac{\Prf{X \in [x, x + \change)}}{\change}
 &= \frac{\Prf{X \in (x, x + \change]}}{\change}
 && \text{(single values: probability 0)} \\
-&= \frac{\cdff{x + \change} - \cdff{x}}{\change}
+&= \diffquot{\cdf}{x}{\change}
 && \text{(additivity; } \cdf \text{ is the CDF)}
 \ea
 $$ {#eq-prf-density-limit}
