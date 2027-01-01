@@ -2,7 +2,7 @@
 
 #### Gaussian distributions are closed under affine transformations
 
-<!-- check-literal-math-letters: ignore-file: X and Y are any two random variables here, not a predictor and an outcome, a and b are numbers, f is a density, x and y are values of X and Y, and u is any number -->
+<!-- check-literal-math-letters: ignore-file: X and Y are any two random variables here, not a predictor and an outcome, a and b are numbers, x and y are values of X and Y, and u is any number -->
 
 Let $X$ have a [Gaussian distribution](#def-normal) with parameters $\mean$ and $\ss$, $X \sim \ndist{\mean, \ss}$.
 Let $a$ and $b$ be numbers,
@@ -18,18 +18,14 @@ $$ {#eq-normal-affine}
 ::: proof
 
 Let $Y = aX + b$.
-Let $f$ be the [density](random-variables.qmd#def-pdf) of $X$.
-The [CDF](cumulative-distributions.qmd#def-cdf) of $Y$ is
-$\cdf_Y\paren{y} = \Pr(aX + b \le y)$.
-The density $f$ is
-[continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous)
+Let $\pdf$ be the [density](#def-pdf) of $X$.
+The [CDF](#def-cdf) of $Y$ is $\cdf_Y\paren{y} = \Pr(aX + b \le y)$.
+The density $\pdf$ is
+[continuous](@mds:def-continuous)
 everywhere.
-So at every $y$,
-the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative)
-of $\cdf_Y\paren{y}$ is the density of $Y$,
-by [the derivative of the CDF is the density](cumulative-distributions.qmd#thm-cdf-derivative-is-density).
-To differentiate $\cdf_Y\paren{y}$, write it through the CDF $\cdf_X$ of $X$.
-There are two cases, by the sign of $a$.
+So @thm-cdf-derivative-is-density gives the CDF $\cdf_X$ of $X$ the [derivative](@mds:def-derivative) $\pdf$ at every $x$.
+The two cases below express $\cdf_Y$ in terms of $\cdf_X$ and differentiate it.
+The case depends on the sign of $a$.
 
 - **Case $a > 0$.**
   Dividing by $a > 0$ leaves $\le$ as $\le$,
@@ -39,52 +35,67 @@ There are two cases, by the sign of $a$.
   \ba
   \cdf_Y\paren{y}
   &= \Prf{X \le \frac{y-b}{a}}
-  && \text{(} aX + b \le y \iff X \le (y-b)/a \text{)} \\
+  && \text{(subtract } b \text{, divide by } a \text{)} \\
   &= \cdf_X\paren{\frac{y-b}{a}}
   && \text{(definition of the CDF)}
   \ea
-  $$
+  $$ {#eq-normal-affine-cdf-positive}
 
-  The [chain rule](https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule) gives the derivative:
+  The [chain rule](@mds:thm-chain-rule) gives the derivative:
 
   $$
+  \ba
   \deriv{y} \cdf_Y\paren{y}
-  = \frac{1}{a} f\paren{\frac{y-b}{a}}
-  = \frac{1}{\abs{a}} f\paren{\frac{y-b}{a}}
-  \quad \text{(} \abs{a} = a \text{)}
-  $$
+  &= \frac{1}{a} \pdf\paren{\frac{y-b}{a}}
+  && \text{(chain rule)} \\
+  &= \frac{1}{\abs{a}} \pdf\paren{\frac{y-b}{a}}
+  && \text{(} \abs{a} = a \text{)}
+  \ea
+  $$ {#eq-normal-affine-derivative-positive}
 
 - **Case $a < 0$.**
   Dividing by $a < 0$ turns $\le$ into $\ge$,
-  and $\Pr(X = x) = 0$ for a [continuous random variable](random-variables.qmd#def-continuous-rv) $X$,
+  and $\Pr(X = x) = 0$ [for every](@mcs:def-universal-quantifier) $x$
+  because $X$ is a [continuous random variable](#def-continuous-rv),
   so:
 
   $$
   \ba
   \cdf_Y\paren{y}
   &= \Prf{X \ge \frac{y-b}{a}}
-  && \text{(} aX + b \le y \iff X \ge (y-b)/a \text{)} \\
+  && \text{(subtract } b \text{, divide by } a \text{)} \\
   &= 1 - \cdf_X\paren{\frac{y-b}{a}}
-  && \text{(complement, and } \Pr(X = (y-b)/a) = 0 \text{)}
+  && \text{(} \Pr(X = x) = 0 \text{)}
   \ea
-  $$
+  $$ {#eq-normal-affine-cdf-negative}
 
   The chain rule gives the derivative:
 
   $$
+  \ba
   \deriv{y} \cdf_Y\paren{y}
-  = -\frac{1}{a} f\paren{\frac{y-b}{a}}
-  = \frac{1}{\abs{a}} f\paren{\frac{y-b}{a}}
-  \quad \text{(} \abs{a} = -a \text{)}
-  $$
+  &= -\frac{1}{a} \pdf\paren{\frac{y-b}{a}}
+  && \text{(chain rule)} \\
+  &= \frac{1}{\abs{a}} \pdf\paren{\frac{y-b}{a}}
+  && \text{(} \abs{a} = -a \text{)}
+  \ea
+  $$ {#eq-normal-affine-derivative-negative}
 
 In both cases,
-$Y$ has density $\p(Y=y) = f\paren{(y-b)/a} / \abs{a}$.
-Substitute the [Gaussian](random-variables.qmd#def-normal) density of $X$:
+$\cdf_Y$ has a derivative at every $y$,
+so $\cdf_Y$ is [continuous](@mds:def-continuous).
+The derivative is continuous too,
+so @thm-cdf-derivative-density shows that the derivative is a density of $Y$:
+
+$$
+\pdf_Y\paren{y} = \frac{1}{\abs{a}} \pdf\paren{\frac{y-b}{a}}
+$$ {#eq-normal-affine-density-general}
+
+Substitute the [Gaussian](#def-normal) density of $X$:
 
 $$
 \ba
-\p(Y=y)
+\pdf_Y\paren{y}
 &= \frac{1}{\abs{a}} \cd \frac{1}{\sdpar\sqrt{2\pi}} \ef{-\frac{\devof{(y-b)/a}{\mean}^2}{2\ss}}
 && \text{(Gaussian density of } X \text{)} \\
 &= \frac{1}{\abs{a}\sdpar\sqrt{2\pi}} \ef{-\frac{\paren{(y-b-a\mean)/a}^2}{2\ss}}
@@ -96,6 +107,7 @@ $$
 \ea
 $$ {#eq-normal-affine-density}
 
-The last line is the density of $\ndist{a\mean + b, a^2\ss}$ because $a^2\ss > 0$.
+The last line is the density of $\ndist{a\mean + b, a^2\ss}$
+because $a^2\ss > 0$.
 
 :::

@@ -1,19 +1,21 @@
 :::{#def-gamma}
 #### Gamma distribution
+<!-- check-literal-math-letters: ignore-file: T is a random variable, and t is its value -->
 
-A non-negative [random variable](random-variables.qmd#def-random-variable) $T$ has the **gamma [distribution](random-variables.qmd#def-distribution)**
+A non-negative [random variable](#def-random-variable) $T$ has the **gamma [distribution](#def-distribution)**
 with shape $\shape > 0$ and [rate](#def-event-rate) $\rate > 0$,
-written $T \sim \dGamf{\shape, \rate}$,
-if $T$ is [continuous](random-variables.qmd#def-continuous-rv)
-with [density](random-variables.qmd#def-pdf):
+[denoted](@mcs:def-denotes) $T \sim \dGamf{\shape, \rate}$,
+if $T$ is [continuous](#def-continuous-rv)
+with this [density](#def-pdf)
+[@wikipedia_gamma_distribution; @wiktionary_gamma_distribution]:
 
 $$
-f(t) \eqdef \begin{cases}
+\pdf(t) \eqdef \begin{cases}
 \frac{\rate^{\shape}}{\gammafn(\shape)} \, t^{\shape - 1} \ef{-\rate t}, & t > 0 \\
 0, & t \le 0
 \end{cases}
-$$
+$$ {#eq-def-gamma}
 
-where $\gammafn$ is the [gamma function](https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function).
+where $\gammafn$ is the [gamma function](@mds:def-gamma-function).
 
 :::

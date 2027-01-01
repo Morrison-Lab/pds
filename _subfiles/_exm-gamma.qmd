@@ -1,15 +1,17 @@
 :::{#exm-gamma}
 #### Gamma density with shape 2
+<!-- check-literal-math-letters: ignore-file: T is a random variable, and t is its value -->
 
 If $T \sim \dGamf{2, \rate}$,
 then $\gammafn(2) = 1$,
 so the [density](#def-gamma) is:
 
 $$
-f(t) = \rate^2 \, t \, \ef{-\rate t}, \quad t > 0
-$$
+\pdf(t) = \rate^2 \, t \, \ef{-\rate t}, \quad t > 0
+$$ {#eq-gamma-shape-two}
 
-The density is $0$ at $t = 0$, rises to a peak at $t = 1/\rate$, and then decays (@fig-gamma-density).
+The density is $0$ at $t = 0$, rises to a peak at $t = 1/\rate$, and then decays.
+@fig-gamma-density shows it for three values of $\rate$.
 
 ```{r}
 #| label: fig-gamma-density
@@ -20,22 +22,38 @@ The density is $0$ at $t = 0$, rises to a peak at $t = 1/\rate$, and then decays
 rates <- c(0.5, 1, 2)
 t_grid <- seq(0, 8, length.out = 400)
 rate_label <- latex2exp::TeX("$\\lambda$")
-density_label <- latex2exp::TeX("$f(t)$")
+value_label <- "Value (t)"
+density_label <- "Density"
 
 gamma_densities <-
   dplyr::tibble(rate = rates) |>
-  dplyr::reframe(.by = rate, t = t_grid) |>
+  dplyr::reframe(
+    .by = rate,
+    t = t_grid
+  ) |>
   dplyr::mutate(
-    density = dgamma(t, shape = 2, rate = rate),
+    density = dgamma(
+      t,
+      shape = 2,
+      rate = rate
+    ),
     rate = factor(rate)
   )
 
 gamma_plot <-
   gamma_densities |>
   ggplot2::ggplot() +
-  ggplot2::aes(x = t, y = density, col = rate) +
+  ggplot2::aes(
+    x = t,
+    y = density,
+    col = rate
+  ) +
   ggplot2::geom_line() +
-  ggplot2::labs(col = rate_label, y = density_label) +
+  ggplot2::labs(
+    x = value_label,
+    y = density_label,
+    col = rate_label
+  ) +
   ggplot2::theme(legend.position = "bottom")
 
 print(gamma_plot)

@@ -1,60 +1,66 @@
 :::{#thm-indpt-uncorrelated}
 #### Independent random variables have zero covariance
-<!-- check-literal-math-letters: ignore-file: X and Y are any two random variables, f_X and f_Y are their mass functions or densities, and h is the function in the Fubini corollary -->
+<!-- check-literal-math-letters: ignore-file: X and Y are any two random variables, x and y are their values, and h is the function in the Fubini corollary -->
 
-If $X$ and $Y$ are [independent](independence.qmd#def-indpt),
-each [discrete](random-variables.qmd#def-discrete-rv) or [continuous](random-variables.qmd#def-continuous-rv),
-with defined [expectations](expectation.qmd#def-expectation),
+If $X$ and $Y$ are [independent](#def-indpt),
+each [discrete](#def-discrete-rv) or [continuous](#def-continuous-rv),
+with defined [expectations](#def-expectation),
 then the [mean](#def-expectation) $\E{XY}$ of their product is $\E{X}$ times $\E{Y}$:
 
-$$\E{XY} = \E{X}\E{Y}$$
+$$\E{XY} = \E{X}\E{Y}$$ {#eq-indpt-product-mean}
 
 If also $\E{X^2} < \infty$ and $\E{Y^2} < \infty$,
-then their [covariance](#def-cov) $\Cov{X,Y}$ is zero.
+then their [covariance](#def-cov) $\Cov{X,Y}$ is zero:
+
+$$\Cov{X,Y} = 0$$ {#eq-indpt-uncorrelated}
 
 :::
 
 ::: proof
 
-Let $f_X$ and $f_Y$ [denote](@mcs:def-denotes) the [PMFs](#def-pmf) or [densities](#def-pdf) of $X$ and $Y$,
+Let $\pdf_X$ and $\pdf_Y$ [denote](@mcs:def-denotes) the [PMFs](#def-pmf) or [densities](#def-pdf) of $X$ and $Y$,
 with reference measures $\measure_X$ and $\measure_Y$ as in
-the [joint-distribution form of Fubini--Tonelli](fubini-tonelli.qmd#cor-fubini-joint)
-([counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) for a [discrete variable](random-variables.qmd#def-discrete-rv),
-[Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure) for a [continuous](random-variables.qmd#def-continuous-rv) one).
-Because $X$ and $Y$ are [independent](independence.qmd#def-indpt),
-$f_{X,Y}(x, y) = f_X(x)\,f_Y(y)$ is their [joint PMF](joint-conditional.qmd#def-joint-pmf), [density](random-variables.qmd#def-pdf), or density-mass [function](@mcs:def-function)
-(the factorization in the notes to the [definition of independence](independence.qmd#def-indpt)).
-First, with $h(x, y) = \abs{x}\abs{y} \ge 0$ ([condition](@mcs:def-predicate) (a)):
+the [joint-distribution form of Fubini--Tonelli](#cor-fubini-joint)
+([counting measure](@mds:def-counting-measure) for a [discrete variable](#def-discrete-rv),
+[Lebesgue measure](@mds:def-lebesgue-measure) for a [continuous](#def-continuous-rv) one).
+Because $X$ and $Y$ are [independent](#def-indpt),
+$\pdf_{X,Y}(x, y) = \pdf_X(x)\,\pdf_Y(y)$ is their [joint PMF](#def-joint-pmf), [density](#def-pdf), or density-mass [function](@mcs:def-function)
+(the factorization in the notes to the [definition of independence](#def-indpt)).
+First, take $h(x, y) = \abs{x}\abs{y}$,
+which is never negative.
+So [condition](@mcs:def-predicate) (a) of @cor-fubini-joint holds:
 
 $$
 \ba
-\E{\abs{XY}}
-&= \int_{\rangef{X}}\paren{\int_{\rangef{Y}} \abs{x}\abs{y}\,f_X(x)\,f_Y(y)\,d\measure_Y(y)}\,d\measure_X(x)
-&& \text{(joint-distribution form of Fubini--Tonelli, condition (a))} \\
-&= \int_{\rangef{X}} \abs{x}\,f_X(x)\paren{\int_{\rangef{Y}} \abs{y}\,f_Y(y)\,d\measure_Y(y)}\,d\measure_X(x)
-&& \text{(} \abs{x}\,f_X(x) \text{ does not depend on } y \text{)} \\
-&= \int_{\rangef{X}} \abs{x}\,f_X(x) \cd \E{\abs{Y}}\,d\measure_X(x)
-&& \text{(LOTUS for } \abs{Y} \text{)} \\
+&\E{\abs{XY}} \\
+&= \int_{\rangef{X}}\paren{\int_{\rangef{Y}} \abs{x}\abs{y}\,\pdf_X(x)\,\pdf_Y(y)\,d\measure_Y(y)}\,d\measure_X(x)
+&& \text{(Tonelli)} \\
+&= \int_{\rangef{X}} \abs{x}\,\pdf_X(x)\paren{\int_{\rangef{Y}} \abs{y}\,\pdf_Y(y)\,d\measure_Y(y)}\,d\measure_X(x)
+&& \text{(factor out)} \\
+&= \int_{\rangef{X}} \abs{x}\,\pdf_X(x) \cd \E{\abs{Y}}\,d\measure_X(x)
+&& \text{(LOTUS)} \\
 &= \E{\abs{X}} \cd \E{\abs{Y}}
-&& \text{(LOTUS for } \abs{X} \text{)}
+&& \text{(LOTUS)}
 \ea
-$$
+$$ {#eq-indpt-uncorrelated-absolute}
 
-which is finite, because $X$ and $Y$ have defined [expectations](expectation.qmd#def-expectation). <!-- check-term-links: allow -->
-So condition (b) holds for $h(x, y) = xy$,
-and the same steps without the [absolute values](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) give: <!-- check-term-links: allow -->
+This product is less than $\infty$,
+because $X$ and $Y$ have defined [expectations](#def-expectation).
+So condition (b) holds when $h$ is the product of its two [inputs](@mcs:def-argument).
+Repeat the calculation without the [absolute values](@mds:def-absolute-value).
+@thm-expectation-density gives the two means:
 
 $$
 \ba
-\E{XY}
-&= \int_{\rangef{X}}\paren{\int_{\rangef{Y}} xy\,f_X(x)\,f_Y(y)\,d\measure_Y(y)}\,d\measure_X(x)
-&& \text{(joint-distribution form of Fubini--Tonelli, condition (b))} \\
-&= \int_{\rangef{X}} x\,f_X(x)\paren{\int_{\rangef{Y}} y\,f_Y(y)\,d\measure_Y(y)}\,d\measure_X(x)
-&& \text{(} x\,f_X(x) \text{ does not depend on } y \text{)} \\
-&= \int_{\rangef{X}} x\,f_X(x) \cd \E{Y}\,d\measure_X(x)
-&& \text{(expectation as the integral of } x \text{ times a density)} \\
+&\E{XY} \\
+&= \int_{\rangef{X}}\paren{\int_{\rangef{Y}} xy\,\pdf_X(x)\,\pdf_Y(y)\,d\measure_Y(y)}\,d\measure_X(x)
+&& \text{(Fubini)} \\
+&= \int_{\rangef{X}} x\,\pdf_X(x)\paren{\int_{\rangef{Y}} y\,\pdf_Y(y)\,d\measure_Y(y)}\,d\measure_X(x)
+&& \text{(factor out)} \\
+&= \int_{\rangef{X}} x\,\pdf_X(x) \cd \E{Y}\,d\measure_X(x)
+&& \text{(mean of } Y \text{)} \\
 &= \E{X} \cd \E{Y}
-&& \text{(expectation as the integral of } x \text{ times a density)}
+&& \text{(mean of } X \text{)}
 \ea
 $$ {#eq-indpt-uncorrelated-proof}
 
@@ -64,12 +70,12 @@ $$
 \ba
 \Cov{X,Y}
 &= \E{XY} - \E{X}\E{Y}
-&& \text{(alternative formula for covariance)} \\
+&& \text{(alternative formula)} \\
 &= \E{X}\E{Y} - \E{X}\E{Y}
 && \text{(} \E{XY} = \E{X}\E{Y} \text{)} \\
 &= 0
 && \text{(subtract)}
 \ea
-$$
+$$ {#eq-indpt-uncorrelated-covariance}
 
 :::
