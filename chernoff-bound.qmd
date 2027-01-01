@@ -1,0 +1,66 @@
+---
+title: "The Chernoff bound"
+format:
+  html: default
+  revealjs:
+    output-file: chernoff-bound-slides.html
+  pdf:
+    output-file: chernoff-bound-handout.pdf
+  docx:
+    output-file: chernoff-bound.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+# One variable {#sec-chernoff-one}
+
+{{< include pds/_subfiles/chernoff-bound/_thm-chernoff-bound.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/chernoff-bound/_exm-chernoff-bound.qmd >}}
+
+# A mean of independent variables {#sec-chernoff-mean}
+
+{{< include pds/_subfiles/chernoff-bound/_thm-chernoff-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/chernoff-bound/_exm-chernoff-mean.qmd >}}
+
+# A share of successes {#sec-chernoff-share}
+
+{{< include pds/_subfiles/chernoff-bound/_thm-chernoff-kl.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/chernoff-bound/_exm-chernoff-kl.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/chernoff-bound/_thm-chernoff-kl-best.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/chernoff-bound/_exm-chernoff-kl-best.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/chernoff-bound/_exr-chernoff-bits.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/chernoff-bound/_sol-chernoff-bits.qmd >}}
+
+# The divergence as a rate {#sec-chernoff-rate}
+
+{{< include pds/_subfiles/chernoff-bound/_thm-chernoff-kl-lower.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/chernoff-bound/_exm-chernoff-kl-lower.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

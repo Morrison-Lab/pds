@@ -1,0 +1,48 @@
+::: {#thm-chernoff-kl-best}
+#### No choice of t gives a Chernoff bound smaller than the bound with the KL divergence
+<!-- check-literal-math-letters: ignore-file -->
+<!-- a is a share, p, q, and r are mass functions, x is a value, and t is the input of the moment generating function M. -->
+
+Let $\prob$, $a$, $p$, and $q$ be as in @thm-chernoff-kl,
+and let $M$ be the [moment generating function](#def-mgf) of $\Ber(\prob)$.
+[For every](@mcs:def-universal-quantifier) $t > 0$,
+the factor $\ef{-ta} M(t)$ of @thm-chernoff-mean is at least $\ef{-\kldivf{p}{q}}$:
+
+$$
+\ef{-ta} M(t) \ge \ef{-\kldivf{p}{q}}
+$$ {#eq-chernoff-kl-best}
+
+:::
+
+::: proof
+
+For $x \in \set{0, 1}$, let $r(x) \eqdef \frac{\ef{tx} q(x)}{M(t)}$.
+The two values of $r$ are positive and add to $1$,
+so $r$ is a [PMF](#def-pmf).
+Find the [KL divergence](#def-kl-divergence) of $r$ from $p$
+with @thm-kl-divergence-discrete:
+
+$$
+\ba
+\kldivf{p}{r}
+&= \sum_{x = 0}^{1} p(x) \log \frac{p(x) M(t)}{\ef{tx} q(x)}
+&& \text{(definition of } r \text{)} \\
+&= \kldivf{p}{q} + \log M(t) - t \sum_{x = 0}^{1} x \, p(x)
+&& \text{(log of a product)} \\
+&= \kldivf{p}{q} + \log M(t) - t a
+&& \text{(mean of } \Ber(a) \text{)}
+\ea
+$$ {#eq-chernoff-kl-best-proof}
+
+@thm-kl-divergence-nonnegative shows that $\kldivf{p}{r}$ is at least $0$.
+So:
+
+$$
+-ta + \log M(t) \ge -\kldivf{p}{q}
+$$ {#eq-chernoff-kl-best-log}
+
+Apply the [exponential function](@mds:def-exponential-function),
+which is increasing,
+to both sides.
+
+:::

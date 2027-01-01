@@ -1,0 +1,27 @@
+::: {#exm-chernoff-mean}
+#### The bound for a share of heads of at least 80% falls by the same factor at every flip
+<!-- check-literal-math-letters: ignore-file -->
+<!-- The X with an index are the flips, n counts them, t is the input of the moment generating function M. -->
+<!-- no-figure: the example compares three numbers -->
+
+Flip a fair coin $n$ times [independently](#def-indpt),
+and let $X_i$ be $1$ if flip $i$ is a head
+and $0$ if it is a tail.
+@exm-mgf-bernoulli gives $M(t) = \frac{1 + \ef{t}}{2}$.
+Take $t = \log 4$ again:
+
+$$
+\ba
+\Prf{\samplemean{X}{n} \ge 0.8}
+&\le \paren{4^{-0.8} \cd \frac{1 + 4}{2}}^n
+&& \text{(@thm-chernoff-mean)} \\
+&\approx 0.825^n
+&& \text{(compute)}
+\ea
+$$ {#eq-exm-chernoff-mean}
+
+Ten flips give about $0.146$, as in @exm-chernoff-bound.
+Twenty flips give about $0.021$,
+and one hundred flips give about $4 \times 10^{-9}$.
+
+:::

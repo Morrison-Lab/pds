@@ -1,0 +1,32 @@
+::: {#exm-chernoff-bound}
+#### Eight or more heads in ten fair flips
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is the number of heads, M is its moment generating function, and t is the input of M. -->
+<!-- no-figure: the example compares three numbers -->
+
+Let $X \sim \dBinf{10, \tfrac{1}{2}}$ be the number of heads in ten fair flips.
+@exm-mgf-binomial gives its [moment generating function](#def-mgf):
+
+$$
+M_X(t) = \paren{\frac{1 + \ef{t}}{2}}^{10}
+$$ {#eq-exm-chernoff-bound-mgf}
+
+Take $t = \log 4$,
+so that $\ef{t} = 4$:
+
+$$
+\ba
+\P(X \ge 8)
+&\le \ef{-8t} M_X(t)
+&& \text{(@thm-chernoff-bound)} \\
+&= 4^{-8} \paren{\frac{1 + 4}{2}}^{10}
+&& \text{(substitute } \ef{t} = 4 \text{)} \\
+&\approx 0.146
+&& \text{(compute)}
+\ea
+$$ {#eq-exm-chernoff-bound}
+
+The exact [probability](#def-probability) is $\frac{45 + 10 + 1}{1024} \approx 0.055$.
+[Markov's inequality](#thm-markov) applied to $X$ itself gives only $\frac{5}{8} = 0.625$.
+
+:::

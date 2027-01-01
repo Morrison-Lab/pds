@@ -1,0 +1,104 @@
+::: {#exm-chernoff-kl-lower}
+#### The rate at which a large share of flipped bits becomes improbable
+<!-- check-literal-math-letters: ignore-file -->
+<!-- The X with an index say which bits are flipped, n counts the bits, r with an index is a rate per bit, a is a share, and p and q are two mass functions. -->
+
+Take the channel of @exm-chernoff-kl,
+with a number $n$ of [bits](@mcs:def-binary-digit) that is a multiple of $5$.
+Then $0.2 n$ is a whole number,
+as @thm-chernoff-kl-lower asks.
+Let $r_n$ be this [rate](@mds:def-rate) per bit:
+
+$$
+r_n \eqdef -\frac{1}{n} \log \Prf{\samplemean{X}{n} \ge 0.2}
+$$ {#eq-exm-chernoff-kl-rate}
+
+Take the [logarithm](@mds:def-natural-log) of both sides of @eq-chernoff-kl and of @eq-chernoff-kl-lower,
+and multiply by $-\frac{1}{n}$:
+
+$$
+r_n \in \sb{\kldivf{p}{q}, \; \kldivf{p}{q} + \frac{\log(n + 1)}{n}}
+$$ {#eq-exm-chernoff-kl-lower}
+
+The last [fraction](@mds:def-fraction) [tends to](@mds:def-sequence-limit) $0$
+as $n$ grows through the multiples of $5$,
+so $r_n$ tends to the [KL divergence](#def-kl-divergence).
+@fig-chernoff-kl-lower shows $r_n$ and the ends of the [interval](@mcs:def-interval).
+
+:::{#fig-chernoff-kl-lower}
+
+```{r}
+#| fig-alt: >-
+#|   Dots for the rate fall from about 0.13 at 10 bits toward a dashed
+#|   horizontal line at 0.0444. They stay above that line and below a
+#|   falling solid curve, and the gap shrinks as the number of bits grows to
+#|   2000.
+#| fig-width: 6
+#| fig-height: 3.5
+#| code-fold: true
+
+channel_flip <- 0.1
+channel_share <- 0.2
+flip_term <- channel_share * log(channel_share / channel_flip)
+kept_share <- 1 - channel_share
+channel_kept <- 1 - channel_flip
+still_term <- kept_share * log(kept_share / channel_kept)
+channel_divergence <- flip_term + still_term
+
+bit_counts <- c(10, 20, 50, 100, 200, 300, 500, 750, 1000, 1500, 2000)
+
+flip_rates <-
+  tibble::tibble(bits = bit_counts) |>
+  dplyr::mutate(
+    most_below = bits / 5 - 1,
+    log_probability = stats::pbinom(
+      most_below,
+      size = bits,
+      prob = channel_flip,
+      lower.tail = FALSE,
+      log.p = TRUE
+    ),
+    rate = -log_probability / bits,
+    upper_rate = channel_divergence + log(bits + 1) / bits
+  )
+
+rate_bits_label <- "Number of bits (n)"
+rate_label <- "Rate per bit"
+
+rates_plot <-
+  flip_rates |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = bits) +
+  ggplot2::geom_line(ggplot2::aes(y = upper_rate)) +
+  ggplot2::geom_point(ggplot2::aes(y = rate)) +
+  ggplot2::geom_hline(
+    yintercept = channel_divergence,
+    linetype = "dashed"
+  ) +
+  ggplot2::expand_limits(y = 0) +
+  ggplot2::labs(
+    x = rate_bits_label,
+    y = rate_label
+  )
+
+print(rates_plot)
+```
+
+The [rate](@mds:def-rate) per [bit](@mcs:def-binary-digit) in @eq-exm-chernoff-kl-rate, drawn as dots,
+between the [KL divergence](#def-kl-divergence), drawn as a dashed line,
+and the upper end of the [interval](@mcs:def-interval) in @eq-exm-chernoff-kl-lower, drawn as a solid curve
+
+:::
+
+```{r}
+#| include: false
+first_rate <- dplyr::first(flip_rates[["rate"]])
+stopifnot(
+  round(channel_divergence, 4) == 0.0444,
+  round(first_rate, 2) == 0.13,
+  flip_rates[["rate"]] > channel_divergence,
+  flip_rates[["rate"]] < flip_rates[["upper_rate"]]
+)
+```
+
+:::

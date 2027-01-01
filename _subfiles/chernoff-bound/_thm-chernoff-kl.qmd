@@ -1,0 +1,78 @@
+::: {#thm-chernoff-kl}
+#### The Chernoff bound for a share of successes is an exponential of minus n times the KL divergence
+<!-- check-literal-math-letters: ignore-file -->
+<!-- The X with an index are Bernoulli variables, n counts them, a is a share, and p and q are two mass functions. -->
+
+Let $\dsn{X}$ be [independent](#def-indpt) variables,
+each with a [Bernoulli distribution](#def-bernoulli) with parameter $\prob \in (0, 1)$,
+and let $a \in (\prob, 1)$.
+Let $\samplemean{X}{n} \eqdef \avgin X_i$,
+which is the share of variables equal to $1$,
+the successes.
+Let $q$ be the [PMF](#def-pmf) of $\Ber(\prob)$,
+and let $p$ be the PMF of $\Ber(a)$.
+Then the [probability](#def-probability) $\Prf{\samplemean{X}{n} \ge a}$ that this share is at least $a$
+is at most $\ef{-n \kldivf{p}{q}}$,
+where the [KL divergence](#def-kl-divergence) uses [natural logarithms](@mds:def-natural-log)
+[@wikipedia_chernoff_bound]:
+
+$$
+\Prf{\samplemean{X}{n} \ge a} \le \ef{-n \kldivf{p}{q}}
+$$ {#eq-chernoff-kl}
+
+:::
+
+::: proof
+
+@thm-kl-divergence-discrete gives the [divergence](#def-kl-divergence):
+
+$$
+\kldivf{p}{q} = a \log \frac{a}{\prob} + (1 - a) \log \frac{1 - a}{1 - \prob}
+$$ {#eq-chernoff-kl-divergence}
+
+@exm-mgf-bernoulli gives the [moment generating function](#def-mgf) of one variable:
+
+$$
+M(t) = 1 - \prob + \prob \ef{t}
+$$ {#eq-chernoff-kl-mgf-bernoulli}
+
+Choose the $t$ with
+
+$$
+\ef{t} = \frac{a (1 - \prob)}{\prob (1 - a)}
+$$ {#eq-chernoff-kl-choice}
+
+Here $a > \prob$
+and $1 - \prob > 1 - a$,
+so $\ef{t} > 1$ and $t > 0$.
+For this $t$:
+
+$$
+\ba
+M(t)
+&= (1 - \prob) + \frac{a (1 - \prob)}{1 - a}
+&& \text{(substitute } \ef{t} \text{)} \\
+&= \frac{1 - \prob}{1 - a}
+&& \text{(add the fractions)}
+\ea
+$$ {#eq-chernoff-kl-mgf}
+
+So the factor of @thm-chernoff-mean has this [logarithm](@mds:def-natural-log):
+
+$$
+\ba
+&\log\paren{\ef{-ta} M(t)} \\
+&= -a t + \log M(t)
+&& \text{(log of a product)} \\
+&= -a \log \frac{a}{\prob} - a \log \frac{1 - \prob}{1 - a} + \log \frac{1 - \prob}{1 - a}
+&& \text{(substitute)} \\
+&= -a \log \frac{a}{\prob} + (1 - a) \log \frac{1 - \prob}{1 - a}
+&& \text{(collect terms)} \\
+&= -\kldivf{p}{q}
+&& \text{(@eq-chernoff-kl-divergence)}
+\ea
+$$ {#eq-chernoff-kl-proof}
+
+@thm-chernoff-mean then gives the [bound](@mcs:def-bound) $\paren{\ef{-\kldivf{p}{q}}}^n$.
+
+:::

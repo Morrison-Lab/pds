@@ -1,0 +1,45 @@
+::: {#thm-chernoff-bound}
+#### The Chernoff bound: the probability of a large value is at most a multiple of the moment generating function
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is any random variable, a is the threshold, M is the moment generating function, and t is its input. -->
+
+Let $X$ be a [random variable](#def-random-variable),
+let $a$ be a [real number](@mcs:def-real-numbers),
+and let $t$ be a positive number
+where the [moment generating function](#def-mgf) $M_X$ is defined.
+Then the [probability](#def-probability) $\P(X \ge a)$ that $X$ is at least $a$
+is at most $\ef{-ta}$ times $M_X(t)$
+[@wikipedia_chernoff_bound]:
+
+$$
+\P(X \ge a) \le \ef{-ta} M_X(t)
+$$ {#eq-chernoff-bound}
+
+:::
+
+::: proof
+
+The [exponential function](@mds:def-exponential-function) is increasing
+and $t$ is positive,
+so these two [events](#def-event) are the same:
+
+$$
+\set{X \ge a} = \set{\ef{tX} \ge \ef{ta}}
+$$ {#eq-chernoff-bound-same-event}
+
+The variable $\ef{tX}$ is positive,
+so [Markov's inequality](#thm-markov) applies to it:
+
+$$
+\ba
+\P(X \ge a)
+&= \Prf{\ef{tX} \ge \ef{ta}}
+&& \text{(same event)} \\
+&\le \frac{\E{\ef{tX}}}{\ef{ta}}
+&& \text{(Markov's inequality)} \\
+&= \ef{-ta} M_X(t)
+&& \text{(moment generating function)}
+\ea
+$$ {#eq-chernoff-bound-proof}
+
+:::

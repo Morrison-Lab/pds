@@ -1,0 +1,40 @@
+::: {#thm-chernoff-mean}
+#### The Chernoff bound for a mean is a power whose exponent is the number of variables
+<!-- check-literal-math-letters: ignore-file -->
+<!-- The X with an index are any random variables, n counts them, i numbers them, a is the threshold, and t is the input of the moment generating function M. -->
+
+Let $\dsn{X}$ be [independent and identically distributed](#def-iid) [random variables](#def-random-variable),
+let $\samplemean{X}{n} \eqdef \avgin X_i$,
+and let $a$ be a [real number](@mcs:def-real-numbers).
+Let $t$ be a positive number
+where their common [moment generating function](#def-mgf) $M$ is defined.
+Then the [probability](#def-probability) $\Prf{\samplemean{X}{n} \ge a}$ that $\samplemean{X}{n}$ is at least $a$
+is at most the $n$th [power](@mds:def-power) of $\ef{-ta} M(t)$:
+
+$$
+\Prf{\samplemean{X}{n} \ge a} \le \paren{\ef{-ta} M(t)}^n
+$$ {#eq-chernoff-mean}
+
+:::
+
+::: proof
+
+Let $S \eqdef \sumin X_i$.
+The [sum](@mds:def-summation) of some of the variables is [independent of the next one](#thm-indpt-groups).
+So @thm-mgf-sum, used for one more variable at a time,
+shows that the [moment generating function](#def-mgf) of $S$ at $t$ is $M(t)^n$.
+So:
+
+$$
+\ba
+\Prf{\samplemean{X}{n} \ge a}
+&= \Prf{S \ge na}
+&& \text{(multiply by } n \text{)} \\
+&\le \ef{-tna} M(t)^n
+&& \text{(@thm-chernoff-bound)} \\
+&= \paren{\ef{-ta} M(t)}^n
+&& \text{(collect the powers)}
+\ea
+$$ {#eq-chernoff-mean-proof}
+
+:::
