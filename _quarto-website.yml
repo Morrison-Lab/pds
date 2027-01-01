@@ -70,6 +70,7 @@ website:
       - text: "Expectation"
         menu:
           - expectation.qmd
+          - jensens-inequality.qmd
           - conditional-expectation.qmd
           - fubini-tonelli.qmd
       - text: "Entropy and Divergence"
@@ -145,6 +146,7 @@ website:
       - section: "Expectation"
         contents:
           - expectation.qmd
+          - jensens-inequality.qmd
           - conditional-expectation.qmd
           - fubini-tonelli.qmd
       - section: "Entropy and Divergence"

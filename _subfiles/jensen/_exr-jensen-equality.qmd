@@ -1,0 +1,11 @@
+::: {#exr-jensen-equality}
+#### A coin for which the two sides are equal
+
+<!-- check-literal-math-letters: ignore-file: X is the result of a toss, and p is the probability of heads -->
+
+A coin lands heads with [probability](#def-probability) $p$.
+Let $X$ be $1$ for heads and $0$ for tails.
+
+For which values of $p$ is the [square](@mds:def-square) of the [expectation of](#def-expectation) $X$ equal to the expectation of its square?
+
+:::

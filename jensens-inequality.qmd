@@ -1,0 +1,81 @@
+---
+title: "Jensen's inequality"
+resources:
+  - data/auto.csv
+format:
+  html: default
+  revealjs:
+    output-file: jensens-inequality-slides.html
+  pdf:
+    output-file: jensens-inequality-handout.pdf
+  docx:
+    output-file: jensens-inequality.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+Suppose that you know the mean fuel economy of some cars, in miles per gallon.
+Does it tell you the mean fuel that they use to drive 100 miles?
+It does not,
+because the [expectation of](#def-expectation) a [function](@mcs:def-function) of a [random variable](#def-random-variable)
+is usually not the function of the [expectation](#def-expectation).
+[Jensen's inequality](#thm-jensen-expectation) says which of the two is at least as large as the other
+when the function is [convex](@mds:def-convex-function),
+and @thm-jensen-equality says when they are equal.
+
+# A line under a convex function {#sec-line-below-convex}
+
+{{< include pds/_subfiles/jensen/_lem-line-below-convex.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/jensen/_exm-line-below-convex.qmd >}}
+
+# The inequality {#sec-jensen}
+
+{{< include pds/_subfiles/jensen/_thm-jensen-expectation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/jensen/_exm-jensen-expectation-auto.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/jensen/_rem-jensen-expectation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/jensen/_exr-jensen-expectation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/jensen/_sol-jensen-expectation.qmd >}}
+
+# The equality case {#sec-jensen-equality}
+
+{{< include pds/_subfiles/jensen/_exr-jensen-equality.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/jensen/_sol-jensen-equality.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/jensen/_thm-jensen-equality.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/jensen/_exm-jensen-equality.qmd >}}
+
+# Concave functions {#sec-jensen-concave}
+
+{{< include pds/_subfiles/jensen/_cor-jensen-expectation-concave.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/jensen/_exm-jensen-expectation-log.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

@@ -1,0 +1,91 @@
+::: {#thm-jensen-equality}
+#### Jensen's inequality for a strictly convex function is an equality only for a constant variable
+
+<!-- check-literal-math-letters: ignore-file: X is any random variable with values in the interval J, g is a strictly convex function, and c, x, y and z are numbers in J -->
+
+Let $J$ be an [interval](@mcs:def-interval),
+and let $g: J \to \reals$ be a [function](@mcs:def-function) that is [strictly convex](@mds:def-strictly-convex) on $J$,
+where the two numbers $x$ and $y$ are both in $J$:
+
+$$
+g(t x + (1 - t) y) < t g(x) + (1 - t) g(y)
+\quad \text{for all } x \ne y \text{ in } J \text{ and } t \in (0, 1)
+$$ {#eq-strictly-convex-on-interval}
+
+Let $X$ be a [random variable](#def-random-variable) whose values are all in $J$,
+and let $X$ and $g(X)$ have defined [expectations](#def-expectation).
+The two sides of @eq-jensen-expectation are equal [exactly when](@mcs:def-biconditional) $X$ equals its expectation $\E{X}$ with [probability](#def-probability) $1$:
+
+$$
+g(\E{X}) = \E{g(X)}
+\iff
+\Pr(X = \E{X}) = 1
+$$ {#eq-jensen-equality}
+
+:::
+
+::: proof
+
+Let $c = \E{X}$.
+If $X = c$ with [probability](#def-probability) $1$,
+then both sides are $g(c)$.
+
+For the other direction, suppose that $g(c) = \E{g(X)}$.
+First let $c$ be an [endpoint](@mcs:def-interval) of $J$.
+Then one of $X - c$ and $c - X$ is never negative,
+and its mean is $0$.
+Such a variable is $0$ with probability $1$ [@billingsley1995probability],
+so $X = c$ with probability $1$.
+
+Now let $c$ not be an endpoint of $J$.
+No value of $X$ is past an endpoint of $J$,
+so neither is the mean $c$,
+and $c$ is in $J$.
+Let $s$ be the [slope](@mds:def-slope) that @lem-line-below-convex gives for $c$,
+and let
+
+$$
+d(x) = g(x) - g(c) - s \cd (x - c)
+$$ {#eq-jensen-equality-gap}
+
+This gap is never negative.
+It is positive [for every](@mcs:def-universal-quantifier) $x$ in $J$ other than $c$.
+To see why, take such an $x$,
+and let $z = \frac{x + c}{2}$ be the midpoint of $x$ and $c$:
+
+$$
+\ba
+\tfrac{1}{2} g(x) + \tfrac{1}{2} g(c)
+&> g(z)
+&& \text{(strict convexity, } t = \tfrac{1}{2} \text{)} \\
+&\ge g(c) + s \cd (z - c)
+&& \text{(@lem-line-below-convex)} \\
+&= g(c) + \tfrac{1}{2} s \cd (x - c)
+&& \text{(} z - c = \tfrac{1}{2} (x - c) \text{)}
+\ea
+$$ {#eq-jensen-equality-midpoint}
+
+Subtract the last line from the first and double both sides:
+
+$$
+d(x) > 0 \quad \text{for every } x \ne c \text{ in } J
+$$ {#eq-jensen-equality-positive-gap}
+
+@thm-linearity-expectation shows that the mean of the gap is $0$:
+
+$$
+\ba
+\E{d(X)}
+&= \E{g(X)} - g(c) - s \cd (\E{X} - c)
+&& \text{(linearity)} \\
+&= 0
+&& \text{(} \E{g(X)} = g(c) \text{ and } \E{X} = c \text{)}
+\ea
+$$ {#eq-jensen-equality-mean-gap}
+
+The gap $d(X)$ is never negative and has mean $0$,
+so it is $0$ with probability $1$, as in the endpoint case.
+The gap is $0$ only at $c$,
+so $X = c$ with probability $1$.
+
+:::

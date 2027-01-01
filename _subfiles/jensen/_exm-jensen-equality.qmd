@@ -1,0 +1,31 @@
+::: {#exm-jensen-equality}
+#### The mean fuel use must be larger when the cars differ
+
+<!-- check-literal-math-letters: ignore-file: X is the fuel economy of a random car, g turns it into fuel used, and x and y are two fuel economies -->
+<!-- no-figure: the example is an argument from two facts, with no computed quantity to plot -->
+
+In @exm-jensen-expectation-auto, the mean fuel used is larger than the fuel used at the mean economy.
+We can show this order without computing either number.
+
+The [function](@mcs:def-function) $g(x) = \frac{100}{x}$ satisfies @eq-strictly-convex-on-interval on the positive numbers.
+For $x \ne y$ and $t \in (0, 1)$, subtract the left side from the right side:
+
+$$
+\ba
+&\frac{100 t}{x} + \frac{100 (1 - t)}{y} - \frac{100}{t x + (1 - t) y} \\
+&= \frac{100 \, t (1 - t) \sqf{x - y}}{x y \, (t x + (1 - t) y)}
+&& \text{(common denominator)} \\
+&> 0
+&& \text{(every factor is positive)}
+\ea
+$$ {#eq-jensen-equality-fuel}
+
+The cars do not all have the same fuel economy,
+so $X$ is not constant.
+Then @thm-jensen-equality says that the two sides differ,
+and @thm-jensen-expectation says that the mean fuel used is the larger one.
+
+If every car had the same economy of $25$ miles per gallon,
+then both sides would be $\frac{100}{25} = 4$ gallons.
+
+:::
