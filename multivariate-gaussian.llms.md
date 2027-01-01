@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 11:07:05 (PST)
+Last modified: 2027-01-01 11:35:29 (PST)
 
 # 1 Definition and density
 
@@ -140,9 +140,7 @@ Last modified: 2027-01-01 11:07:05 (PST)
 
 > **NOTE:**
 >
-> *Remark*. A [joint density](joint-conditional.llms.md#def-joint-pdf) of $p$ [random variables](random-variables.llms.md#def-random-variable) is the $p$-variable analogue of a [joint density](joint-conditional.llms.md#def-joint-pdf) of two: a non-negative [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) on $\mathbb{R}^p$ whose [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) over any region $A \subseteq \mathbb{R}^p$ is $\Pr(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\in A)$.
->
-> The [density](random-variables.llms.md#def-pdf) is well defined because $\mathbf{\Sigma}$ [is positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite):
+> *Remark*. The [joint density](joint-conditional.llms.md#def-joint-pdf) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ in [Definition 1](#def-mvn) is the joint density of its entries. It is well defined because $\mathbf{\Sigma}$ [is positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite):
 >
 > - $\mathbf{\Sigma}$ has an [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) $\mathbf{K}$, and $\mathbf{K}$ is positive definite ([positive definite matrices have positive definite inverses](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#thm-pd-inverse)), and
 > - ${\det\mathopen{}\left(\mathbf{K}/ \tau\right)\mathclose{}} > 0$, because $\mathbf{K}/ \tau$ is positive definite when $\tau > 0$ and [positive definite matrices have positive determinants](https://morrison-lab.github.io/lads/linear-algebra-determinants.html#cor-det-pd), so the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of ${\det\mathopen{}\left(\mathbf{K}/ \tau\right)\mathclose{}}$ is a positive number.
