@@ -93,7 +93,8 @@ print(doubling_graph)
 ```
 
 The [doubling map](#def-doubling-map).
-At one half, its value is 0 (closed dot) and not 1 (open dot)
+At one half,
+its value is 0 (closed dot) and not 1 (open dot)
 
 :::
 

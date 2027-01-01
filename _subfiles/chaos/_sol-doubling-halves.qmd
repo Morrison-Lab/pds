@@ -5,10 +5,13 @@
 Work backward from the last [condition](@mcs:def-predicate).
 
 - **Last condition.**
-  Since $x_1 < \frac{1}{2}$, the next value is $x_2 = 2 x_1$.
-  So $x_2 \ge \frac{1}{2}$ [exactly when](@mcs:def-iff) $x_1 \ge \frac{1}{4}$.
+  Since $x_1 < \frac{1}{2}$,
+  the next value is $x_2 = 2 x_1$.
+  So $x_2 \ge \frac{1}{2}$
+  [exactly when](@mcs:def-iff) $x_1 \ge \frac{1}{4}$.
 - **First two conditions.**
-  Since $x_0 \ge \frac{1}{2}$, the next value is $x_1 = 2 x_0 - 1$,
+  Since $x_0 \ge \frac{1}{2}$,
+  the next value is $x_1 = 2 x_0 - 1$,
   that is, $x_0 = \frac{1 + x_1}{2}$.
 
 For a start in the right half,

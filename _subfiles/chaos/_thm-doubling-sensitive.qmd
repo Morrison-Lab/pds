@@ -29,13 +29,17 @@ $$ {#eq-doubling-sensitive-gap}
 
 Two numbers in the same half are at most $\frac{1}{2}$ apart.
 A positive gap cannot double forever and stay at or below $\frac{1}{2}$.
-So there is a first number $m$ of applications after which the two values are in different halves.
+So there is a first number $m$ of applications
+after which the two values are in different halves.
 
 **The gap is then at least 1/4, at once or after one more application.**
 Let $x_m$ be the value in the left half.
-If it is $y_m$ instead, exchange the two names.
-If $y_m - x_m \ge \frac{1}{4}$, then $n = m$ proves the [theorem](@mcs:def-theorem).
-If $y_m - x_m < \frac{1}{4}$, apply $D$ once more:
+If it is $y_m$ instead,
+exchange the two names.
+If $y_m - x_m \ge \frac{1}{4}$,
+then $n = m$ proves the [theorem](@mcs:def-theorem).
+If $y_m - x_m < \frac{1}{4}$,
+apply $D$ once more:
 
 $$
 \ba

@@ -6,7 +6,8 @@
 
 Let $X \sim \text{Uniform}(0, 1)$.
 Then $D(X) \le 0.4$ in two cases:
-$X$ is in $[0, 0.2]$, or $X$ is in $[0.5, 0.7]$.
+$X$ is in $[0, 0.2]$,
+or $X$ is in $[0.5, 0.7]$.
 Each of these two [intervals](@mcs:def-interval) has length $0.2$:
 
 $$

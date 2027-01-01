@@ -50,12 +50,9 @@ gaps <-
   )
 doubled_gaps <- 0.001 * 2^(0:7)
 far_gap <- 0.8 - 0.056
-gaps_double <- all.equal(gaps$gap[1:8], doubled_gaps)
-gap_jumps <- all.equal(gaps$gap[9], far_gap)
-stopifnot(
-  gaps_double,
-  gap_jumps
-)
+expected_gaps <- c(doubled_gaps, far_gap)
+gap_errors <- abs(gaps$gap[1:9] - expected_gaps)
+stopifnot(gap_errors < 1e-9)
 
 step_label <- "Number of applications"
 value_label <- "Value"

@@ -37,7 +37,8 @@ a(y) \eqdef \frac{1 - \sqrt{1 - y}}{2}
 $$ {#eq-logistic-beta-point}
 
 Since $4x(1 - x) = 1 - (1 - 2x)^2$,
-the value $4x(1 - x)$ is at most $y$ [exactly when](@mcs:def-iff) $\abs{1 - 2x} \ge \sqrt{1 - y}$,
+the value $4x(1 - x)$ is at most $y$
+[exactly when](@mcs:def-iff) $\abs{1 - 2x} \ge \sqrt{1 - y}$,
 that is, when $x \le a(y)$ or $x \ge 1 - a(y)$.
 The [density](#def-pdf) has the same value at $x$ and at $1 - x$,
 so the two cases have the same [probability](#def-probability):
@@ -53,14 +54,20 @@ $$
 $$ {#eq-logistic-beta-cdf}
 
 This [CDF](#def-cdf) is $0$ for $y \le 0$ and $1$ for $y \ge 1$.
-As $y$ falls to $0$, $a(y)$ [tends to](@mds:def-limit) $0$ and the CDF to $2 \cdff{0} = 0$.
-As $y$ rises to $1$, $a(y)$ tends to $\frac{1}{2}$ and the CDF to $2 \cdff{\frac{1}{2}}$.
+As $y$ falls to $0$,
+$a(y)$ [tends to](@mds:def-limit) $0$
+and the CDF to $2 \cdff{0} = 0$.
+As $y$ rises to $1$,
+$a(y)$ tends to $\frac{1}{2}$
+and the CDF to $2 \cdff{\frac{1}{2}}$.
 That [limit](@mds:def-limit) is $1$ by symmetry.
-Between $0$ and $1$, both $\cdf$ and $a$ are [continuous](@mds:def-continuous).
+Between $0$ and $1$,
+both $\cdf$ and $a$ are [continuous](@mds:def-continuous).
 So the CDF of $Y$ is continuous everywhere.
 
 **The density of $Y$.**
-For $y \in (0, 1)$, two facts about $a(y)$ follow from @eq-logistic-beta-point:
+For $y \in (0, 1)$,
+two facts about $a(y)$ follow from @eq-logistic-beta-point:
 
 $$
 a(y) \, (1 - a(y)) = \frac{y}{4},
@@ -69,7 +76,8 @@ a'(y) = \frac{1}{4 \sqrt{1 - y}}
 $$ {#eq-logistic-beta-facts}
 
 The [density function](#def-pdf) $\pdf$ is [continuous on](@mds:def-continuous-on-interval) $(0, 1)$.
-So $\cdf' = \pdf$ there, by @thm-cdf-derivative-is-density:
+So $\cdf' = \pdf$ there,
+by @thm-cdf-derivative-is-density:
 
 $$
 \ba

@@ -9,10 +9,11 @@
   can work out at most the first $m$ flips.
   Each further flip needs an interval half as long.
 - So even without chance in the rule,
-  a person who knows the start only within an interval cannot work out the values far ahead.
+  a person who knows the start only within an interval
+  cannot work out the values far ahead.
   A [probability](#def-probability) then describes what we do not know about the start.
-- A [random experiment](#def-random-experiment) asks only
-  that we have not determined the [outcome](#def-experiment-outcome) in advance.
-  It does not ask that the outcome has no cause.
+- A [random experiment](#def-random-experiment) has an [outcome](#def-experiment-outcome)
+  that we have not determined in advance.
+  The outcome may still have a cause.
 
 :::

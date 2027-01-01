@@ -48,15 +48,19 @@ form an [interval](@mcs:def-interval) of length $2^{-n}$.
   and its next value $x_1 = D(x_0)$ gives the flips $b_2, \ldots, b_n$.
   We assume the claim for $n - 1$ flips:
   the numbers that give $b_2, \ldots, b_n$ form an interval $J$ of length $2^{-(n - 1)}$.
-  In the half that $b_1$ names, $x_1 = 2 x_0 - b_1$.
+  In the half that $b_1$ names,
+  $x_1 = 2 x_0 - b_1$.
   This equation gives the start:
 
   $$
   x_0 = \frac{x_1 + b_1}{2}
   $$ {#eq-doubling-coin-flips-start}
 
-  So the starts are the interval $J$, moved by $b_1$ and divided by $2$.
-  (If $b_1 = 0$ and $J$ holds $1$, leave out the start $\frac{1}{2}$, which is in the right half.)
+  So the starts are the interval $J$,
+  moved by $b_1$ and divided by $2$.
+  (If $b_1 = 0$ and $J$ holds $1$,
+  leave out the start $\frac{1}{2}$,
+  which is in the right half.)
   They form an interval of length $\frac{1}{2} \cd 2^{-(n - 1)} = 2^{-n}$.
 
 **The flips are [independent](#def-indpt).**

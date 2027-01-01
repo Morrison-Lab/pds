@@ -40,6 +40,7 @@ n_flips <- length(flips)
 four_flips <- c(1, 0, 0, 1)
 repeated_flips <- rep_len(four_flips, n_flips - 1)
 stopifnot(
+  n_flips == 54,
   flips[[1]] == 0,
   flips[-1] == repeated_flips
 )
