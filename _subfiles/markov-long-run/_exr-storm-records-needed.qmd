@@ -1,0 +1,11 @@
+::: {#exr-storm-records-needed}
+#### Counting the records that the storm model needs to settle
+
+In the storm model of @exm-transition-matrix,
+the [stationary distribution](#def-stationary-distribution) gives a hurricane the [probability](#def-probability) $\frac{4}{11}$.
+
+Find a record number
+from which on the probability of a hurricane is within $0.01$ of $\frac{4}{11}$,
+whatever the first record was.
+
+:::

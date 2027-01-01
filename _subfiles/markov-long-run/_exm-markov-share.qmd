@@ -1,0 +1,111 @@
+::: {#exm-markov-share}
+#### Long storm histories spend about 4/11 of their records as hurricanes
+<!-- check-literal-math-letters: ignore-file -->
+<!-- A with an index is a share of records, and n is a number of records. -->
+
+Let $A_n$ be the share of hurricane records among the first $n$ records in the storm model of @exm-transition-matrix.
+@cor-markov-share shows that $A_n$ [converges in probability](#def-convergence-in-probability) to $\frac{4}{11}$:
+
+$$
+A_n \inprob \tfrac{4}{11}
+$$ {#eq-exm-markov-share}
+
+@fig-markov-share shows five simulated histories of $20\,000$ records.
+Three start with a weaker storm, and two start with a hurricane.
+All five shares end within $0.02$ of $\frac{4}{11}$.
+
+:::{#fig-markov-share}
+
+```{r}
+#| fig-alt: >-
+#|   Five paths of the share of hurricane records against the number of
+#|   records from 1 to 20,000, on a logarithmic scale. The paths start at 0 or
+#|   1, swing widely up to about 100 records, and come together near a dashed
+#|   line at 0.36.
+#| fig-width: 6.5
+#| fig-height: 4
+#| code-fold: true
+
+set.seed(846)
+n_histories <- 5
+n_records <- 20000
+to_hurricane <- c(0.04, 0.93)
+first_values <- c(1, 2, 1, 2, 1)
+n_draws <- n_histories * n_records
+
+uniforms <- stats::runif(n_draws)
+draws <- matrix(
+  uniforms,
+  nrow = n_histories
+)
+values <- matrix(
+  first_values,
+  nrow = n_histories,
+  ncol = n_records
+)
+for (record in 2:n_records) {
+  # nolint start: base_subset_linter.
+  present <- values[, record - 1]
+  is_hurricane <- draws[, record] < to_hurricane[present]
+  values[, record] <- 1 + is_hurricane
+  # nolint end
+}
+
+record_numbers <- seq_len(n_records)
+histories <- seq_len(n_histories)
+
+storm_shares <-
+  tidyr::expand_grid(
+    record = record_numbers,
+    history = histories
+  ) |>
+  dplyr::mutate(
+    value = as.vector(values),
+    Simulation = factor(history)
+  ) |>
+  dplyr::mutate(
+    share = cumsum(value == 2) / record,
+    .by = "history"
+  )
+
+records_label <- "Number of records (n)"
+share_label <- "Share of hurricane records"
+
+share_plot <-
+  storm_shares |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = record,
+    y = share,
+    color = Simulation
+  ) +
+  ggplot2::geom_hline(
+    yintercept = 4 / 11,
+    linetype = "dashed"
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::scale_x_log10() +
+  ggplot2::theme(legend.position = "bottom") +
+  ggplot2::labs(
+    x = records_label,
+    y = share_label
+  )
+
+print(share_plot)
+```
+
+The share of hurricane records in five simulated histories of the storm model,
+with a weaker storm first in three of them,
+a hurricane first in the other two,
+and the [probability](#def-probability) $\frac{4}{11}$ as a dashed line
+
+:::
+
+```{r}
+#| include: false
+# The claim about the last shares.
+last_shares <- dplyr::filter(storm_shares, record == n_records)
+stopifnot(abs(last_shares$share - 4 / 11) < 0.02)
+```
+
+:::

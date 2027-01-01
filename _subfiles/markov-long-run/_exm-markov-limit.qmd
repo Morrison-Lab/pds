@@ -1,0 +1,21 @@
+::: {#exm-markov-limit}
+#### The probability of rain approaches 3/17
+<!-- no-figure: the example reads one limit from a table of numbers -->
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is the chain of weather values. -->
+
+In the weather chain of @exm-markov-converges,
+the first [column](@lads:def-matrix-column) of the [transition matrix](#def-transition-matrix) has the entries $0.7$, $0.3$, and $0.2$.
+All three are positive: a sunny day can follow every kind of day.
+@cor-markov-limit gives the [probability](#def-probability) of rain far in the future:
+
+$$
+\lim_{\tidx \to \infty} \Prf{X_\tidx = 3} = \tfrac{3}{17}
+$$ {#eq-exm-markov-limit}
+
+The third column has the entry $0$,
+because rain never follows a sunny day.
+@cor-markov-limit covers rain all the same,
+because it asks for only one column with positive entries.
+
+:::

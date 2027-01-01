@@ -1,0 +1,47 @@
+::: {#thm-markov-converges}
+#### The distance from the distribution of a Markov chain to a stationary distribution is at most a power of a fixed number
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is the chain, P its transition matrix with entries p, q is the mass function at one time, c is a sum of smallest entries, m is the number of values, and i and j are values. -->
+
+Let $X_1, X_2, \ldots$ be a [time-homogeneous Markov chain](#def-time-homogeneous)
+with values in $\set{1, \ldots, m}$ and [transition matrix](#def-transition-matrix) $\matr{P}$.
+Let $\stationary$ be the [probability mass function](#def-pmf) of a [stationary distribution](#def-stationary-distribution) of $\matr{P}$,
+and let $q_\tidx$ be the probability mass function of $X_\tidx$.
+Let $c$ be the [sum](@mds:def-summation) in @eq-step-closer-overlap of the smallest entry in each [column](@lads:def-matrix-column) of $\matr{P}$.
+[For every](@mcs:def-universal-quantifier) time $\tidx \in \posints$,
+the [total variation distance](#def-tv-distance) between $q_\tidx$ and $\stationary$ is at most a [power](@mds:def-power) of $1 - c$:
+
+$$
+\tvdistf{q_\tidx}{\stationary} \le (1 - c)^{\tidx - 1}
+$$ {#eq-markov-converges}
+
+:::
+
+::: proof
+
+Use [induction](@mcs:def-proof-by-induction) on $\tidx$.
+For $\tidx = 1$, the right side of @eq-markov-converges is the zeroth [power](@mds:def-power) of a number,
+which is $1$,
+and no [total variation distance](#def-tv-distance) is larger than $1$.
+
+Suppose that @eq-markov-converges holds at time $\tidx$.
+The number $1 - c$ is not negative, by @thm-step-closer.
+One transition turns $q_\tidx$ into $q_{\tidx + 1}$, by @thm-markov-step,
+and it leaves $\stationary$ as it is, by @def-stationary-distribution.
+Then:
+
+$$
+\ba
+\tvdistf{q_{\tidx + 1}}{\stationary}
+&\le (1 - c) \, \tvdistf{q_\tidx}{\stationary}
+&& \text{(@thm-step-closer)} \\
+&\le (1 - c) \, (1 - c)^{\tidx - 1}
+&& \text{(@eq-markov-converges at time } \tidx \text{)} \\
+&= (1 - c)^\tidx
+&& \text{(multiply)}
+\ea
+$$ {#eq-prf-markov-converges-step}
+
+So @eq-markov-converges holds at time $\tidx + 1$.
+
+:::

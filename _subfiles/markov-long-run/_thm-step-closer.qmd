@@ -1,0 +1,75 @@
+::: {#thm-step-closer}
+#### After a transition, the distance between two distributions is at most a fixed share of what it was
+<!-- check-literal-math-letters: ignore-file -->
+<!-- P is a transition matrix with entries p, r and s are two mass functions, c is a sum of smallest entries, m is the number of values, and i and j are values. -->
+
+Let $\matr{P}$ be an $m \times m$ [transition matrix](#def-transition-matrix) with entries $p_{ij}$.
+Take the [smallest](@mds:def-minimum) entry in each [column](@lads:def-matrix-column) of $\matr{P}$,
+and let $c$ be the [sum](@mds:def-summation) of these $m$ entries:
+
+$$
+c \eqdef \sumto{j}{m} \min_i p_{ij}
+$$ {#eq-step-closer-overlap}
+
+This number $c$ is in $[0, 1]$.
+
+Let $r$ and $s$ be two [probability mass functions](#def-pmf) on $\set{1, \ldots, m}$.
+@thm-markov-step shows that one transition turns them into $r'$ and $s'$:
+
+$$
+r'_j = \sumto{i}{m} r_i \, p_{ij}, \qquad s'_j = \sumto{i}{m} s_i \, p_{ij}
+$$ {#eq-step-closer-step}
+
+After the transition, the [total variation distance](#def-tv-distance) between the two is at most $1 - c$ times what it was:
+
+$$
+\tvdistf{r'}{s'} \le (1 - c) \, \tvdistf{r}{s}
+$$ {#eq-step-closer}
+
+:::
+
+::: proof
+
+Let $u_j$ be the smallest entry in [column](@lads:def-matrix-column) $j$,
+so that $c = \sumto{j}{m} u_j$.
+The numbers $r_i$ have [sum](@mds:def-summation) $1$,
+and so do the numbers $s_i$.
+Their [differences](@mds:def-signed-difference) $r_i - s_i$ therefore have sum $0$:
+
+$$
+\ba
+r'_j - s'_j
+&= \sumto{i}{m} (r_i - s_i) \, p_{ij}
+&& \text{(@eq-step-closer-step)} \\
+&= \sumto{i}{m} (r_i - s_i) \, p_{ij} - u_j \sumto{i}{m} (r_i - s_i)
+&& \text{(the last sum is } 0 \text{)} \\
+&= \sumto{i}{m} (r_i - s_i) (p_{ij} - u_j)
+&& \text{(collect terms)}
+\ea
+$$ {#eq-prf-step-closer-shift}
+
+No $p_{ij} - u_j$ is negative.
+For one $i$, these numbers have the sum $1 - c$ over $j$,
+because [row](@lads:def-matrix-row) $i$ of $\matr{P}$ has sum $1$.
+So $1 - c$ is not negative, and $c$ is in $[0, 1]$.
+The [total variation distance](#def-tv-distance) after the transition is:
+
+$$
+\ba
+& \tvdistf{r'}{s'} \\
+&= \tfrac{1}{2} \sumto{j}{m} \abs{r'_j - s'_j}
+&& \text{(@thm-tv-distance-half-sum)} \\
+&= \tfrac{1}{2} \sumto{j}{m} \abs{\sumto{i}{m} (r_i - s_i) (p_{ij} - u_j)}
+&& \text{(@eq-prf-step-closer-shift)} \\
+&\le \tfrac{1}{2} \sumto{j}{m} \sumto{i}{m} \abs{r_i - s_i} (p_{ij} - u_j)
+&& \text{(triangle inequality)} \\
+&= \tfrac{1}{2} \sumto{i}{m} \abs{r_i - s_i} \sumto{j}{m} (p_{ij} - u_j)
+&& \text{(exchange the sums)} \\
+&= (1 - c) \, \tfrac{1}{2} \sumto{i}{m} \abs{r_i - s_i}
+&& \text{(the inner sum is } 1 - c \text{)} \\
+&= (1 - c) \, \tvdistf{r}{s}
+&& \text{(@thm-tv-distance-half-sum)}
+\ea
+$$ {#eq-prf-step-closer}
+
+:::

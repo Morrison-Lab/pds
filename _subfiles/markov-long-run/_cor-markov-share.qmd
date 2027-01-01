@@ -1,0 +1,35 @@
+::: {#cor-markov-share}
+#### The long-run share of time at a value is its stationary probability
+<!-- check-literal-math-letters: ignore-file -->
+<!-- A with an index is a share of time, c is a sum of smallest entries, n is a number of times, and j is a value. -->
+
+In the setting of @thm-markov-share,
+the share $A_n$ [converges in probability](#def-convergence-in-probability) to $\stationary_j$, whatever the chain starts with:
+
+$$
+A_n \inprob \stationary_j
+$$ {#eq-markov-share}
+
+:::
+
+::: proof
+
+Use [Markov's inequality](#thm-markov),
+and then the [bound](@mcs:def-bound) $\frac{2}{c \, n}$ of @thm-markov-share.
+For a positive number $\tolout$:
+
+$$
+\ba
+& \Prf{\abs{A_n - \stationary_j} \ge \tolout} \\
+&= \Prf{(A_n - \stationary_j)^2 \ge \tolout^2}
+&& \text{(square both sides)} \\
+&\le \frac{\E{(A_n - \stationary_j)^2}}{\tolout^2}
+&& \text{(Markov's inequality)} \\
+&< \frac{2}{c \, n \, \tolout^2}
+&& \text{(bound)}
+\ea
+$$ {#eq-prf-markov-share}
+
+The last line [converges to](@mds:def-sequence-limit) $0$ as $n$ grows.
+
+:::

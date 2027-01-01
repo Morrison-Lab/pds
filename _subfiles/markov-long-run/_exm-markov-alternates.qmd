@@ -1,0 +1,28 @@
+::: {#exm-markov-alternates}
+#### A chain that switches every time need not settle
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is the chain, P its transition matrix, and c is the sum of smallest entries. -->
+<!-- no-figure: the probability takes the values 1 and 0 in turn -->
+
+Consider a [Markov chain](#def-markov-chain) with two values that changes its value every time:
+
+$$
+\matr{P} = \begin{bmatrix}
+0 & 1 \\
+1 & 0
+\end{bmatrix}
+$$ {#eq-alternating-transition-matrix}
+
+The [probabilities](#def-probability) $\frac{1}{2}$ and $\frac{1}{2}$ satisfy the equation in @def-stationary-distribution,
+so this chain has a [stationary distribution](#def-stationary-distribution).
+The smallest entry in each [column](@lads:def-matrix-column) is $0$,
+so $c = 0$.
+The [bound](@mcs:def-bound) of @thm-markov-converges is then $1$ at every time,
+and it says nothing.
+
+If the chain starts at the value $1$,
+then $\Prf{X_\tidx = 1}$ is $1$ at the first time, $0$ at the second time, and so on in turn.
+These probabilities have no [limit](@mds:def-sequence-limit).
+So @cor-markov-limit needs its requirement on the columns.
+
+:::

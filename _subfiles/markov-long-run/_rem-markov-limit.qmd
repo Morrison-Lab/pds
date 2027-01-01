@@ -1,0 +1,8 @@
+::: {#rem-markov-limit}
+#### More chains that settle
+
+@cor-markov-limit asks that one value can follow every value after one transition.
+@eq-markov-converges-limit also holds when, after some fixed number of transitions, every value can follow every value
+[@billingsley1995probability, pp. 131-132].
+
+:::

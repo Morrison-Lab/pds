@@ -1,0 +1,43 @@
+::: {#sol-storm-records-needed}
+#### Counting the records that the storm model needs to settle
+<!-- check-literal-math-letters: ignore-file -->
+<!-- c is the sum of smallest entries, and q is the mass function at one record. -->
+
+@exm-step-closer found $c = 0.11$.
+Let $q_\tidx$ be the [mass function](#def-pmf) of the strength at record $\tidx$.
+The [probability](#def-probability) of a hurricane at this record differs from $\frac{4}{11}$
+by at most the [total variation distance](#def-tv-distance) between $q_\tidx$ and the [stationary distribution](#def-stationary-distribution) $\stationary$.
+@thm-markov-converges gives:
+
+$$
+\tvdistf{q_\tidx}{\stationary} \le 0.89^{\tidx - 1}
+$$ {#eq-sol-storm-records-bound}
+
+The right side is at most $0.01$ when $\tidx$ is large enough:
+
+$$
+\ba
+0.89^{\tidx - 1} &\le 0.01 \\
+(\tidx - 1) \logf{0.89} &\le \logf{0.01}
+&& \text{(take logarithms)} \\
+\tidx - 1 &\ge \frac{\logf{0.01}}{\logf{0.89}}
+&& \text{(divide by } \logf{0.89} < 0 \text{)}
+\ea
+$$ {#eq-sol-storm-records}
+
+The last number is about $39.52$,
+and $\tidx - 1$ is a whole number,
+so $\tidx - 1$ must be at least $40$.
+Record $41$ is enough,
+which comes ten days after the first record, at four records a day.
+
+```{r}
+#| include: false
+steps_needed <- log(0.01) / log(0.89)
+stopifnot(
+  steps_needed > 39.51,
+  steps_needed < 39.52
+)
+```
+
+:::
