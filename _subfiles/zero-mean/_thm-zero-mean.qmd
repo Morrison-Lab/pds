@@ -16,11 +16,12 @@ $$ {#eq-zero-mean}
 ::: proof
 
 If $X = 0$ with [probability](#def-probability) $1$,
-then its mean is the mean of the constant $0$,
-which is $0$.
+then $X$ has the same [distribution](#def-distribution) as the constant $0$.
+The mean depends only on the distribution,
+so the mean of $X$ is $0$.
 
 For the other direction, suppose that $\E{X} = 0$.
-Sort the positive values of $X$ into these [events](#def-event):
+Split the [event](#def-event) that $X$ is positive into these events:
 
 $$
 \ba
@@ -29,6 +30,10 @@ A_n &= \set{X \in \left[\tfrac{1}{n}, \tfrac{1}{n - 1}\right)}
 \quad \text{for } n = 2, 3, \ldots
 \ea
 $$ {#eq-zero-mean-events}
+
+Let $\indic{A_n}$ be the [indicator](@mds:def-indicator-function) of $A_n$,
+which is $1$ if $A_n$ happens and $0$ if it does not.
+Its mean [is the probability](#thm-bernoulli-mean) of $A_n$.
 
 If $A_n$ happens, then $X$ is at least $\frac{1}{n}$.
 If it does not happen, then $X$ is at least $0$.
@@ -68,6 +73,7 @@ $$ {#eq-zero-mean-total}
 
 The first line is an [axiom of probability](#thm-kolmogorov-axioms).
 $X$ is never negative,
-so $X = 0$ with probability $1$.
+so $X$ is $0$ whenever it is not positive,
+and the [complement of an event](#def-complement) with probability $0$ [has probability](#thm-total-prob-1) $1$.
 
 :::

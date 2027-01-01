@@ -1,6 +1,6 @@
 ::: {#prp-reducible-risk-zero}
 #### The reducible risk is zero only for the conditional mean
-<!-- check-literal-math-letters: ignore-file: Z is a helper variable of the proof, A is an event, and a and n are numbers -->
+<!-- check-literal-math-letters: ignore-file: Z is a helper variable of the proof -->
 
 The [reducible risk](#def-reducible-risk) is zero [if and only if](@mcs:def-iff) the [prediction function](#def-prediction-function) $\predfn$ equals the [conditional expectation function](#def-cond-expectation-function) with [probability](#def-probability) 1: <!-- check-term-links: allow: "equals" is everyday equality of two functions -->
 
@@ -17,71 +17,9 @@ $$ {#eq-reducible-risk-zero}
 Let $Z \eqdef \sqf{\condE{\Outvar}{\Predvar} - \predfnf{\Predvar}}$.
 A [square](@mds:def-square) is never negative,
 and it is $0$ only when the squared number is $0$.
-So $Z \ge 0$,
-and $Z = 0$ [exactly when](@mcs:def-iff) $\predfnf{\Predvar} = \condE{\Outvar}{\Predvar}$.
+So $Z$ is $0$ [exactly when](@mcs:def-iff) $\predfnf{\Predvar} = \condE{\Outvar}{\Predvar}$.
 
-**($\Leftarrow$)** Suppose $\Pr(Z = 0) = 1$.
-Then the [expectation of](#def-expectation) $Z$ is $0$,
-because $0$ is its only value with positive [probability](#def-probability).
-
-**($\Rightarrow$)** Suppose $\E{Z} = 0$,
-and let $a > 0$ be any positive number.
-When $Z \ge a$,
-the product $a \cd \1{Z \ge a}$ is $a$,
-which is at most $Z$.
-Otherwise the product is $0$,
-which is also at most $Z$.
-So $a \cd \1{Z \ge a} \le Z$, and:
-
-$$
-\ba
-0
-&= \E{Z}
-&& \text{(assumption)}
-\\&\ge \E{a \cd \1{Z \ge a}}
-&& \text{(expectation keeps the order)}
-\\&= a \cd \E{\1{Z \ge a}}
-&& \text{(constant factor)}
-\\&= a \cd \Pr(Z \ge a)
-&& \text{(expectation of an indicator)}
-\ea
-$$ {#eq-reducible-risk-zero-bound}
-
-A [probability](#def-probability) is never negative,
-so $\Pr(Z \ge a) = 0$ for every $a > 0$.
-For $n = 1, 2, \ldots$,
-let $A_n$ be the [event](#def-event) that $Z$ is positive and smaller than $1/n$.
-These events decrease as $n$ grows,
-and no [outcome](#def-experiment-outcome) is in all of them.
-The [continuity of probability](#thm-continuity-probability) shows that $\Pr(A_n)$ [converges to](@mds:def-sequence-limit) $0$.
-Then:
-
-$$
-\ba
-\Pr(Z > 0)
-&= \Pr(A_n) + \Pr(Z \ge 1/n)
-&& \text{(two disjoint cases)}
-\\&= \Pr(A_n)
-&& \text{(} a = 1/n \text{ above)}
-\\&\to 0
-&& \text{(continuity of probability)}
-\ea
-$$ {#eq-reducible-risk-zero-limit}
-
-The left side does not depend on $n$,
-so $\Pr(Z > 0) = 0$. <!-- inline-ok -->
-Because $Z$ is never negative, the only other possibility is $Z = 0$:
-
-$$
-\ba
-\Pr(Z = 0)
-&= 1 - \Pr(Z > 0)
-&& \text{(complement)}
-\\&= 1 - 0
-&& \text{(@eq-reducible-risk-zero-limit)}
-\\&= 1
-&& \text{(subtract)}
-\ea
-$$ {#eq-reducible-risk-zero-final}
+The [expectation of](#def-expectation) $Z$ [is $0$](#thm-zero-mean) exactly when $Z$ is $0$ with [probability](#def-probability) 1,
+which proves @eq-reducible-risk-zero.
 
 :::

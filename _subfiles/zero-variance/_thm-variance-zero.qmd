@@ -16,6 +16,8 @@ $$ {#eq-variance-zero}
 
 The [variance](#def-variance) is the mean of the squared [deviation](#def-deviation-pop-mean) $\sqf{\devn(X)}$,
 which is never negative.
+The mean of $X^2$ is less than $\infty$,
+so the variance is defined.
 So [the variance is $0$](#thm-zero-mean) [exactly when](@mcs:def-biconditional) the squared deviation is $0$ with [probability](#def-probability) $1$.
 The squared deviation is $0$ exactly when $X = \E{X}$.
 

@@ -120,11 +120,19 @@ format:
 
 # A mean of zero {#sec-zero-mean}
 
+<!-- No slidebreak here: the heading shares its slide with the exr-zero-mean div. -->
+
 {{< include pds/_subfiles/zero-mean/_exr-zero-mean.qmd >}}
+
+{{< slidebreak >}}
 
 {{< include pds/_subfiles/zero-mean/_sol-zero-mean.qmd >}}
 
+{{< slidebreak >}}
+
 {{< include pds/_subfiles/zero-mean/_thm-zero-mean.qmd >}}
+
+{{< slidebreak >}}
 
 {{< include pds/_subfiles/zero-mean/_exm-zero-mean.qmd >}}
 

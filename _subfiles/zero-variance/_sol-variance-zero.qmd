@@ -10,8 +10,10 @@ and so is its [square](@mds:def-square):
 $$
 \ba
 \Var{X}
-&= \E{0^2}
+&= \E{\sqf{\devn(X)}}
 && \text{(definition of variance)} \\
+&= \E{0^2}
+&& \text{(the deviation is always } 0 \text{)} \\
 &= 0
 && \text{(mean of a constant)}
 \ea
