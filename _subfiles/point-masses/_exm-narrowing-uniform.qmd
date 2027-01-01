@@ -34,7 +34,7 @@ while the area under it stays $1$ (@fig-narrowing-uniform).
 center <- 4
 half_widths <- c(1, 1 / 2, 1 / 4, 1 / 8)
 x_label <- latex2exp::TeX("$x$")
-density_label <- latex2exp::TeX("$f_X(x)$")
+density_label <- "Density"
 # In R figures, \epsilon prints the same letter as \varepsilon in the caption;
 # R has no \varepsilon.
 half_width_label <- latex2exp::TeX("$\\epsilon$")

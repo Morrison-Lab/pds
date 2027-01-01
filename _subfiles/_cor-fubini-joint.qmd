@@ -2,11 +2,10 @@
 
 #### Joint-distribution form (without independence; corollary of Fubini--Tonelli)
 <!-- check-literal-math-letters: ignore-file -->
-<!-- X, Y, x, y and g are generic here; only a cross-page link changed. -->
+<!-- X and Y are any two random variables, x and y are their values, and g, g_1, g_2, and h are any functions. -->
 
 Let $(X, Y)$ be [jointly distributed random variables](#def-jointly-distributed)
-whose [joint distribution](#def-joint-distribution) has a density $f_{X,Y}$
-with respect to a product of $\sigma$-finite reference [measures](@mds:def-measure)
+whose [joint distribution](#def-joint-distribution) has a [density $\pdf_{X,Y}$ with respect to](#def-density-measure) a product of $\sigma$-finite reference [measures](@mds:def-measure)
 $\measure_X \otimes \measure_Y$ on $\rangef{X} \times \rangef{Y}$,
 and let $h : \rangef{X} \times \rangef{Y} \to \reals$ be [measurable](@mds:def-measurable-function).
 If either
@@ -15,49 +14,54 @@ If either
 
 (b) $\E{\abs{h(X, Y)}} < \infty$,
 
-then the [expectation of](#def-expectation) $h(X, Y)$ can be written as an [iterated integral](@mds:def-iterated-integral)
-against $f_{X,Y}$, with the order of [integration](@mds:def-integral) exchangeable:
+then the [expectation of](#def-expectation) $h(X, Y)$ is an [iterated integral](@mds:def-iterated-integral)
+against $\pdf_{X,Y}$, in either order of [integration](@mds:def-integral):
 
 $$
 \ba
 \E{h(X, Y)}
-&= \int_{\rangef{X}}\paren{\int_{\rangef{Y}} h(x, y)\,f_{X,Y}(x, y)\,d\measure_Y(y)}\,d\measure_X(x)
-\\&= \int_{\rangef{Y}}\paren{\int_{\rangef{X}} h(x, y)\,f_{X,Y}(x, y)\,d\measure_X(x)}\,d\measure_Y(y).
+&= \int_{\rangef{X}}\paren{\int_{\rangef{Y}} h(x, y)\,\pdf_{X,Y}(x, y)\,d\measure_Y(y)}\,d\measure_X(x) \\
+&= \int_{\rangef{Y}}\paren{\int_{\rangef{X}} h(x, y)\,\pdf_{X,Y}(x, y)\,d\measure_X(x)}\,d\measure_Y(y)
 \ea
-$$
+$$ {#eq-fubini-joint}
 
 The choice of reference measures covers three cases:
 
 - **Both [continuous](#def-continuous-rv):**
+  both measures are [Lebesgue measure](@mds:def-lebesgue-measure).
+  Then $\pdf_{X,Y}$ is the [joint density](#def-joint-pdf),
+  and:
 
   $$
-  \begin{aligned}
-  \measure_X &= \measure_Y \\
-  &= \text{Lebesgue measure};
-  \end{aligned}
-  $$
+  \int_{\rangef{X}} g(x)\,d\measure_X(x) = \int_{\rangef{X}} g(x)\,dx
+  $$ {#eq-fubini-joint-continuous}
 
-  $f_{X,Y}$ is the [joint probability density function](#def-joint-pdf) ([PDF](#def-pdf)),
-  and $\int_{\rangef{X}} g(x)\,d\measure_X(x) = \int_{\rangef{X}} g(x)\,dx$.
 - **Both [discrete](#def-discrete-rv):**
+  both measures are [counting measure](@mds:def-counting-measure).
+  Then $\pdf_{X,Y}$ is the [joint probability mass function](#def-joint-pmf),
+  and:
 
   $$
-  \begin{aligned}
-  \measure_X &= \measure_Y \\
-  &= \text{counting measure};
-  \end{aligned}
-  $$
+  \int_{\rangef{X}} g(x)\,d\measure_X(x) = \sum_{x \in \rangef{X}} g(x)
+  $$ {#eq-fubini-joint-discrete}
 
-  $f_{X,Y}(x,y) = \P(X = x,\, Y = y)$ is the [joint probability mass function](#def-joint-pmf) ([PMF](#def-pmf)),
-  and $\int_{\rangef{X}} g(x)\,d\measure_X(x) = \sum_{x \in \rangef{X}} g(x)$.
 - **Mixed** (one continuous, one discrete):
-  <!-- hybrid-ok: existing wording; only a cross-page link changed -->
-  <!-- joined-ok: existing wording; only a cross-page link changed -->
-  one reference measure is Lebesgue and the other is counting;
-  $f_{X,Y}$ is the [joint density-mass function](joint-conditional.qmd#def-joint-density-mass),
-  $f_{X,Y}(x,y) = \condp{X = x}{Y = y} \cd \pmf{Y = y}$
-  (or $\condpmf{X = x}{Y = y} \cd \pf{Y = y}$ if $X$ is discrete and $Y$ continuous),
-  and the iterated integrals combine an ordinary [integral](@mds:def-integral) with a [sum](@mds:def-summation).
+  one measure is Lebesgue measure,
+  and the other is counting measure.
+  Then $\pdf_{X,Y}$ is the [joint density-mass function](#def-joint-density-mass).
+  If $X$ is continuous and $Y$ is discrete:
+
+  $$
+  \pdf_{X,Y}(x,y) = \condp{X = x}{Y = y} \cd \pmf{Y = y}
+  $$ {#eq-fubini-joint-mixed}
+
+  If $X$ is discrete and $Y$ is continuous:
+
+  $$
+  \pdf_{X,Y}(x,y) = \condpmf{X = x}{Y = y} \cd \pf{Y = y}
+  $$ {#eq-fubini-joint-mixed-swapped}
+
+  The iterated integrals combine an ordinary [integral](@mds:def-integral) with a [sum](@mds:def-summation).
   The [conditional density](#def-cond-mixed) and the [conditional mass function](#def-cond-mixed-pmf) here are the mixed cases,
   with the roles of $X$ and $Y$ exchanged.
 
@@ -66,14 +70,20 @@ The choice of reference measures covers three cases:
 ::: proof
 Apply @thm-fubini-tonelli-measure with
 $\measure_1 = \measure_X$ and $\measure_2 = \measure_Y$ to the [integrand](@mds:def-integrand)
-$h(x,y)\,f_{X,Y}(x,y)$ on $\rangef{X} \times \rangef{Y}$.
-[Lebesgue measure](@mds:def-lebesgue-measure) and [counting measure](@mds:def-counting-measure) on a [countable set](@mcs:def-countable-set) are each
-$\sigma$-finite, so $\measure_X \otimes \measure_Y$ is $\sigma$-finite in all three cases.
+$h(x,y)\,\pdf_{X,Y}(x,y)$ on $\rangef{X} \times \rangef{Y}$.
+[Lebesgue measure](@mds:def-lebesgue-measure) is $\sigma$-finite,
+and so is [counting measure](@mds:def-counting-measure) on a [countable set](@mcs:def-countable-set).
+So $\measure_X \otimes \measure_Y$ is $\sigma$-finite in all three cases.
 The relevant [condition](@mcs:def-predicate) is (a) when $h \ge 0$ and
 (b) when $\E{\abs{h(X, Y)}} < \infty$.
 [Independence](#def-indpt) is not required.
 When $X$ and $Y$ are [independent](#def-indpt),
-$f_{X,Y}(x,y) = f_X(x)\,f_Y(y)$
-(or $\P(X=x,Y=y) = \P(X=x)\,\P(Y=y)$ in the [discrete](#def-discrete-rv) case),
-and the [iterated integrals](@mds:def-iterated-integral) factor into separate [integrals](@mds:def-integral) over the [marginals](#def-marginal).
+$\pdf_{X,Y}$ is the product of the [densities](#def-density-measure) of the two [marginals](#def-marginal):
+
+$$
+\pdf_{X,Y}(x,y) = \pdf_X(x)\,\pdf_Y(y)
+$$ {#eq-fubini-joint-independent}
+
+If also $h(x, y) = g_1(x)\,g_2(y)$,
+then the [iterated integrals](@mds:def-iterated-integral) factor into separate [integrals](@mds:def-integral) over the marginals.
 :::

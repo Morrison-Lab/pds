@@ -1,10 +1,10 @@
 ::::{#exm-fubini-prob-fail}
 
 #### When independence fails: a counterexample
-<!-- check-literal-math-letters: ignore-file: X and Y are generic random variables, x and y their values, and f their densities -->
+<!-- check-literal-math-letters: ignore-file: X and Y are generic random variables, x and y their values, and h is the function of @cor-fubini-joint -->
 
-Correctly applying @cor-fubini-joint requires the *actual* [joint density](#def-joint-pdf) $f_{X,Y}$
---- not the product of [marginals](#def-marginal) $f_X(x)\,f_Y(y)$,
+Correctly applying @cor-fubini-joint requires the *actual* [joint density](#def-joint-pdf) $\pdf_{X,Y}$
+--- not the product of [marginals](#def-marginal) $\pdf_X(x)\,\pdf_Y(y)$,
 which is valid
 only when $X$ and $Y$ are [independent](#def-indpt).
 Using the wrong joint density gives the wrong answer.
@@ -22,11 +22,11 @@ $$
 \\&= \E{X^2}
 && \text{(} X \cd X = X^2 \text{)}
 \\&= \int_0^1 x^2\,dx
-&& \text{(LOTUS, with the uniform density } 1 \text{ on } [0, 1] \text{)}
+&& \text{(LOTUS)}
 \\&= \frac{1}{3}
 && \text{(integrate)}
 \ea
-$$
+$$ {#eq-fubini-prob-fail-true}
 
 **Erroneously applying the [product measure](@mds:def-product-measure):**
 
@@ -42,48 +42,48 @@ which has [Lebesgue measure](@mds:def-lebesgue-measure) zero in $\reals^2$.
 A joint density would give the diagonal a [probability](#def-probability) of $0$,
 but the diagonal has probability $1$ here.
 The [random vector](#def-random-vector) $(X, X)$ therefore has **no joint density
-$f_{X,Y}$ on $[0, 1]^2$**,
+$\pdf_{X,Y}$ on $[0, 1]^2$**,
 although @cor-fubini-joint requires one.
 
 The following calculation is what someone would *erroneously* write
-if they assumed [independence](#def-indpt) and used $f_X(x)\,f_Y(y)$ as a "joint density"
+if they assumed [independence](#def-indpt) and used $\pdf_X(x)\,\pdf_Y(y)$ as a "joint density"
 --- a [function](@mcs:def-function) that does not in fact correspond to the joint distribution of $(X, X)$.
 The marginals $X \sim \mathrm{Uniform}(0,1)$ and $Y \sim \mathrm{Uniform}(0,1)$
-do have [densities](#def-pdf)
+do have [densities](#def-pdf):
 
 $$
-\begin{aligned}
-f_X &= f_Y \\
-&= 1,
-\end{aligned}
-$$
+\ba
+\pdf_X(x) &= 1 \quad \forall x \in \sb{0, 1} \\
+\pdf_Y(y) &= 1 \quad \forall y \in \sb{0, 1}
+\ea
+$$ {#eq-fubini-prob-fail-marginals}
 
-but the *product* $f_X(x)\,f_Y(y) = 1$ on $[0, 1]^2$
+But the *product* $\pdf_X(x)\,\pdf_Y(y) = 1$ on $[0, 1]^2$
 is the density of an *independent* [pair](@mcs:def-ordered-pair), not of $(X, X)$,
 as @fig-fubini-prob-fail shows.
 Integrating $xy$ against that product gives:
 
 $$
 \ba
-\int_0^1\!\int_0^1 xy \cd f_X(x) \cd f_Y(y)\,dy\,dx
+&\int_0^1\!\int_0^1 xy \cd \pdf_X(x) \cd \pdf_Y(y)\,dy\,dx \\
 &= \int_0^1\!\int_0^1 xy\,dy\,dx
-&& \text{(} f_X(x)\,f_Y(y) = 1 \text{ on } [0, 1]^2 \text{)}
+&& \text{(} \pdf_X(x)\,\pdf_Y(y) = 1 \text{ on } [0, 1]^2 \text{)}
 \\&= \int_0^1 x\paren{\int_0^1 y\,dy}\,dx
-&& \text{(factor } x \text{ out of the inner integral)}
+&& \text{(factor out)}
 \\&= \int_0^1 x \cd \frac{1}{2}\,dx
 && \text{(} \textstyle\int_0^1 y\,dy = \tfrac{1}{2} \text{)}
 \\&= \frac{1}{4}
-&& \text{(} \textstyle\int_0^1 \tfrac{x}{2}\,dx = \tfrac{1}{4} \text{)}
+&& \text{(integrate)}
 \ea
-$$
+$$ {#eq-fubini-prob-fail-wrong}
 
 This calculation recovers $\E{XY}$ for *independent* uniforms ($\tfrac{1}{4}$),
 not $\E{XX}$ for the perfectly correlated pair ($\tfrac{1}{3}$).
-The lesson is that @cor-fubini-joint requires the *actual* joint density $f_{X,Y}$.
-For independent $(X, Y)$, this density factors as $f_X(x)\,f_Y(y)$;
-for dependent $(X, Y)$, $f_{X,Y}$ need not factor
---- and for $(X, X)$, no joint density on $\reals^2$ exists at all,
-so @cor-fubini-joint simply does not apply.
+The lesson is that @cor-fubini-joint requires the *actual* joint density $\pdf_{X,Y}$.
+For independent $(X, Y)$, this density factors as $\pdf_X(x)\,\pdf_Y(y)$.
+For dependent $(X, Y)$, $\pdf_{X,Y}$ need not factor.
+For $(X, X)$, there is no joint density on $\reals^2$ at all,
+so @cor-fubini-joint does not apply.
 
 :::{#fig-fubini-prob-fail}
 
@@ -139,7 +139,7 @@ versus an [independent](#def-indpt) [pair](@mcs:def-ordered-pair) $(X_1, X_2)$ w
 The actual joint distribution of $(X, X)$ is concentrated on a 1-dimensional diagonal
 --- a [set of Lebesgue measure zero](@mds:def-measure-zero) in $\reals^2$ ---
 so $(X, X)$ has no [joint density](#def-joint-pdf) on $[0, 1]^2$,
-and the "$f_X(x)\,f_Y(y) = 1$" calculation integrates against the wrong [measure](@mds:def-measure)
+and the "$\pdf_X(x)\,\pdf_Y(y) = 1$" calculation integrates against the wrong [measure](@mds:def-measure)
 (the one that the gray dots show).
 
 :::

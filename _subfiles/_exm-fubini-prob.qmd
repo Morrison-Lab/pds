@@ -1,39 +1,38 @@
 :::{#exm-fubini-prob}
 
 #### Expectation of a product of independent variables
+<!-- no-figure: a short calculation with two constant densities; there is no data or curve to draw -->
+<!-- check-literal-math-letters: ignore-file: X and Y are two random variables, x and y are their values, and h is the function of @cor-fubini-joint -->
 
 Let $X \sim \mathrm{Uniform}(0, 1)$ and $Y \sim \mathrm{Uniform}(0, 2)$,
 [independently](#def-indpt) distributed.
 Compute $\E{XY}$.
 
-We apply @cor-fubini-joint (both-continuous case) with $h(x, y) = xy$.
-Since $X$ and $Y$ are [independent](#def-indpt) with [densities](#def-pdf) $f_X(x) = 1$ on $[0,1]$
-and $f_Y(y) = \tfrac{1}{2}$ on $[0,2]$,
-the [joint density](#def-joint-pdf) factors as
+Apply the both-continuous case of @cor-fubini-joint with $h(x, y) = xy$.
+The [density](#def-pdf) $\pdf_X$ is $1$ on $\sb{0, 1}$,
+and $\pdf_Y$ is $\tfrac{1}{2}$ on $\sb{0, 2}$.
+Since $X$ and $Y$ are [independent](#def-indpt),
+the [joint density](#def-joint-pdf) for $x \in \sb{0, 1}$ and $y \in \sb{0, 2}$ is the product:
 
 $$
-\begin{aligned}
-f_{X,Y}(x,y) &= f_X(x)\,f_Y(y) \\
-&= \tfrac{1}{2},
-\end{aligned}
-$$
+\ba
+\pdf_{X,Y}(x,y)
+&= \pdf_X(x)\,\pdf_Y(y)
+&& \text{(independent)} \\
+&= \tfrac{1}{2}
+&& \text{(substitute)}
+\ea
+$$ {#eq-exm-fubini-prob-density}
 
-and
-
-$$
-\begin{aligned}
-\measure_X &= \measure_Y \\
-&= \text{Lebesgue measure}:
-\end{aligned}
-$$
+So the [expectation](#def-expectation) is an [iterated integral](@mds:def-iterated-integral):
 
 $$
 \ba
 \E{XY}
 &= \int_0^1 \paren{\int_0^2 xy \cd \tfrac{1}{2}\,dy}\,dx
-&& \text{(joint-distribution form of Fubini--Tonelli)}
+&& \text{(iterated integral)}
 \\&= \int_0^1 x\paren{\frac{1}{2}\int_0^2 y\,dy}\,dx
-&& \text{(factor constants out of the inner integral)}
+&& \text{(factor out)}
 \\&= \int_0^1 x \cd \frac{1}{2} \cd \sb{\frac{y^2}{2}}_0^2\,dx
 && \text{(antiderivative of } y \text{)}
 \\&= \int_0^1 x \cd \frac{1}{2} \cd 2\,dx
@@ -43,7 +42,7 @@ $$
 \\&= \frac{1}{2}
 && \text{(integrate)}
 \ea
-$$
+$$ {#eq-exm-fubini-prob}
 
 As a check: $\E{X} = \tfrac{1}{2}$, $\E{Y} = 1$, and $\E{X}\E{Y} = \tfrac{1}{2}$.
 

@@ -4,8 +4,8 @@
 <!-- no-figure: the example after the solution draws two CDFs of this kind -->
 <!-- check-literal-math-letters: ignore-file: p and q are any two distributions, and x and y are any two numbers -->
 
-Let $X$, $Y$, $p$, $q$, $F$, and $G$ be as in @thm-wasserstein-distance-cdf.
-Let $F(t) \ge G(t)$ for every $t$.
+Let $X$, $Y$, $p$, $q$, $\cdf_p$, and $\cdf_q$ be as in @thm-wasserstein-distance-cdf.
+Let $\cdf_p(t) \ge \cdf_q(t)$ [for every](@mcs:def-universal-quantifier) $t$.
 
 Show that the [Wasserstein distance](#def-wasserstein-distance) is the [difference](@mds:def-signed-difference) of the [expectations](#def-expectation),
 $\wassdistf{1}{p}{q} = \E{Y} - \E{X}$.

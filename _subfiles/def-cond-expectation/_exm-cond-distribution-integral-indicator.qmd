@@ -18,6 +18,6 @@ $$
 &= \tfrac{1}{2}
 && \text{(the probability computed in the conditional distribution example)}
 \ea
-$$ {#eq-cond-distribution-integral-indicator}
+$$ {#eq-exm-cond-distribution-integral-indicator}
 
 :::
