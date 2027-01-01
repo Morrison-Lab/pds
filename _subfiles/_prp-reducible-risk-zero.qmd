@@ -1,6 +1,6 @@
 ::: {#prp-reducible-risk-zero}
 #### The reducible risk is zero only for the conditional mean
-<!-- check-literal-math-letters: ignore-file: Z is a helper variable of the proof -->
+<!-- check-literal-math-letters: ignore-file: Z is a helper variable of the proof, A is an event, and a and n are numbers -->
 
 The [reducible risk](#def-reducible-risk) is zero [if and only if](@mcs:def-iff) the [prediction function](#def-prediction-function) $\predfn$ equals the [conditional expectation function](#def-cond-expectation-function) with [probability](#def-probability) 1: <!-- check-term-links: allow: "equals" is everyday equality of two functions -->
 
@@ -49,22 +49,27 @@ $$ {#eq-reducible-risk-zero-bound}
 
 A [probability](#def-probability) is never negative,
 so $\Pr(Z \ge a) = 0$ for every $a > 0$.
-The [events](#def-event) $\set{Z \ge 1/n}$ for $n = 1, 2, \ldots$ increase to the event $\set{Z > 0}$,
-so:
+For $n = 1, 2, \ldots$,
+let $A_n$ be the [event](#def-event) that $Z$ is positive and smaller than $1/n$.
+These events decrease as $n$ grows,
+and no [outcome](#def-experiment-outcome) is in all of them.
+The [continuity of probability](#thm-continuity-probability) shows that $\Pr(A_n)$ [converges to](@mds:def-sequence-limit) $0$.
+Then:
 
 $$
 \ba
 \Pr(Z > 0)
-&= \lim_{n \to \infty} \Pr(Z \ge 1/n)
-&& \text{(continuity of probability)}
-\\&= \lim_{n \to \infty} 0
+&= \Pr(A_n) + \Pr(Z \ge 1/n)
+&& \text{(two disjoint cases)}
+\\&= \Pr(A_n)
 && \text{(} a = 1/n \text{ above)}
-\\&= 0
-&& \text{(limit of a constant)}
+\\&\to 0
+&& \text{(continuity of probability)}
 \ea
 $$ {#eq-reducible-risk-zero-limit}
 
-The first equality is the [continuity of probability](#thm-continuity-probability).
+The left side does not depend on $n$,
+so $\Pr(Z > 0) = 0$. <!-- inline-ok -->
 Because $Z$ is never negative, the only other possibility is $Z = 0$:
 
 $$
