@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 01:49:55 (PST)
+Last modified: 2027-01-01 02:25:42 (PST)
 
 # 1 Surprisal
 
@@ -325,9 +325,10 @@ Last modified: 2027-01-01 01:49:55 (PST)
 
 > **NOTE:**
 >
-> **Theorem 3 (Entropy of a discrete random variable is nonnegative)** Let $X$ be a [discrete random variable](random-variables.llms.md#def-discrete-rv). Then
+> **Theorem 3 (Entropy of a discrete random variable is nonnegative)** Let $X$ be a [discrete random variable](random-variables.llms.md#def-discrete-rv). Then the [entropy](#def-entropy) of $X$ is zero or more:
 >
-> $${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} \ge 0.$$
+> $${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} \ge 0
+> \tag{7}$$
 
 > **NOTE:**
 >
@@ -414,7 +415,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 >
 > Let $X$ be a [continuous random variable](random-variables.llms.md#def-continuous-rv) whose [density](random-variables.llms.md#def-pdf) is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) and is $0$ outside a [bounded](https://morrison-lab.github.io/mds/algebra-convexity.html#def-bounded) [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval). For a bin width $\Delta > 0$, let $X^\Delta$ be the [discrete random variable](random-variables.llms.md#def-discrete-rv) that equals $i$ when $i\Delta \le X < (i+1)\Delta$. Then
 >
-> $${\mathbb{H}\mathopen{}\left(X^\Delta\right)\mathclose{}} + \log \Delta \to {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} \quad \text{as } \Delta \to 0. \tag{7}$$
+> $${\mathbb{H}\mathopen{}\left(X^\Delta\right)\mathclose{}} + \log \Delta \to {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} \quad \text{as } \Delta \to 0. \tag{8}$$
 >
 > [\[5\]](#ref-cover2006elements), Theorem 8.3.1
 
@@ -429,7 +430,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 > &\quad - \sum_i \mathbb{p}(X=x_i)\,\Delta \log \Delta \\
 > &= -\sum_i \Delta\, \mathbb{p}(X=x_i) \log \mathbb{p}(X=x_i) - \log \Delta && \text{(PMF sums to } 1 \text{)}
 > \end{aligned}
-> \tag{8}$$
+> \tag{9}$$
 >
 > Adding $\log \Delta$ to both sides leaves the first sum. A bin of probability $0$ has density $0$ throughout, because a continuous density is never negative, so that bin adds $0$ to this sum too, by the convention $0 \log 0 = 0$ of [Theorem 2](#thm-entropy-continuous). The sum is therefore a [Riemann sum](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-sum) for $-\int \mathbb{p}(X=x) \log \mathbb{p}(X=x)\, dx$ over the bounded interval, with mesh $\Delta$ (the bin grid need not line up with where the interval starts and ends, because the density is $0$ outside it), whose [integrand](https://morrison-lab.github.io/mds/calculus-integration.html#def-integrand) is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous). By [Theorem 2](#thm-entropy-continuous), the value of that integral is ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}$, and a Riemann sum [converges](https://morrison-lab.github.io/mds/calculus-integration.html#thm-riemann-general) to its [Riemann integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) as $\Delta \to 0$.
 

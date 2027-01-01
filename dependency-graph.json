@@ -4999,11 +4999,11 @@
   ],
   [
    "pds/covariance#lem-cov-xx",
-   "pds/covariance#thm-alt-cov"
+   "pds/covariance#def-cov"
   ],
   [
    "pds/covariance#lem-cov-xx",
-   "pds/random-variables#def-random-variable"
+   "pds/covariance#thm-alt-cov"
   ],
   [
    "pds/covariance#thm-alt-cov",
@@ -5204,14 +5204,6 @@
   [
    "pds/cross-entropy#cor-cross-entropy-entropy",
    "pds/random-variables#def-discrete-rv"
-  ],
-  [
-   "pds/cross-entropy#cor-cross-entropy-entropy",
-   "pds/random-variables#def-pdf"
-  ],
-  [
-   "pds/cross-entropy#cor-cross-entropy-entropy",
-   "pds/random-variables#def-pmf"
   ],
   [
    "pds/cross-entropy#cor-cross-entropy-entropy",
@@ -5686,6 +5678,14 @@
    "pds/distributions#def-poisson"
   ],
   [
+   "pds/distributions#thm-exposure-log-scale",
+   "pds/distributions#def-event-rate"
+  ],
+  [
+   "pds/distributions#thm-exposure-log-scale",
+   "pds/distributions#def-exposure"
+  ],
+  [
    "pds/distributions#thm-gamma-moments",
    "pds/distributions#def-gamma"
   ],
@@ -5991,15 +5991,15 @@
   ],
   [
    "pds/entropy#thm-entropy-discrete-nonnegative",
+   "pds/entropy#def-entropy"
+  ],
+  [
+   "pds/entropy#thm-entropy-discrete-nonnegative",
    "pds/entropy#def-surprisal"
   ],
   [
    "pds/entropy#thm-entropy-discrete-nonnegative",
    "pds/expectation#def-expectation"
-  ],
-  [
-   "pds/entropy#thm-entropy-discrete-nonnegative",
-   "pds/random-variables#def-discrete-rv"
   ],
   [
    "pds/entropy#thm-entropy-discrete-nonnegative",
@@ -7502,8 +7502,16 @@
    "pds/independence#def-indpt"
   ],
   [
+   "pds/moments#thm-mgf-sum",
+   "pds/moments#def-mgf"
+  ],
+  [
    "pds/moments#thm-moments-low-order",
    "pds/moments#def-central-moment"
+  ],
+  [
+   "pds/moments#thm-moments-low-order",
+   "pds/moments#def-moment"
   ],
   [
    "pds/multivariate-gaussian#cor-kl-gaussian-univariate",
@@ -7540,6 +7548,10 @@
   [
    "pds/multivariate-gaussian#cor-mvn-uncorrelated-indpt",
    "pds/joint-conditional#thm-marginal-density"
+  ],
+  [
+   "pds/multivariate-gaussian#cor-mvn-uncorrelated-indpt",
+   "pds/multivariate-gaussian#def-mvn"
   ],
   [
    "pds/multivariate-gaussian#cor-mvn-uncorrelated-indpt",
@@ -7699,10 +7711,6 @@
   ],
   [
    "pds/multivariate-gaussian#thm-mvn-moments",
-   "pds/expectation#def-expectation-matrix"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-mvn-moments",
    "pds/multivariate-gaussian#def-mvn"
   ],
   [
@@ -7739,10 +7747,6 @@
   ],
   [
    "pds/noise-models#thm-noise-second-moment",
-   "pds/random-variables#def-random-variable"
-  ],
-  [
-   "pds/noise-models#thm-noise-second-moment",
    "pds/variance-covariance#thm-variance"
   ],
   [
@@ -7764,10 +7768,6 @@
   [
    "pds/noise-models#thm-second-moment-noise-sum",
    "pds/noise-models#thm-noise-second-moment"
-  ],
-  [
-   "pds/noise-models#thm-second-moment-noise-sum",
-   "pds/random-variables#def-random-variable"
   ],
   [
    "pds/noise-models#thm-second-moment-noise-sum",
@@ -7867,7 +7867,15 @@
   ],
   [
    "pds/probability-basics#cor-p-neg0",
+   "pds/probability-basics#def-complement"
+  ],
+  [
+   "pds/probability-basics#cor-p-neg0",
    "pds/probability-basics#def-event"
+  ],
+  [
+   "pds/probability-basics#cor-p-neg0",
+   "pds/probability-basics#def-probability"
   ],
   [
    "pds/probability-basics#cor-p-neg0",
@@ -8127,6 +8135,10 @@
   ],
   [
    "pds/probability-basics#prp-complement-partition",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "pds/probability-basics#prp-complement-partition",
    "pds/probability-basics#def-mutually-exclusive"
   ],
   [
@@ -8296,6 +8308,10 @@
   [
    "pds/probability-basics#thm-total-prob-1",
    "pds/probability-basics#def-partition"
+  ],
+  [
+   "pds/probability-basics#thm-total-prob-1",
+   "pds/probability-basics#def-probability"
   ],
   [
    "pds/probability-basics#thm-total-prob-1",
@@ -8626,6 +8642,10 @@
    "pds/random-variables#def-normal"
   ],
   [
+   "pds/random-variables#thm-normal-density",
+   "pds/random-variables#def-pdf"
+  ],
+  [
    "pds/random-variables#thm-normal-density-max",
    "pds/random-variables#def-normal"
   ],
@@ -8635,15 +8655,7 @@
   ],
   [
    "pds/random-variables#thm-normal-moments",
-   "pds/expectation#def-expectation"
-  ],
-  [
-   "pds/random-variables#thm-normal-moments",
    "pds/random-variables#def-normal"
-  ],
-  [
-   "pds/random-variables#thm-normal-moments",
-   "pds/variance-covariance#def-variance"
   ],
   [
    "pds/random-variables#thm-normalizing-constant-formula",
@@ -8895,7 +8907,7 @@
   ],
   [
    "pds/variance-covariance#lem-second-moment-variance",
-   "pds/random-variables#def-random-variable"
+   "pds/variance-covariance#def-variance"
   ],
   [
    "pds/variance-covariance#lem-second-moment-variance",

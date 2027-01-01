@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 01:49:55 (PST)
+Last modified: 2027-01-01 02:25:42 (PST)
 
 An [outcome](loss-risk.llms.md#def-outcome) differs from its [conditional mean](conditional-expectation.llms.md#def-cond-expectation) by its [noise](variance-covariance.llms.md#rem-conditional-marginal-noise).
 
@@ -416,9 +416,10 @@ That the noise has mean zero gives one [identity](https://morrison-lab.github.io
 
 > **NOTE:**
 >
-> **Theorem 2 (The second moment of mean-zero noise)** Let $\varepsilon$ be a [random variable](random-variables.llms.md#def-random-variable) with $\mathbb{E}[\varepsilon] = 0$ and ${\operatorname{Var}\mathopen{}\left(\varepsilon\right)\mathclose{}} = \sigma^2$. Then
+> **Theorem 2 (The second moment of mean-zero noise)** Let $\varepsilon$ be a [random variable](random-variables.llms.md#def-random-variable) with [mean](expectation.llms.md#def-expectation) $\mathbb{E}[\varepsilon] = 0$ and [variance](variance-covariance.llms.md#def-variance) ${\operatorname{Var}\mathopen{}\left(\varepsilon\right)\mathclose{}} = \sigma^2$. Then the [second moment](moments.llms.md#def-moment) of $\varepsilon$ is its variance:
 >
-> $$\mathbb{E}[\varepsilon^2] = \sigma^2$$
+> $$\mathbb{E}[\varepsilon^2] = \sigma^2
+> \tag{7}$$
 
 > **NOTE:**
 >
@@ -426,9 +427,10 @@ That the noise has mean zero gives one [identity](https://morrison-lab.github.io
 
 > **NOTE:**
 >
-> **Theorem 3 (The second moment of independent noise plus a random variable)** Let $\varepsilon$ be a [random variable](random-variables.llms.md#def-random-variable) with ${\mathbb{E}\mathopen{}\left[\varepsilon\right]\mathclose{}} = 0$ and ${\operatorname{Var}\mathopen{}\left(\varepsilon\right)\mathclose{}} = \sigma^2$. Let $X$ be a random variable with ${\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}} < \infty$ that is [independent](independence.llms.md#def-indpt) of $\varepsilon$. Then
+> **Theorem 3 (The second moment of independent noise plus a random variable)** Let $\varepsilon$ be a [random variable](random-variables.llms.md#def-random-variable) with [mean](expectation.llms.md#def-expectation) ${\mathbb{E}\mathopen{}\left[\varepsilon\right]\mathclose{}} = 0$ and [variance](variance-covariance.llms.md#def-variance) ${\operatorname{Var}\mathopen{}\left(\varepsilon\right)\mathclose{}} = \sigma^2$. Let $X$ be a random variable that is [independent](independence.llms.md#def-indpt) of $\varepsilon$, with a [second moment](moments.llms.md#def-moment) ${\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}}$ less than $\infty$. Then the second moment of their [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is the variance of $\varepsilon$, plus the variance of $X$, plus the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the mean of $X$:
 >
-> $${\mathbb{E}\mathopen{}\left[\mathopen{}\left(\varepsilon+ X\right)\mathclose{}^2\right]\mathclose{}} = \sigma^2+ {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} + {\mathopen{}\left({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}\right)\mathclose{}}^{2}$$
+> $${\mathbb{E}\mathopen{}\left[\mathopen{}\left(\varepsilon+ X\right)\mathclose{}^2\right]\mathclose{}} = \sigma^2+ {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} + {\mathopen{}\left({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}\right)\mathclose{}}^{2}
+> \tag{8}$$
 
 > **NOTE:**
 >

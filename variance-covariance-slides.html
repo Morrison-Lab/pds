@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 01:49:55 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 02:25:42 (PST)</p>
 </section><section id="sec-deviation" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Deviation, error, and noise</h2>
 </section><section class="slide level2"><p><span id="sec-variance-covariance"></span></p>
@@ -1236,8 +1236,12 @@ Figure&nbsp;4: The fuel economy of the car models of the Auto data, by number of
 \]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="lem-second-moment-variance" class="theorem lemma">
-<p><span class="theorem-title"><strong>Lemma 1 (The second moment is the variance plus the squared mean)</strong></span> For any <a href="./random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(Z\)</span> with <span class="math inline">\({\mathbb{E}\mathopen{}\left[Z^2\right]\mathclose{}} &lt; \infty\)</span>:</p>
-<p><span id="eqn-6d341afb" class="equation-anchor-auto"><span class="math display">\[{\mathbb{E}\mathopen{}\left[Z^2\right]\mathclose{}} = {\operatorname{Var}\mathopen{}\left(Z\right)\mathclose{}} + {\mathopen{}\left({\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}\right)\mathclose{}}^{2}\]</span></span></p>
+<p><span class="theorem-title"><strong>Lemma 1 (The second moment is the variance plus the squared mean)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file: Z is any random variable -->
+<p>For any <a href="random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(Z\)</span> whose <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">square</a> has an <a href="expectation.html#def-expectation">expectation</a> <span class="math inline">\({\mathbb{E}\mathopen{}\left[Z^2\right]\mathclose{}}\)</span> less than <span class="math inline">\(\infty\)</span>, that expectation is the <a href="#/def-variance">variance</a> of <span class="math inline">\(Z\)</span> plus the square of the mean <span class="math inline">\({\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}\)</span>:</p>
+<p><span id="eq-second-moment-variance"><span class="math display">\[
+{\mathbb{E}\mathopen{}\left[Z^2\right]\mathclose{}} = {\operatorname{Var}\mathopen{}\left(Z\right)\mathclose{}} + {\mathopen{}\left({\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}\right)\mathclose{}}^{2}
+\tag{34}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Add <span class="math inline">\({\mathopen{}\left({\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}\right)\mathclose{}}^{2}\)</span> to both sides of the <a href="#/thm-variance">simplified expression for variance</a>, <span class="math inline">\({\operatorname{Var}\mathopen{}\left(Z\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[Z^2\right]\mathclose{}} - {\mathopen{}\left({\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}\right)\mathclose{}}^{2}\)</span>.</p>

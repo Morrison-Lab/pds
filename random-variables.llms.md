@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 01:49:55 (PST)
+Last modified: 2027-01-01 02:25:42 (PST)
 
 # 1 Random variables and their realizations
 
@@ -460,9 +460,12 @@ $$\Pr(X \in A) = \int_{A} \mathbb{p}(x)\,\mathrm{d}x$$
 
 > **NOTE:**
 >
-> **Theorem 1 (Points have zero probability in continuous distributions)** For any [continuous random variable](#def-continuous-rv) and any specific value $a \in \mathbb{R}$:
+> **Theorem 1 (Points have zero probability in continuous distributions)**
 >
-> $$\Pr(X = a) = 0$$
+> For any [continuous random variable](#def-continuous-rv) $X$ and any one [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $a$, the [probability](probability-basics.llms.md#def-probability) that $X$ equals $a$ is zero:
+>
+> $$\Pr(X = a) = 0
+> \tag{14}$$
 
 Why? As Brian Hutchinson notes [\[15\]](#ref-hutchinson2024data471), what is the probability that someone’s height is *exactly* $6.0000000000\dots$ feet? Zero. A single [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) has width zero, so the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) over a single number is zero.
 
@@ -476,7 +479,7 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 >
 > Let $\mu$ be a [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) on the [range of a random variable](#def-range) $X$, written $\mathcal{R}(X)$. A **density with respect to a measure** $\mu$, or **Radon–Nikodym derivative**, of the [distribution](#def-distribution) of $X$ is a non-negative [measurable function](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function) $\mathbb{f}$ on $\mathcal{R}(X)$ whose [Lebesgue integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) against $\mu$, not its [Riemann integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral), over each [measurable set](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measurable-set) $A \subseteq \mathcal{R}(X)$ is the [probability](probability-basics.llms.md#def-probability) that $X$ falls in $A$ [\[16, pp. 213, 423\]](#ref-billingsley1995probability), [\[17\]](#ref-wikipedia_radon_nikodym_theorem):
 >
-> $$\Pr(X \in A) = \int_A \mathbb{f}(x)\,d\mu(x) \tag{14}$$
+> $$\Pr(X \in A) = \int_A \mathbb{f}(x)\,d\mu(x) \tag{15}$$
 
 > **NOTE:**
 >
@@ -493,7 +496,7 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 > &= \Pr(X \in A)
 > && \text{(the six faces are equally likely)}
 > \end{aligned}
-> \tag{15}$$
+> \tag{16}$$
 >
 > The first equality is the [integral with respect to counting measure](https://morrison-lab.github.io/mds/measures-integrals.html#exm-integral-nonneg). For example, $A = {\mathopen{}\left\{5, 6\right\}\mathclose{}}$ gives $\Pr(X \in A) = \tfrac{2}{6} = \tfrac{1}{3}$.
 
@@ -503,7 +506,7 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 >
 > If $X$ is a [discrete random variable](#def-discrete-rv) with [PMF](#def-pmf) $\mathbb{f}_X$, and $\mu$ is the [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) on $\mathcal{R}(X)$, then $\mathbb{f}_X$ is a [density with respect to](#def-density-measure) $\mu$ of the [distribution](#def-distribution) of $X$. [For every](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) [subset](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-subset) $A \subseteq \mathcal{R}(X)$:
 >
-> $$\Pr(X \in A) = \int_A \mathbb{f}_X(x)\,d\mu(x) \tag{16}$$
+> $$\Pr(X \in A) = \int_A \mathbb{f}_X(x)\,d\mu(x) \tag{17}$$
 
 > **NOTE:**
 >
@@ -518,7 +521,7 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 > &= \int_A \mathbb{f}_X(x)\,d\mu(x)
 > && \text{(counting measure: a sum)}
 > \end{aligned}
-> \tag{17}$$
+> \tag{18}$$
 >
 > The first equality is [countable additivity](https://morrison-lab.github.io/mds/measures-additivity.html#def-countable-additivity), and the last is the [integral with respect to counting measure](https://morrison-lab.github.io/mds/measures-integrals.html#exm-integral-nonneg).
 
@@ -539,7 +542,7 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 > &= \tfrac{3}{4}
 > && \text{(add)}
 > \end{aligned}
-> \tag{18}$$
+> \tag{19}$$
 >
 > The first equality is [Proposition 1](#prp-pmf-density-counting), and the third uses the PMF values in [Example 10](#exm-pmf).
 
@@ -555,7 +558,7 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 >
 > Let $\mathbb{f}$ be a [density](#def-pdf) of a [continuous random variable](#def-continuous-rv) $X$. Let $g$ be a non-negative [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) that differs from $\mathbb{f}$ at only [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) [inputs](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument). Then $g$ is also a density of $X$:
 >
-> $${\Pr\mathopen{}\left(X \in \mathopen{}\left[a, b\right]\mathclose{}\right)\mathclose{}} = \int_a^b g(x)\,dx \quad \forall a \le b \tag{19}$$
+> $${\Pr\mathopen{}\left(X \in \mathopen{}\left[a, b\right]\mathclose{}\right)\mathclose{}} = \int_a^b g(x)\,dx \quad \forall a \le b \tag{20}$$
 
 > **NOTE:**
 >
@@ -570,7 +573,7 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 > &\quad = {\Pr\mathopen{}\left(X \in \mathopen{}\left[a, b\right]\mathclose{}\right)\mathclose{}}
 > && \text{(} \mathbb{f}\text{ is a density of } X \text{)}
 > \end{aligned}
-> \tag{20}$$
+> \tag{21}$$
 >
 > The second equality holds because a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) that is 0 at all but finitely many inputs has [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) 0.
 >
@@ -582,7 +585,17 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 
 > **NOTE:**
 >
-> **Theorem 3 (Some continuous random variables have no density)** There exist [continuous random variables](#def-continuous-rv) that have no [probability density function](#def-pdf).
+> **Theorem 3 (Some continuous random variables have no density)**
+>
+> There is a [continuous random variable](#def-continuous-rv) $X$ that has no [probability density function](#def-pdf). The [probability](probability-basics.llms.md#def-probability) ${\Pr\mathopen{}\left(X = x\right)\mathclose{}}$ of each single value $x$ is zero. But [for every](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) nonnegative [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $\mathbb{f}$, there is an [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) $[a, b]$ whose probability is not the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of $\mathbb{f}$ over it:
+>
+> $$\begin{aligned}
+> &\text{for every } x \in \mathbb{R}:
+> && {\Pr\mathopen{}\left(X = x\right)\mathclose{}} = 0 \\
+> &\text{for every } \mathbb{f}\ge 0 \text{, there are } a \le b \text{ with:}
+> && {\Pr\mathopen{}\left(X \in \mathopen{}\left[a, b\right]\mathclose{}\right)\mathclose{}} \ne \int_a^b \mathbb{f}(x)\,dx
+> \end{aligned}
+> \tag{22}$$
 
 > **NOTE:**
 >
@@ -622,13 +635,24 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 
 > **NOTE:**
 >
-> **Theorem 4 (The normal density integrates to 1)** If $X \sim {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}$ ([Definition 15](#def-normal)), then:
+> **Theorem 4 (The normal density integrates to 1)**
 >
-> $$\int_{-\infty}^{\infty} \frac{1}{\sigma\sqrt{2\pi}} \text{e}^{-\frac{(x-\mu)^2}{2\sigma^2}}\,dx = 1$$
+> If $X$ has the [Gaussian distribution](#def-normal) ${\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}$, then the [density](#def-pdf) of $X$ [integrates](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) to $1$ over $\mathbb{R}$:
+>
+> $$\int_{-\infty}^{\infty} \frac{1}{\sigma\sqrt{2\pi}} \text{e}^{-\frac{(x-\mu)^2}{2\sigma^2}}\,dx = 1
+> \tag{23}$$
 
 > **NOTE:**
 >
-> **Theorem 5 (The mean and variance of the normal distribution)** If $X \sim {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}$ ([Definition 15](#def-normal)), then $X$ has [mean](expectation.llms.md#def-expectation) ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = \mu$ and [variance](variance-covariance.llms.md#def-variance) ${\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} = \sigma^2$.
+> **Theorem 5 (The mean and variance of the normal distribution)**
+>
+> If $X \sim {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}$ ([Definition 15](#def-normal)), then the [mean](expectation.llms.md#def-expectation) of $X$ is $\mu$, and its [variance](variance-covariance.llms.md#def-variance) is $\sigma^2$:
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} &= \mu\\
+> {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} &= \sigma^2
+> \end{aligned}
+> \tag{24}$$
 
 > **NOTE:**
 >
@@ -722,7 +746,7 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 > **Definition 16 (Standard normal distribution)** The **standard normal distribution** is the [normal distribution](#def-normal) with mean parameter 0 and [variance](variance-covariance.llms.md#def-variance) parameter 1 [\[20\]](#ref-wiktionary_standard_normal_distribution). We [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) that a [random variable](#def-random-variable) $Z$ follows it by:
 >
 > $$Z \sim {\operatorname{N}\mathopen{}\left(0, 1\right)\mathclose{}}.
-> \tag{21}$$
+> \tag{25}$$
 
 > **NOTE:**
 >
@@ -740,7 +764,7 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 > {\lambda}\text{e}^{-{\lambda}t}, & t \ge 0 \\
 > 0, & t < 0
 > \end{cases}
-> \tag{22}$$
+> \tag{26}$$
 
 > **NOTE:**
 >
@@ -757,7 +781,7 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 > &= 1 - \text{e}^{-{\lambda}}
 > && \text{(evaluate at the bounds)}
 > \end{aligned}
-> \tag{23}$$
+> \tag{27}$$
 >
 > With ${\lambda}= 0.5$, for example, ${\Pr\mathopen{}\left(T \in \mathopen{}\left[0, 1\right]\mathclose{}\right)\mathclose{}} = 1 - \text{e}^{-0.5} \approx 0.393$. [Figure 4](#fig-exm-exponential) shows that [density](#def-pdf), and the shaded area is this probability.
 >
@@ -809,14 +833,14 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 > **Definition 18 (Kernel of a density)** A **kernel** of a [density](#def-pdf) $\mathbb{f}$ is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $g \ge 0$ that equals the density up to a constant factor $c > 0$ that does not depend on $x$:
 >
 > $$\mathbb{f}(x) = c \, g(x) \quad \forall x
-> \tag{24}$$
+> \tag{28}$$
 
 > **NOTE:**
 >
 > **Example 19 (A kernel of a density that rises in a straight line)** Let $\mathbb{f}(x) = 2x$ for $x \in \mathopen{}\left[0, 1\right]\mathclose{}$, and $\mathbb{f}(x) = 0$ otherwise. The [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $\mathbb{f}$ is a [density](#def-pdf), because the triangle under it has area $\frac{1}{2} \cdot 1 \cdot 2 = 1$. Let $g(x) = x$ for $x \in \mathopen{}\left[0, 1\right]\mathclose{}$, and $g(x) = 0$ otherwise. Then $g$ is a [kernel](#def-kernel) of $\mathbb{f}$, with $c = 2$:
 >
 > $$\mathbb{f}(x) = 2 \, g(x) \quad \forall x
-> \tag{25}$$
+> \tag{29}$$
 >
 > [Figure 5](#fig-kernel-linear) shows both. The kernel has the shape of the density, but the area under it is $\frac{1}{2}$, not $1$.
 >
@@ -872,7 +896,7 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 > Let $g$ be a [kernel of a density](#def-kernel) $\mathbb{f}$. The **normalizing constant** of $g$ is the constant $c > 0$ with:
 >
 > $$\mathbb{f}(x) = c \, g(x) \quad \forall x
-> \tag{26}$$
+> \tag{30}$$
 
 > **NOTE:**
 >
@@ -880,7 +904,7 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 >
 > If $g$ is a [kernel of a density](#def-kernel) $\mathbb{f}$, then its [normalizing constant](#def-normalizing-constant) $c$ is the [reciprocal](https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal) of the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of $g$:
 >
-> $$c = \frac{1}{\int_{-\infty}^{\infty} g(x)\,dx} \tag{27}$$
+> $$c = \frac{1}{\int_{-\infty}^{\infty} g(x)\,dx} \tag{31}$$
 
 > **NOTE:**
 >
@@ -895,9 +919,9 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 > &= c \int_{-\infty}^{\infty} g(x)\,dx
 > && \text{(constant factor out of the integral)}
 > \end{aligned}
-> \tag{28}$$
+> \tag{32}$$
 >
-> Dividing by $\int_{-\infty}^{\infty} g(x)\,dx$ gives [Equation 27](#eq-normalizing-constant-formula).
+> Dividing by $\int_{-\infty}^{\infty} g(x)\,dx$ gives [Equation 31](#eq-normalizing-constant-formula).
 
 > **NOTE:**
 >
@@ -905,7 +929,7 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 >
 > Let $X$ be a [random variable](#def-random-variable) with [density](#def-pdf) or [mass function](#def-pmf) $\mathbb{f}$. The **modes** of $\mathbb{f}$ are the [elements](https://morrison-lab.github.io/mcs/chapters/sets.html#def-element) of the [argmax](https://morrison-lab.github.io/mds/algebra-basics.html#def-argmax) of $\mathbb{f}$ over the [range](#def-range) of $X$:
 >
-> $${\operatorname{mode}\mathopen{}\left(\mathbb{f}\right)\mathclose{}} = \arg \max_{x \in \mathcal{R}(X)} \mathbb{f}(x) \tag{29}$$
+> $${\operatorname{mode}\mathopen{}\left(\mathbb{f}\right)\mathclose{}} = \arg \max_{x \in \mathcal{R}(X)} \mathbb{f}(x) \tag{33}$$
 >
 > A **mode** of $\mathbb{f}$ is an element of ${\operatorname{mode}\mathopen{}\left(\mathbb{f}\right)\mathclose{}}$.
 
@@ -925,7 +949,7 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 >
 > If $g$ is a [kernel](#def-kernel) of the [density function](#def-pdf) $\mathbb{f}$ of a [random variable](#def-random-variable) $X$, then the [modes](#def-mode) of $\mathbb{f}$ are the [elements](https://morrison-lab.github.io/mcs/chapters/sets.html#def-element) of the [argmax](https://morrison-lab.github.io/mds/algebra-basics.html#def-argmax) of $g$ over the [range](#def-range) of $X$:
 >
-> $${\operatorname{mode}\mathopen{}\left(\mathbb{f}\right)\mathclose{}} = \arg \max_{x \in \mathcal{R}(X)} g(x) \tag{30}$$
+> $${\operatorname{mode}\mathopen{}\left(\mathbb{f}\right)\mathclose{}} = \arg \max_{x \in \mathcal{R}(X)} g(x) \tag{34}$$
 
 > **NOTE:**
 >
@@ -940,7 +964,7 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 > &= \arg \max_{x \in \mathcal{R}(X)} g(x)
 > && \text{(positive multiple)}
 > \end{aligned}
-> \tag{31}$$
+> \tag{35}$$
 >
 > The last equality is [the theorem that a positive multiple has the same argmax](https://morrison-lab.github.io/mds/algebra-basics.html#thm-argmax-positive-multiple).
 
@@ -961,7 +985,7 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 > &= {\lambda}
 > && \text{(simplify)}
 > \end{aligned}
-> \tag{32}$$
+> \tag{36}$$
 >
 > The kernel is largest at time 0. The [density](#def-pdf) is a positive multiple of the kernel, so [the two share their modes](#thm-kernel-same-mode). The [mode](#def-mode) of $\mathbb{f}$ is therefore 0.
 >

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 01:49:55 (PST)
+Last modified: 2027-01-01 02:25:42 (PST)
 
 # 1 Covariances of a random vector
 
@@ -141,9 +141,12 @@ Last modified: 2027-01-01 01:49:55 (PST)
 
 > **NOTE:**
 >
-> **Theorem 2 (The variance matrix of a random vector is its expected self outer product minus the self outer product of its mean)** For a $p \times 1$ [random vector](random-variables.llms.md#def-random-variable) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ with ${\mathbb{E}\mathopen{}\left[X_i^2\right]\mathclose{}} < \infty$ for every $i$, the [variance matrix](#def-cov-vec-x) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ is the [expectation of](expectation.llms.md#def-expectation-matrix) the [outer product](https://morrison-lab.github.io/lads/linear-algebra-orthonormal-bases.html#def-outer-product) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ with itself, minus the outer product of its [mean](expectation.llms.md#def-expectation-matrix) $\mathbb{E}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ with itself:
+> **Theorem 2 (The variance matrix of a random vector is its expected self outer product minus the self outer product of its mean)**
 >
-> $${\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}}^{\top}\right]\mathclose{}} - \mathopen{}\left(\mathbb{E}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{} {\mathopen{}\left(\mathbb{E}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}}^{\top}$$
+> For a $p \times 1$ [random vector](random-variables.llms.md#def-random-variable) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ whose entries $X_i$ each have a [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) with an [expectation](expectation.llms.md#def-expectation) ${\mathbb{E}\mathopen{}\left[X_i^2\right]\mathclose{}}$ less than $\infty$, the [variance matrix](#def-cov-vec-x) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ is the [expectation of](expectation.llms.md#def-expectation-matrix) the [outer product](https://morrison-lab.github.io/lads/linear-algebra-orthonormal-bases.html#def-outer-product) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ with itself, minus the outer product of its [mean](expectation.llms.md#def-expectation-matrix) $\mathbb{E}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ with itself:
+>
+> $${\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}}^{\top}\right]\mathclose{}} - \mathopen{}\left(\mathbb{E}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{} {\mathopen{}\left(\mathbb{E}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}}^{\top}
+> \tag{2}$$
 
 > **NOTE:**
 >
@@ -175,7 +178,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 >   - \mathopen{}\left(\mathbb{E}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{} {\mathopen{}\left(\mathbb{E}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}}^{\top}
 > && \text{(combine terms)}
 > \end{aligned}
-> \tag{2}$$
+> \tag{3}$$
 
 > **NOTE:**
 >
@@ -214,7 +217,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 > &= \sum_{i=1}^n\sum_{j=1}^n a_i a_j {\operatorname{Cov}\mathopen{}\left(X_i,X_j\right)\mathclose{}}
 > && \text{(expand the quadratic form)}
 > \end{aligned}
-> \tag{3}$$
+> \tag{4}$$
 >
 > The fifth step uses [Theorem 1](#thm-vcov-outer-product), and the last step uses the entries of ${\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}}$ from [Definition 1](#def-cov-vec-x).
 
@@ -225,7 +228,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 > Let $X$ and $Y$ be [random variables](random-variables.llms.md#def-random-variable), where $X^2$ and $Y^2$ have [expectations](expectation.llms.md#def-expectation) ${\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}}$ and ${\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}}$ that are less than infinity, and let $a$ and $b$ be [scalars](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-scalar). Then the [variance](variance-covariance.llms.md#def-variance) of $aX + bY$ is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the two variances, each times its squared scalar, plus twice the product of the scalars and the [covariance](covariance.llms.md#def-cov) ${\operatorname{Cov}\mathopen{}\left(X,Y\right)\mathclose{}}$:
 >
 > $${\operatorname{Var}\mathopen{}\left(aX + bY\right)\mathclose{}} = a^2 {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} + b^2 {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} + 2(a \cdot b) {\operatorname{Cov}\mathopen{}\left(X,Y\right)\mathclose{}}
-> \tag{4}$$
+> \tag{5}$$
 
 > **NOTE:**
 >
@@ -251,7 +254,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 > &= a^2 {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} + 2(a \cdot b) {\operatorname{Cov}\mathopen{}\left(X,Y\right)\mathclose{}} + b^2 {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}
 > && \text{(variance, covariance)}
 > \end{aligned}
-> \tag{5}$$
+> \tag{6}$$
 
 > **NOTE:**
 >
@@ -259,7 +262,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 >
 > If $X$ and $Y$ are [independent](independence.llms.md#def-indpt), each [discrete](random-variables.llms.md#def-discrete-rv) or [continuous](random-variables.llms.md#def-continuous-rv), and the [expectations](expectation.llms.md#def-expectation) ${\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}}$ and ${\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}}$ are less than infinity, then the [variance](variance-covariance.llms.md#def-variance) of $X + Y$ is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of their variances:
 >
-> $${\operatorname{Var}\mathopen{}\left(X + Y\right)\mathclose{}} = {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} + {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} \tag{6}$$
+> $${\operatorname{Var}\mathopen{}\left(X + Y\right)\mathclose{}} = {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} + {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} \tag{7}$$
 
 > **NOTE:**
 >
@@ -274,7 +277,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 > &= {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} + {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}
 > && \text{(} {\operatorname{Cov}\mathopen{}\left(X,Y\right)\mathclose{}} = 0 \text{)}
 > \end{aligned}
-> \tag{7}$$
+> \tag{8}$$
 
 > **NOTE:**
 >
@@ -303,7 +306,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 > &= {\operatorname{Cov}\mathopen{}\left(X_j, X_i\right)\mathclose{}}
 > && \text{(definition of covariance)}
 > \end{aligned}
-> \tag{8}$$
+> \tag{9}$$
 >
 > so the $(i,j)$-th and $(j,i)$-th entries are equal, and ${\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}}$ is [symmetric](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-symmetric-matrix).
 >
@@ -318,7 +321,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 > &\ge 0
 > && \text{(} {\mathopen{}\left(Y - {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}\right)\mathclose{}}^2 \ge 0 \text{)}
 > \end{aligned}
-> \tag{9}$$
+> \tag{10}$$
 >
 > The first step is [Theorem 3](#thm-var-lincom). The last step holds because a [random variable](random-variables.llms.md#def-random-variable) that is never negative has a non-negative [expectation](expectation.llms.md#def-expectation): every term of the [sum for a discrete variable](expectation.llms.md#cor-expectation-discrete) and the [integrand](https://morrison-lab.github.io/mds/calculus-integration.html#def-integrand) of the [integral for a continuous variable](expectation.llms.md#cor-expectation-continuous) are non-negative (for the general case, see Billingsley [\[1\]](#ref-billingsley1995probability)).
 
@@ -440,7 +443,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 >   \vdots & \ddots & \vdots \\
 >   0 & \cdots & {\operatorname{Var}\mathopen{}\left(X_p\right)\mathclose{}}
 > \end{pmatrix}
-> \tag{10}$$
+> \tag{11}$$
 
 > **NOTE:**
 >
@@ -453,7 +456,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 > **Definition 2 (Concentration matrix, precision matrix)** Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ be a $p \times 1$ [random vector](random-variables.llms.md#def-random-variable) whose [variance matrix](#def-cov-vec-x) ${\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}}$ [is positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite). The **concentration matrix** $\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})$ of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ is the [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) of ${\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}}$:
 >
 > $$\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}) \stackrel{\text{def}}{=}{\mathopen{}\left({\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}}\right)\mathclose{}}^{-1}.
-> \tag{11}$$
+> \tag{12}$$
 >
 > The concentration matrix is also called the **precision matrix** [\[2\]](#ref-wikipedia_precision_statistics).
 
@@ -464,7 +467,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 > Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, X_2)}^{\top}$ be a [random vector](random-variables.llms.md#def-random-variable), with any [joint distribution](random-variables.llms.md#def-distribution), whose [variance matrix](#def-cov-vec-x) is
 >
 > $${\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}} = \begin{pmatrix}1 & \rho \\ \rho & 1\end{pmatrix}
-> \tag{12}$$
+> \tag{13}$$
 >
 > with $\mathopen{}\left|\rho\right|\mathclose{} < 1$, so that $X_1$ and $X_2$ each have [variance](variance-covariance.llms.md#def-variance) 1 and [correlation](covariance.llms.md#def-correlation) $\rho$. This [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) [is positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite): for every nonzero vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}= {(a_1, a_2)}^{\top}$,
 >
@@ -477,14 +480,14 @@ Last modified: 2027-01-01 01:49:55 (PST)
 > &> 0
 > && \text{(} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}\text{ is nonzero)}
 > \end{aligned}
-> \tag{13}$$
+> \tag{14}$$
 >
 > The last step holds because $1 - \rho^2$ is positive, and $a_1$ is not $0$ if $a_2$ is.
 >
 > The [concentration matrix](#def-precision-matrix) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ is
 >
 > $$\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}) = \frac{1}{1 - \rho^2} \begin{pmatrix}1 & -\rho \\ -\rho & 1\end{pmatrix}.
-> \tag{14}$$
+> \tag{15}$$
 >
 > This [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) is the [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) of ${\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}}$, because
 >
@@ -495,7 +498,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 > &= \mathbf{I}_2
 > && \text{(simplify)}
 > \end{aligned}
-> \tag{15}$$
+> \tag{16}$$
 >
 > The [off-diagonal entries](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-off-diagonal-entry) have the opposite sign of $\rho$. Each [diagonal entry](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-diagonal-entry), $1 / (1 - \rho^2)$, is at least the [precision](variance-covariance.llms.md#def-precision) $1 / {\operatorname{Var}\mathopen{}\left(X_1\right)\mathclose{}} = 1$ of $X_1$ alone, and it grows indefinitely as $\mathopen{}\left|\rho\right|\mathclose{} \to 1$. If $\rho = 0$, then $\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})$ is the [identity matrix](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-identity-matrix), which is [diagonal](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-diagonal-matrix) like ${\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}}$ (compare [independent components give a diagonal variance matrix](#cor-vcov-indpt-diagonal)).
 
@@ -530,7 +533,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 > &= 2 \pm 2 {\operatorname{Cor}\mathopen{}\left(X,Y\right)\mathclose{}}
 > && \text{(definition of correlation)}
 > \end{aligned}
-> \tag{16}$$
+> \tag{17}$$
 >
 > With the $+$ sign, $0 \le 2 + 2 {\operatorname{Cor}\mathopen{}\left(X,Y\right)\mathclose{}}$ gives ${\operatorname{Cor}\mathopen{}\left(X,Y\right)\mathclose{}} \ge -1$. With the $-$ sign, $0 \le 2 - 2 {\operatorname{Cor}\mathopen{}\left(X,Y\right)\mathclose{}}$ gives ${\operatorname{Cor}\mathopen{}\left(X,Y\right)\mathclose{}} \le 1$.
 

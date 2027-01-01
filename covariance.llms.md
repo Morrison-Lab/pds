@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 01:49:55 (PST)
+Last modified: 2027-01-01 02:25:42 (PST)
 
 # 1 Covariance
 
@@ -590,9 +590,12 @@ Last modified: 2027-01-01 01:49:55 (PST)
 
 > **NOTE:**
 >
-> **Lemma 1 (The covariance of a variable with itself is its variance)** For any [random variable](random-variables.llms.md#def-random-variable) $X$ with ${\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}} < \infty$:
+> **Lemma 1 (The covariance of a variable with itself is its variance)**
 >
-> $${\operatorname{Cov}\mathopen{}\left(X,X\right)\mathclose{}} = {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}$$
+> For any [random variable](random-variables.llms.md#def-random-variable) $X$ whose [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) has an [expectation](expectation.llms.md#def-expectation) ${\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}}$ less than $\infty$, the [covariance](#def-cov) of $X$ with itself is the [variance](variance-covariance.llms.md#def-variance) of $X$:
+>
+> $${\operatorname{Cov}\mathopen{}\left(X, X\right)\mathclose{}} = {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}
+> \tag{19}$$
 
 > **NOTE:**
 >

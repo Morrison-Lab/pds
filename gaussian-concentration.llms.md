@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 01:49:55 (PST)
+Last modified: 2027-01-01 02:25:42 (PST)
 
 # 1 Conditional precision and coprecision
 
@@ -384,7 +384,12 @@ Last modified: 2027-01-01 01:49:55 (PST)
 
 > **NOTE:**
 >
-> **Theorem 5 (A zero off-diagonal element of the variance matrix means independence)** Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\sim \operatorname{N}_p\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}, \mathbf{\Sigma}\right)\mathclose{}$ with $p \ge 2$, and let $i \ne j$. The $(i, j)$ element of $\mathbf{\Sigma}$ is zero [if and only if](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) $X_i$ and $X_j$ are [independent](independence.llms.md#def-indpt).
+> **Theorem 5 (A zero off-diagonal element of the variance matrix means independence)**
+>
+> Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ have the [multivariate Gaussian distribution](multivariate-gaussian.llms.md#def-mvn) $\operatorname{N}_p\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}, \mathbf{\Sigma}\right)\mathclose{}$ with at least two entries, and let $X_i$ and $X_j$ be two different entries of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$. Then their [covariance](covariance.llms.md#def-cov) ${\operatorname{Cov}\mathopen{}\left(X_i, X_j\right)\mathclose{}}$, the $(i, j)$ entry of the [variance matrix](covariance-matrix.llms.md#def-cov-vec-x) $\mathbf{\Sigma}$, is zero [if and only if](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) $X_i$ and $X_j$ are [independent](independence.llms.md#def-indpt):
+>
+> $$\mathopen{}\left({\operatorname{Cov}\mathopen{}\left(X_i, X_j\right)\mathclose{}} = 0\right)\mathclose{} \iff \mathopen{}\left(X_i \perp\!\!\!\perp X_j\right)\mathclose{}
+> \tag{21}$$
 
 > **NOTE:**
 >
@@ -401,7 +406,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 > The $(1, 2)$ element is 0, so by [Theorem 5](#thm-vcov-zero-indpt), $X_1$ and $X_2$ are [independent](independence.llms.md#def-indpt). By [Theorem 1](#thm-precision-matrix-inverse), the [concentration matrix](covariance-matrix.llms.md#def-precision-matrix) is the [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) of this [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix),
 >
 > $$\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}) = \begin{pmatrix}3/2 & 1/2 & -1 \\ 1/2 & 3/2 & -1 \\ -1 & -1 & 2\end{pmatrix},
-> \tag{21}$$
+> \tag{22}$$
 >
 > which one can check by multiplying the two matrices to get $\mathbf{I}_3$. Its $(1, 2)$ element is $1/2 \ne 0$, so by [Theorem 4](#thm-precision-zero-cind), $X_1$ and $X_2$ are not [conditionally independent given](independence.llms.md#def-cind-continuous) $X_3$. So a zero in the [variance matrix](covariance-matrix.llms.md#def-cov-vec-x) does not give a zero in the concentration matrix. [Example 7](#exm-precision-zero-cind) shows the reverse case: a zero in the concentration matrix, with a nonzero [covariance](covariance.llms.md#def-cov).
 
@@ -421,7 +426,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 > Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\sim \operatorname{N}_p\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}, \mathbf{\Sigma}\right)\mathclose{}$ be a [Gaussian vector](multivariate-gaussian.llms.md#def-mvn) with at least two entries ($p \ge 2$), and let $i$ and $j$ be two different [indices](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-index-set) ($i \ne j$). Then the [partial correlation](#def-partial-correlation) of $X_i$ and $X_j$ given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_{-ij}$ is
 >
 > $$\frac{-\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})_{ij}}{\sqrt{\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})_{ii}\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})_{jj}}},
-> \tag{22}$$
+> \tag{23}$$
 >
 > where $\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})$ is the [concentration matrix](covariance-matrix.llms.md#def-precision-matrix) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$.
 
@@ -440,7 +445,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 > &= \frac{c_{ij}}{\sqrt{v_i v_j}},
 > && \text{(cancel } d > 0 \text{)}
 > \end{aligned}
-> \tag{23}$$
+> \tag{24}$$
 >
 > which is the [partial correlation](#def-partial-correlation) of $X_i$ and $X_j$.
 
@@ -451,14 +456,14 @@ Last modified: 2027-01-01 01:49:55 (PST)
 > Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, X_2, X_3)}^{\top}$ be the [Gaussian](random-variables.llms.md#def-normal) vector of [Example 7](#exm-precision-zero-cind), with
 >
 > $$\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}) = \begin{pmatrix}2 & -1 & 0 \\ -1 & 2 & -1 \\ 0 & -1 & 2\end{pmatrix}.
-> \tag{24}$$
+> \tag{25}$$
 >
 > By [Theorem 6](#thm-partial-correlation-precision), the [partial correlation](#def-partial-correlation) of $X_1$ and $X_2$ given $X_3$ is
 >
 > $$\frac{-\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})_{12}}{\sqrt{\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})_{11}\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})_{22}}}
 > = \frac{1}{\sqrt{2 \cdot 2}}
 > = \frac{1}{2},
-> \tag{25}$$
+> \tag{26}$$
 >
 > and the partial correlation of $X_1$ and $X_3$ given $X_2$ is $-0 / \sqrt{2 \cdot 2} = 0$, as [Theorem 4](#thm-precision-zero-cind) says for a zero element, although their [correlation](covariance.llms.md#def-correlation) is not zero.
 
@@ -466,7 +471,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 >
 > **Example 10 (The partial correlation of horsepower and fuel economy given weight)**
 >
-> Take the models in `data/auto.csv`, the data of the [car model](probability-basics.llms.md#exm-random-experiment) example. Pick a model [at random](probability-basics.llms.md#def-random-choice). Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, X_2, X_3)}^{\top}$ be a [Gaussian vector](multivariate-gaussian.llms.md#def-mvn) with the same [means](expectation.llms.md#def-expectation), [variances](variance-covariance.llms.md#def-variance), and [covariances](covariance.llms.md#def-cov) as the model’s horsepower, its fuel economy in miles per gallon, and its weight in thousands of pounds. The code computes the [correlation](covariance.llms.md#def-correlation) of $X_1$ and $X_2$, and then their [partial correlation](#def-partial-correlation) given $X_3$ from [Equation 22](#eq-thm-partial-correlation-precision-1):
+> Take the models in `data/auto.csv`, the data of the [car model](probability-basics.llms.md#exm-random-experiment) example. Pick a model [at random](probability-basics.llms.md#def-random-choice). Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, X_2, X_3)}^{\top}$ be a [Gaussian vector](multivariate-gaussian.llms.md#def-mvn) with the same [means](expectation.llms.md#def-expectation), [variances](variance-covariance.llms.md#def-variance), and [covariances](covariance.llms.md#def-cov) as the model’s horsepower, its fuel economy in miles per gallon, and its weight in thousands of pounds. The code computes the [correlation](covariance.llms.md#def-correlation) of $X_1$ and $X_2$, and then their [partial correlation](#def-partial-correlation) given $X_3$ from [Equation 23](#eq-thm-partial-correlation-precision-1):
 >
 > ## Python
 >
@@ -614,7 +619,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 >
 > $${{\mathbb{E}\mathopen{}\left[X_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_{-i} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{-i}\right]\mathclose{}}}
 > = \mu_i - \sum_{j \ne i} \frac{\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})_{ij}}{\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})_{ii}} {\mathopen{}\left(x_j - \mu_j\right)\mathclose{}},
-> \tag{26}$$
+> \tag{27}$$
 >
 > and ${{\operatorname{Var}\mathopen{}\left(X_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_{-i} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{-i}\right)\mathclose{}}} = 1 / \mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})_{ii}$, where $\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})$ is the [concentration matrix](covariance-matrix.llms.md#def-precision-matrix) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$.
 
@@ -625,7 +630,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 > $$\mu_i + \mathbf{\Sigma}_{21}{\mathopen{}\left(\mathbf{\Sigma}_{11}\right)\mathclose{}}^{-1}{\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{-i} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_{-i}\right)\mathclose{}}
 > \quad \text{and} \quad
 > \mathbf{S}.
-> \tag{27}$$
+> \tag{28}$$
 >
 > By [Theorem 1](#thm-precision-matrix-inverse), $\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}) = {\mathopen{}\left(\mathbf{\Sigma}\right)\mathclose{}}^{-1}$, and by [the inverse of a positive definite block matrix](https://morrison-lab.github.io/lads/linear-algebra-cholesky.html#thm-block-inverse), its blocks $\mathbf{\Omega}_{21}$ and $\mathbf{\Omega}_{22}$ satisfy
 >
@@ -642,12 +647,12 @@ Last modified: 2027-01-01 01:49:55 (PST)
 > &= -\frac{\mathbf{\Omega}_{21}}{\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})_{ii}}.
 > && \text{(} \mathbf{S} = 1 / \mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})_{ii} \text{)}
 > \end{aligned}
-> \tag{28}$$
+> \tag{29}$$
 >
 > The elements of $\mathbf{\Omega}_{21}$ are $\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})_{ij}$ for $j \ne i$, so the conditional mean is
 >
 > $$\mu_i - \sum_{j \ne i} \frac{\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})_{ij}}{\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})_{ii}} {\mathopen{}\left(x_j - \mu_j\right)\mathclose{}}.
-> \tag{29}$$
+> \tag{30}$$
 
 > **NOTE:**
 >
@@ -656,7 +661,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 > Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, X_2, X_3)}^{\top}$ be the [Gaussian](random-variables.llms.md#def-normal) vector of [Example 7](#exm-precision-zero-cind), with ${\mathbb{E}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right]\mathclose{}} = \mathbf{0}$ and
 >
 > $$\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}) = \begin{pmatrix}2 & -1 & 0 \\ -1 & 2 & -1 \\ 0 & -1 & 2\end{pmatrix}.
-> \tag{30}$$
+> \tag{31}$$
 >
 > By [Theorem 7](#thm-conditional-mean-precision) with $i = 2$, using the second row of the [concentration matrix](covariance-matrix.llms.md#def-precision-matrix),
 >

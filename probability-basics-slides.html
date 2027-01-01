@@ -361,7 +361,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 01:49:55 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 02:25:42 (PST)</p>
 </section><section id="defining-probabilities" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Defining probabilities</h2>
 </section><section class="slide level2"><p><span id="sec-prob-axioms"></span></p>
@@ -460,7 +460,10 @@ A \subseteq \Omega.
 <p><span class="theorem-title"><strong>Example 9 (Rolling an even number)</strong></span> In <a href="#/exm-sample-space" class="quarto-xref">Example&nbsp;8</a>, the <a href="#/def-event">event</a> “the roll is even” is <span class="math inline">\(A = {\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="lem-sample-space-event" class="theorem lemma">
-<p><span class="theorem-title"><strong>Lemma 1 (The sample space is an event)</strong></span> <a href="#/def-sample-space">The sample space</a> <span class="math inline">\(\Omega\)</span> is an <a href="#/def-event">event</a>.</p>
+<p><span class="theorem-title"><strong>Lemma 1 (The sample space is an event)</strong></span> The <a href="#/def-sample-space">sample space</a> <span class="math inline">\(\Omega\)</span> is an <a href="#/def-event">event</a>: it is a <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-subset" class="cross-site-xref">subset of</a> itself:</p>
+<p><span id="eq-sample-space-event"><span class="math display">\[
+\Omega\subseteq \Omega
+\tag{3}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>The <a href="#/def-sample-space">sample space</a> is a <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-subset" class="cross-site-xref">subset of</a> itself, <span class="math inline">\(\Omega\subseteq \Omega\)</span>. When every subset of <span class="math inline">\(\Omega\)</span> can be an <a href="#/def-event">event</a>, that is enough. Otherwise the events are the <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-subset" class="cross-site-xref">subsets</a> in a <a href="https://morrison-lab.github.io/mds/measures-sigma-algebras.html#def-sigma-algebra"><span class="math inline">\(\sigma\)</span>-algebra</a> <span class="math inline">\(\mathcal{S}\)</span> on <span class="math inline">\(\Omega\)</span>, and by its <a href="https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition" class="cross-site-xref">definition</a> <span class="math inline">\(\mathcal{S}\)</span> contains <span class="math inline">\(\Omega\)</span> itself.</p>
@@ -472,7 +475,7 @@ A \subseteq \Omega.
 <p><span class="theorem-title"><strong>Definition 8 (Occurrence of an event)</strong></span> An <a href="#/def-event">event</a> <span class="math inline">\(A\)</span> <strong>occurs</strong> when the <a href="#/def-experiment-outcome">outcome</a> <span class="math inline">\(\omega\)</span> of the experiment is in <span class="math inline">\(A\)</span>, and does not occur when <span class="math inline">\(\omega\)</span> is not in <span class="math inline">\(A\)</span>:</p>
 <p><span id="eq-def-occurs"><span class="math display">\[
 A \text{ occurs} \quad \Longleftrightarrow \quad \omega\in A.
-\tag{3}\]</span></span></p>
+\tag{4}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-occurs" class="theorem example">
 <p><span class="theorem-title"><strong>Example 11 (Rolling a 4)</strong></span> In <a href="#/exm-event" class="quarto-xref">Example&nbsp;9</a>, if the die shows 4, the <a href="#/def-event">event</a> “the roll is even”, <span class="math inline">\({\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}\)</span>, <a href="#/def-occurs">occurs</a>, because <span class="math inline">\(4 \in {\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}\)</span>, and the event “the roll is at most 2”, <span class="math inline">\({\mathopen{}\left\{1, 2\right\}\mathclose{}}\)</span>, does not occur.</p>
@@ -546,7 +549,7 @@ A \text{ occurs} \quad \Longleftrightarrow \quad \omega\in A.
 A_i \cap A_j = \emptyset \text{ for all } i \ne j,
 \quad \text{and} \quad
 \bigcup_{i} A_i = A.
-\tag{4}\]</span></span></p>
+\tag{5}\]</span></span></p>
 </div>
 <div id="rem-partition-sample-space" class="proof remark">
 <p><span class="proof-title"><em>Remark 1</em> (A partition of the sample space). </span>A <a href="#/def-partition">partition of</a> the <a href="#/def-sample-space">sample space</a> is the case <span class="math inline">\(A = \Omega\)</span>, which is allowed because <span class="math inline">\(\Omega\)</span> is an <a href="#/def-event">event</a> (<a href="#/lem-sample-space-event" class="quarto-xref">Lemma&nbsp;1</a>).</p>
@@ -568,7 +571,15 @@ A_i \cap A_j = \emptyset \text{ for all } i \ne j,
 <p>In <a href="#/exm-sample-space" class="quarto-xref">Example&nbsp;8</a>, the <a href="#/def-event">events</a> “the roll is even”, <span class="math inline">\({\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}\)</span>, and “the roll is <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-odd" class="cross-site-xref">odd</a>”, <span class="math inline">\({\mathopen{}\left\{1, 3, 5\right\}\mathclose{}}\)</span>, are <a href="#/def-mutually-exclusive">mutually exclusive</a>, and their <a href="https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union" class="cross-site-xref">union</a> is <span class="math inline">\(\Omega\)</span>, so they <a href="#/def-partition">partition</a> the <a href="#/def-sample-space">sample space</a>. So do the six single-outcome events <span class="math inline">\({\mathopen{}\left\{1\right\}\mathclose{}}, {\mathopen{}\left\{2\right\}\mathclose{}}, \ldots, {\mathopen{}\left\{6\right\}\mathclose{}}\)</span>. The events <span class="math inline">\({\mathopen{}\left\{1, 2\right\}\mathclose{}}\)</span> and <span class="math inline">\({\mathopen{}\left\{5, 6\right\}\mathclose{}}\)</span> from <a href="#/exm-mutually-exclusive" class="quarto-xref">Example&nbsp;14</a> do not partition <span class="math inline">\(\Omega\)</span>: their union leaves out 3 and 4.</p>
 </div>
 </section><section class="slide level2"><div id="prp-complement-partition" class="theorem proposition">
-<p><span class="theorem-title"><strong>Proposition 2 (An event and its complement partition the sample space)</strong></span> For any <a href="#/def-event">event</a> <span class="math inline">\(A\)</span>, the events <span class="math inline">\(A\)</span> and its <a href="#/def-complement">complement</a> <span class="math inline">\(\neg A\)</span> are a <a href="#/def-partition">partition</a> of the <a href="#/def-sample-space">sample space</a> <span class="math inline">\(\Omega\)</span>.</p>
+<p><span class="theorem-title"><strong>Proposition 2 (An event and its complement partition the sample space)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file: A is an event -->
+<p>For any <a href="#/def-event">event</a> <span class="math inline">\(A\)</span>, the event <span class="math inline">\(A\)</span> and its <a href="#/def-complement">complement</a> <span class="math inline">\(\neg A\)</span> are a <a href="#/def-partition">partition of</a> the <a href="#/def-sample-space">sample space</a> <span class="math inline">\(\Omega\)</span>: they share no <a href="#/def-experiment-outcome">outcome</a>, and together they hold every outcome.</p>
+<p><span id="eq-complement-partition"><span class="math display">\[
+\begin{aligned}
+A \cap \neg A &amp;= \emptyset \\
+A \cup \neg A &amp;= \Omega
+\end{aligned}
+\tag{6}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>The <a href="#/def-sample-space">sample space</a> <span class="math inline">\(\Omega\)</span> is an <a href="#/def-event">event</a> (<a href="#/lem-sample-space-event" class="quarto-xref">Lemma&nbsp;1</a>), so a <a href="#/def-partition">partition of</a> it is defined. By <a href="#/prp-complement-set-difference" class="quarto-xref">Proposition&nbsp;1</a>, the <a href="#/def-complement">complement</a> <span class="math inline">\(\neg A\)</span> is the <a href="https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-set-difference">set difference</a> <span class="math inline">\({\Omega \setminus A}\)</span>, which is an event because the events are <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-closed-under" class="cross-site-xref">closed under</a> complements in <span class="math inline">\(\Omega\)</span>, by the complement requirement of a <a href="https://morrison-lab.github.io/mds/measures-sigma-algebras.html#def-sigma-algebra"><span class="math inline">\(\sigma\)</span>-algebra</a>. The events <span class="math inline">\(A\)</span> and <span class="math inline">\(\neg A\)</span> are <a href="#/def-mutually-exclusive">mutually exclusive</a>, because <span class="math inline">\(\neg A\)</span> contains only <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-element" class="cross-site-xref">elements</a> not in <span class="math inline">\(A\)</span>. Their <a href="https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union" class="cross-site-xref">union</a> is <span class="math inline">\(\Omega\)</span>, because each element of <span class="math inline">\(\Omega\)</span> is either in <span class="math inline">\(A\)</span> or not in <span class="math inline">\(A\)</span>.</p>
@@ -693,14 +704,18 @@ A_i \cap A_j = \emptyset \text{ for all } i \ne j,
 <p><span class="theorem-title"><strong>Theorem 3 (Probability of a subset’s intersection)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file: A and B are events -->
 <p>If <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> are <a href="#/def-event">events</a> and <span class="math inline">\(A\subseteq B\)</span>, then the <a href="#/def-probability">probability</a> <span class="math inline">\(\Pr(A \cap B)\)</span> of their <a href="https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-intersection" class="cross-site-xref">intersection</a> is the probability <span class="math inline">\(\Pr(A)\)</span> of <span class="math inline">\(A\)</span>:</p>
-<p><span id="eq-prob-subset"><span class="math display">\[\Pr(A \cap B) = \Pr(A) \tag{5}\]</span></span></p>
+<p><span id="eq-prob-subset"><span class="math display">\[\Pr(A \cap B) = \Pr(A) \tag{7}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Since <span class="math inline">\(A \subseteq B\)</span>, every <a href="#/def-experiment-outcome">outcome</a> in <span class="math inline">\(A\)</span> is also in <span class="math inline">\(B\)</span>, so <span class="math inline">\(A \cap B = A\)</span>, and therefore <span class="math inline">\(\Pr(A \cap B) = \Pr(A)\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="thm-total-prob-1" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 4 (An event and its complement sum to 1)</strong></span> For any <a href="#/def-event">event</a> <span class="math inline">\(A\)</span> and its <a href="#/def-complement">complement</a> <span class="math inline">\(\neg A\)</span>:</p>
-<p><span id="eqn-dbbbef8c" class="equation-anchor-auto"><span class="math display">\[\Pr(A) + \Pr(\neg A) = 1\]</span></span></p>
+<p><span class="theorem-title"><strong>Theorem 4 (An event and its complement sum to 1)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file: A is an event -->
+<p>For any <a href="#/def-event">event</a> <span class="math inline">\(A\)</span>, the <a href="#/def-probability">probability</a> of <span class="math inline">\(A\)</span> plus the probability of its <a href="#/def-complement">complement</a> <span class="math inline">\(\neg A\)</span> is one:</p>
+<p><span id="eq-total-prob-1"><span class="math display">\[
+\Pr(A) + \Pr(\neg A) = 1
+\tag{8}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>By <a href="#/prp-complement-partition" class="quarto-xref">Proposition&nbsp;2</a>, the <a href="#/def-event">events</a> <span class="math inline">\(A\)</span> and <span class="math inline">\(\neg A\)</span> are a <a href="#/def-partition">partition</a> of <span class="math inline">\(\Omega\)</span>, so they are <a href="https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-disjoint-sets" class="cross-site-xref">disjoint</a>, and their <a href="https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union" class="cross-site-xref">union</a> is <span class="math inline">\(\Omega\)</span>.</p>
@@ -717,8 +732,12 @@ A_i \cap A_j = \emptyset \text{ for all } i \ne j,
 \]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="cor-p-neg0" class="theorem corollary">
-<p><span class="theorem-title"><strong>Corollary 2 (Complement rule)</strong></span> For any <a href="#/def-event">event</a> <span class="math inline">\(A\)</span>:</p>
-<p><span id="eqn-626fbca7" class="equation-anchor-auto"><span class="math display">\[\Pr(\neg A) = 1 - \Pr(A)\]</span></span></p>
+<p><span class="theorem-title"><strong>Corollary 2 (Complement rule)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file: A is an event -->
+<p>For any <a href="#/def-event">event</a> <span class="math inline">\(A\)</span>, the <a href="#/def-probability">probability</a> of its <a href="#/def-complement">complement</a> <span class="math inline">\(\neg A\)</span> is one minus the probability of <span class="math inline">\(A\)</span>:</p>
+<p><span id="eq-p-neg0"><span class="math display">\[
+\Pr(\neg A) = 1 - \Pr(A)
+\tag{9}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Subtract <span class="math inline">\(\Pr(A)\)</span> from both sides of <a href="#/thm-total-prob-1" class="quarto-xref">Theorem&nbsp;4</a>.</p>
@@ -744,7 +763,7 @@ A_i \cap A_j = \emptyset \text{ for all } i \ne j,
 <p><span class="theorem-title"><strong>Definition 13 (Choosing at random)</strong></span> Let <span class="math inline">\(S\)</span> be a <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-set" class="cross-site-xref">set</a> with a <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure">measure</a> <span class="math inline">\(\mu\)</span> such that <span class="math inline">\(\mu(S) \in (0, \infty)\)</span>. To <strong>choose an <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-element" class="cross-site-xref">element</a> of <span class="math inline">\(S\)</span> at random</strong> is to run a <a href="#/def-random-experiment">random experiment</a> whose <a href="#/def-sample-space">sample space</a> is <span class="math inline">\(S\)</span> and whose <a href="#/def-probability">probability measure</a> is the <a href="./random-variables.html#def-uniform-set">uniform distribution</a> on <span class="math inline">\(S\)</span>: <!-- check-forward-crossrefs: allow: the display that follows gives the formula, and the link is for more detail --></p>
 <p><span id="eq-def-random-choice"><span class="math display">\[
 {\Pr\mathopen{}\left(\text{the chosen element is in } A\right)\mathclose{}} = \frac{\mu(A)}{\mu(S)}, \quad A \subseteq S.
-\tag{6}\]</span></span></p>
+\tag{10}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-random-choice-sets" class="theorem example">
 <p><span class="theorem-title"><strong>Example 19 (Choosing at random from a finite set and from an interval)</strong></span> For a <a href="https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set" class="cross-site-xref">finite set</a> <span class="math inline">\(S\)</span>, let <span class="math inline">\(\mu(A) = \mathopen{}\left|A\right|\mathclose{}\)</span> be the <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#exm-measure">counting measure</a>. Then <span class="math inline">\(\Pr(A) = \mathopen{}\left|A\right|\mathclose{} / \mathopen{}\left|S\right|\mathclose{}\)</span>, so every <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-element" class="cross-site-xref">element</a> of <span class="math inline">\(S\)</span> has the same <a href="#/def-probability">probability</a> <span class="math inline">\(1/\mathopen{}\left|S\right|\mathclose{}\)</span>.</p>
@@ -917,7 +936,7 @@ Figure&nbsp;1: The <a href="#/def-probability">probability</a> <span class="math
 <p><span class="theorem-title"><strong>Definition 16 (Conditional probability)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file: A and B are generic events, as in the definition of an event -->
 <p>Let <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> be <a href="#/def-event">events</a>, where <span class="math inline">\(B\)</span> has a positive <a href="#/def-probability">probability</a>. The <strong>conditional probability</strong> of <span class="math inline">\(A\)</span> given <span class="math inline">\(B\)</span>, <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes" class="cross-site-xref">denoted</a> <span class="math inline">\({{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}}\)</span>, is the probability of the <a href="https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-intersection" class="cross-site-xref">intersection</a> of <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> divided by the probability of <span class="math inline">\(B\)</span> <span class="citation" data-cites="wiktionary_conditional_probability wikipedia_conditional_probability"><a href="#/references" role="doc-biblioref" onclick="">[13]</a>, <a href="#/references" role="doc-biblioref" onclick="">[14]</a></span>:</p>
-<p><span id="eq-def-conditional-prob"><span class="math display">\[{{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} \stackrel{\text{def}}{=}\frac{\Pr(A \cap B)}{\Pr(B)} \tag{7}\]</span></span></p>
+<p><span id="eq-def-conditional-prob"><span class="math display">\[{{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} \stackrel{\text{def}}{=}\frac{\Pr(A \cap B)}{\Pr(B)} \tag{11}\]</span></span></p>
 </div>
 <aside class="notes proof remark"><p><span class="proof-title"><em>Remark</em>. </span></p>
 <!-- check-literal-math-letters: ignore-file: B is the event that is conditioned on -->
@@ -946,7 +965,7 @@ Figure&nbsp;1: The <a href="#/def-probability">probability</a> <span class="math
 &amp;= \frac{1}{3}
 &amp;&amp; \text{(simplify)}
 \end{aligned}
-\tag{8}\]</span></span></p>
+\tag{12}\]</span></span></p>
 <p><a href="#/fig-conditional-prob-die" class="quarto-xref">Figure&nbsp;2</a> shows the <a href="#/def-probability">probability</a> of each number, for any roll and given an even roll.</p>
 <details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a>roll <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">6</span></span>
 <span id="cb8-2"><a aria-label="2"></a>is_even <span class="ot">&lt;-</span> roll <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">6</span>)</span>
@@ -991,7 +1010,7 @@ Figure&nbsp;2: <a href="#/def-probability">Probability</a> of each roll of a fai
 <p><span class="theorem-title"><strong>Theorem 5 (Law of conditional probability: the probability of an intersection is a conditional probability times a probability)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file: A and B are generic events, as in the definition of an event -->
 <p>Let <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> be <a href="#/def-event">events</a>, where <span class="math inline">\(B\)</span> has a positive <a href="#/def-probability">probability</a>. The probability of their <a href="https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-intersection" class="cross-site-xref">intersection</a> is the <a href="#/def-conditional-prob">conditional probability</a> of <span class="math inline">\(A\)</span> given <span class="math inline">\(B\)</span>, times the probability of <span class="math inline">\(B\)</span>:</p>
-<p><span id="eq-law-conditional-prob"><span class="math display">\[\Pr(A \cap B) = {{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} \cdot\Pr(B) \tag{9}\]</span></span></p>
+<p><span id="eq-law-conditional-prob"><span class="math display">\[\Pr(A \cap B) = {{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} \cdot\Pr(B) \tag{13}\]</span></span></p>
 <p>This law is also called the probability chain rule and the general product rule.</p>
 </div>
 <div class="proof">
@@ -1001,13 +1020,13 @@ Figure&nbsp;2: <a href="#/def-probability">Probability</a> of each roll of a fai
 {{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} &amp;= \frac{\Pr(A \cap B)}{\Pr(B)} &amp;&amp; \text{(definition of conditional probability)}
 \\ \Pr(A \cap B) &amp;= {{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} \cdot\Pr(B) &amp;&amp; \text{(multiply both sides by } \Pr(B) \text{)}
 \end{aligned}
-\tag{10}\]</span></span></p>
+\tag{14}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-law-conditional-prob" class="theorem example">
 <p><span class="theorem-title"><strong>Example 27 (Applying the law of conditional probability)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file: E and L are events, named for exercise and low blood pressure -->
 <p>Suppose 30% of adults exercise regularly, and 60% of the adults who exercise regularly have low blood pressure. Choose an adult <a href="#/def-random-choice">at random</a>. Let <span class="math inline">\(E\)</span> be the <a href="#/def-event">event</a> that this adult exercises regularly, and let <span class="math inline">\(L\)</span> be the event that this adult has low blood pressure. The two given <a href="#/def-probability">probabilities</a> are:</p>
-<p><span id="eq-exm-law-conditional-prob-given"><span class="math display">\[\Pr(E) = 0.30, \qquad {{\Pr\mathopen{}\left(L \mid E\right)\mathclose{}}} = 0.60 \tag{11}\]</span></span></p>
+<p><span id="eq-exm-law-conditional-prob-given"><span class="math display">\[\Pr(E) = 0.30, \qquad {{\Pr\mathopen{}\left(L \mid E\right)\mathclose{}}} = 0.60 \tag{15}\]</span></span></p>
 <p><a href="#/thm-law-conditional-prob">The probability of an intersection is a conditional probability times a probability</a>, so the probability that this adult both exercises regularly and has low blood pressure is:</p>
 <p><span id="eq-exm-law-conditional-prob"><span class="math display">\[
 \begin{aligned}
@@ -1018,7 +1037,7 @@ Figure&nbsp;2: <a href="#/def-probability">Probability</a> of each roll of a fai
 &amp;= 0.18
 &amp;&amp; \text{(multiply)}
 \end{aligned}
-\tag{12}\]</span></span></p>
+\tag{16}\]</span></span></p>
 <p><a href="#/fig-law-conditional-prob" class="quarto-xref">Figure&nbsp;3</a> draws this product as an area.</p>
 <details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a>prob_exercise <span class="ot">&lt;-</span> <span class="fl">0.30</span></span>
 <span id="cb9-2"><a aria-label="2"></a>prob_low_given_exercise <span class="ot">&lt;-</span> <span class="fl">0.60</span></span>
@@ -1073,7 +1092,7 @@ Figure&nbsp;3: All adults together have area 1. The medium and dark parts togeth
 <p><span id="eq-chain-rule-events"><span class="math display">\[
 \Pr(A_1 \cap \dots \cap A_n)
 = \Pr(A_1) \prod_{i=2}^{n} {{\Pr\mathopen{}\left(A_i \mid A_1 \cap \dots \cap A_{i-1}\right)\mathclose{}}}
-\tag{13}\]</span></span></p>
+\tag{17}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>For <span class="math inline">\(n = 2\)</span>, the <a href="https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-proposition" class="cross-site-xref">statement</a> is <a href="#/thm-law-conditional-prob" class="quarto-xref">Theorem&nbsp;5</a>. Suppose it holds for <span class="math inline">\(n - 1\)</span> <a href="#/def-event">events</a>, and let <span class="math inline">\(B = A_1 \cap \dots \cap A_{n-1}\)</span>. Then <span class="math inline">\(\Pr(B) &gt; 0\)</span>, so <a href="#/thm-law-conditional-prob" class="quarto-xref">Theorem&nbsp;5</a> applies to <span class="math inline">\(A_n\)</span> and <span class="math inline">\(B\)</span>:</p>
@@ -1085,7 +1104,7 @@ Figure&nbsp;3: All adults together have area 1. The medium and dark parts togeth
 \\ &amp;= {{\Pr\mathopen{}\left(A_n \mid B\right)\mathclose{}}} \cdot\Pr(B)
 &amp;&amp; \text{(law of conditional probability)}
 \end{aligned}
-\tag{14}\]</span></span></p>
+\tag{18}\]</span></span></p>
 <p>Each <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-set">set</a> <span class="math inline">\(A_1 \cap \dots \cap A_{i-1}\)</span> with <span class="math inline">\(i \le n - 1\)</span> contains <span class="math inline">\(B\)</span>, so its <a href="#/def-probability">probability</a> is at least <span class="math inline">\(\Pr(B) &gt; 0\)</span>, and the statement for <span class="math inline">\(n - 1\)</span> events expands <span class="math inline">\(\Pr(B)\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-chain-rule-events" class="theorem example">
@@ -1105,13 +1124,13 @@ Figure&nbsp;3: All adults together have area 1. The medium and dark parts togeth
 \\ &amp;\approx 0.0129
 &amp;&amp; \text{(divide)}
 \end{aligned}
-\tag{15}\]</span></span></p>
+\tag{19}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-total-prob" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 7 (Law of total probability)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file: A and the B_i are events -->
 <p>If <span class="math inline">\(B_1, B_2, \ldots\)</span> is a <a href="#/def-partition">partition</a> of the <a href="#/def-sample-space">sample space</a>, then the <a href="#/def-probability">probability</a> <span class="math inline">\(\Pr(A)\)</span> of any <a href="#/def-event">event</a> <span class="math inline">\(A\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of the probabilities <span class="math inline">\(\Pr(A \cap B_i)\)</span> <span class="citation" data-cites="wikipedia_law_of_total_probability"><a href="#/references" role="doc-biblioref" onclick="">[16]</a></span>:</p>
-<p><span id="eq-total-prob"><span class="math display">\[\Pr(A) = \sum_{i=1}^{\infty} \Pr(A \cap B_i) \tag{16}\]</span></span></p>
+<p><span id="eq-total-prob"><span class="math display">\[\Pr(A) = \sum_{i=1}^{\infty} \Pr(A \cap B_i) \tag{20}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Since <span class="math inline">\(B_1, B_2, \ldots\)</span> <a href="#/def-partition">partition</a> the <a href="#/def-sample-space">sample space</a>, the <a href="#/def-event">events</a> <span class="math inline">\(A \cap B_1, A \cap B_2, \ldots\)</span> are <a href="#/def-mutually-exclusive">mutually exclusive</a> and their <a href="https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union" class="cross-site-xref">union</a> is <span class="math inline">\(A\)</span>. By <a href="https://morrison-lab.github.io/mds/measures-additivity.html#def-countable-additivity">countable additivity</a>:</p>
@@ -1121,13 +1140,13 @@ Figure&nbsp;3: All adults together have area 1. The medium and dark parts togeth
 &amp;= {\Pr\mathopen{}\left(\bigcup_{i=1}^{\infty} (A \cap B_i)\right)\mathclose{}} &amp;&amp; \text{(the union is } A \text{)}
 \\&amp;= \sum_{i=1}^{\infty} \Pr(A \cap B_i) &amp;&amp; \text{(countable additivity)}
 \end{aligned}
-\tag{17}\]</span></span></p>
+\tag{21}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-total-prob-conditional" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 8 (Law of total probability: the probability of an event is a weighted sum of conditional probabilities)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file: A and the B_i are events and i is an index, as in the law of total probability -->
 <p>Let <span class="math inline">\(A\)</span> be an <a href="#/def-event">event</a>, and let <span class="math inline">\(B_1, B_2, \ldots\)</span> be a <a href="#/def-partition">partition of</a> the <a href="#/def-sample-space">sample space</a>, with <a href="https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set" class="cross-site-xref">finitely many</a> or infinitely many parts, whose events each have a positive <a href="#/def-probability">probability</a>. The probability of <span class="math inline">\(A\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-infinite-sum" class="cross-site-xref">sum</a> of its <a href="#/def-conditional-prob">conditional probabilities</a> given the parts, each times the probability of its part:</p>
-<p><span id="eq-total-prob-conditional"><span class="math display">\[\Pr(A) = \sum_{i} {{\Pr\mathopen{}\left(A \mid B_i\right)\mathclose{}}} \cdot\Pr(B_i) \tag{18}\]</span></span></p>
+<p><span id="eq-total-prob-conditional"><span class="math display">\[\Pr(A) = \sum_{i} {{\Pr\mathopen{}\left(A \mid B_i\right)\mathclose{}}} \cdot\Pr(B_i) \tag{22}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><a href="#/thm-total-prob" class="quarto-xref">Theorem&nbsp;7</a> needs infinitely many parts. If there are only <a href="https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set" class="cross-site-xref">finitely many</a>, follow them with empty <a href="#/def-event">events</a>. Each empty event adds <span class="math inline">\(\Pr(A \cap \emptyset) = 0\)</span>, so the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-infinite-sum" class="cross-site-xref">sum</a> below runs over the given parts only. Every given part <span class="math inline">\(B_i\)</span> has a positive <a href="#/def-probability">probability</a>, so <a href="#/thm-law-conditional-prob" class="quarto-xref">Theorem&nbsp;5</a> applies to its summand:</p>
@@ -1137,13 +1156,13 @@ Figure&nbsp;3: All adults together have area 1. The medium and dark parts togeth
 &amp;= \sum_{i} \Pr(A \cap B_i) &amp;&amp; \text{(law of total probability)}
 \\&amp;= \sum_{i} {{\Pr\mathopen{}\left(A \mid B_i\right)\mathclose{}}} \cdot\Pr(B_i) &amp;&amp; \text{(law of conditional probability)}
 \end{aligned}
-\tag{19}\]</span></span></p>
+\tag{23}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-bayes" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 9 (Bayes’ theorem: reversing a conditional probability multiplies it by a ratio of probabilities)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file: A and B are generic events, as in the definition of an event -->
 <p>Let <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> be <a href="#/def-event">events</a> that both have a positive <a href="#/def-probability">probability</a>. The <a href="#/def-conditional-prob">conditional probability</a> of <span class="math inline">\(A\)</span> given <span class="math inline">\(B\)</span> is the conditional probability of <span class="math inline">\(B\)</span> given <span class="math inline">\(A\)</span>, times the probability of <span class="math inline">\(A\)</span>, divided by the probability of <span class="math inline">\(B\)</span> <span class="citation" data-cites="wikipedia_bayes_theorem"><a href="#/references" role="doc-biblioref" onclick="">[17]</a></span>:</p>
-<p><span id="eq-thm-bayes"><span class="math display">\[{{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} = \frac{{{\Pr\mathopen{}\left(B \mid A\right)\mathclose{}}} \cdot\Pr(A)}{\Pr(B)} \tag{20}\]</span></span></p>
+<p><span id="eq-thm-bayes"><span class="math display">\[{{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} = \frac{{{\Pr\mathopen{}\left(B \mid A\right)\mathclose{}}} \cdot\Pr(A)}{\Pr(B)} \tag{24}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Start from <a href="#/def-conditional-prob" class="quarto-xref">Definition&nbsp;16</a>, and apply <a href="#/thm-law-conditional-prob" class="quarto-xref">Theorem&nbsp;5</a> to the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator" class="cross-site-xref">numerator</a>:</p>
@@ -1157,14 +1176,14 @@ Figure&nbsp;3: All adults together have area 1. The medium and dark parts togeth
 &amp;= \frac{{{\Pr\mathopen{}\left(B \mid A\right)\mathclose{}}} \cdot\Pr(A)}{\Pr(B)}
 &amp;&amp; \text{(law of conditional probability)}
 \end{aligned}
-\tag{21}\]</span></span></p>
+\tag{25}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-bayes" class="theorem example">
 <p><span class="theorem-title"><strong>Example 29 (Positive predictive value of a medical test)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file: D is the event that a person has the disease -->
 <p>A test for a disease is positive for 99% of the people who have the disease (its sensitivity), and negative for 99% of the people who do not (its specificity). Of all people, 7% have the disease (its prevalence).</p>
 <p>Choose a person <a href="#/def-random-choice">at random</a>. Let <span class="math inline">\(D\)</span> be the <a href="#/def-event">event</a> that the person has the disease, let <span class="math inline">\({+}\)</span> be the event that the test is positive, and let <span class="math inline">\({-}= \neg {+}\)</span> be the event that the test is negative. The given <a href="#/def-probability">probabilities</a> are:</p>
-<p><span id="eq-exm-bayes-given"><span class="math display">\[{{\Pr\mathopen{}\left({+} \mid D\right)\mathclose{}}} = 0.99, \qquad {{\Pr\mathopen{}\left({-} \mid\neg D\right)\mathclose{}}} = 0.99, \qquad \Pr(D) = 0.07 \tag{22}\]</span></span></p>
+<p><span id="eq-exm-bayes-given"><span class="math display">\[{{\Pr\mathopen{}\left({+} \mid D\right)\mathclose{}}} = 0.99, \qquad {{\Pr\mathopen{}\left({-} \mid\neg D\right)\mathclose{}}} = 0.99, \qquad \Pr(D) = 0.07 \tag{26}\]</span></span></p>
 <p>Every test is either positive or negative, so the <a href="#/def-conditional-prob">conditional probabilities</a> of <span class="math inline">\({+}\)</span> and <span class="math inline">\({-}\)</span> given <span class="math inline">\(\neg D\)</span> add to 1. The conditional probability of a positive test given no disease is therefore:</p>
 <p><span id="eq-exm-bayes-false-positive"><span class="math display">\[
 \begin{aligned}
@@ -1176,7 +1195,7 @@ Figure&nbsp;3: All adults together have area 1. The medium and dark parts togeth
 &amp;= 0.01
 &amp;&amp; \text{(subtract)}
 \end{aligned}
-\tag{23}\]</span></span></p>
+\tag{27}\]</span></span></p>
 <p><a href="#/thm-total-prob-conditional" class="quarto-xref">Theorem&nbsp;8</a> gives the probability of a positive test, because <span class="math inline">\(D\)</span> and <span class="math inline">\(\neg D\)</span> are a <a href="#/def-partition">partition of</a> the <a href="#/def-sample-space">sample space</a>:</p>
 <p><span id="eq-exm-bayes-positive"><span class="math display">\[
 \begin{aligned}
@@ -1190,7 +1209,7 @@ Figure&nbsp;3: All adults together have area 1. The medium and dark parts togeth
 &amp;= 0.0786
 &amp;&amp; \text{(add)}
 \end{aligned}
-\tag{24}\]</span></span></p>
+\tag{28}\]</span></span></p>
 <p><a href="#/thm-bayes" class="quarto-xref">Theorem&nbsp;9</a> then gives the conditional probability of the disease given a positive test:</p>
 <p><span id="eq-exm-bayes"><span class="math display">\[
 \begin{aligned}
@@ -1204,7 +1223,7 @@ Figure&nbsp;3: All adults together have area 1. The medium and dark parts togeth
 &amp;\approx 0.88
 &amp;&amp; \text{(divide)}
 \end{aligned}
-\tag{25}\]</span></span></p>
+\tag{29}\]</span></span></p>
 <p>The test is right for 99% of the people in each group, but only about 88% of the people who test positive have the disease, because few people have it. <a href="#/fig-exm-bayes" class="quarto-xref">Figure&nbsp;4</a> shows the same numbers as counts.</p>
 <details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a>people <span class="ot">&lt;-</span> <span class="dv">10000</span></span>
 <span id="cb10-2"><a aria-label="2"></a>percent_sick <span class="ot">&lt;-</span> <span class="dv">7</span></span>
@@ -1248,13 +1267,13 @@ Figure&nbsp;4: Positive tests among 10,000 people, when every percentage of the 
 <p><span class="theorem-title"><strong>Definition 17 (Prior probability)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file: A and B are generic events, as in the definition of conditional probability -->
 <p>Let <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> be <a href="#/def-event">events</a>, where <span class="math inline">\(B\)</span> is evidence about whether <span class="math inline">\(A\)</span> <a href="#/def-occurs">occurs</a>. The <strong>prior probability</strong> of <span class="math inline">\(A\)</span>, or <strong>prior</strong>, is the <a href="#/def-probability">probability</a> of <span class="math inline">\(A\)</span> before the evidence is taken into account <span class="citation" data-cites="wiktionary_prior_probability wikipedia_prior_probability"><a href="#/references" role="doc-biblioref" onclick="">[18]</a>, <a href="#/references" role="doc-biblioref" onclick="">[19]</a></span>:</p>
-<p><span id="eq-def-prior-probability"><span class="math display">\[\text{prior probability of } A \stackrel{\text{def}}{=}\Pr(A) \tag{26}\]</span></span></p>
+<p><span id="eq-def-prior-probability"><span class="math display">\[\text{prior probability of } A \stackrel{\text{def}}{=}\Pr(A) \tag{30}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="def-posterior-probability" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 18 (Posterior probability)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file: A and B are generic events, as in the definition of conditional probability -->
 <p>Let <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> be <a href="#/def-event">events</a>, where <span class="math inline">\(B\)</span> is evidence about whether <span class="math inline">\(A\)</span> <a href="#/def-occurs">occurs</a> and has a positive <a href="#/def-probability">probability</a>. The <strong>posterior probability</strong> of <span class="math inline">\(A\)</span>, or <strong>posterior</strong>, is the <a href="#/def-conditional-prob">conditional probability</a> of <span class="math inline">\(A\)</span> given the evidence <span class="citation" data-cites="wiktionary_posterior_probability wikipedia_posterior_probability"><a href="#/references" role="doc-biblioref" onclick="">[20]</a>, <a href="#/references" role="doc-biblioref" onclick="">[21]</a></span>:</p>
-<p><span id="eq-def-posterior-probability"><span class="math display">\[\text{posterior probability of } A \stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} \tag{27}\]</span></span></p>
+<p><span id="eq-def-posterior-probability"><span class="math display">\[\text{posterior probability of } A \stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} \tag{31}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-prior-posterior" class="theorem example">
 <p><span class="theorem-title"><strong>Example 30 (The probability of disease before and after a test)</strong></span> &nbsp;</p>
@@ -1272,7 +1291,7 @@ Figure&nbsp;4: Positive tests among 10,000 people, when every percentage of the 
 &amp;\approx 0.0008
 &amp;&amp; \text{(divide)}
 \end{aligned}
-\tag{28}\]</span></span></p>
+\tag{32}\]</span></span></p>
 <p>A positive test raises the <a href="#/def-probability">probability</a> of the disease from 7% to about 88%, and a negative test reduces it to less than 0.1%. <a href="#/fig-prior-posterior" class="quarto-xref">Figure&nbsp;5</a> compares the three probabilities.</p>
 <details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a>sick_positive <span class="ot">&lt;-</span> <span class="fl">0.99</span> <span class="sc">*</span> <span class="fl">0.07</span></span>
 <span id="cb11-2"><a aria-label="2"></a>sick_negative <span class="ot">&lt;-</span> <span class="fl">0.01</span> <span class="sc">*</span> <span class="fl">0.07</span></span>
@@ -1339,9 +1358,9 @@ Figure&nbsp;5: <a href="#/def-prior-probability">Prior probability</a> and <a hr
 &amp;= {{\Pr\mathopen{}\left(B \mid A\right)\mathclose{}}} \cdot\Pr(A)
 &amp;&amp; \text{(definition, times } \Pr(A) \text{)}
 \end{aligned}
-\tag{29}\]</span></span></p>
+\tag{33}\]</span></span></p>
 <p>Dividing both sides by <span class="math inline">\(\Pr(B)\)</span> gives <a href="#/thm-bayes">Bayes’ theorem</a>:</p>
-<p><span id="eq-bayes"><span class="math display">\[{{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} = \frac{{{\Pr\mathopen{}\left(B \mid A\right)\mathclose{}}} \cdot\Pr(A)}{\Pr(B)} \tag{30}\]</span></span></p>
+<p><span id="eq-bayes"><span class="math display">\[{{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} = \frac{{{\Pr\mathopen{}\left(B \mid A\right)\mathclose{}}} \cdot\Pr(A)}{\Pr(B)} \tag{34}\]</span></span></p>
 <p>The two <a href="#/def-conditional-prob">conditional probabilities</a> exist because <span class="math inline">\(\Pr(A)\)</span> and <span class="math inline">\(\Pr(B)\)</span> are positive, and the solution uses no other assumption.</p>
 <p>When <span class="math inline">\(B\)</span> is evidence about <span class="math inline">\(A\)</span>, each factor has a name <span class="citation" data-cites="hutchinson2024data471"><a href="#/references" role="doc-biblioref" onclick="">[22]</a></span>:</p>
 <ul>
@@ -1354,18 +1373,18 @@ Figure&nbsp;5: <a href="#/def-prior-probability">Prior probability</a> and <a hr
 <li>
 <span class="math inline">\(\Pr(B)\)</span> is the <a href="#/def-probability">probability</a> of the evidence.</li>
 </ul>
-<p><a href="#/eq-bayes" class="quarto-xref">Equation&nbsp;30</a> also shows how the <a href="#/def-posterior-probability">posterior</a> changes when one factor changes and the others stay fixed. A larger <a href="#/def-prior-probability">prior</a> or a larger likelihood raises the posterior, and a larger probability of the evidence reduces it.</p>
+<p><a href="#/eq-bayes" class="quarto-xref">Equation&nbsp;34</a> also shows how the <a href="#/def-posterior-probability">posterior</a> changes when one factor changes and the others stay fixed. A larger <a href="#/def-prior-probability">prior</a> or a larger likelihood raises the posterior, and a larger probability of the evidence reduces it.</p>
 </div>
 </section><section class="slide level2"><div id="exr-base-rate" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 2 (A test that is right 99% of the time)</strong></span> A screening test for a disease is positive for <span class="math inline">\(99\%\)</span> of people who have it and negative for <span class="math inline">\(99\%\)</span> of people who do not. One person in a thousand has the disease.</p>
-<p>A randomly screened person tests positive. What is the <a href="#/def-probability">probability</a> that they have the disease? Guess first, then compute it with <a href="#/eq-bayes" class="quarto-xref">Equation&nbsp;30</a>.</p>
+<p>A randomly screened person tests positive. What is the <a href="#/def-probability">probability</a> that they have the disease? Guess first, then compute it with <a href="#/eq-bayes" class="quarto-xref">Equation&nbsp;34</a>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-base-rate" class="proof solution">
 <p><span class="proof-title"><em>Solution 2</em>. </span></p>
 <!-- check-literal-math-letters: ignore-file: S is the event that a person has the disease -->
 <p>Let <span class="math inline">\(S\)</span> be the <a href="#/def-event">event</a> that the person has the disease, and let <span class="math inline">\({+}\)</span> be the event that the test is positive. The three given numbers are:</p>
-<p><span id="eq-base-rate-given"><span class="math display">\[{{\Pr\mathopen{}\left({+} \mid S\right)\mathclose{}}} = 0.99, \qquad {{\Pr\mathopen{}\left({+} \mid\neg S\right)\mathclose{}}} = 0.01, \qquad \Pr(S) = 0.001 \tag{31}\]</span></span></p>
-<p><a href="#/eq-bayes" class="quarto-xref">Equation&nbsp;30</a> needs the <a href="#/def-probability">probability</a> <span class="math inline">\(\Pr({+})\)</span> of a positive test. <a href="#/thm-total-prob-conditional" class="quarto-xref">Theorem&nbsp;8</a> gives it, with one part for the people who have the disease and one for the people who do not:</p>
+<p><span id="eq-base-rate-given"><span class="math display">\[{{\Pr\mathopen{}\left({+} \mid S\right)\mathclose{}}} = 0.99, \qquad {{\Pr\mathopen{}\left({+} \mid\neg S\right)\mathclose{}}} = 0.01, \qquad \Pr(S) = 0.001 \tag{35}\]</span></span></p>
+<p><a href="#/eq-bayes" class="quarto-xref">Equation&nbsp;34</a> needs the <a href="#/def-probability">probability</a> <span class="math inline">\(\Pr({+})\)</span> of a positive test. <a href="#/thm-total-prob-conditional" class="quarto-xref">Theorem&nbsp;8</a> gives it, with one part for the people who have the disease and one for the people who do not:</p>
 <p><span id="eq-base-rate-positive"><span class="math display">\[
 \begin{aligned}
 &amp;\Pr({+})
@@ -1379,7 +1398,7 @@ Figure&nbsp;5: <a href="#/def-prior-probability">Prior probability</a> and <a hr
 &amp;= 0.01098
 &amp;&amp; \text{(add)}
 \end{aligned}
-\tag{32}\]</span></span></p>
+\tag{36}\]</span></span></p>
 <p>The <a href="#/def-conditional-prob">conditional probability</a> of the disease given a positive test is then:</p>
 <p><span id="eq-base-rate-posterior"><span class="math display">\[
 \begin{aligned}
@@ -1391,7 +1410,7 @@ Figure&nbsp;5: <a href="#/def-prior-probability">Prior probability</a> and <a hr
 &amp;\approx 0.0902
 &amp;&amp; \text{(divide)}
 \end{aligned}
-\tag{33}\]</span></span></p>
+\tag{37}\]</span></span></p>
 <p>About <strong>9%</strong>, not the 99% most people guess.</p>
 <p>The reason is the <strong>base rate</strong> <span class="citation" data-cites="wikipedia_base_rate_fallacy"><a href="#/references" role="doc-biblioref" onclick="">[23]</a></span>. Out of <span class="math inline">\(100{,}000\)</span> people screened, about <span class="math inline">\(100\)</span> have the disease and <span class="math inline">\(99\)</span> of them test positive, while <span class="math inline">\(99{,}900\)</span> do not have it and about <span class="math inline">\(999\)</span> of them test positive anyway. The false positives outnumber the true positives ten to one, because there are a thousand times more people available to produce them.</p>
 <p>The base rate is fundamental to evaluating screening tests and binary classifiers, and it illustrates why raw accuracy can be misleading on rare events.</p>

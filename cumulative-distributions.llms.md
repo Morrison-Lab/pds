@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 01:49:55 (PST)
+Last modified: 2027-01-01 02:25:42 (PST)
 
 # 1 Cumulative distribution functions
 
@@ -82,7 +82,14 @@ Last modified: 2027-01-01 01:49:55 (PST)
 
 > **NOTE:**
 >
-> **Theorem 2 (The CDF determines the distribution)** If [random variables](random-variables.llms.md#def-random-variable) $X$ and $Y$ have the same [CDF](#def-cdf), then $\Pr(X \in B) = \Pr(Y \in B)$ for every [Borel set](https://en.wikipedia.org/wiki/Borel_set) $B \subseteq \mathbb{R}$, which includes every [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval), and every [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) built from intervals by [countably many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countable-set) [unions](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union), [intersections](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-intersection), and [complements](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-complement).
+> **Theorem 2 (The CDF determines the distribution)**
+>
+> If [random variables](random-variables.llms.md#def-random-variable) $X$ and $Y$ have the same [CDF](#def-cdf), then they have the same [distribution](random-variables.llms.md#def-distribution): [for every](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) [Borel set](https://morrison-lab.github.io/mds/measures-sigma-algebras.html#def-borel-set) $B \subseteq \mathbb{R}$,
+>
+> $$\Pr(X \in B) = \Pr(Y \in B)
+> \tag{2}$$
+>
+> The Borel sets include every [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval), and every [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) built from intervals by [countably many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countable-set) [unions](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union), [intersections](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-intersection), and [complements](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-complement).
 
 > **NOTE:**
 >
@@ -424,7 +431,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 >
 > If $X$ is a [continuous random variable](random-variables.llms.md#def-continuous-rv) with [density](random-variables.llms.md#def-pdf) $\mathbb{f}$ and [CDF](#def-cdf) $\mathbb{F}$, then [for every](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) $t$, the value ${\mathbb{F}\mathopen{}\left(t\right)\mathclose{}}$ is the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of $\mathbb{f}$ from $-\infty$ to $t$:
 >
-> $${\mathbb{F}\mathopen{}\left(t\right)\mathclose{}} = \int_{-\infty}^{t} \mathbb{f}(x)\,dx \tag{2}$$
+> $${\mathbb{F}\mathopen{}\left(t\right)\mathclose{}} = \int_{-\infty}^{t} \mathbb{f}(x)\,dx \tag{3}$$
 
 > **NOTE:**
 >
@@ -439,9 +446,9 @@ Last modified: 2027-01-01 01:49:55 (PST)
 > &= {\mathbb{F}\mathopen{}\left(a\right)\mathclose{}} + \int_a^t \mathbb{f}(x)\,dx
 > && \text{(definition of the density)}
 > \end{aligned}
-> \tag{3}$$
+> \tag{4}$$
 >
-> [The limit of a CDF at](#thm-cdf-properties) $-\infty$ is 0, so ${\mathbb{F}\mathopen{}\left(a\right)\mathclose{}} \to 0$ as $a \to -\infty$. The value ${\mathbb{F}\mathopen{}\left(t\right)\mathclose{}}$ does not depend on $a$, so this [limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) gives [Equation 2](#eq-density-vs-cdf).
+> [The limit of a CDF at](#thm-cdf-properties) $-\infty$ is 0, so ${\mathbb{F}\mathopen{}\left(a\right)\mathclose{}} \to 0$ as $a \to -\infty$. The value ${\mathbb{F}\mathopen{}\left(t\right)\mathclose{}}$ does not depend on $a$, so this [limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) gives [Equation 3](#eq-density-vs-cdf).
 
 > **NOTE:**
 >
@@ -449,7 +456,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 >
 > If $X$ is a [continuous random variable](random-variables.llms.md#def-continuous-rv) with [density](random-variables.llms.md#def-pdf) $\mathbb{f}$ and [CDF](#def-cdf) $\mathbb{F}$, then the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of $\mathbb{F}$ equals $\mathbb{f}$ at every $t$ where $\mathbb{f}$ is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous):
 >
-> $$\frac{\partial}{\partial t} {\mathbb{F}\mathopen{}\left(t\right)\mathclose{}} = \mathbb{f}(t) \tag{4}$$
+> $$\frac{\partial}{\partial t} {\mathbb{F}\mathopen{}\left(t\right)\mathclose{}} = \mathbb{f}(t) \tag{5}$$
 
 > **NOTE:**
 >
@@ -462,7 +469,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 > &= \mathbb{f}(t)
 > && \text{(fundamental theorem of calculus)}
 > \end{aligned}
-> \tag{5}$$
+> \tag{6}$$
 >
 > The first equality is [Theorem 3](#thm-density-vs-CDF).
 
@@ -472,7 +479,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 >
 > If $X$ is a [continuous random variable](random-variables.llms.md#def-continuous-rv) with [CDF](#def-cdf) $\mathbb{F}$ and a [density](random-variables.llms.md#def-pdf) $\mathbb{f}$ that is [continuous at](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) all but [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) [inputs](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument), then $\mathbb{F}$ is [differentiable at](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable) all but finitely many inputs, and its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) there is $\mathbb{f}$:
 >
-> $$\frac{\partial}{\partial t} {\mathbb{F}\mathopen{}\left(t\right)\mathclose{}} = \mathbb{f}(t) \tag{6}$$
+> $$\frac{\partial}{\partial t} {\mathbb{F}\mathopen{}\left(t\right)\mathclose{}} = \mathbb{f}(t) \tag{7}$$
 
 > **NOTE:**
 >
@@ -497,7 +504,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 > &= t
 > && \text{(integrate)}
 > \end{aligned}
-> \tag{7}$$
+> \tag{8}$$
 >
 > For $t \in (0, 1)$, where $\mathbb{f}$ is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous):
 >
@@ -505,7 +512,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 > \frac{\partial}{\partial t} {\mathbb{F}\mathopen{}\left(t\right)\mathclose{}} &= 1 \\
 > &= \mathbb{f}(t)
 > \end{aligned}
-> \tag{8}$$
+> \tag{9}$$
 >
 > At $t = 1$, $\mathbb{f}$ jumps from 1 to 0. There $\mathbb{F}$ has no [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative): its [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) is 1 on the left and 0 on the right.
 >
@@ -557,7 +564,10 @@ Last modified: 2027-01-01 01:49:55 (PST)
 
 > **NOTE:**
 >
-> **Theorem 5 (A piecewise-smooth CDF has its derivative as a density)** If the [CDF](#def-cdf) $\mathbb{F}$ of a [random variable](random-variables.llms.md#def-random-variable) $X$ is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) everywhere, and has a continuous [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) at all but [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) points, then $X$ is [continuous](random-variables.llms.md#def-continuous-rv), and $\mathbb{F}'$ (given any values at the finitely many exceptional points) is a [density](random-variables.llms.md#def-pdf) of $X$.
+> **Theorem 5 (A piecewise-smooth CDF has its derivative as a density)** If the [CDF](#def-cdf) $\mathbb{F}$ of a [random variable](random-variables.llms.md#def-random-variable) $X$ is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) everywhere, and has a continuous [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) at all but [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) points, then $X$ is a [continuous random variable](random-variables.llms.md#def-continuous-rv), and $\mathbb{F}'$ (given any nonnegative values at the finitely many exceptional points) is a [density](random-variables.llms.md#def-pdf) of $X$:
+>
+> $${\Pr\mathopen{}\left(X \in \mathopen{}\left[a, b\right]\mathclose{}\right)\mathclose{}} = \int_a^b \mathbb{F}'(x)\,dx \quad \text{for all } a \le b
+> \tag{10}$$
 
 > **NOTE:**
 >
@@ -598,7 +608,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 > &= \int_{t_{j - 1}}^{t_j} \mathbb{F}'(x)\,dx
 > && \text{(monotone convergence, since } \mathbb{F}' \ge 0 \text{)}
 > \end{aligned}
-> \tag{9}$$
+> \tag{11}$$
 >
 > The integral on a piece is finite, because it equals ${\mathbb{F}\mathopen{}\left(t_j\right)\mathclose{}} - {\mathbb{F}\mathopen{}\left(t_{j - 1}\right)\mathclose{}}$.
 >
@@ -613,7 +623,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 > &= \int_a^b \mathbb{F}'(x)\,dx
 > && \text{(additivity over intervals)}
 > \end{aligned}
-> \tag{10}$$
+> \tag{12}$$
 
 > **NOTE:**
 >
@@ -626,7 +636,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 > t^2, & t \in \mathopen{}\left[0, 1\right]\mathclose{} \\
 > 1, & t > 1
 > \end{cases}
-> \tag{11}$$
+> \tag{13}$$
 >
 > The CDF $\mathbb{F}$ is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) everywhere, and has a continuous [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) everywhere except at $t = 1$. There its [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) drops from 2 to 0. So $X$ is continuous, and [the derivative of](#thm-cdf-derivative-density) $\mathbb{F}$ is a density of $X$:
 >
@@ -634,7 +644,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 > 2t, & t \in [0, 1) \\
 > 0, & \text{otherwise}
 > \end{cases}
-> \tag{12}$$
+> \tag{14}$$
 >
 > As a check, $\int_0^1 2t\,dt = 1$.
 >
@@ -701,7 +711,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 >
 > If $X$ is a [continuous random variable](random-variables.llms.md#def-continuous-rv) with [density](random-variables.llms.md#def-pdf) $\mathbb{f}$, and $\mathbb{f}$ is [continuous at](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) $x$, then $\mathbb{f}(x)$ is the [limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) of the [probability](probability-basics.llms.md#def-probability) ${\Pr\mathopen{}\left(X \in [x, x + \Delta)\right)\mathclose{}}$ that $X$ falls in an [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) starting at $x$, divided by the width of that interval, as that width shrinks to 0:
 >
-> $$\mathbb{f}(x) = \lim_{\Delta\downarrow 0} \frac{{\Pr\mathopen{}\left(X \in [x, x + \Delta)\right)\mathclose{}}}{\Delta} \tag{13}$$
+> $$\mathbb{f}(x) = \lim_{\Delta\downarrow 0} \frac{{\Pr\mathopen{}\left(X \in [x, x + \Delta)\right)\mathclose{}}}{\Delta} \tag{15}$$
 
 > **NOTE:**
 >
@@ -714,7 +724,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 > &= \frac{{\mathbb{F}\mathopen{}\left(x + \Delta\right)\mathclose{}} - {\mathbb{F}\mathopen{}\left(x\right)\mathclose{}}}{\Delta}
 > && \text{(additivity; } \mathbb{F}\text{ is the CDF)}
 > \end{aligned}
-> \tag{14}$$
+> \tag{16}$$
 >
 > Because $\mathbb{f}$ is [continuous at](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) $x$, [the derivative of](#thm-cdf-derivative-is-density) $\mathbb{F}$ at $x$ is $\mathbb{f}(x)$. So this [difference quotient](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-difference-quotient) [tends to](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) $\mathbb{f}(x)$ as $\Delta\downarrow 0$.
 
@@ -737,7 +747,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 > &= \lim_{\Delta\downarrow 0} \frac{\Delta}{\Delta} \\
 > &= 1
 > \end{aligned}
-> \tag{15}$$
+> \tag{17}$$
 >
 > For $x < 0$ or $x > 1$, the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) eventually misses $\mathopen{}\left[0, 1\right]\mathclose{}$, so the [limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) is $0$. Both agree with the [density](random-variables.llms.md#def-pdf) of [Definition: Uniform distribution on an interval](random-variables.llms.md#def-uniform).
 
@@ -769,7 +779,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 > &\quad = 0
 > && \text{(} \mathbb{f}= 0 \text{ on } (1, 1 + \Delta] \text{)}
 > \end{aligned}
-> \tag{16}$$
+> \tag{18}$$
 >
 > The value at the single input 1 does not change the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral). So the limit of ${\Pr\mathopen{}\left(X \in [1, 1 + \Delta)\right)\mathclose{}} / \Delta$ at $x = 1$ is 0, although $\mathbb{f}(1) = 1$. [This limit is also the right derivative](#prp-density-limit-right-derivative) of $\mathbb{F}$ at 1, matching the [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) of 0 on the right in [Example 4](#exm-density-vs-CDF).
 
@@ -779,7 +789,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 >
 > The [density](random-variables.llms.md#def-pdf) $\mathbb{f}$ of a [continuous random variable](random-variables.llms.md#def-continuous-rv) $X$ has [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) 1 from $-\infty$ to $\infty$:
 >
-> $$\int_{-\infty}^{\infty} \mathbb{f}(x)\, dx = 1 \tag{17}$$
+> $$\int_{-\infty}^{\infty} \mathbb{f}(x)\, dx = 1 \tag{19}$$
 
 > **NOTE:**
 >
@@ -792,7 +802,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 > &= 1
 > && \text{(limit of a CDF)}
 > \end{aligned}
-> \tag{18}$$
+> \tag{20}$$
 >
 > The last equality is [Theorem 1](#thm-cdf-properties).
 
@@ -806,7 +816,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 > \int_{-\infty}^{\infty} \mathbb{f}(x)\,dx &= \int_0^1 1\,dx \\
 > &= 1
 > \end{aligned}
-> \tag{19}$$
+> \tag{21}$$
 
 # 4 Linear functions of a Gaussian random variable
 
@@ -817,7 +827,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 > Let $X$ have a [Gaussian distribution](random-variables.llms.md#def-normal) with parameters $\mu$ and $\sigma^2$, $X \sim {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}$. Let $a$ and $b$ be numbers, where $a$ is not zero. Then $aX + b$ has a Gaussian distribution with parameters $a\mu+ b$ and $a^2\sigma^2$:
 >
 > $$aX + b \sim {\operatorname{N}\mathopen{}\left(a\mu+ b, a^2\sigma^2\right)\mathclose{}}
-> \tag{20}$$
+> \tag{22}$$
 
 > **NOTE:**
 >
@@ -832,7 +842,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 >   &= \mathbb{F}_X\mathopen{}\left(\frac{y-b}{a}\right)\mathclose{}
 >   && \text{(definition of the CDF)}
 >   \end{aligned}
->   \tag{21}$$
+>   \tag{23}$$
 >
 >   The [chain rule](https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule) gives the derivative:
 >
@@ -843,7 +853,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 >   &= \frac{1}{\mathopen{}\left|a\right|\mathclose{}} \mathbb{f}\mathopen{}\left(\frac{y-b}{a}\right)\mathclose{}
 >   && \text{(} \mathopen{}\left|a\right|\mathclose{} = a \text{)}
 >   \end{aligned}
->   \tag{22}$$
+>   \tag{24}$$
 >
 > - **Case** $a < 0$. Dividing by $a < 0$ turns $\le$ into $\ge$, and $\Pr(X = x) = 0$ [for every](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) $x$ because $X$ is a [continuous random variable](random-variables.llms.md#def-continuous-rv), so:
 >
@@ -854,7 +864,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 >   &= 1 - \mathbb{F}_X\mathopen{}\left(\frac{y-b}{a}\right)\mathclose{}
 >   && \text{(} \Pr(X = x) = 0 \text{)}
 >   \end{aligned}
->   \tag{23}$$
+>   \tag{25}$$
 >
 >   The chain rule gives the derivative:
 >
@@ -865,12 +875,12 @@ Last modified: 2027-01-01 01:49:55 (PST)
 >   &= \frac{1}{\mathopen{}\left|a\right|\mathclose{}} \mathbb{f}\mathopen{}\left(\frac{y-b}{a}\right)\mathclose{}
 >   && \text{(} \mathopen{}\left|a\right|\mathclose{} = -a \text{)}
 >   \end{aligned}
->   \tag{24}$$
+>   \tag{26}$$
 >
 > In both cases, $\mathbb{F}_Y$ has a derivative at every $y$, so $\mathbb{F}_Y$ is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous). The derivative is continuous too, so [Theorem 5](#thm-cdf-derivative-density) shows that the derivative is a density of $Y$:
 >
 > $$\mathbb{f}_Y\mathopen{}\left(y\right)\mathclose{} = \frac{1}{\mathopen{}\left|a\right|\mathclose{}} \mathbb{f}\mathopen{}\left(\frac{y-b}{a}\right)\mathclose{}
-> \tag{25}$$
+> \tag{27}$$
 >
 > Substitute the [Gaussian](random-variables.llms.md#def-normal) density of $X$:
 >
@@ -885,7 +895,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 > &= \frac{1}{\sqrt{a^2\sigma^2}\sqrt{2\pi}} \text{e}^{-\frac{{\mathopen{}\left(y - \mathopen{}\left(a\mu+b\right)\mathclose{}\right)\mathclose{}}^2}{2a^2\sigma^2}}
 > && \text{(} \mathopen{}\left|a\right|\mathclose{}\sigma= \sqrt{a^2\sigma^2} \text{)}
 > \end{aligned}
-> \tag{26}$$
+> \tag{28}$$
 >
 > The last line is the density of ${\operatorname{N}\mathopen{}\left(a\mu+ b, a^2\sigma^2\right)\mathclose{}}$ because $a^2\sigma^2> 0$.
 

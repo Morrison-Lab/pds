@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 01:49:55 (PST)
+Last modified: 2027-01-01 02:25:42 (PST)
 
 # 1 Powers of a random variable
 
@@ -234,7 +234,12 @@ Last modified: 2027-01-01 01:49:55 (PST)
 
 > **NOTE:**
 >
-> **Theorem 1 (The second central moment is the variance)** If ${\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}} < \infty$, then the second [central moment](#def-central-moment) of $X$ is ${\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}$.
+> **Theorem 1 (The second central moment is the variance)**
+>
+> For any [random variable](random-variables.llms.md#def-random-variable) $X$ whose [second moment](#def-moment) ${\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}}$ is less than $\infty$, the second [central moment](#def-central-moment) of $X$ is its [variance](variance-covariance.llms.md#def-variance):
+>
+> $${\mathbb{E}\mathopen{}\left[[\mathbb{d}(X)]^2\right]\mathclose{}} = {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}
+> \tag{3}$$
 
 > **NOTE:**
 >
@@ -281,7 +286,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 > &= 1 - \pi+ \pi\,\text{e}^{t}
 > && \text{(} \text{e}^{0} = 1 \text{)}
 > \end{aligned}
-> \tag{3}$$
+> \tag{4}$$
 
 > **NOTE:**
 >
@@ -289,13 +294,13 @@ Last modified: 2027-01-01 01:49:55 (PST)
 >
 > If $M_X(t)$ is defined at every $t$ in some [open interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval) around $0$, then for every [positive integer](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-positive-integer) $k$, the $k$-th [raw moment](#def-moment) of $X$ is the $k$-th [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of $M_X$ at $0$:
 >
-> $${\mathbb{E}\mathopen{}\left[X^k\right]\mathclose{}} = M_X^{(k)}(0) \tag{4}$$
+> $${\mathbb{E}\mathopen{}\left[X^k\right]\mathclose{}} = M_X^{(k)}(0) \tag{5}$$
 
 > **NOTE:**
 >
 > *Proof*. Let $h > 0$ be such that $M_X(t)$ is defined for every $\mathopen{}\left|t\right|\mathclose{} < h$. For any such $t$, the [series](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-infinite-sum) of the [exponential](random-variables.llms.md#def-exponential) gives:
 >
-> $$\text{e}^{tX} = \sum_{k=0}^{\infty} \frac{t^k X^k}{k!} \tag{5}$$
+> $$\text{e}^{tX} = \sum_{k=0}^{\infty} \frac{t^k X^k}{k!} \tag{6}$$
 >
 > The [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of each summand is at most the matching summand of $\text{e}^{\mathopen{}\left|tX\right|\mathclose{}}$. Also, $\text{e}^{\mathopen{}\left|tX\right|\mathclose{}} \le \text{e}^{tX} + \text{e}^{-tX}$, and $M_X(t)$ and $M_X(-t)$ are both defined, so ${\mathbb{E}\mathopen{}\left[\text{e}^{\mathopen{}\left|tX\right|\mathclose{}}\right]\mathclose{}} < \infty$. This domination lets the [expectation](expectation.llms.md#def-expectation) pass through the series, by the [Fubini–Tonelli](https://morrison-lab.github.io/mds/calculus-double-integrals.html#thm-fubini-tonelli) exchange:
 >
@@ -306,7 +311,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 > &= \sum_{k=0}^{\infty} \frac{t^k}{k!}{\mathbb{E}\mathopen{}\left[X^k\right]\mathclose{}}
 > && \text{(Fubini--Tonelli, linearity)}
 > \end{aligned}
-> \tag{6}$$
+> \tag{7}$$
 >
 > A [Taylor series](https://morrison-lab.github.io/mds/calculus-taylor-series.html#def-taylor-series) can be differentiated one summand at a time inside the [open interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval) where it [converges](https://morrison-lab.github.io/mds/calculus-taylor-series.html#def-taylor-series). The $k$-th [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) at $0$ keeps only the summand with $t^k$, and that summand’s [coefficient](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-coefficient) is multiplied by $k!$. So $M_X^{(k)}(0) = k! \cdot\frac{{\mathbb{E}\mathopen{}\left[X^k\right]\mathclose{}}}{k!} = {\mathbb{E}\mathopen{}\left[X^k\right]\mathclose{}}$.
 
@@ -328,9 +333,12 @@ Last modified: 2027-01-01 01:49:55 (PST)
 
 > **NOTE:**
 >
-> **Theorem 3 (Moment generating function of a sum of independent random variables)** If $X$ and $Y$ are [independent](independence.llms.md#def-indpt), and $M_X(t)$ and $M_Y(t)$ are defined at a number $t$, then:
+> **Theorem 3 (Moment generating function of a sum of independent random variables)**
 >
-> $$M_{X+Y}(t) = M_X(t)\,M_Y(t)$$
+> Let $X$ and $Y$ be [independent](independence.llms.md#def-indpt) [random variables](random-variables.llms.md#def-random-variable), and let $t$ be a number where their [moment generating functions](#def-mgf) $M_X$ and $M_Y$ are both defined. Then the moment generating function of the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) $X + Y$ at $t$ is $M_X(t)$ times $M_Y(t)$:
+>
+> $$M_{X+Y}(t) = M_X(t) \, M_Y(t)
+> \tag{8}$$
 
 > **NOTE:**
 >
@@ -361,7 +369,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 > &= \mathopen{}\left(1 - \pi+ \pi\,\text{e}^{t}\right)\mathclose{}^n
 > && \text{(}\href{#exm-mgf-bernoulli}{\text{Example~5}}\text{)}
 > \end{aligned}
-> \tag{7}$$
+> \tag{9}$$
 
 # Definitions on this page
 

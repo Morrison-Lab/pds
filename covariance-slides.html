@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 01:49:55 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 02:25:42 (PST)</p>
 </section><section id="covariance" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Covariance</h2>
 
@@ -981,8 +981,12 @@ Figure&nbsp;2: The weight and the acceleration time of the car models of the Aut
 </div>
 </div>
 </section><section class="slide level2"><div id="lem-cov-xx" class="theorem lemma">
-<p><span class="theorem-title"><strong>Lemma 1 (The covariance of a variable with itself is its variance)</strong></span> For any <a href="./random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(X\)</span> with <span class="math inline">\({\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}} &lt; \infty\)</span>:</p>
-<p><span id="eqn-cac2e4c5" class="equation-anchor-auto"><span class="math display">\[{\operatorname{Cov}\mathopen{}\left(X,X\right)\mathclose{}} = {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}\]</span></span></p>
+<p><span class="theorem-title"><strong>Lemma 1 (The covariance of a variable with itself is its variance)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file: X is any random variable, not a predictor -->
+<p>For any <a href="random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(X\)</span> whose <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">square</a> has an <a href="expectation.html#def-expectation">expectation</a> <span class="math inline">\({\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}}\)</span> less than <span class="math inline">\(\infty\)</span>, the <a href="#/def-cov">covariance</a> of <span class="math inline">\(X\)</span> with itself is the <a href="variance-covariance.html#def-variance">variance</a> of <span class="math inline">\(X\)</span>:</p>
+<p><span id="eq-cov-xx"><span class="math display">\[
+{\operatorname{Cov}\mathopen{}\left(X, X\right)\mathclose{}} = {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}
+\tag{19}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>By the <a href="#/thm-alt-cov">alternative formula for covariance</a>:</p>

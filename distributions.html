@@ -226,6 +226,16 @@ cookieconsent.run({
 })();
 </script><link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script><style>
+div.callout-exm.callout {
+  border-left-color: #6A1B9A;
+}
+div.callout-exm.callout-style-default .callout-header {
+  background-color: rgba(106, 27, 154, 0.13);
+}
+div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 div.callout-cnj.callout {
   border-left-color: #558B2F;
 }
@@ -246,45 +256,15 @@ div.callout-solution .callout-toggle::before {  background-image: url('data:imag
 div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-exm.callout {
-  border-left-color: #6A1B9A;
+div.callout-fig.callout {
+  border-left-color: #757575;
 }
-div.callout-exm.callout-style-default .callout-header {
-  background-color: rgba(106, 27, 154, 0.13);
+div.callout-fig.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
 }
-div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-def.callout {
-  border-left-color: #1B5E20;
-}
-div.callout-def.callout-style-default .callout-header {
-  background-color: rgba(27, 94, 32, 0.13);
-}
-div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-lem.callout {
-  border-left-color: #1565C0;
-}
-div.callout-lem.callout-style-default .callout-header {
-  background-color: rgba(21, 101, 192, 0.13);
-}
-div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-cor.callout {
-  border-left-color: #00838F;
-}
-div.callout-cor.callout-style-default .callout-header {
-  background-color: rgba(0, 131, 143, 0.13);
-}
-div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-proof.callout {
   border-left-color: #37474F;
@@ -296,25 +276,49 @@ div.callout-proof .callout-toggle::before {  background-image: url('data:image/s
 div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-fig.callout {
-  border-left-color: #757575;
+div.callout-def.callout {
+  border-left-color: #1B5E20;
 }
-div.callout-fig.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
+div.callout-def.callout-style-default .callout-header {
+  background-color: rgba(27, 94, 32, 0.13);
 }
-div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-tbl.callout {
-  border-left-color: #757575;
+div.callout-cor.callout {
+  border-left-color: #00838F;
 }
-div.callout-tbl.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
+div.callout-cor.callout-style-default .callout-header {
+  background-color: rgba(0, 131, 143, 0.13);
 }
-div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-videos.callout {
+  border-left-color: #283593;
+}
+div.callout-videos.callout-style-default .callout-header {
+  background-color: rgba(40, 53, 147, 0.13);
+}
+div.callout-videos .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-videos.callout-style-default .callout-icon::before, div.callout-videos.callout-titled .callout-icon::before {
+  font-family: 'Font Awesome 7 Free';
+  font-weight: 900;
+  font-style: normal;
+  content: '\f144' !important;
+  background-image: none;
+}
+div.callout-lem.callout {
+  border-left-color: #1565C0;
+}
+div.callout-lem.callout-style-default .callout-header {
+  background-color: rgba(21, 101, 192, 0.13);
+}
+div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-exr.callout {
   border-left-color: #FFA500;
@@ -336,19 +340,15 @@ div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-videos.callout {
-  border-left-color: #283593;
+div.callout-tbl.callout {
+  border-left-color: #757575;
 }
-div.callout-videos.callout-style-default .callout-header {
-  background-color: rgba(40, 53, 147, 0.13);
+div.callout-tbl.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
 }
-div.callout-videos .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-videos.callout-style-default .callout-icon::before, div.callout-videos.callout-titled .callout-icon::before {
-  font-family: 'Font Awesome 7 Free';
-  font-weight: 900;
-  font-style: normal;
-  content: '\f144' !important;
-  background-image: none;
+div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-remark.callout {
   border-left-color: #AD1457;
@@ -1085,7 +1085,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2027-01-01 01:49:55 (PST)</p>
+      <p class="date">Last modified: 2027-01-01 02:25:42 (PST)</p>
     </div>
   </div>
   
@@ -1487,11 +1487,15 @@ S \sim {\operatorname{Bin}\mathopen{}\left(n, \pi\right)\mathclose{}}
 <div id="callout-10" class="callout-10-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="thm-binomial-moments" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 2 (Mean and variance of the binomial distribution)</strong></span> If <span class="math inline">\(X \sim {\operatorname{Bin}\mathopen{}\left(n, \pi\right)\mathclose{}}\)</span>, then:</p>
-<ul>
-<li><span class="math inline">\({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = n\pi\)</span></li>
-<li><span class="math inline">\({\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} = n\pi(1 - \pi)\)</span></li>
-</ul>
+<p><span class="theorem-title"><strong>Theorem 2 (Mean and variance of the binomial distribution)</strong></span> <span class="callouty-title-only"></span></p>
+<!-- check-literal-math-letters: ignore-file: X is any binomial random variable, and n is its number of trials -->
+<p>If <span class="math inline">\(X \sim {\operatorname{Bin}\mathopen{}\left(n, \pi\right)\mathclose{}}\)</span>, then the <a href="expectation.html#def-expectation">mean</a> of <span class="math inline">\(X\)</span> is <span class="math inline">\(n\)</span> times <span class="math inline">\(\pi\)</span>, and its <a href="variance-covariance.html#def-variance">variance</a> is <span class="math inline">\(n\)</span> times <span class="math inline">\(\pi\)</span> times <span class="math inline">\(1 - \pi\)</span>:</p>
+<p><span id="eq-binomial-moments"><span class="math display">\[
+\begin{aligned}
+{\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} &amp;= n\pi\\
+{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} &amp;= n\pi(1 - \pi)
+\end{aligned}
+\tag{8}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -1587,7 +1591,7 @@ S \sim {\operatorname{Bin}\mathopen{}\left(n, \pi\right)\mathclose{}}
 <div id="def-poisson" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 2 (Poisson distribution)</strong></span> A <a href="./random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(Y\)</span> has the <strong>Poisson <a href="./random-variables.html#def-distribution">distribution</a></strong> with <a href="./expectation.html#def-expectation">mean</a> parameter <span class="math inline">\(\mu&gt; 0\)</span>, written <span class="math inline">\(Y \sim \operatorname{Pois}(\mu)\)</span> <span class="citation" data-cites="wikipedia_poisson_distribution wiktionary_poisson_distribution"><a href="#ref-wikipedia_poisson_distribution" role="doc-biblioref">[3]</a>, <a href="#ref-wiktionary_poisson_distribution" role="doc-biblioref">[4]</a></span>, if:</p>
 <!-- check-literal-math-letters: allow: Y is the random variable this definition names, and y a value it takes -->
-<p><span id="eq-pois-pmf"><span class="math display">\[\mathbb{P}(Y = y) \stackrel{\text{def}}{=}\frac{\mu^{y} \text{e}^{-\mu}}{y!} \, \text{1}_{y \in {\mathbb{Z}_{\geq 0}}}, \quad y \in \mathbb{R} \tag{8}\]</span></span></p>
+<p><span id="eq-pois-pmf"><span class="math display">\[\mathbb{P}(Y = y) \stackrel{\text{def}}{=}\frac{\mu^{y} \text{e}^{-\mu}}{y!} \, \text{1}_{y \in {\mathbb{Z}_{\geq 0}}}, \quad y \in \mathbb{R} \tag{9}\]</span></span></p>
 <p>where <span class="math inline">\({\mathbb{Z}_{\geq 0}}= {\mathopen{}\left\{0, 1, 2, \dots\right\}\mathclose{}}\)</span> is the <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-set" class="cross-site-xref">set</a> of <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-nonnegative-integers" class="cross-site-xref">non-negative integers</a>. The <a href="https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function" class="cross-site-xref">indicator</a> makes the <a href="random-variables.html#def-pmf">mass</a> <span class="math inline">\(0\)</span> outside <span class="math inline">\({\mathbb{Z}_{\geq 0}}\)</span>, where <span class="math inline">\(y!\)</span> is undefined.</p>
 </div>
 </div>
@@ -1748,7 +1752,7 @@ Figure&nbsp;1: The <a href="random-variables.html#def-pmf">mass functions</a> of
 &amp;= {\mathopen{}\left\{0, 1, 2, \dots\right\}\mathclose{}} \\
 &amp;= {\mathbb{Z}_{\geq 0}}
 \end{aligned}
-\tag{9}\]</span></span></p>
+\tag{10}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -1766,8 +1770,12 @@ Figure&nbsp;1: The <a href="random-variables.html#def-pmf">mass functions</a> of
 <div id="callout-17" class="callout-17-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="thm-cdf-pois" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 3 (CDF of Poisson distribution)</strong></span> If <span class="math inline">\(Y \sim \operatorname{Pois}(\mu)\)</span>, then for every <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">real number</a> <span class="math inline">\(y\)</span>:</p>
-<p><span id="eq-pois-cdf"><span class="math display">\[\mathbb{P}(Y \le y) = e^{-\mu} \sum_{j=0}^{\mathopen{}\left\lfloor y\right\rfloor\mathclose{}}\frac{\mu^j}{j!} \tag{10}\]</span></span></p>
+<p><span class="theorem-title"><strong>Theorem 3 (CDF of Poisson distribution)</strong></span> <span class="callouty-title-only"></span></p>
+<!-- check-literal-math-letters: ignore-file: Y is any Poisson random variable, y is a number, and j is a count -->
+<p>Let <span class="math inline">\(Y \sim \operatorname{Pois}(\mu)\)</span>. The <a href="cumulative-distributions.html#def-cdf">CDF</a> of <span class="math inline">\(Y\)</span> at a <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">real number</a> <span class="math inline">\(y\)</span> adds the <a href="#def-poisson">Poisson</a> <a href="probability-basics.html#def-probability">probabilities</a> of the whole numbers from <span class="math inline">\(0\)</span> up to <span class="math inline">\(y\)</span>:</p>
+<p><span id="eq-pois-cdf"><span class="math display">\[
+\mathbb{P}(Y \le y) = e^{-\mu} \sum_{j=0}^{\mathopen{}\left\lfloor y\right\rfloor\mathclose{}}\frac{\mu^j}{j!}
+\tag{11}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -1785,7 +1793,7 @@ Figure&nbsp;1: The <a href="random-variables.html#def-pmf">mass functions</a> of
 <div id="callout-18" class="callout-18-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>For <span class="math inline">\(y &lt; 0\)</span>, both sides are <span class="math inline">\(0\)</span> (the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> is empty). For any <span class="math inline">\(y \ge 0\)</span>, the <a href="probability-basics.html#def-event">event</a> <span class="math inline">\(\{Y \le y\}\)</span> is the <a href="https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-disjoint-sets" class="cross-site-xref">disjoint</a> <a href="https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union" class="cross-site-xref">union</a> of events <span class="math inline">\(\{Y = j\}\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier" class="cross-site-xref">for all</a> <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-nonnegative-integers" class="cross-site-xref">non-negative integers</a> <span class="math inline">\(j \le \mathopen{}\left\lfloor y\right\rfloor\mathclose{}\)</span>. Applying the <a href="#def-poisson">Poisson</a> <a href="random-variables.html#def-pmf">PMF</a> (<a href="#eq-pois-pmf" class="quarto-xref">Equation&nbsp;8</a>) and factoring out the common term <span class="math inline">\(e^{-\mu}\)</span>:</p>
+<p><span class="proof-title"><em>Proof</em>. </span>For <span class="math inline">\(y &lt; 0\)</span>, both sides are <span class="math inline">\(0\)</span> (the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> is empty). For any <span class="math inline">\(y \ge 0\)</span>, the <a href="probability-basics.html#def-event">event</a> <span class="math inline">\(\{Y \le y\}\)</span> is the <a href="https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-disjoint-sets" class="cross-site-xref">disjoint</a> <a href="https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union" class="cross-site-xref">union</a> of events <span class="math inline">\(\{Y = j\}\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier" class="cross-site-xref">for all</a> <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-nonnegative-integers" class="cross-site-xref">non-negative integers</a> <span class="math inline">\(j \le \mathopen{}\left\lfloor y\right\rfloor\mathclose{}\)</span>. Applying the <a href="#def-poisson">Poisson</a> <a href="random-variables.html#def-pmf">PMF</a> (<a href="#eq-pois-pmf" class="quarto-xref">Equation&nbsp;9</a>) and factoring out the common term <span class="math inline">\(e^{-\mu}\)</span>:</p>
 <p><span id="eqn-a9daf9ac" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathbb{P}(Y \le y)
@@ -1997,7 +2005,7 @@ Figure&nbsp;2: The <a href="cumulative-distributions.html#def-cdf">CDFs</a> of s
 <p><span class="proof-title"><em>Solution 2</em>. </span>The <a href="probability-basics.html#def-probability">probability</a> is a value of the <a href="#def-poisson">Poisson</a> <a href="random-variables.html#def-pmf">mass function</a>:</p>
 <p><span id="eq-sol-pois-dist-funs"><span class="math display">\[
 {\Pr\mathopen{}\left(X= 4\right)\mathclose{}} = \frac{\mu^4 \, {\operatorname{exp}\mathopen{}\left\{-\mu\right\}\mathclose{}}}{4!}
-\tag{11}\]</span></span></p>
+\tag{12}\]</span></span></p>
 <p>The R <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> <code><a href="https://rdrr.io/r/stats/Poisson.html">dpois()</a></code> calculates it:</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/Poisson.html">dpois</a></span><span class="op">(</span></span>
@@ -2049,7 +2057,7 @@ Figure&nbsp;2: The <a href="cumulative-distributions.html#def-cdf">CDFs</a> of s
 <p>The <a href="probability-basics.html#def-probability">probability</a> is a value of the <a href="cumulative-distributions.html#def-cdf">CDF</a>, which adds the probabilities of the values up to <span class="math inline">\(7\)</span>:</p>
 <p><span id="eq-sol-pois-cdf"><span class="math display">\[
 {\Pr\mathopen{}\left(X\le 7\right)\mathclose{}} = \sum_{k = 0}^{7} \frac{\mu^k \, {\operatorname{exp}\mathopen{}\left\{-\mu\right\}\mathclose{}}}{k!}
-\tag{12}\]</span></span></p>
+\tag{13}\]</span></span></p>
 <p>The R <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> <code><a href="https://rdrr.io/r/stats/Poisson.html">ppois()</a></code> calculates it:</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/Poisson.html">ppois</a></span><span class="op">(</span></span>
@@ -2098,7 +2106,7 @@ Figure&nbsp;2: The <a href="cumulative-distributions.html#def-cdf">CDFs</a> of s
 <p><span class="proof-title"><em>Solution 4</em>. </span>A <a href="#def-poisson">Poisson</a> count is either at most <span class="math inline">\(5\)</span> or more than <span class="math inline">\(5\)</span>, so the two <a href="probability-basics.html#def-probability">probabilities</a> add up to <span class="math inline">\(1\)</span>:</p>
 <p><span id="eq-sol-pois-upper-tail"><span class="math display">\[
 {\Pr\mathopen{}\left(X&gt; 5\right)\mathclose{}} = 1 - {\Pr\mathopen{}\left(X\le 5\right)\mathclose{}}
-\tag{13}\]</span></span></p>
+\tag{14}\]</span></span></p>
 <p>The R <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> <code><a href="https://rdrr.io/r/stats/Poisson.html">ppois()</a></code> calculates the left side when <code>lower.tail = FALSE</code>:</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/Poisson.html">ppois</a></span><span class="op">(</span></span>
@@ -2129,7 +2137,7 @@ Figure&nbsp;2: The <a href="cumulative-distributions.html#def-cdf">CDFs</a> of s
 <p><span class="theorem-title"><strong>Theorem 4 (Mean and variance of the Poisson distribution)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- check-literal-math-letters: ignore-file: X is a general Poisson random variable, not a predictor -->
 <p>If <span class="math inline">\(X\)</span> has the <a href="#def-poisson">Poisson distribution</a> with mean parameter <span class="math inline">\(\mu\)</span>, then its <a href="expectation.html#def-expectation">expectation</a> <span class="math inline">\(\mathbb{E}[X]\)</span> and its <a href="variance-covariance.html#def-variance">variance</a> <span class="math inline">\(\operatorname{Var}(X)\)</span> are both equal to <span class="math inline">\(\mu\)</span>:</p>
-<p><span id="eq-poisson-moments"><span class="math display">\[\mathbb{E}[X] = \mu\qquad \text{and} \qquad \operatorname{Var}(X) = \mu \tag{14}\]</span></span></p>
+<p><span id="eq-poisson-moments"><span class="math display">\[\mathbb{E}[X] = \mu\qquad \text{and} \qquad \operatorname{Var}(X) = \mu \tag{15}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2200,20 +2208,28 @@ Figure&nbsp;2: The <a href="cumulative-distributions.html#def-cdf">CDFs</a> of s
 <div id="callout-29" class="callout-29-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="thm-poisson-mode" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 5 (Ratio of consecutive Poisson probabilities, and the mode)</strong></span> If <span class="math inline">\(X \sim \operatorname{Pois}(\mu)\)</span>, then:</p>
-<ul>
-<li>
-<span class="math inline">\(\mathbb{P}(X=x) = \frac{\mu}{x} \mathbb{P}(X = x-1)\)</span> for <span class="math inline">\(x \in {\mathopen{}\left\{1, 2, \dots\right\}\mathclose{}}\)</span>
-</li>
-<li>For <span class="math inline">\(x \in {\mathopen{}\left\{1, 2, \dots\right\}\mathclose{}}\)</span> with <span class="math inline">\(x &lt; \mu\)</span>, <span class="math inline">\(\mathbb{P}(X=x) &gt; \mathbb{P}(X = x-1)\)</span>
-</li>
-<li>For <span class="math inline">\(x = \mu\)</span> (possible only when <span class="math inline">\(\mu\)</span> is an <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers" class="cross-site-xref">integer</a>), <span class="math inline">\(\mathbb{P}(X=x) = \mathbb{P}(X = x-1)\)</span>
-</li>
-<li>For <span class="math inline">\(x \in {\mathopen{}\left\{1, 2, \dots\right\}\mathclose{}}\)</span> with <span class="math inline">\(x &gt; \mu\)</span>, <span class="math inline">\(\mathbb{P}(X=x) &lt; \mathbb{P}(X = x-1)\)</span>
-</li>
-<li>If <span class="math inline">\(\mu\)</span> is not an integer, <span class="math inline">\(\arg \max_{x} \mathbb{P}(X=x) = \mathopen{}\left\lfloor\mu\right\rfloor\mathclose{}\)</span>; if <span class="math inline">\(\mu\)</span> is an integer, the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum" class="cross-site-xref">maximum</a> is attained at both <span class="math inline">\(x = \mu- 1\)</span> and <span class="math inline">\(x = \mu\)</span>
-</li>
-</ul>
+<p><span class="theorem-title"><strong>Theorem 5 (Ratio of consecutive Poisson probabilities, and the mode)</strong></span> <span class="callouty-title-only"></span></p>
+<!-- check-literal-math-letters: ignore-file: X is any Poisson random variable, and x is a value of it -->
+<p>Let <span class="math inline">\(X \sim \operatorname{Pois}(\mu)\)</span>. <a href="https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier" class="cross-site-xref">For every</a> <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer" class="cross-site-xref">positive integer</a> <span class="math inline">\(x\)</span>, the <a href="probability-basics.html#def-probability">probability</a> that <span class="math inline">\(X = x\)</span> is <span class="math inline">\(\mu/ x\)</span> times the probability that <span class="math inline">\(X = x - 1\)</span>:</p>
+<p><span id="eq-poisson-ratio"><span class="math display">\[
+\mathbb{P}(X = x) = \frac{\mu}{x} \mathbb{P}(X = x - 1)
+\tag{16}\]</span></span></p>
+<p>As <span class="math inline">\(x\)</span> runs through the positive integers, the probabilities <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-strict-inequality" class="cross-site-xref">strictly</a> increase while <span class="math inline">\(x\)</span> is less than <span class="math inline">\(\mu\)</span>, and strictly decrease once <span class="math inline">\(x\)</span> is more than <span class="math inline">\(\mu\)</span>:</p>
+<p><span id="eq-poisson-steps"><span class="math display">\[
+\begin{aligned}
+\mathbb{P}(X = x) &amp;&gt; \mathbb{P}(X = x - 1) &amp;&amp; \text{if } x &lt; \mu\\
+\mathbb{P}(X = x) &amp;= \mathbb{P}(X = x - 1) &amp;&amp; \text{if } x = \mu\\
+\mathbb{P}(X = x) &amp;&lt; \mathbb{P}(X = x - 1) &amp;&amp; \text{if } x &gt; \mu
+\end{aligned}
+\tag{17}\]</span></span></p>
+<p>If <span class="math inline">\(\mu\)</span> is not an <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers" class="cross-site-xref">integer</a>, the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum" class="cross-site-xref">largest</a> probability is at <span class="math inline">\(\mathopen{}\left\lfloor\mu\right\rfloor\mathclose{}\)</span> alone. If <span class="math inline">\(\mu\)</span> is an integer, it is at both <span class="math inline">\(\mu- 1\)</span> and <span class="math inline">\(\mu\)</span>:</p>
+<p><span id="eq-poisson-mode"><span class="math display">\[
+\arg \max_{x} \mathbb{P}(X = x) =
+\begin{cases}
+{\mathopen{}\left\{\mathopen{}\left\lfloor\mu\right\rfloor\mathclose{}\right\}\mathclose{}} &amp; \text{if } \mu\text{ is not an integer} \\
+{\mathopen{}\left\{\mu- 1, \mu\right\}\mathclose{}} &amp; \text{if } \mu\text{ is an integer}
+\end{cases}
+\tag{18}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2281,7 +2297,7 @@ Figure&nbsp;2: The <a href="cumulative-distributions.html#def-cdf">CDFs</a> of s
 <p>For many count <a href="loss-risk.html#def-outcome">outcomes</a>, there is some sense of an <strong>exposure magnitude</strong>, such as population size or duration of observation, which multiplicatively rescales the <a href="./expectation.html#def-expectation">expected</a> (mean) count. For a count <span class="math inline">\(Y\)</span> with exposure magnitude <span class="math inline">\(t\)</span>, the expected count is <span class="math inline">\(t\)</span> times a factor <span class="math inline">\({\lambda}\)</span> that does not depend on <span class="math inline">\(t\)</span>:</p>
 <p><span id="eq-def-exposure"><span class="math display">\[
 {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = {\lambda}\, t.
-\tag{15}\]</span></span></p>
+\tag{19}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2395,7 +2411,7 @@ Table&nbsp;3: Examples of exposure units
 <div class="callout-body-container callout-body">
 <div id="def-event-rate" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 4 (Event rate)</strong></span> For a count <span class="math inline">\(Y\)</span> observed over a fixed, known <a href="#def-exposure">exposure magnitude</a> <span class="math inline">\(t &gt; 0\)</span>, the <strong>event rate</strong>, <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes" class="cross-site-xref">denoted</a> <span class="math inline">\({\lambda}\)</span>, is the mean of <span class="math inline">\(Y\)</span> divided by the exposure magnitude:</p>
-<p><span id="eq-def-event-rate"><span class="math display">\[{\lambda}\stackrel{\text{def}}{=}\frac{{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}}{t} \tag{16}\]</span></span></p>
+<p><span id="eq-def-event-rate"><span class="math display">\[{\lambda}\stackrel{\text{def}}{=}\frac{{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}}{t} \tag{20}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2432,7 +2448,7 @@ Table&nbsp;3: Examples of exposure units
 <div class="callout-body-container callout-body">
 <div id="thm-mean-vs-event-rate" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 6 (Transformation function from event rate to mean)</strong></span> If a count <span class="math inline">\(Y\)</span> is observed over <a href="#def-exposure">exposure magnitude</a> <span class="math inline">\(t &gt; 0\)</span> with <a href="#def-event-rate">event rate</a> <span class="math inline">\({\lambda}\)</span>, then its mean <span class="math inline">\(\mu\stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}\)</span> is:</p>
-<p><span id="eq-lambda-to-mu"><span class="math display">\[\mu= {\lambda}\cdot t \tag{17}\]</span></span></p>
+<p><span id="eq-lambda-to-mu"><span class="math display">\[\mu= {\lambda}\cdot t \tag{21}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2597,8 +2613,12 @@ Important
 <div id="callout-46" class="callout-46-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="thm-exposure-log-scale" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 8 (Exposure is additive on the log scale)</strong></span> If <span class="math inline">\(\mu= {\lambda}\cdot t\)</span> with <span class="math inline">\({\lambda}&gt; 0\)</span> and <span class="math inline">\(t &gt; 0\)</span>, then:</p>
-<p><span id="eqn-e3de4042" class="equation-anchor-auto"><span class="math display">\[\log{\mu} = \log{{\lambda}} + \log{t}\]</span></span></p>
+<p><span class="theorem-title"><strong>Theorem 8 (Exposure is additive on the log scale)</strong></span> <span class="callouty-title-only"></span></p>
+<!-- check-literal-math-letters: ignore-file: t is the exposure -->
+<p>Let the <a href="expectation.html#def-expectation">mean</a> <span class="math inline">\(\mu= {\lambda}\cdot t\)</span> be a positive <a href="#def-event-rate">rate</a> <span class="math inline">\({\lambda}\)</span> times a positive <a href="#def-exposure">exposure</a> <span class="math inline">\(t\)</span>. Then the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm" class="cross-site-xref">logarithm</a> of the mean is the logarithm of the rate plus the logarithm of the exposure:</p>
+<p><span id="eq-exposure-log-scale"><span class="math display">\[
+\log{\mu} = \log{{\lambda}} + \log{t}
+\tag{22}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2730,7 +2750,7 @@ Important
 <p><span class="theorem-title"><strong>Theorem 9 (Sum of independent Poisson random variables)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- check-literal-math-letters: ignore-file: X and Y are any two independent Poisson random variables, Z is their sum, and k and z are counts -->
 <p>If <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are <a href="independence.html#def-indpt">independent</a> <a href="#def-poisson">Poisson</a> <a href="random-variables.html#def-random-variable">random variables</a> with <a href="expectation.html#def-expectation">means</a> <span class="math inline">\(\mu_X\)</span> and <span class="math inline">\(\mu_Y\)</span>, then their <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> <span class="math inline">\(Z = X + Y\)</span> is also a Poisson random variable, with mean <span class="math inline">\(\mu_X + \mu_Y\)</span>:</p>
-<p><span id="eq-sum-pois"><span class="math display">\[Z \sim \operatorname{Pois}(\mu_X + \mu_Y) \tag{18}\]</span></span></p>
+<p><span id="eq-sum-pois"><span class="math display">\[Z \sim \operatorname{Pois}(\mu_X + \mu_Y) \tag{23}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2806,7 +2826,7 @@ Z &amp;\sim \operatorname{Pois}(\mu_X + \mu_Y) &amp;&amp; (\text{sum of independ
 <div class="callout-body-container callout-body">
 <div id="def-laplace" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 6 (Laplace distribution)</strong></span> A <a href="./random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(Y\)</span> has the <strong>Laplace <a href="./random-variables.html#def-distribution">distribution</a></strong> with location parameter <span class="math inline">\(\mu\in \mathbb{R}\)</span> and scale parameter <span class="math inline">\(b &gt; 0\)</span>, written <span class="math inline">\(Y \sim {\operatorname{Laplace}\mathopen{}\left(\mu, b\right)\mathclose{}}\)</span> <span class="citation" data-cites="wikipedia_laplace_distribution"><a href="#ref-wikipedia_laplace_distribution" role="doc-biblioref">[5]</a></span>, if <span class="math inline">\(Y\)</span> is <a href="random-variables.html#def-continuous-rv">continuous</a> with <a href="random-variables.html#def-pdf">density</a>:</p>
-<p><span id="eq-laplace-pdf"><span class="math display">\[\mathbb{p}(Y=y) \stackrel{\text{def}}{=}\frac{1}{2b} \text{e}^{-\frac{\mathopen{}\left|y - \mu\right|\mathclose{}}{b}}, \quad y \in \mathbb{R} \tag{19}\]</span></span></p>
+<p><span id="eq-laplace-pdf"><span class="math display">\[\mathbb{p}(Y=y) \stackrel{\text{def}}{=}\frac{1}{2b} \text{e}^{-\frac{\mathopen{}\left|y - \mu\right|\mathclose{}}{b}}, \quad y \in \mathbb{R} \tag{24}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2883,8 +2903,10 @@ Z &amp;\sim \operatorname{Pois}(\mu_X + \mu_Y) &amp;&amp; (\text{sum of independ
 <div id="callout-58" class="callout-58-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="thm-laplace-moments" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 10 (Mean and variance of the Laplace distribution)</strong></span> If <span class="math inline">\(Y \sim {\operatorname{Laplace}\mathopen{}\left(\mu, b\right)\mathclose{}}\)</span> (<a href="#def-laplace" class="quarto-xref">Definition&nbsp;6</a>), then</p>
-<p><span id="eq-laplace-moments"><span class="math display">\[{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = \mu\quad \text{and} \quad {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = 2b^2. \tag{20}\]</span></span></p>
+<p><span class="theorem-title"><strong>Theorem 10 (Mean and variance of the Laplace distribution)</strong></span> <span class="callouty-title-only"></span></p>
+<!-- check-literal-math-letters: ignore-file: Y is any Laplace random variable, b is its scale, U is its deviation from the mean, and u is a value of U -->
+<p>If <span class="math inline">\(Y\)</span> has the <a href="#def-laplace">Laplace distribution</a> <span class="math inline">\({\operatorname{Laplace}\mathopen{}\left(\mu, b\right)\mathclose{}}\)</span>, then the <a href="expectation.html#def-expectation">mean</a> <span class="math inline">\({\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}\)</span> is <span class="math inline">\(\mu\)</span>, and the <a href="variance-covariance.html#def-variance">variance</a> <span class="math inline">\({\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}\)</span> is twice the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">square</a> of <span class="math inline">\(b\)</span>:</p>
+<p><span id="eq-laplace-moments"><span class="math display">\[{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = \mu\quad \text{and} \quad {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = 2b^2. \tag{25}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2902,7 +2924,7 @@ Z &amp;\sim \operatorname{Pois}(\mu_X + \mu_Y) &amp;&amp; (\text{sum of independ
 <div id="callout-59" class="callout-59-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Write <span class="math inline">\(U = Y - \mu\)</span>. By <a href="#eq-laplace-pdf" class="quarto-xref">Equation&nbsp;19</a>, <span class="math inline">\(U\)</span> has <a href="random-variables.html#def-pdf">density</a> <span class="math inline">\(\frac{1}{2b}\text{e}^{-\mathopen{}\left|u\right|\mathclose{}/b}\)</span>, which is symmetric about <span class="math inline">\(0\)</span>.</p>
+<p><span class="proof-title"><em>Proof</em>. </span>Write <span class="math inline">\(U = Y - \mu\)</span>. By <a href="#eq-laplace-pdf" class="quarto-xref">Equation&nbsp;24</a>, <span class="math inline">\(U\)</span> has <a href="random-variables.html#def-pdf">density</a> <span class="math inline">\(\frac{1}{2b}\text{e}^{-\mathopen{}\left|u\right|\mathclose{}/b}\)</span>, which is symmetric about <span class="math inline">\(0\)</span>.</p>
 <p>For the <a href="./expectation.html#def-expectation">mean</a>, the <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-integrand">integrand</a> <span class="math inline">\(u \cdot \frac{1}{2b}\text{e}^{-\mathopen{}\left|u\right|\mathclose{}/b}\)</span> is an <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-odd-function">odd function</a>, so its <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral">integral</a> over <span class="math inline">\(\mathbb{R}\)</span> is <span class="math inline">\(0\)</span>, by the improper-integral form of <a href="https://morrison-lab.github.io/mds/calculus-ftc.html#thm-integral-odd-function">the theorem on integrals of odd functions over symmetric intervals</a>. The improper-integral form applies because the integrand decays exponentially. Therefore <span class="math inline">\({\mathbb{E}\mathopen{}\left[U\right]\mathclose{}} = 0\)</span>, and</p>
 <p><span id="eqn-22685b4b" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -2932,7 +2954,7 @@ Z &amp;\sim \operatorname{Pois}(\mu_X + \mu_Y) &amp;&amp; (\text{sum of independ
 &amp;= 2b^2.
 &amp;&amp; \text{(multiplying the constants)}
 \end{aligned}
-\tag{21}\]</span></span></p>
+\tag{26}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2986,7 +3008,7 @@ Figure&nbsp;3: Laplace and standard normal densities with the same mean (0) and 
 </div>
 </div>
 </div>
-<p>The <a href="probability-basics.html#def-probability">probability</a> of landing more than <span class="math inline">\(3\)</span> <a href="variance-covariance.html#def-sd">standard deviations</a> from the mean shows how the tails differ. For the <a href="#def-laplace">Laplace distribution</a>, <span class="math inline">\(\mathbb{P}(\mathopen{}\left|Y\right|\mathclose{} &gt; t) = \text{e}^{-t/b}\)</span>, because each tail has probability <span class="math inline">\(\frac{1}{2}\text{e}^{-t/b}\)</span> by integrating <a href="#eq-laplace-pdf" class="quarto-xref">Equation&nbsp;19</a>.</p>
+<p>The <a href="probability-basics.html#def-probability">probability</a> of landing more than <span class="math inline">\(3\)</span> <a href="variance-covariance.html#def-sd">standard deviations</a> from the mean shows how the tails differ. For the <a href="#def-laplace">Laplace distribution</a>, <span class="math inline">\(\mathbb{P}(\mathopen{}\left|Y\right|\mathclose{} &gt; t) = \text{e}^{-t/b}\)</span>, because each tail has probability <span class="math inline">\(\frac{1}{2}\text{e}^{-t/b}\)</span> by integrating <a href="#eq-laplace-pdf" class="quarto-xref">Equation&nbsp;24</a>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">t</span> <span class="op">&lt;-</span> <span class="fl">3</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span></span>
@@ -3024,7 +3046,7 @@ Figure&nbsp;3: Laplace and standard normal densities with the same mean (0) and 
 \frac{{\lambda}^{\alpha}}{\Gamma(\alpha)} \, t^{\alpha- 1} \text{e}^{-{\lambda}t}, &amp; t &gt; 0 \\
 0, &amp; t \le 0
 \end{cases}
-\tag{22}\]</span></span></p>
+\tag{27}\]</span></span></p>
 <p>where <span class="math inline">\(\Gamma\)</span> is the <a href="https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function" class="cross-site-xref">gamma function</a>.</p>
 </div>
 </div>
@@ -3048,7 +3070,7 @@ Figure&nbsp;3: Laplace and standard normal densities with the same mean (0) and 
 <p>If <span class="math inline">\(T \sim {\operatorname{Gam}\mathopen{}\left(2, {\lambda}\right)\mathclose{}}\)</span>, then <span class="math inline">\(\Gamma(2) = 1\)</span>, so the <a href="#def-gamma">density</a> is:</p>
 <p><span id="eq-gamma-shape-two"><span class="math display">\[
 \mathbb{f}(t) = {\lambda}^2 \, t \, \text{e}^{-{\lambda}t}, \quad t &gt; 0
-\tag{23}\]</span></span></p>
+\tag{28}\]</span></span></p>
 <p>The density is <span class="math inline">\(0\)</span> at <span class="math inline">\(t = 0\)</span>, rises to a peak at <span class="math inline">\(t = 1/{\lambda}\)</span>, and then decays. <a href="#fig-gamma-density" class="quarto-xref">Figure&nbsp;4</a> shows it for three values of <span class="math inline">\({\lambda}\)</span>.</p>
 <div class="cell">
 <details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">rates</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.5</span>, <span class="fl">1</span>, <span class="fl">2</span><span class="op">)</span></span>
@@ -3128,8 +3150,10 @@ Figure&nbsp;4: Gamma densities with shape 2, by rate <span class="math inline">\
 <div id="thm-gamma-moments" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 11 (Moments of the gamma distribution)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- check-literal-math-letters: ignore-file: T is any gamma random variable, t its value, u a variable of integration, and k a whole number -->
-<p>If <span class="math inline">\(T \sim {\operatorname{Gam}\mathopen{}\left(\alpha, {\lambda}\right)\mathclose{}}\)</span>, then <a href="https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier" class="cross-site-xref">for every</a> <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers" class="cross-site-xref">integer</a> <span class="math inline">\(k \ge 0\)</span>, the <a href="expectation.html#def-expectation">expectation of</a> <span class="math inline">\(T^k\)</span> is a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> of two values of the <a href="https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function" class="cross-site-xref">gamma function</a>, divided by <span class="math inline">\({\lambda}^k\)</span>:</p>
-<p><span id="eq-gamma-moments"><span class="math display">\[{\mathbb{E}\mathopen{}\left[T^k\right]\mathclose{}} = \frac{\Gamma(\alpha+ k)}{\Gamma(\alpha) \, {\lambda}^k} \tag{24}\]</span></span></p>
+<p>If <span class="math inline">\(T \sim {\operatorname{Gam}\mathopen{}\left(\alpha, {\lambda}\right)\mathclose{}}\)</span>, then <a href="https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier" class="cross-site-xref">for every</a> <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers" class="cross-site-xref">integer</a> <span class="math inline">\(k \ge 0\)</span>, the <a href="expectation.html#def-expectation">expectation of</a> <span class="math inline">\(T^k\)</span> is the <a href="https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function" class="cross-site-xref">gamma function</a> at <span class="math inline">\(\alpha+ k\)</span>, divided by both the gamma function at <span class="math inline">\(\alpha\)</span> and <span class="math inline">\({\lambda}^k\)</span>:</p>
+<p><span id="eq-gamma-moments"><span class="math display">\[
+{\mathbb{E}\mathopen{}\left[T^k\right]\mathclose{}} = \frac{\Gamma(\alpha+ k)}{\Gamma(\alpha) \, {\lambda}^k}
+\tag{29}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -3162,7 +3186,7 @@ Figure&nbsp;4: Gamma densities with shape 2, by rate <span class="math inline">\
 &amp;= \frac{\Gamma(\alpha+ k)}{\Gamma(\alpha) \, {\lambda}^k}
 &amp;&amp; \text{(cancel } {\lambda}^{\alpha} \text{)}
 \end{aligned}
-\tag{25}\]</span></span></p>
+\tag{30}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -3180,7 +3204,12 @@ Figure&nbsp;4: Gamma densities with shape 2, by rate <span class="math inline">\
 <div id="callout-65" class="callout-65-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="cor-gamma-mean" class="theorem corollary">
-<p><span class="theorem-title"><strong>Corollary 1 (Mean of the gamma distribution)</strong></span> If <span class="math inline">\(T \sim {\operatorname{Gam}\mathopen{}\left(\alpha, {\lambda}\right)\mathclose{}}\)</span>, then <span class="math inline">\({\mathbb{E}\mathopen{}\left[T\right]\mathclose{}} = \alpha/ {\lambda}\)</span>.</p>
+<p><span class="theorem-title"><strong>Corollary 1 (Mean of the gamma distribution)</strong></span> <span class="callouty-title-only"></span></p>
+<!-- check-literal-math-letters: ignore-file: T is any gamma random variable -->
+<p>If <span class="math inline">\(T \sim {\operatorname{Gam}\mathopen{}\left(\alpha, {\lambda}\right)\mathclose{}}\)</span>, then the <a href="expectation.html#def-expectation">expectation of</a> <span class="math inline">\(T\)</span> is <span class="math inline">\(\alpha\)</span> divided by <span class="math inline">\({\lambda}\)</span>:</p>
+<p><span id="eq-gamma-mean"><span class="math display">\[
+{\mathbb{E}\mathopen{}\left[T\right]\mathclose{}} = \frac{\alpha}{{\lambda}}
+\tag{31}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -3227,7 +3256,12 @@ Figure&nbsp;4: Gamma densities with shape 2, by rate <span class="math inline">\
 <div id="callout-67" class="callout-67-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="cor-gamma-variance" class="theorem corollary">
-<p><span class="theorem-title"><strong>Corollary 2 (Variance of the gamma distribution)</strong></span> If <span class="math inline">\(T \sim {\operatorname{Gam}\mathopen{}\left(\alpha, {\lambda}\right)\mathclose{}}\)</span>, then <span class="math inline">\({\operatorname{Var}\mathopen{}\left(T\right)\mathclose{}} = \alpha/ {\lambda}^2\)</span>.</p>
+<p><span class="theorem-title"><strong>Corollary 2 (Variance of the gamma distribution)</strong></span> <span class="callouty-title-only"></span></p>
+<!-- check-literal-math-letters: ignore-file: T is any gamma random variable -->
+<p>If <span class="math inline">\(T \sim {\operatorname{Gam}\mathopen{}\left(\alpha, {\lambda}\right)\mathclose{}}\)</span>, then the <a href="variance-covariance.html#def-variance">variance</a> of <span class="math inline">\(T\)</span> is <span class="math inline">\(\alpha\)</span> divided by the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">square</a> of <span class="math inline">\({\lambda}\)</span>:</p>
+<p><span id="eq-gamma-variance"><span class="math display">\[
+{\operatorname{Var}\mathopen{}\left(T\right)\mathclose{}} = \frac{\alpha}{{\lambda}^2}
+\tag{32}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -3299,7 +3333,7 @@ Figure&nbsp;4: Gamma densities with shape 2, by rate <span class="math inline">\
 {\lambda}\text{e}^{-{\lambda}t}, &amp; t &gt; 0 \\
 0, &amp; t \le 0
 \end{cases}
-\tag{26}\]</span></span></p>
+\tag{33}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -3328,7 +3362,7 @@ Figure&nbsp;4: Gamma densities with shape 2, by rate <span class="math inline">\
 &amp;= {\lambda}\text{e}^{-{\lambda}t}
 &amp;&amp; (t^0 = 1)
 \end{aligned}
-\tag{27}\]</span></span></p>
+\tag{34}\]</span></span></p>
 <p>and <span class="math inline">\(\mathbb{f}(t) = 0\)</span> for <span class="math inline">\(t \le 0\)</span>. This <a href="random-variables.html#def-pdf">density</a> differs from the <a href="random-variables.html#def-exponential">exponential density with rate</a> <span class="math inline">\({\lambda}\)</span> only at <span class="math inline">\(t = 0\)</span>. There it is <span class="math inline">\(0\)</span> instead of <span class="math inline">\({\lambda}\)</span>. <a href="random-variables.html#thm-density-not-unique">Theorem: A density is not unique</a> shows that two densities that differ at one number belong to the same <a href="random-variables.html#def-distribution">distribution</a>.</p>
 </div>
 </div>
@@ -3376,7 +3410,7 @@ Figure&nbsp;4: Gamma densities with shape 2, by rate <span class="math inline">\
 \mathbb{f}(t) &amp;= \alpha{\lambda}t^{\alpha-1}\text{e}^{-{\lambda}t^\alpha} \\
 {\mathbb{h}}(t) &amp;= \alpha{\lambda}t^{\alpha-1}
 \end{aligned}
-\tag{28}\]</span></span></p>
+\tag{35}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -3400,7 +3434,7 @@ Figure&nbsp;4: Gamma densities with shape 2, by rate <span class="math inline">\
 \mathbb{f}&amp;= \mathbb{F}' \\
 &amp;= -\mathbb{S}'
 \end{aligned}
-\tag{29}\]</span></span></p>
+\tag{36}\]</span></span></p>
 <p>The <a href="random-variables.html#def-pdf">density function</a> <span class="math inline">\(\mathbb{f}\)</span> is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous" class="cross-site-xref">continuous at</a> every <span class="math inline">\(t &gt; 0\)</span>, so <a href="survival-hazard.html#thm-hazard-dens-surv">Theorem: The hazard equals the density over the survival function</a> gives the <a href="survival-hazard.html#def-hazard">hazard</a> there:</p>
 <p><span id="eq-prf-weibull-density-hazard"><span class="math display">\[
 \begin{aligned}
@@ -3415,7 +3449,7 @@ Figure&nbsp;4: Gamma densities with shape 2, by rate <span class="math inline">\
 &amp;= \alpha{\lambda}t^{\alpha-1}
 &amp;&amp; \text{(cancel)}
 \end{aligned}
-\tag{30}\]</span></span></p>
+\tag{37}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -3433,8 +3467,12 @@ Figure&nbsp;4: Gamma densities with shape 2, by rate <span class="math inline">\
 <div id="callout-74" class="callout-74-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="thm-weibull-mean" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 13 (Weibull mean)</strong></span> If <span class="math inline">\(T\)</span> has the <a href="#def-weibull">Weibull distribution</a> with shape <span class="math inline">\(\alpha\)</span> and rate <span class="math inline">\({\lambda}\)</span>, then:</p>
-<p><span id="eqn-f10b4c8f" class="equation-anchor-auto"><span class="math display">\[{\mathbb{E}\mathopen{}\left[T\right]\mathclose{}} = \Gamma(1+1/\alpha)\cdot {\lambda}^{-1/\alpha}\]</span></span></p>
+<p><span class="theorem-title"><strong>Theorem 13 (Weibull mean)</strong></span> <span class="callouty-title-only"></span></p>
+<!-- check-literal-math-letters: ignore-file: T is a time to an event, and t is a time -->
+<p>If <span class="math inline">\(T\)</span> has the <a href="#def-weibull">Weibull distribution</a> with shape <span class="math inline">\(\alpha\)</span> and rate <span class="math inline">\({\lambda}\)</span>, <!-- check-term-links: allow: rate is the name of a parameter here, not a rate of events --> then the <a href="expectation.html#def-expectation">mean</a> of <span class="math inline">\(T\)</span> is the <a href="https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function" class="cross-site-xref">gamma function</a> at <span class="math inline">\(1 + 1/\alpha\)</span>, times <span class="math inline">\({\lambda}\)</span> to the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-power-exponent" class="cross-site-xref">power</a> <span class="math inline">\(-1/\alpha\)</span>:</p>
+<p><span id="eq-weibull-mean"><span class="math display">\[
+{\mathbb{E}\mathopen{}\left[T\right]\mathclose{}} = \Gamma(1 + 1/\alpha) \cdot{\lambda}^{-1/\alpha}
+\tag{38}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -3486,7 +3524,7 @@ Figure&nbsp;4: Gamma densities with shape 2, by rate <span class="math inline">\
 <p><span class="theorem-title"><strong>Corollary 4 (The Weibull with shape 1 is the exponential)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- check-literal-math-letters: ignore-file: T is a time, and t is a value of it, as in the definition of the Weibull distribution -->
 <p>If <span class="math inline">\(T\)</span> has the <a href="#def-weibull">Weibull distribution</a> with shape <span class="math inline">\(\alpha= 1\)</span> and <a href="#def-event-rate">rate</a> <span class="math inline">\({\lambda}\)</span>, then <span class="math inline">\(T\)</span> has the <a href="random-variables.html#def-exponential">exponential distribution with rate</a> <span class="math inline">\({\lambda}\)</span>, whose <a href="random-variables.html#def-pdf">density</a> at <span class="math inline">\(t \ge 0\)</span> is:</p>
-<p><span id="eq-weibull-exponential"><span class="math display">\[\mathbb{f}(t) = {\lambda}\text{e}^{-{\lambda}t} \tag{31}\]</span></span></p>
+<p><span id="eq-weibull-exponential"><span class="math display">\[\mathbb{f}(t) = {\lambda}\text{e}^{-{\lambda}t} \tag{39}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -3515,7 +3553,7 @@ Figure&nbsp;4: Gamma densities with shape 2, by rate <span class="math inline">\
 &amp;= {\lambda}\text{e}^{-{\lambda}t}
 &amp;&amp; (t^0 = 1 \text{ and } t^1 = t)
 \end{aligned}
-\tag{32}\]</span></span></p>
+\tag{40}\]</span></span></p>
 <p>For <span class="math inline">\(t &lt; 0\)</span>, the density is <span class="math inline">\(\mathbb{f}(t) = 0\)</span>, because <span class="math inline">\(T\)</span> is non-negative. This density matches the <a href="random-variables.html#def-exponential">exponential density</a> at every <span class="math inline">\(t \ne 0\)</span>. Changing a density at the single point <span class="math inline">\(t = 0\)</span> does not change its <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral" class="cross-site-xref">integral</a> over any <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-set" class="cross-site-xref">set</a>, so <span class="math inline">\(T\)</span> has the <a href="random-variables.html#def-exponential">exponential distribution with rate</a> <span class="math inline">\({\lambda}\)</span>.</p>
 </div>
 </div>
@@ -3534,16 +3572,16 @@ Figure&nbsp;4: Gamma densities with shape 2, by rate <span class="math inline">\
 <div id="callout-78" class="callout-78-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="cor-weibull-hazard-monotone" class="theorem corollary">
-<p><span class="theorem-title"><strong>Corollary 5 (The Weibull shape sets the direction of the hazard)</strong></span> If <span class="math inline">\(T\)</span> has the <a href="#def-weibull">Weibull distribution</a> with shape <span class="math inline">\(\alpha\)</span> and rate <span class="math inline">\({\lambda}\)</span>, then on <span class="math inline">\(t &gt; 0\)</span> its <a href="survival-hazard.html#def-hazard">hazard</a> <span class="math inline">\(\mathbb{h}(t)\)</span> is:</p>
-<ul>
-<li>
-<a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-strict-inequality" class="cross-site-xref">strictly</a> increasing if <span class="math inline">\(\alpha&gt; 1\)</span>
-</li>
-<li>constant if <span class="math inline">\(\alpha= 1\)</span>
-</li>
-<li>strictly decreasing if <span class="math inline">\(\alpha&lt; 1\)</span>
-</li>
-</ul>
+<p><span class="theorem-title"><strong>Corollary 5 (The Weibull shape sets the direction of the hazard)</strong></span> <span class="callouty-title-only"></span></p>
+<!-- check-literal-math-letters: ignore-file: T is a time to an event, and s and t are two times -->
+<p>Let <span class="math inline">\(T\)</span> have the <a href="#def-weibull">Weibull distribution</a> with shape <span class="math inline">\(\alpha\)</span> and rate <span class="math inline">\({\lambda}\)</span>. <!-- check-term-links: allow: rate is the name of a parameter here, not a rate of events --> Then on the positive times, its <a href="survival-hazard.html#def-hazard">hazard</a> <span class="math inline">\(\mathbb{h}(t)\)</span> <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-strict-inequality" class="cross-site-xref">strictly</a> increases if <span class="math inline">\(\alpha\)</span> is more than one, stays constant if <span class="math inline">\(\alpha\)</span> is one, and strictly decreases if <span class="math inline">\(\alpha\)</span> is less than one. <a href="https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier" class="cross-site-xref">For every</a> positive time <span class="math inline">\(s\)</span> and every later time <span class="math inline">\(t\)</span>:</p>
+<p><span id="eq-weibull-hazard-monotone"><span class="math display">\[
+\begin{aligned}
+\mathbb{h}(s) &amp;&lt; \mathbb{h}(t) &amp;&amp; \text{if } \alpha&gt; 1 \\
+\mathbb{h}(s) &amp;= \mathbb{h}(t) &amp;&amp; \text{if } \alpha= 1 \\
+\mathbb{h}(s) &amp;&gt; \mathbb{h}(t) &amp;&amp; \text{if } \alpha&lt; 1
+\end{aligned}
+\tag{41}\]</span></span></p>
 </div>
 </div>
 </div>

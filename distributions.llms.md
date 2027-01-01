@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 01:49:55 (PST)
+Last modified: 2027-01-01 02:25:42 (PST)
 
 > **NOTE:**
 >
@@ -182,10 +182,15 @@ Last modified: 2027-01-01 01:49:55 (PST)
 
 > **NOTE:**
 >
-> **Theorem 2 (Mean and variance of the binomial distribution)** If $X \sim {\operatorname{Bin}\mathopen{}\left(n, \pi\right)\mathclose{}}$, then:
+> **Theorem 2 (Mean and variance of the binomial distribution)**
 >
-> - ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = n\pi$
-> - ${\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} = n\pi(1 - \pi)$
+> If $X \sim {\operatorname{Bin}\mathopen{}\left(n, \pi\right)\mathclose{}}$, then the [mean](expectation.llms.md#def-expectation) of $X$ is $n$ times $\pi$, and its [variance](variance-covariance.llms.md#def-variance) is $n$ times $\pi$ times $1 - \pi$:
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} &= n\pi\\
+> {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} &= n\pi(1 - \pi)
+> \end{aligned}
+> \tag{8}$$
 
 > **NOTE:**
 >
@@ -238,7 +243,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 >
 > **Definition 2 (Poisson distribution)** A [random variable](random-variables.llms.md#def-random-variable) $Y$ has the **Poisson [distribution](random-variables.llms.md#def-distribution)** with [mean](expectation.llms.md#def-expectation) parameter $\mu> 0$, written $Y \sim \operatorname{Pois}(\mu)$ [\[3\]](#ref-wikipedia_poisson_distribution), [\[4\]](#ref-wiktionary_poisson_distribution), if:
 >
-> $$\mathbb{P}(Y = y) \stackrel{\text{def}}{=}\frac{\mu^{y} \text{e}^{-\mu}}{y!} \, \text{1}_{y \in {\mathbb{Z}_{\geq 0}}}, \quad y \in \mathbb{R} \tag{8}$$
+> $$\mathbb{P}(Y = y) \stackrel{\text{def}}{=}\frac{\mu^{y} \text{e}^{-\mu}}{y!} \, \text{1}_{y \in {\mathbb{Z}_{\geq 0}}}, \quad y \in \mathbb{R} \tag{9}$$
 >
 > where ${\mathbb{Z}_{\geq 0}}= {\mathopen{}\left\{0, 1, 2, \dots\right\}\mathclose{}}$ is the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of [non-negative integers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-nonnegative-integers). The [indicator](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) makes the [mass](random-variables.llms.md#def-pmf) $0$ outside ${\mathbb{Z}_{\geq 0}}$, where $y!$ is undefined.
 
@@ -332,17 +337,20 @@ Last modified: 2027-01-01 01:49:55 (PST)
 > &= {\mathopen{}\left\{0, 1, 2, \dots\right\}\mathclose{}} \\
 > &= {\mathbb{Z}_{\geq 0}}
 > \end{aligned}
-> \tag{9}$$
+> \tag{10}$$
 
 > **NOTE:**
 >
-> **Theorem 3 (CDF of Poisson distribution)** If $Y \sim \operatorname{Pois}(\mu)$, then for every [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $y$:
+> **Theorem 3 (CDF of Poisson distribution)**
 >
-> $$\mathbb{P}(Y \le y) = e^{-\mu} \sum_{j=0}^{\mathopen{}\left\lfloor y\right\rfloor\mathclose{}}\frac{\mu^j}{j!} \tag{10}$$
+> Let $Y \sim \operatorname{Pois}(\mu)$. The [CDF](cumulative-distributions.llms.md#def-cdf) of $Y$ at a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $y$ adds the [Poisson](#def-poisson) [probabilities](probability-basics.llms.md#def-probability) of the whole numbers from $0$ up to $y$:
+>
+> $$\mathbb{P}(Y \le y) = e^{-\mu} \sum_{j=0}^{\mathopen{}\left\lfloor y\right\rfloor\mathclose{}}\frac{\mu^j}{j!}
+> \tag{11}$$
 
 > **NOTE:**
 >
-> *Proof*. For $y < 0$, both sides are $0$ (the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is empty). For any $y \ge 0$, the [event](probability-basics.llms.md#def-event) $\{Y \le y\}$ is the [disjoint](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-disjoint-sets) [union](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union) of events $\{Y = j\}$ [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) [non-negative integers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-nonnegative-integers) $j \le \mathopen{}\left\lfloor y\right\rfloor\mathclose{}$. Applying the [Poisson](#def-poisson) [PMF](random-variables.llms.md#def-pmf) ([Equation 8](#eq-pois-pmf)) and factoring out the common term $e^{-\mu}$:
+> *Proof*. For $y < 0$, both sides are $0$ (the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is empty). For any $y \ge 0$, the [event](probability-basics.llms.md#def-event) $\{Y \le y\}$ is the [disjoint](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-disjoint-sets) [union](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union) of events $\{Y = j\}$ [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) [non-negative integers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-nonnegative-integers) $j \le \mathopen{}\left\lfloor y\right\rfloor\mathclose{}$. Applying the [Poisson](#def-poisson) [PMF](random-variables.llms.md#def-pmf) ([Equation 9](#eq-pois-pmf)) and factoring out the common term $e^{-\mu}$:
 >
 > $$\begin{aligned}
 > \mathbb{P}(Y \le y)
@@ -475,7 +483,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 > *Solution 2*. The [probability](probability-basics.llms.md#def-probability) is a value of the [Poisson](#def-poisson) [mass function](random-variables.llms.md#def-pmf):
 >
 > $${\Pr\mathopen{}\left(X= 4\right)\mathclose{}} = \frac{\mu^4 \, {\operatorname{exp}\mathopen{}\left\{-\mu\right\}\mathclose{}}}{4!}
-> \tag{11}$$
+> \tag{12}$$
 >
 > The R [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) [`dpois()`](https://rdrr.io/r/stats/Poisson.html) calculates it:
 >
@@ -502,7 +510,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 > The [probability](probability-basics.llms.md#def-probability) is a value of the [CDF](cumulative-distributions.llms.md#def-cdf), which adds the probabilities of the values up to $7$:
 >
 > $${\Pr\mathopen{}\left(X\le 7\right)\mathclose{}} = \sum_{k = 0}^{7} \frac{\mu^k \, {\operatorname{exp}\mathopen{}\left\{-\mu\right\}\mathclose{}}}{k!}
-> \tag{12}$$
+> \tag{13}$$
 >
 > The R [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) [`ppois()`](https://rdrr.io/r/stats/Poisson.html) calculates it:
 >
@@ -527,7 +535,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 > *Solution 4*. A [Poisson](#def-poisson) count is either at most $5$ or more than $5$, so the two [probabilities](probability-basics.llms.md#def-probability) add up to $1$:
 >
 > $${\Pr\mathopen{}\left(X> 5\right)\mathclose{}} = 1 - {\Pr\mathopen{}\left(X\le 5\right)\mathclose{}}
-> \tag{13}$$
+> \tag{14}$$
 >
 > The R [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) [`ppois()`](https://rdrr.io/r/stats/Poisson.html) calculates the left side when `lower.tail = FALSE`:
 >
@@ -548,7 +556,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 >
 > If $X$ has the [Poisson distribution](#def-poisson) with mean parameter $\mu$, then its [expectation](expectation.llms.md#def-expectation) $\mathbb{E}[X]$ and its [variance](variance-covariance.llms.md#def-variance) $\operatorname{Var}(X)$ are both equal to $\mu$:
 >
-> $$\mathbb{E}[X] = \mu\qquad \text{and} \qquad \operatorname{Var}(X) = \mu \tag{14}$$
+> $$\mathbb{E}[X] = \mu\qquad \text{and} \qquad \operatorname{Var}(X) = \mu \tag{15}$$
 
 > **NOTE:**
 >
@@ -591,13 +599,30 @@ Last modified: 2027-01-01 01:49:55 (PST)
 
 > **NOTE:**
 >
-> **Theorem 5 (Ratio of consecutive Poisson probabilities, and the mode)** If $X \sim \operatorname{Pois}(\mu)$, then:
+> **Theorem 5 (Ratio of consecutive Poisson probabilities, and the mode)**
 >
-> - $\mathbb{P}(X=x) = \frac{\mu}{x} \mathbb{P}(X = x-1)$ for $x \in {\mathopen{}\left\{1, 2, \dots\right\}\mathclose{}}$
-> - For $x \in {\mathopen{}\left\{1, 2, \dots\right\}\mathclose{}}$ with $x < \mu$, $\mathbb{P}(X=x) > \mathbb{P}(X = x-1)$
-> - For $x = \mu$ (possible only when $\mu$ is an [integer](https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers)), $\mathbb{P}(X=x) = \mathbb{P}(X = x-1)$
-> - For $x \in {\mathopen{}\left\{1, 2, \dots\right\}\mathclose{}}$ with $x > \mu$, $\mathbb{P}(X=x) < \mathbb{P}(X = x-1)$
-> - If $\mu$ is not an integer, $\arg \max_{x} \mathbb{P}(X=x) = \mathopen{}\left\lfloor\mu\right\rfloor\mathclose{}$; if $\mu$ is an integer, the [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) is attained at both $x = \mu- 1$ and $x = \mu$
+> Let $X \sim \operatorname{Pois}(\mu)$. [For every](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) [positive integer](https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer) $x$, the [probability](probability-basics.llms.md#def-probability) that $X = x$ is $\mu/ x$ times the probability that $X = x - 1$:
+>
+> $$\mathbb{P}(X = x) = \frac{\mu}{x} \mathbb{P}(X = x - 1)
+> \tag{16}$$
+>
+> As $x$ runs through the positive integers, the probabilities [strictly](https://morrison-lab.github.io/mds/algebra-basics.html#def-strict-inequality) increase while $x$ is less than $\mu$, and strictly decrease once $x$ is more than $\mu$:
+>
+> $$\begin{aligned}
+> \mathbb{P}(X = x) &> \mathbb{P}(X = x - 1) && \text{if } x < \mu\\
+> \mathbb{P}(X = x) &= \mathbb{P}(X = x - 1) && \text{if } x = \mu\\
+> \mathbb{P}(X = x) &< \mathbb{P}(X = x - 1) && \text{if } x > \mu
+> \end{aligned}
+> \tag{17}$$
+>
+> If $\mu$ is not an [integer](https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers), the [largest](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) probability is at $\mathopen{}\left\lfloor\mu\right\rfloor\mathclose{}$ alone. If $\mu$ is an integer, it is at both $\mu- 1$ and $\mu$:
+>
+> $$\arg \max_{x} \mathbb{P}(X = x) =
+> \begin{cases}
+> {\mathopen{}\left\{\mathopen{}\left\lfloor\mu\right\rfloor\mathclose{}\right\}\mathclose{}} & \text{if } \mu\text{ is not an integer} \\
+> {\mathopen{}\left\{\mu- 1, \mu\right\}\mathclose{}} & \text{if } \mu\text{ is an integer}
+> \end{cases}
+> \tag{18}$$
 
 > **NOTE:**
 >
@@ -622,7 +647,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 > For many count [outcomes](loss-risk.llms.md#def-outcome), there is some sense of an **exposure magnitude**, such as population size or duration of observation, which multiplicatively rescales the [expected](expectation.llms.md#def-expectation) (mean) count. For a count $Y$ with exposure magnitude $t$, the expected count is $t$ times a factor ${\lambda}$ that does not depend on $t$:
 >
 > $${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = {\lambda}\, t.
-> \tag{15}$$
+> \tag{19}$$
 
 > **NOTE:**
 >
@@ -653,7 +678,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 >
 > **Definition 4 (Event rate)** For a count $Y$ observed over a fixed, known [exposure magnitude](#def-exposure) $t > 0$, the **event rate**, [denoted](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) ${\lambda}$, is the mean of $Y$ divided by the exposure magnitude:
 >
-> $${\lambda}\stackrel{\text{def}}{=}\frac{{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}}{t} \tag{16}$$
+> $${\lambda}\stackrel{\text{def}}{=}\frac{{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}}{t} \tag{20}$$
 
 > **NOTE:**
 >
@@ -663,7 +688,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 >
 > **Theorem 6 (Transformation function from event rate to mean)** If a count $Y$ is observed over [exposure magnitude](#def-exposure) $t > 0$ with [event rate](#def-event-rate) ${\lambda}$, then its mean $\mu\stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$ is:
 >
-> $$\mu= {\lambda}\cdot t \tag{17}$$
+> $$\mu= {\lambda}\cdot t \tag{21}$$
 
 > **NOTE:**
 >
@@ -717,9 +742,12 @@ Last modified: 2027-01-01 01:49:55 (PST)
 
 > **NOTE:**
 >
-> **Theorem 8 (Exposure is additive on the log scale)** If $\mu= {\lambda}\cdot t$ with ${\lambda}> 0$ and $t > 0$, then:
+> **Theorem 8 (Exposure is additive on the log scale)**
 >
-> $$\log{\mu} = \log{{\lambda}} + \log{t}$$
+> Let the [mean](expectation.llms.md#def-expectation) $\mu= {\lambda}\cdot t$ be a positive [rate](#def-event-rate) ${\lambda}$ times a positive [exposure](#def-exposure) $t$. Then the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of the mean is the logarithm of the rate plus the logarithm of the exposure:
+>
+> $$\log{\mu} = \log{{\lambda}} + \log{t}
+> \tag{22}$$
 
 > **NOTE:**
 >
@@ -766,7 +794,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 >
 > If $X$ and $Y$ are [independent](independence.llms.md#def-indpt) [Poisson](#def-poisson) [random variables](random-variables.llms.md#def-random-variable) with [means](expectation.llms.md#def-expectation) $\mu_X$ and $\mu_Y$, then their [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) $Z = X + Y$ is also a Poisson random variable, with mean $\mu_X + \mu_Y$:
 >
-> $$Z \sim \operatorname{Pois}(\mu_X + \mu_Y) \tag{18}$$
+> $$Z \sim \operatorname{Pois}(\mu_X + \mu_Y) \tag{23}$$
 
 > **NOTE:**
 >
@@ -800,7 +828,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 >
 > **Definition 6 (Laplace distribution)** A [random variable](random-variables.llms.md#def-random-variable) $Y$ has the **Laplace [distribution](random-variables.llms.md#def-distribution)** with location parameter $\mu\in \mathbb{R}$ and scale parameter $b > 0$, written $Y \sim {\operatorname{Laplace}\mathopen{}\left(\mu, b\right)\mathclose{}}$ [\[5\]](#ref-wikipedia_laplace_distribution), if $Y$ is [continuous](random-variables.llms.md#def-continuous-rv) with [density](random-variables.llms.md#def-pdf):
 >
-> $$\mathbb{p}(Y=y) \stackrel{\text{def}}{=}\frac{1}{2b} \text{e}^{-\frac{\mathopen{}\left|y - \mu\right|\mathclose{}}{b}}, \quad y \in \mathbb{R} \tag{19}$$
+> $$\mathbb{p}(Y=y) \stackrel{\text{def}}{=}\frac{1}{2b} \text{e}^{-\frac{\mathopen{}\left|y - \mu\right|\mathclose{}}{b}}, \quad y \in \mathbb{R} \tag{24}$$
 
 > **NOTE:**
 >
@@ -836,13 +864,15 @@ Last modified: 2027-01-01 01:49:55 (PST)
 
 > **NOTE:**
 >
-> **Theorem 10 (Mean and variance of the Laplace distribution)** If $Y \sim {\operatorname{Laplace}\mathopen{}\left(\mu, b\right)\mathclose{}}$ ([Definition 6](#def-laplace)), then
+> **Theorem 10 (Mean and variance of the Laplace distribution)**
 >
-> $${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = \mu\quad \text{and} \quad {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = 2b^2. \tag{20}$$
+> If $Y$ has the [Laplace distribution](#def-laplace) ${\operatorname{Laplace}\mathopen{}\left(\mu, b\right)\mathclose{}}$, then the [mean](expectation.llms.md#def-expectation) ${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$ is $\mu$, and the [variance](variance-covariance.llms.md#def-variance) ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}$ is twice the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of $b$:
+>
+> $${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = \mu\quad \text{and} \quad {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = 2b^2. \tag{25}$$
 
 > **NOTE:**
 >
-> *Proof*. Write $U = Y - \mu$. By [Equation 19](#eq-laplace-pdf), $U$ has [density](random-variables.llms.md#def-pdf) $\frac{1}{2b}\text{e}^{-\mathopen{}\left|u\right|\mathclose{}/b}$, which is symmetric about $0$.
+> *Proof*. Write $U = Y - \mu$. By [Equation 24](#eq-laplace-pdf), $U$ has [density](random-variables.llms.md#def-pdf) $\frac{1}{2b}\text{e}^{-\mathopen{}\left|u\right|\mathclose{}/b}$, which is symmetric about $0$.
 >
 > For the [mean](expectation.llms.md#def-expectation), the [integrand](https://morrison-lab.github.io/mds/calculus-integration.html#def-integrand) $u \cdot \frac{1}{2b}\text{e}^{-\mathopen{}\left|u\right|\mathclose{}/b}$ is an [odd function](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-odd-function), so its [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) over $\mathbb{R}$ is $0$, by the improper-integral form of [the theorem on integrals of odd functions over symmetric intervals](https://morrison-lab.github.io/mds/calculus-ftc.html#thm-integral-odd-function). The improper-integral form applies because the integrand decays exponentially. Therefore ${\mathbb{E}\mathopen{}\left[U\right]\mathclose{}} = 0$, and
 >
@@ -873,7 +903,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 > &= 2b^2.
 > && \text{(multiplying the constants)}
 > \end{aligned}
-> \tag{21}$$
+> \tag{26}$$
 
 > **NOTE:**
 >
@@ -904,7 +934,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 > >
 > > Figure 3: Laplace and standard normal densities with the same mean (0) and variance (1)
 >
-> The [probability](probability-basics.llms.md#def-probability) of landing more than $3$ [standard deviations](variance-covariance.llms.md#def-sd) from the mean shows how the tails differ. For the [Laplace distribution](#def-laplace), $\mathbb{P}(\mathopen{}\left|Y\right|\mathclose{} > t) = \text{e}^{-t/b}$, because each tail has probability $\frac{1}{2}\text{e}^{-t/b}$ by integrating [Equation 19](#eq-laplace-pdf).
+> The [probability](probability-basics.llms.md#def-probability) of landing more than $3$ [standard deviations](variance-covariance.llms.md#def-sd) from the mean shows how the tails differ. For the [Laplace distribution](#def-laplace), $\mathbb{P}(\mathopen{}\left|Y\right|\mathclose{} > t) = \text{e}^{-t/b}$, because each tail has probability $\frac{1}{2}\text{e}^{-t/b}$ by integrating [Equation 24](#eq-laplace-pdf).
 >
 > ``` downlit
 > t <- 3
@@ -930,7 +960,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 > \frac{{\lambda}^{\alpha}}{\Gamma(\alpha)} \, t^{\alpha- 1} \text{e}^{-{\lambda}t}, & t > 0 \\
 > 0, & t \le 0
 > \end{cases}
-> \tag{22}$$
+> \tag{27}$$
 >
 > where $\Gamma$ is the [gamma function](https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function).
 
@@ -941,7 +971,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 > If $T \sim {\operatorname{Gam}\mathopen{}\left(2, {\lambda}\right)\mathclose{}}$, then $\Gamma(2) = 1$, so the [density](#def-gamma) is:
 >
 > $$\mathbb{f}(t) = {\lambda}^2 \, t \, \text{e}^{-{\lambda}t}, \quad t > 0
-> \tag{23}$$
+> \tag{28}$$
 >
 > The density is $0$ at $t = 0$, rises to a peak at $t = 1/{\lambda}$, and then decays. [Figure 4](#fig-gamma-density) shows it for three values of ${\lambda}$.
 >
@@ -998,9 +1028,10 @@ Last modified: 2027-01-01 01:49:55 (PST)
 >
 > **Theorem 11 (Moments of the gamma distribution)**
 >
-> If $T \sim {\operatorname{Gam}\mathopen{}\left(\alpha, {\lambda}\right)\mathclose{}}$, then [for every](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) [integer](https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers) $k \ge 0$, the [expectation of](expectation.llms.md#def-expectation) $T^k$ is a [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of two values of the [gamma function](https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function), divided by ${\lambda}^k$:
+> If $T \sim {\operatorname{Gam}\mathopen{}\left(\alpha, {\lambda}\right)\mathclose{}}$, then [for every](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) [integer](https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers) $k \ge 0$, the [expectation of](expectation.llms.md#def-expectation) $T^k$ is the [gamma function](https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function) at $\alpha+ k$, divided by both the gamma function at $\alpha$ and ${\lambda}^k$:
 >
-> $${\mathbb{E}\mathopen{}\left[T^k\right]\mathclose{}} = \frac{\Gamma(\alpha+ k)}{\Gamma(\alpha) \, {\lambda}^k} \tag{24}$$
+> $${\mathbb{E}\mathopen{}\left[T^k\right]\mathclose{}} = \frac{\Gamma(\alpha+ k)}{\Gamma(\alpha) \, {\lambda}^k}
+> \tag{29}$$
 
 > **NOTE:**
 >
@@ -1019,11 +1050,16 @@ Last modified: 2027-01-01 01:49:55 (PST)
 > &= \frac{\Gamma(\alpha+ k)}{\Gamma(\alpha) \, {\lambda}^k}
 > && \text{(cancel } {\lambda}^{\alpha} \text{)}
 > \end{aligned}
-> \tag{25}$$
+> \tag{30}$$
 
 > **NOTE:**
 >
-> **Corollary 1 (Mean of the gamma distribution)** If $T \sim {\operatorname{Gam}\mathopen{}\left(\alpha, {\lambda}\right)\mathclose{}}$, then ${\mathbb{E}\mathopen{}\left[T\right]\mathclose{}} = \alpha/ {\lambda}$.
+> **Corollary 1 (Mean of the gamma distribution)**
+>
+> If $T \sim {\operatorname{Gam}\mathopen{}\left(\alpha, {\lambda}\right)\mathclose{}}$, then the [expectation of](expectation.llms.md#def-expectation) $T$ is $\alpha$ divided by ${\lambda}$:
+>
+> $${\mathbb{E}\mathopen{}\left[T\right]\mathclose{}} = \frac{\alpha}{{\lambda}}
+> \tag{31}$$
 
 > **NOTE:**
 >
@@ -1041,7 +1077,12 @@ Last modified: 2027-01-01 01:49:55 (PST)
 
 > **NOTE:**
 >
-> **Corollary 2 (Variance of the gamma distribution)** If $T \sim {\operatorname{Gam}\mathopen{}\left(\alpha, {\lambda}\right)\mathclose{}}$, then ${\operatorname{Var}\mathopen{}\left(T\right)\mathclose{}} = \alpha/ {\lambda}^2$.
+> **Corollary 2 (Variance of the gamma distribution)**
+>
+> If $T \sim {\operatorname{Gam}\mathopen{}\left(\alpha, {\lambda}\right)\mathclose{}}$, then the [variance](variance-covariance.llms.md#def-variance) of $T$ is $\alpha$ divided by the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of ${\lambda}$:
+>
+> $${\operatorname{Var}\mathopen{}\left(T\right)\mathclose{}} = \frac{\alpha}{{\lambda}^2}
+> \tag{32}$$
 
 > **NOTE:**
 >
@@ -1083,7 +1124,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 > {\lambda}\text{e}^{-{\lambda}t}, & t > 0 \\
 > 0, & t \le 0
 > \end{cases}
-> \tag{26}$$
+> \tag{33}$$
 
 > **NOTE:**
 >
@@ -1098,7 +1139,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 > &= {\lambda}\text{e}^{-{\lambda}t}
 > && (t^0 = 1)
 > \end{aligned}
-> \tag{27}$$
+> \tag{34}$$
 >
 > and $\mathbb{f}(t) = 0$ for $t \le 0$. This [density](random-variables.llms.md#def-pdf) differs from the [exponential density with rate](random-variables.llms.md#def-exponential) ${\lambda}$ only at $t = 0$. There it is $0$ instead of ${\lambda}$. [Theorem: A density is not unique](random-variables.llms.md#thm-density-not-unique) shows that two densities that differ at one number belong to the same [distribution](random-variables.llms.md#def-distribution).
 
@@ -1120,7 +1161,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 > \mathbb{f}(t) &= \alpha{\lambda}t^{\alpha-1}\text{e}^{-{\lambda}t^\alpha} \\
 > {\mathbb{h}}(t) &= \alpha{\lambda}t^{\alpha-1}
 > \end{aligned}
-> \tag{28}$$
+> \tag{35}$$
 
 > **NOTE:**
 >
@@ -1130,7 +1171,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 > \mathbb{f}&= \mathbb{F}' \\
 > &= -\mathbb{S}'
 > \end{aligned}
-> \tag{29}$$
+> \tag{36}$$
 >
 > The [density function](random-variables.llms.md#def-pdf) $\mathbb{f}$ is [continuous at](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) every $t > 0$, so [Theorem: The hazard equals the density over the survival function](survival-hazard.llms.md#thm-hazard-dens-surv) gives the [hazard](survival-hazard.llms.md#def-hazard) there:
 >
@@ -1146,13 +1187,16 @@ Last modified: 2027-01-01 01:49:55 (PST)
 > &= \alpha{\lambda}t^{\alpha-1}
 > && \text{(cancel)}
 > \end{aligned}
-> \tag{30}$$
+> \tag{37}$$
 
 > **NOTE:**
 >
-> **Theorem 13 (Weibull mean)** If $T$ has the [Weibull distribution](#def-weibull) with shape $\alpha$ and rate ${\lambda}$, then:
+> **Theorem 13 (Weibull mean)**
 >
-> $${\mathbb{E}\mathopen{}\left[T\right]\mathclose{}} = \Gamma(1+1/\alpha)\cdot {\lambda}^{-1/\alpha}$$
+> If $T$ has the [Weibull distribution](#def-weibull) with shape $\alpha$ and rate ${\lambda}$, then the [mean](expectation.llms.md#def-expectation) of $T$ is the [gamma function](https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function) at $1 + 1/\alpha$, times ${\lambda}$ to the [power](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-exponent) $-1/\alpha$:
+>
+> $${\mathbb{E}\mathopen{}\left[T\right]\mathclose{}} = \Gamma(1 + 1/\alpha) \cdot{\lambda}^{-1/\alpha}
+> \tag{38}$$
 
 > **NOTE:**
 >
@@ -1176,7 +1220,7 @@ Last modified: 2027-01-01 01:49:55 (PST)
 >
 > If $T$ has the [Weibull distribution](#def-weibull) with shape $\alpha= 1$ and [rate](#def-event-rate) ${\lambda}$, then $T$ has the [exponential distribution with rate](random-variables.llms.md#def-exponential) ${\lambda}$, whose [density](random-variables.llms.md#def-pdf) at $t \ge 0$ is:
 >
-> $$\mathbb{f}(t) = {\lambda}\text{e}^{-{\lambda}t} \tag{31}$$
+> $$\mathbb{f}(t) = {\lambda}\text{e}^{-{\lambda}t} \tag{39}$$
 
 > **NOTE:**
 >
@@ -1191,17 +1235,22 @@ Last modified: 2027-01-01 01:49:55 (PST)
 > &= {\lambda}\text{e}^{-{\lambda}t}
 > && (t^0 = 1 \text{ and } t^1 = t)
 > \end{aligned}
-> \tag{32}$$
+> \tag{40}$$
 >
 > For $t < 0$, the density is $\mathbb{f}(t) = 0$, because $T$ is non-negative. This density matches the [exponential density](random-variables.llms.md#def-exponential) at every $t \ne 0$. Changing a density at the single point $t = 0$ does not change its [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) over any [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set), so $T$ has the [exponential distribution with rate](random-variables.llms.md#def-exponential) ${\lambda}$.
 
 > **NOTE:**
 >
-> **Corollary 5 (The Weibull shape sets the direction of the hazard)** If $T$ has the [Weibull distribution](#def-weibull) with shape $\alpha$ and rate ${\lambda}$, then on $t > 0$ its [hazard](survival-hazard.llms.md#def-hazard) $\mathbb{h}(t)$ is:
+> **Corollary 5 (The Weibull shape sets the direction of the hazard)**
 >
-> - [strictly](https://morrison-lab.github.io/mds/algebra-basics.html#def-strict-inequality) increasing if $\alpha> 1$
-> - constant if $\alpha= 1$
-> - strictly decreasing if $\alpha< 1$
+> Let $T$ have the [Weibull distribution](#def-weibull) with shape $\alpha$ and rate ${\lambda}$. Then on the positive times, its [hazard](survival-hazard.llms.md#def-hazard) $\mathbb{h}(t)$ [strictly](https://morrison-lab.github.io/mds/algebra-basics.html#def-strict-inequality) increases if $\alpha$ is more than one, stays constant if $\alpha$ is one, and strictly decreases if $\alpha$ is less than one. [For every](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) positive time $s$ and every later time $t$:
+>
+> $$\begin{aligned}
+> \mathbb{h}(s) &< \mathbb{h}(t) && \text{if } \alpha> 1 \\
+> \mathbb{h}(s) &= \mathbb{h}(t) && \text{if } \alpha= 1 \\
+> \mathbb{h}(s) &> \mathbb{h}(t) && \text{if } \alpha< 1
+> \end{aligned}
+> \tag{41}$$
 
 > **NOTE:**
 >

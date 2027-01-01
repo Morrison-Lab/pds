@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 01:49:55 (PST)
+Last modified: 2027-01-01 02:25:42 (PST)
 
 # 1 Deviation, error, and noise
 
@@ -855,9 +855,12 @@ Last modified: 2027-01-01 01:49:55 (PST)
 
 > **NOTE:**
 >
-> **Lemma 1 (The second moment is the variance plus the squared mean)** For any [random variable](random-variables.llms.md#def-random-variable) $Z$ with ${\mathbb{E}\mathopen{}\left[Z^2\right]\mathclose{}} < \infty$:
+> **Lemma 1 (The second moment is the variance plus the squared mean)**
 >
-> $${\mathbb{E}\mathopen{}\left[Z^2\right]\mathclose{}} = {\operatorname{Var}\mathopen{}\left(Z\right)\mathclose{}} + {\mathopen{}\left({\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}\right)\mathclose{}}^{2}$$
+> For any [random variable](random-variables.llms.md#def-random-variable) $Z$ whose [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) has an [expectation](expectation.llms.md#def-expectation) ${\mathbb{E}\mathopen{}\left[Z^2\right]\mathclose{}}$ less than $\infty$, that expectation is the [variance](#def-variance) of $Z$ plus the square of the mean ${\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}$:
+>
+> $${\mathbb{E}\mathopen{}\left[Z^2\right]\mathclose{}} = {\operatorname{Var}\mathopen{}\left(Z\right)\mathclose{}} + {\mathopen{}\left({\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}\right)\mathclose{}}^{2}
+> \tag{34}$$
 
 > **NOTE:**
 >
