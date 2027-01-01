@@ -1,6 +1,6 @@
 :::{#exm-pdf}
 #### Subinterval probabilities of a uniform random variable
-<!-- check-literal-math-letters: ignore-file: X is a general random variable, x one of its values, and a and b the ends of an interval -->
+<!-- check-literal-math-letters: ignore-file: X is a uniform random variable, x one of its values, and a and b the ends of an interval -->
 
 For $X \sim \text{Uniform}(\lowend, \highend)$ (@def-uniform)
 and any subinterval $\sb{a, b} \subseteq \sb{\lowend, \highend}$ with $a \le b$:
@@ -26,7 +26,8 @@ The part of an [interval](@mcs:def-interval) outside $\sb{\lowend, \highend}$ ad
 because $\pdf = 0$ there.
 
 @fig-exm-pdf shows the [density](#def-pdf) for $\lowend = 0$ and $\highend = 10$.
-The shaded area is the probability that $X$ falls in $\sb{2, 5}$, which is $\frac{5 - 2}{10 - 0} = 0.3$.
+The shaded area is the probability that $X$ falls in $\sb{2, 5}$.
+It equals $\frac{5 - 2}{10 - 0} = 0.3$.
 
 ```{r}
 #| label: fig-exm-pdf

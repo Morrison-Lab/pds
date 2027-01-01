@@ -21,9 +21,9 @@ $$
 \ba
 \cdff{t}
 &= \Pr(X \le a) + \Prf{X \in (a, t]}
-&& \text{(additivity, and the definition of the CDF)} \\
+&& \text{(additivity; definition of the CDF)} \\
 &= \cdff{a} + \Prf{X \in \sb{a, t}}
-&& \text{(definition of the CDF; } \Pr(X = a) = 0 \text{)} \\
+&& \text{(} \cdf \text{ is the CDF; } \Pr(X = a) = 0 \text{)} \\
 &= \cdff{a} + \int_a^t \pdf(x)\,dx
 && \text{(definition of the density)}
 \ea
@@ -31,7 +31,7 @@ $$ {#eq-prf-density-vs-cdf}
 
 [The limit of a CDF at $-\infty$ is 0](#thm-cdf-properties),
 so $\cdff{a} \to 0$ as $a \to -\infty$.
-The left side does not depend on $a$,
+The value $\cdff{t}$ does not depend on $a$,
 so this [limit](@mds:def-limit) gives @eq-density-vs-cdf.
 
 :::

@@ -15,7 +15,8 @@ $$ {#eq-exm-cdf-corner}
 The CDF $\cdf$ is [continuous](@mds:def-continuous) everywhere,
 and has a continuous [derivative](@mds:def-derivative) everywhere except at $t = 1$.
 There its [slope](@mds:def-slope) drops from 2 to 0.
-So $X$ is continuous, and [the derivative of $\cdf$ is a density](#thm-cdf-derivative-density) of $X$:
+So $X$ is continuous,
+and [the derivative of $\cdf$ is a density](#thm-cdf-derivative-density) of $X$:
 
 $$
 \pdf(t) = \begin{cases}
@@ -48,7 +49,11 @@ corner_curves <-
     t = -50:150 / 100
   ) |>
   dplyr::mutate(
-    piece = dplyr::if_else(t < 1, "before", "after"),
+    piece = dplyr::if_else(
+      curve == "Density" & t >= 1,
+      "after",
+      "before"
+    ),
     height = dplyr::case_when(
       curve == "CDF" & t < 0 ~ 0,
       curve == "CDF" & t < 1 ~ t^2,

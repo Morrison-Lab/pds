@@ -7,7 +7,7 @@ and a [density](#def-pdf) $\pdf$ that is [continuous at](@mds:def-continuous) al
 then $\cdf$ is [differentiable at](@mds:def-differentiable) all but finitely many inputs,
 and its [derivative](@mds:def-derivative) there is $\pdf$:
 
-$$\deriv{t} \cdff{t} = \pdf(t) \quad \text{for all but finitely many } t$$ {#eq-cdf-derivative-density-ae}
+$$\deriv{t} \cdff{t} = \pdf(t)$$ {#eq-cdf-derivative-density-ae}
 
 :::
 

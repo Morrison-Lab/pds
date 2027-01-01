@@ -15,7 +15,7 @@ whose [Lebesgue integral](https://morrison-lab.github.io/mds/measures-integrals.
 not its [Riemann integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral),
 over each [measurable set](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measurable-set) $A \subseteq \rangef{X}$
 is the [probability](probability-basics.qmd#def-probability) that $X$ falls in $A$
-[@billingsley1995probability, pp. 213, 423]:
+[@billingsley1995probability, pp. 213, 423; @wikipedia_radon_nikodym_theorem]:
 
 $$\Pr(X \in A) = \int_A \pdf(x)\,d\measure(x)$$ {#eq-def-density-measure}
 

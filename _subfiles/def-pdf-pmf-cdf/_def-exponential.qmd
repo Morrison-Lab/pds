@@ -3,7 +3,7 @@
 <!-- check-literal-math-letters: ignore-file: T is a general random variable and t one of its values -->
 
 A [random variable](#def-random-variable) $T$ has the **exponential [distribution](#def-distribution)** with [rate](distributions.qmd#def-event-rate) $\rate > 0$
-[@wikipedia_exponential_distribution]
+[@wikipedia_exponential_distribution; @wiktionary_exponential_distribution]
 if $T$ is [continuous](#def-continuous-rv) with [density](#def-pdf):
 
 $$

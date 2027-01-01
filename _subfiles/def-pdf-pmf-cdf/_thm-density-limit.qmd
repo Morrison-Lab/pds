@@ -20,9 +20,9 @@ $$
 \ba
 \frac{\Prf{X \in [x, x + \change)}}{\change}
 &= \frac{\Prf{X \in (x, x + \change]}}{\change}
-&& \text{(} \Pr(X = x) = 0 \text{ and } \Pr(X = x + \change) = 0 \text{)} \\
+&& \text{(single values: probability 0)} \\
 &= \frac{\cdff{x + \change} - \cdff{x}}{\change}
-&& \text{(additivity, and the definition of the CDF)}
+&& \text{(additivity; } \cdf \text{ is the CDF)}
 \ea
 $$ {#eq-prf-density-limit}
 

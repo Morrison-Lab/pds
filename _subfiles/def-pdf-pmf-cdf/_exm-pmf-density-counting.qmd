@@ -13,9 +13,9 @@ $$
 \ba
 \Pr(X \in \set{1, 2})
 &= \int_{\set{1, 2}} \pdf_X(x)\,d\measure(x)
-&& \text{(a PMF is a density with respect to counting measure)} \\
+&& \text{(the PMF is a density)} \\
 &= \pdf_X(1) + \pdf_X(2)
-&& \text{(an integral with respect to counting measure is a sum)} \\
+&& \text{(counting measure: a sum)} \\
 &= \tfrac{1}{2} + \tfrac{1}{4}
 && \text{(the PMF of the number of heads)} \\
 &= \tfrac{3}{4}

@@ -9,7 +9,7 @@ $$
 \ba
 \cdff{t}
 &= \int_{-\infty}^{t} \pdf(x)\,dx
-&& \text{(the CDF is the integral of the density)} \\
+&& \text{(density integrates to the CDF)} \\
 &= \int_{-\infty}^{0} 0\,dx + \int_{0}^{t} 1\,dx
 && \text{(split at 0, and substitute } \pdf \text{)} \\
 &= t

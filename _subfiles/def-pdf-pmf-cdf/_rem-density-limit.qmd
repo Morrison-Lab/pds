@@ -3,7 +3,7 @@
 
 For small $\change > 0$, $\pdf(x) \cd \change \approx \Prf{X \in [x, x + \change)}$.
 The [density](#def-pdf) of $X$ [is not unique](#thm-density-not-unique).
-However, this [limit](@mds:def-limit) pins down its value at every $x$ where it is [continuous](@mds:def-continuous).
+However, this [limit](@mds:def-limit) pins down the value of a density at every $x$ where that density is [continuous](@mds:def-continuous).
 
 See also @me4 (Chapter 22, p. 535).
 

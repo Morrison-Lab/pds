@@ -31,7 +31,7 @@ $$
 &= \sum_{x \in A} \pdf_X(x)
 && \text{(definition of the PMF)} \\
 &= \int_A \pdf_X(x)\,d\measure(x)
-&& \text{(an integral with respect to counting measure is a sum)}
+&& \text{(counting measure: a sum)}
 \ea
 $$ {#eq-prf-pmf-density-counting}
 

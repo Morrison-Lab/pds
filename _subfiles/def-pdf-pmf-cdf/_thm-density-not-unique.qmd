@@ -8,7 +8,7 @@ Let $g$ be a non-negative [function](@mcs:def-function)
 that differs from $\pdf$ at only [finitely many](@mcs:def-finite-set) [inputs](@mcs:def-argument).
 Then $g$ is also a density of $X$:
 
-$$\Prf{X \in \sb{a, b}} = \int_a^b g(x)\,dx \quad \text{for all } a \le b$$ {#eq-density-not-unique}
+$$\Prf{X \in \sb{a, b}} = \int_a^b g(x)\,dx \quad \forall a \le b$$ {#eq-density-not-unique}
 
 :::
 
@@ -19,15 +19,18 @@ So for $a \le b$:
 
 $$
 \ba
-\int_a^b g(x)\,dx
-&= \int_a^b \pdf(x)\,dx + \int_a^b \paren{g(x) - \pdf(x)}\,dx
+&\int_a^b g(x)\,dx \\
+&\quad = \int_a^b \pdf(x)\,dx + \int_a^b \paren{g(x) - \pdf(x)}\,dx
 && \text{(linearity of the integral)} \\
-&= \int_a^b \pdf(x)\,dx + 0
-&& \text{(a function that is 0 at all but finitely many inputs integrates to 0)} \\
-&= \Prf{X \in \sb{a, b}}
+&\quad = \int_a^b \pdf(x)\,dx + 0
+&& \text{(} g - \pdf \text{ integrates to 0)} \\
+&\quad = \Prf{X \in \sb{a, b}}
 && \text{(} \pdf \text{ is a density of } X \text{)}
 \ea
 $$ {#eq-prf-density-not-unique}
+
+The second equality holds
+because a [function](@mcs:def-function) that is 0 at all but finitely many inputs has [integral](@mds:def-integral) 0.
 
 Together with $g \ge 0$, this is @def-pdf for $g$.
 

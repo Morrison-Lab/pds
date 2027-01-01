@@ -16,7 +16,7 @@ $$
 \ba
 \int_A \pdf(x)\,d\measure(x)
 &= \sum_{x \in A} \tfrac{1}{6}
-&& \text{(an integral with respect to counting measure is a sum)} \\
+&& \text{(counting measure: a sum)} \\
 &= \tfrac{\abs{A}}{6}
 && \text{(} A \text{ has } \abs{A} \text{ terms)} \\
 &= \Pr(X \in A)
