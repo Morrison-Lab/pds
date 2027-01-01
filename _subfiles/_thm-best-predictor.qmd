@@ -38,8 +38,7 @@ $$ {#eq-best-predictor-proof}
 
 The two risks are equal [exactly when](@mcs:def-iff) the [expectation](#def-expectation) in @eq-best-predictor-proof is zero.
 The squared variable inside it is never negative,
-so its expectation is zero exactly when the variable is $0$ with [probability](#def-probability) $1$,
-as the [proof about reducible risk](#prp-reducible-risk-zero) shows.
+so its expectation [is zero](#thm-zero-mean) exactly when the variable is $0$ with [probability](#def-probability) $1$.
 The variable is $0$ exactly when $\predfnf{\Predvar} = \bestpredfnf{\Predvar}$.
 
 :::

@@ -84,6 +84,22 @@ reticulate::py_require(python_packages)
 
 {{< slidebreak >}}
 
+{{< include pds/_subfiles/zero-variance/_exr-variance-zero.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/zero-variance/_sol-variance-zero.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/zero-variance/_thm-variance-zero.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/zero-variance/_exm-variance-zero.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include pds/_subfiles/_def-cond-variance.qmd >}}
 
 {{< slidebreak >}}

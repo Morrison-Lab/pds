@@ -1,0 +1,25 @@
+::: {#sol-zero-mean}
+
+<!-- check-literal-math-letters: ignore-file: X is any random variable that is never negative -->
+
+Replace each prize of at least 1 cent by exactly 1 cent,
+and every other prize by 0 dollars.
+The new prize is $0.01$ dollars with [probability](#def-probability) $\Pr(X \ge 0.01)$,
+so its mean is $0.01 \cd \Pr(X \ge 0.01)$.
+No prize goes up,
+so the new mean prize is at most the old one:
+
+$$
+\ba
+0.01 \cd \Pr(X \ge 0.01)
+&\le \E{X}
+&& \text{(no prize goes up)} \\
+&= 0
+&& \text{(given)}
+\ea
+$$ {#eq-zero-mean-raffle}
+
+A probability is never negative,
+so $\Pr(X \ge 0.01) = 0$.
+
+:::

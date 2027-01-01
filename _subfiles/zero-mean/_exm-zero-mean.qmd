@@ -1,0 +1,20 @@
+::: {#exm-zero-mean}
+#### A scale with a mean error of 0 that is never right
+
+<!-- no-figure: the example compares two means that are both found by one line of arithmetic -->
+<!-- check-literal-math-letters: ignore-file: Z is the error of a scale -->
+
+A bathroom scale reads 1 kilogram too high or 1 kilogram too low,
+each with [probability](#def-probability) $\frac{1}{2}$.
+Let $Z$ be its error.
+The mean error is $\frac{1}{2} \cd 1 + \frac{1}{2} \cd (-1) = 0$,
+but the scale is never right.
+@thm-zero-mean does not apply to $Z$,
+because $Z$ can be negative.
+
+@thm-zero-mean does apply to the [absolute value](@mds:def-absolute-value) of the error,
+which is never negative.
+For this scale $\E{\abs{Z}} = 1$.
+A scale with $\E{\abs{Z}} = 0$ is right with probability $1$.
+
+:::
