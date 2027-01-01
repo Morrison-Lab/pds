@@ -35,7 +35,8 @@ $$
 \ea
 $$ {#eq-kl-gaussian-univariate-numerator}
 
-The [KL divergence](#def-kl-divergence) is the [expected](#def-expectation) log-likelihood ratio when $X$ has density $\pdf_1$,
+The [KL divergence](#def-kl-divergence) is the [expected](#def-expectation) log-likelihood ratio
+when $X$ has density $\pdf_1$,
 so $X$ has mean $\mean_1$.
 By [linearity of expectation](#thm-linearity-expectation), with the [means](#def-expectation) and the [variance](#def-variance) as [constants](@mcs:def-constant):
 

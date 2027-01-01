@@ -4,7 +4,8 @@
 <!-- check-literal-math-letters: ignore-file: X and Y are two random variables, and x and y are their values -->
 
 Let $(X, Y)$ have the [joint density](#def-joint-pdf) of @exm-joint-pdf.
-It is $2$ on the triangle where $0 \le x \le y \le 1$,
+It is $2$ on the triangle
+where $0 \le x \le y \le 1$,
 and $0$ elsewhere,
 so @fig-fubini-joint draws it as a flat roof over that triangle.
 Compute $\E{X + Y}$.

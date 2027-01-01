@@ -38,7 +38,8 @@ $$
 \ea
 $$ {#eq-kl-gaussian-log-ratio}
 
-The [KL divergence](#def-kl-divergence) is the [expected](#def-expectation) log-likelihood ratio when $\vX$ has density $\pdf_1$.
+The [KL divergence](#def-kl-divergence) is the [expected](#def-expectation) log-likelihood ratio
+when $\vX$ has density $\pdf_1$.
 Then $\vX$ has mean $\vecf{\mean}_1$, by @thm-mvn-moments.
 By [linearity of expectation](#thm-linearity-expectation), with the [means](#def-expectation) and the [variance matrix](#def-cov-vec-x) as [constants](@mcs:def-constant):
 
