@@ -4,19 +4,19 @@
 <!-- check-literal-math-letters: ignore-file -->
 <!-- X, Y, x, y and g are generic here; only a cross-page link changed. -->
 
-Let $(X, Y)$ be jointly distributed random variables
-whose joint distribution has a density $f_{X,Y}$
-with respect to a product of $\sigma$-finite reference measures
+Let $(X, Y)$ be [jointly distributed random variables](#def-jointly-distributed)
+whose [joint distribution](#def-joint-distribution) has a density $f_{X,Y}$
+with respect to a product of $\sigma$-finite reference [measures](@mds:def-measure)
 $\measure_X \otimes \measure_Y$ on $\rangef{X} \times \rangef{Y}$,
-and let $h : \rangef{X} \times \rangef{Y} \to \reals$ be measurable.
+and let $h : \rangef{X} \times \rangef{Y} \to \reals$ be [measurable](@mds:def-measurable-function).
 If either
 
 (a) $h(X, Y) \ge 0$ almost surely, or
 
 (b) $\E{\abs{h(X, Y)}} < \infty$,
 
-then the expectation of $h(X, Y)$ can be written as an iterated integral
-against $f_{X,Y}$, with the order of integration exchangeable:
+then the [expectation of](#def-expectation) $h(X, Y)$ can be written as an [iterated integral](@mds:def-iterated-integral)
+against $f_{X,Y}$, with the order of [integration](@mds:def-integral) exchangeable:
 
 $$
 \ba
@@ -28,7 +28,7 @@ $$
 
 The choice of reference measures covers three cases:
 
-- **Both continuous:**
+- **Both [continuous](#def-continuous-rv):**
 
   $$
   \begin{aligned}
@@ -37,9 +37,9 @@ The choice of reference measures covers three cases:
   \end{aligned}
   $$
 
-  $f_{X,Y}$ is the joint probability density function (PDF),
+  $f_{X,Y}$ is the [joint probability density function](#def-joint-pdf) ([PDF](#def-pdf)),
   and $\int_{\rangef{X}} g(x)\,d\measure_X(x) = \int_{\rangef{X}} g(x)\,dx$.
-- **Both discrete:**
+- **Both [discrete](#def-discrete-rv):**
 
   $$
   \begin{aligned}
@@ -48,7 +48,7 @@ The choice of reference measures covers three cases:
   \end{aligned}
   $$
 
-  $f_{X,Y}(x,y) = \P(X = x,\, Y = y)$ is the joint probability mass function (PMF),
+  $f_{X,Y}(x,y) = \P(X = x,\, Y = y)$ is the [joint probability mass function](#def-joint-pmf) ([PMF](#def-pmf)),
   and $\int_{\rangef{X}} g(x)\,d\measure_X(x) = \sum_{x \in \rangef{X}} g(x)$.
 - **Mixed** (one continuous, one discrete):
   <!-- hybrid-ok: existing wording; only a cross-page link changed -->
@@ -57,7 +57,7 @@ The choice of reference measures covers three cases:
   $f_{X,Y}$ is the [joint density-mass function](joint-conditional.qmd#def-joint-density-mass),
   $f_{X,Y}(x,y) = \condp{X = x}{Y = y} \cd \pmf{Y = y}$
   (or $\condpmf{X = x}{Y = y} \cd \pf{Y = y}$ if $X$ is discrete and $Y$ continuous),
-  and the iterated integrals combine an ordinary integral with a sum.
+  and the iterated integrals combine an ordinary [integral](@mds:def-integral) with a [sum](@mds:def-summation).
   The [conditional density](#def-cond-mixed) and the [conditional mass function](#def-cond-mixed-pmf) here are the mixed cases,
   with the roles of $X$ and $Y$ exchanged.
 
@@ -65,15 +65,15 @@ The choice of reference measures covers three cases:
 
 ::: proof
 Apply @thm-fubini-tonelli-measure with
-$\measure_1 = \measure_X$ and $\measure_2 = \measure_Y$ to the integrand
+$\measure_1 = \measure_X$ and $\measure_2 = \measure_Y$ to the [integrand](@mds:def-integrand)
 $h(x,y)\,f_{X,Y}(x,y)$ on $\rangef{X} \times \rangef{Y}$.
-Lebesgue measure and counting measure on a countable set are each
+[Lebesgue measure](@mds:def-lebesgue-measure) and [counting measure](@mds:def-counting-measure) on a [countable set](@mcs:def-countable-set) are each
 $\sigma$-finite, so $\measure_X \otimes \measure_Y$ is $\sigma$-finite in all three cases.
-The relevant condition is (a) when $h \ge 0$ and
+The relevant [condition](@mcs:def-predicate) is (a) when $h \ge 0$ and
 (b) when $\E{\abs{h(X, Y)}} < \infty$.
-Independence is not required.
-When $X$ and $Y$ are independent,
+[Independence](#def-indpt) is not required.
+When $X$ and $Y$ are [independent](#def-indpt),
 $f_{X,Y}(x,y) = f_X(x)\,f_Y(y)$
-(or $\P(X=x,Y=y) = \P(X=x)\,\P(Y=y)$ in the discrete case),
-and the iterated integrals factor into separate integrals over the marginals.
+(or $\P(X=x,Y=y) = \P(X=x)\,\P(Y=y)$ in the [discrete](#def-discrete-rv) case),
+and the [iterated integrals](@mds:def-iterated-integral) factor into separate [integrals](@mds:def-integral) over the [marginals](#def-marginal).
 :::

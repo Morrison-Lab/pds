@@ -53,6 +53,8 @@ reticulate::py_require(c("numpy", "pandas"))
 
 {{< include /pds/_subfiles/_exr-fubini-joint-disc-infinite.qmd >}}
 
+{{< include /pds/_subfiles/_rem-tonelli-nonnegativity.qmd >}}
+
 {{< slidebreak >}}
 
 {{< include /pds/_subfiles/_exr-fubini-joint-mixed.qmd >}}

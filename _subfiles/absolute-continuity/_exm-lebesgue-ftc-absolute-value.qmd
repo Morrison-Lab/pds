@@ -55,7 +55,7 @@ G(-1) + \int_{-1}^{x} G'(t)\,\diffl t
 \ea
 $$ {#eq-exm-lebesgue-ftc-abs-positive}
 
-All three conditions of @thm-lebesgue-ftc hold,
+All three [conditions](@mcs:def-predicate) of @thm-lebesgue-ftc hold,
 so $G$ is [absolutely continuous](#def-absolutely-continuous-function) on $\sb{-1, 1}$.
 
 :::

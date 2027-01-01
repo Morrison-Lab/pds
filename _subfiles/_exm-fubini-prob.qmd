@@ -3,13 +3,13 @@
 #### Expectation of a product of independent variables
 
 Let $X \sim \mathrm{Uniform}(0, 1)$ and $Y \sim \mathrm{Uniform}(0, 2)$,
-independently distributed.
+[independently](#def-indpt) distributed.
 Compute $\E{XY}$.
 
 We apply @cor-fubini-joint (both-continuous case) with $h(x, y) = xy$.
-Since $X$ and $Y$ are independent with densities $f_X(x) = 1$ on $[0,1]$
+Since $X$ and $Y$ are [independent](#def-indpt) with [densities](#def-pdf) $f_X(x) = 1$ on $[0,1]$
 and $f_Y(y) = \tfrac{1}{2}$ on $[0,2]$,
-the joint density factors as
+the [joint density](#def-joint-pdf) factors as
 
 $$
 \begin{aligned}

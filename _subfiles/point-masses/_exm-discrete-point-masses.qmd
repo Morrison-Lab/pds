@@ -48,7 +48,7 @@ $$
 \ea
 $$ {#eq-discrete-point-masses-heads}
 
-The first step is @thm-discrete-point-masses,
+The first equality is @thm-discrete-point-masses,
 and the second uses $0 \notin \rvset$, $1 \in \rvset$, and $2 \in \rvset$.
 The total agrees with [counting the outcomes with at least one head](random-variables.qmd#exm-distribution).
 

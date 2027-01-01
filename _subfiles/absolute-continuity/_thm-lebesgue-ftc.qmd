@@ -6,7 +6,7 @@
 
 A [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $G : \sb{a, b} \to \reals$ on a [closed interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-closed-interval) $\sb{a, b}$
 is [absolutely continuous](#def-absolutely-continuous-function) on $\sb{a, b}$
-[if and only if](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) all three of these conditions hold
+[if and only if](@mcs:def-iff) all three of these [conditions](@mcs:def-predicate) hold
 [@athreya2006measure, p. 129; @wikipedia_absolute_continuity]:
 
 - $G$ has a [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $G'$ [almost everywhere](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-almost-everywhere) on $\sb{a, b}$, with respect to [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure).

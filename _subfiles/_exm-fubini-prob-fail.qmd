@@ -1,16 +1,18 @@
 ::::{#exm-fubini-prob-fail}
 
 #### When independence fails: a counterexample
+<!-- check-literal-math-letters: ignore-file: X and Y are generic random variables, x and y their values, and f their densities -->
 
-Correctly applying @cor-fubini-joint requires the *actual* joint density $f_{X,Y}$
---- not the product of marginals $f_X(x)\,f_Y(y)$,
-which is valid only when $X$ and $Y$ are independent.
+Correctly applying @cor-fubini-joint requires the *actual* [joint density](#def-joint-pdf) $f_{X,Y}$
+--- not the product of [marginals](#def-marginal) $f_X(x)\,f_Y(y)$,
+which is valid
+only when $X$ and $Y$ are [independent](#def-indpt).
 Using the wrong joint density gives the wrong answer.
 
-Let $X \sim \mathrm{Uniform}(0, 1)$ and set $Y = X$
+Let $X \sim \mathrm{Uniform}(0, 1)$ and let $Y = X$
 (so $X$ and $Y$ are perfectly correlated and **not** independent).
 
-**True expectation:**
+**True [expectation](#def-expectation):**
 
 $$
 \ba
@@ -26,23 +28,26 @@ $$
 \ea
 $$
 
-**Erroneously applying the product-measure formula:**
+**Erroneously applying the [product measure](@mds:def-product-measure):**
 
-Note that Fubini--Tonelli's own conditions still hold here ($h(x,y) = xy$
-is nonnegative and integrable), so the error is not a failure of
+Note that Fubini--Tonelli's own [conditions](@mcs:def-predicate) still hold here ($h(x,y) = xy$
+is nonnegative and [integrable](@mds:def-absolutely-integrable)),
+so the error is not a failure of
 [Fubini--Tonelli](https://morrison-lab.github.io/mds/calculus-double-integrals.html#thm-fubini-tonelli) itself.
-Rather, the error is using the *wrong measure*: the joint distribution
+Rather, the error is using the *wrong [measure](@mds:def-measure)*:
+the [joint distribution](#def-joint-distribution)
 of $(X, X)$ is concentrated on the diagonal
 $\{(x, x) : x \in [0, 1]\} \subset [0, 1]^2$,
-which has Lebesgue measure zero in $\reals^2$.
-The joint distribution is therefore **not** absolutely continuous with
-respect to two-dimensional Lebesgue measure, so **no joint density
-$f_{X,Y}$ on $[0, 1]^2$ exists**, which is the reference density
-@cor-fubini-joint requires.
+which has [Lebesgue measure](@mds:def-lebesgue-measure) zero in $\reals^2$.
+A joint density would give the diagonal a [probability](#def-probability) of $0$,
+but the diagonal has probability $1$ here.
+The [random vector](#def-random-vector) $(X, X)$ therefore has **no joint density
+$f_{X,Y}$ on $[0, 1]^2$**,
+although @cor-fubini-joint requires one.
 
 The following calculation is what someone would *erroneously* write
-if they assumed independence and used $f_X(x)\,f_Y(y)$ as a "joint density"
---- a function that does not in fact correspond to the joint distribution of $(X, X)$.
+if they assumed [independence](#def-indpt) and used $f_X(x)\,f_Y(y)$ as a "joint density"
+--- a [function](@mcs:def-function) that does not in fact correspond to the joint distribution of $(X, X)$.
 The marginals $X \sim \mathrm{Uniform}(0,1)$ and $Y \sim \mathrm{Uniform}(0,1)$
 do have densities
 
@@ -54,7 +59,9 @@ f_X &= f_Y \\
 $$
 
 but the *product* $f_X(x)\,f_Y(y) = 1$ on $[0, 1]^2$
-is the density of an *independent* pair, not of $(X, X)$:
+is the density of an *independent* [pair](@mcs:def-ordered-pair), not of $(X, X)$,
+as @fig-fubini-prob-fail shows.
+Integrating $xy$ against that product gives:
 
 $$
 \ba
@@ -126,14 +133,14 @@ cat(
 )
 ```
 
-Samples from the joint distribution of $(X, X)$ (red, on the diagonal)
-versus an independent pair $(X_1, X_2)$ with the same marginals
+Samples from the [joint distribution](#def-joint-distribution) of $(X, X)$ (red, on the diagonal)
+versus an [independent](#def-indpt) [pair](@mcs:def-ordered-pair) $(X_1, X_2)$ with the same [marginals](#def-marginal)
 (gray, scattered over $[0, 1]^2$).
-The actual joint mass for $(X, X)$ is concentrated on a 1-dimensional diagonal
---- a set of Lebesgue measure zero in $\reals^2$ ---
-so no joint density on $[0, 1]^2$ exists,
-and the "$f_X(x)\,f_Y(y) = 1$" calculation integrates against the wrong measure
-(the gray distribution).
+The actual joint distribution of $(X, X)$ is concentrated on a 1-dimensional diagonal
+--- a [set of Lebesgue measure zero](@mds:def-measure-zero) in $\reals^2$ ---
+so $(X, X)$ has no [joint density](#def-joint-pdf) on $[0, 1]^2$,
+and the "$f_X(x)\,f_Y(y) = 1$" calculation integrates against the wrong [measure](@mds:def-measure)
+(the one that the gray dots show).
 
 :::
 

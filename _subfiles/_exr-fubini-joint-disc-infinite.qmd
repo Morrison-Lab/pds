@@ -2,7 +2,7 @@
 
 #### Both-discrete case, infinite support: joint PMF
 
-Let $X$ and $Y$ be independent,
+Let $X$ and $Y$ be [independent](#def-indpt),
 each Geometric on
 
 $$
@@ -14,10 +14,10 @@ $$
 
 with $\P(X = x) = (1-p)\,p^x$ for a fixed $p \in (0, 1)$
 ($X$ counts the number of failures before the first success
-in a sequence of independent trials with success probability $1-p$;
+in a [sequence](@mcs:def-sequence) of independent trials with success [probability](#def-probability) $1-p$;
 likewise for $Y$).
-Unlike @exr-fubini-joint-disc, the support here is countably infinite.
-The joint PMF is
+Unlike @exr-fubini-joint-disc, the support here is [countably infinite](@mcs:def-countably-infinite).
+The [joint PMF](#def-joint-pmf) is
 $\P(X = x,\, Y = y) = (1-p)^2\,p^{x+y}$.
 
 Compute $\E{X + Y}$.
@@ -37,12 +37,13 @@ $$
 
 and $h(x, y) = x + y$.
 Since $h(x,y) = x + y \ge 0$ for every $(x,y)$ in this support,
-condition (a) holds, so @cor-fubini-joint (via Tonelli's theorem)
-guarantees the order of this now-infinite double sum is exchangeable
---- unlike the finite case, elementary algebra alone
+[condition](@mcs:def-predicate) (a) holds,
+so @cor-fubini-joint (via Tonelli's [theorem](@mcs:def-theorem))
+guarantees the order of this now-infinite double [sum](@mds:def-summation) is exchangeable
+--- unlike for a sum of [finitely many](@mcs:def-finite-set) terms, elementary algebra alone
 could not establish this.
 
-The derivation uses the standard geometric-series facts
+The [derivation](@mcs:def-derivation) uses the standard geometric-series facts
 $\sum_{y=0}^{\infty} p^y = \frac{1}{1-p}$ and
 $\sum_{y=0}^{\infty} y\,p^y = \frac{p}{(1-p)^2}$
 (e.g. @CaseBerg01).
@@ -86,7 +87,7 @@ $$
 \end{aligned}
 $$
 
-(the mean of this Geometric distribution; @CaseBerg01),
+(the mean of this Geometric [distribution](#def-distribution); @CaseBerg01),
 so
 
 $$
@@ -123,41 +124,13 @@ tibble::tibble(
 ```
 
 With $p = `r p`$, the truncated sums
-agree with the closed form
+agree with the [closed form](@mcs:def-closed-form)
 $\frac{2p}{1-p} = `r round(exact_sum, 4)`$ up to truncation error,
 which confirms the closed form.
 They cannot illustrate Tonelli's guarantee, though:
 each truncation is a finite sum,
 and a finite sum gives the same total in either order,
-whether or not the infinite sums would agree.
+whether or not the [infinite sums](@mds:def-infinite-sum) would agree.
 That the infinite sums agree is what Tonelli's theorem supplies.
 
 ::::
-
-::: {.callout-note}
-## Tonelli's nonnegativity condition, and what happens without it
-
-The calculation in @exr-fubini-joint-disc-infinite only needed condition (a), $h(X,Y) \ge 0$,
-because $h(x,y) = x+y$ is nonnegative on this support.
-For a **signed** $h$, interchanging an infinite double sum
-is not automatically valid --- @cor-fubini-joint's condition (b),
-$\E{\abs{h(X,Y)}} < \infty$, is what licenses it in that case.
-Without either condition, the two orders can genuinely disagree.
-A standard example (a signed array, not a probability distribution;
-see e.g. [@rudin1976principles, Theorem 3.54, p. 76] for the general theory
-of rearranging series):
-let $a_{m,n} = 1$ if $m = n$,
-$a_{m,n} = -1$ if $m = n+1$, and $a_{m,n} = 0$ otherwise,
-for $m, n = 0, 1, 2, \dots$.
-Summing each row $m$ first: row $0$ has only the term $a_{0,0}=1$
-(there is no valid $n = -1$), so its row sum is $1$;
-every row $m \ge 1$ has $a_{m,m} = 1$ and $a_{m,m-1} = -1$,
-so its row sum is $0$.
-Summing the rows then gives $1 + 0 + 0 + \cdots = 1$.
-Summing each column $n$ first: every column $n \ge 0$
-has $a_{n,n} = 1$ and $a_{n+1,n} = -1$, so its column sum is
-always $0$, and summing the columns then gives $0 + 0 + \cdots = 0$.
-The two orders give $1$ and $0$: genuinely different answers,
-confirming that a condition like (a) or (b) really is needed
-once the terms are no longer all nonnegative.
-:::

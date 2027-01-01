@@ -31,7 +31,7 @@ $$
 \ea
 $$ {#eq-discrete-point-masses-proof}
 
-The first step is [countable additivity](https://morrison-lab.github.io/mds/measures-additivity.html#def-countable-additivity).
+The first equality is [countable additivity](@mds:def-countable-additivity).
 The last step adds the terms with $\rvar \notin \rvset$,
 where $\indicp{\rvar \in \rvset} = 0$.
 

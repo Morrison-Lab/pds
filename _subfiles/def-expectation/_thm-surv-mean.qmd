@@ -1,9 +1,11 @@
 :::{#thm-surv-mean}
 #### Expectation of time-to-event variables
+<!-- check-literal-math-letters: ignore-file: T is a time to an event, and t and u are times -->
 
-If $T$ is a non-negative random variable
+If $T$ is a non-negative [random variable](#def-random-variable)
 with [survival function](survival-hazard.qmd#def-surv-fn) $\surv(t)$
-and a defined expectation, then:
+and a defined [expectation](#def-expectation),
+then the [expectation of](#def-expectation) $T$ is the [integral](@mds:def-integral) of its survival function over the positive times:
 
 $$\E{T} = \int_{t=0}^{\infty} \surv(t)\,dt$$
 
@@ -13,14 +15,15 @@ $$\E{T} = \int_{t=0}^{\infty} \surv(t)\,dt$$
 
 ::: proof
 
-We prove the continuous case, in which $T$ has a density $\pdf$.
-The integrand $\pdf(u) \cd \indicp{0 \le t \le u}$ is non-negative
+We prove the [continuous](#def-continuous-rv) case,
+in which $T$ has a [density](#def-pdf) $\pdf$.
+The [integrand](@mds:def-integrand) $\pdf(u) \cd \indicp{0 \le t \le u}$ is non-negative
 on $[0, \infty) \times [0, \infty)$,
-so Tonelli's theorem
+so Tonelli's [theorem](@mcs:def-theorem)
 (the non-negative case of the
 [Fubini--Tonelli theorem](https://morrison-lab.github.io/mds/calculus-double-integrals.html#thm-fubini-tonelli);
 @billingsley1995probability, Theorem 18.3)
-lets us exchange the order of integration:
+lets us exchange the order of [integration](@mds:def-integral):
 
 $$
 \ba
@@ -40,10 +43,12 @@ $$
 \ea
 $$ {#eq-surv-mean-proof}
 
-Every step also holds when $\int_{u=0}^{\infty} u\,\pdf(u)\,du$ is infinite,
-because Tonelli's theorem needs only a non-negative integrand;
-so $\int_{t=0}^{\infty} \surv(t)\,dt$ is finite exactly when $\E{T}$ is defined.
+Every equality also holds
+when $\int_{u=0}^{\infty} u\,\pdf(u)\,du$ is infinite,
+because Tonelli's theorem needs only a non-negative integrand.
+Therefore $\int_{t=0}^{\infty} \surv(t)\,dt$ is a [real number](@mcs:def-real-numbers)
+[exactly when](@mcs:def-iff) $\E{T}$ is defined.
 
-See [@statproofbook:mean-nnrvar] for an alternative presentation of this proof.
+See [@statproofbook:mean-nnrvar] for an alternative presentation of this [proof](@mcs:def-proof).
 
 :::

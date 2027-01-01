@@ -2,7 +2,7 @@
 
 #### Both-continuous case: joint PDF on a non-rectangular support
 
-Let $(X, Y)$ have joint density
+Let $(X, Y)$ have [joint density](#def-joint-pdf)
 $f_{X,Y}(x, y) = 2$ for $0 \le x \le y \le 1$
 (and $0$ otherwise).
 Compute $\E{X + Y}$.
@@ -68,7 +68,7 @@ cat(
 )
 ```
 
-Joint density $f_{X,Y}(x, y) = 2$ on the triangular support
+[Joint density](#def-joint-pdf) $f_{X,Y}(x, y) = 2$ on the triangular support
 $\{(x, y) : 0 \le x \le y \le 1\}$, and zero elsewhere.
 The total "volume" under the density is $2 \cdot \tfrac{1}{2} = 1$, as required.
 

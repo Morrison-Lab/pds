@@ -66,7 +66,7 @@ data_text <- sprintf("%.2f", data_up_to14)
 
 Join these shares by [line segments](@mds:def-line-segment),
 with 0 before the first edge and 1 after the last.
-The result is the [CDF](#def-cdf) $\cdf$ of a [random variable](#def-random-variable) $T$.
+The [result](@mcs:def-result) is the [CDF](#def-cdf) $\cdf$ of a [random variable](#def-random-variable) $T$.
 
 *The CDF is [absolutely continuous](#def-absolutely-continuous-function).*
 Its steepest segment covers the bin with the most models, `{r} most_models` of the `{r} models`.
@@ -114,7 +114,7 @@ because the segments spread the models of a bin evenly over it.
 *The data themselves.*
 Pick one of the models [at random](#def-random-choice).
 The CDF of its acceleration time jumps at each time in the data,
-like the [step](#def-step) in @exm-absolutely-continuous-function.
+like the jump in @exm-absolutely-continuous-function.
 So that CDF is not absolutely continuous.
 
 ::: {#fig-histogram-absolutely-continuous}

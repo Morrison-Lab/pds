@@ -31,7 +31,7 @@ $$ {#eq-exm-absolutely-continuous-square}
 
 So $G$ is [absolutely continuous](#def-absolutely-continuous-function) on $\sb{0, 1}$.
 
-*A step.*
+*A jump.*
 Let $H$ be the [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) on $\sb{0, 1}$ that jumps from 0 to 1 at $\tfrac{1}{2}$:
 
 $$

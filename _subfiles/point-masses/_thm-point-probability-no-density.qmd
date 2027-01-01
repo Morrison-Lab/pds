@@ -34,8 +34,8 @@ $$
 \ea
 $$ {#eq-point-probability-no-density}
 
-The fourth step is the [measure of a single point](https://morrison-lab.github.io/mds/measures-measure-spaces.html#exm-measure-zero).
-The result contradicts $\Pr(\Rvar = \masspt) > 0$,
+The fourth equality is the [measure of a single point](@mds:exm-measure-zero).
+The [result](@mcs:def-result) contradicts $\Pr(\Rvar = \masspt) > 0$,
 so there is no such $\pdf$:
 every candidate already fails at $\rvset = \set{\masspt}$.
 

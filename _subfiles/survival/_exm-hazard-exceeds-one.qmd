@@ -3,7 +3,7 @@
 <!-- check-literal-math-letters: ignore-file: T is a time, and t is a value of it, as in the definition of the hazard -->
 
 A [hazard](#def-hazard) can exceed $1$, just as a [density](#def-pdf) can (@exm-normal).
-Let $T$ be [exponential](#def-exponential) with [rate](@mds:def-rate) $\rate = 2$,
+Let $T$ be [exponential with rate](#def-exponential) $\rate = 2$,
 so $\surv(t) = \ef{-2t}$ for $t \ge 0$ (@exm-exp-survfn).
 $T$ is [continuous](#def-continuous-rv),
 so $\Pr(T \ge t) = \Pr(T > t) = \surv(t)$. <!-- check-equation-runs: allow: one short chain of equal probabilities -->

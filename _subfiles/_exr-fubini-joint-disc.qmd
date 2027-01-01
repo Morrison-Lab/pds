@@ -18,7 +18,7 @@ Compute $\E{X + Y}$.
 
 ::::{.solution}
 
-Treating $(X, Y)$ as a single discrete random object
+Treating $(X, Y)$ as a single [discrete](#def-discrete-rv) [random](#def-random) object
 taking one of the four values $(0,0)$, $(0,1)$, $(1,0)$, $(1,1)$,
 [LOTUS](expectation.qmd#thm-lotus) applied to $g(x, y) = x + y$ gives directly:
 
@@ -99,8 +99,8 @@ cat(
 )
 ```
 
-Joint probability mass function $\P(X = x, Y = y)$.
-Marginal totals: $\P(X = 0) = 0.5$, $\P(X = 1) = 0.5$,
+[Joint probability mass function](#def-joint-pmf) $\P(X = x, Y = y)$.
+[Marginal](#def-marginal) totals: $\P(X = 0) = 0.5$, $\P(X = 1) = 0.5$,
 $\P(Y = 0) = 0.3$, $\P(Y = 1) = 0.7$.
 
 :::

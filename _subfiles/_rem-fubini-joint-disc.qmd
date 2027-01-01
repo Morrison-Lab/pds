@@ -1,6 +1,6 @@
 ::: {.remark .notes}
 
-Note that $X$ and $Y$ are **not** independent here:
+Note that $X$ and $Y$ are **not** [independent](#def-indpt) here:
 
 $$
 \begin{aligned}
@@ -11,14 +11,14 @@ $$
 $$ {#eq-rem-fubini-joint-disc}
 
 LOTUS applies regardless, since it requires only the
-*actual* joint mass function, not independence.
+*actual* [joint mass function](#def-joint-pmf), not [independence](#def-indpt).
 
-There are only four $(x,y)$ pairs here,
+There are only four $(x,y)$ [pairs](@mcs:def-ordered-pair) here,
 so summing them in any order --- row by row, column by column,
 or any other listing --- gives the same total
-by ordinary commutativity and associativity of addition;
-no result about interchanging summation order is needed.
-Once the support is countably infinite,
+by ordinary commutativity and associativity of addition.
+No further [theorem](@mcs:def-theorem) about interchanging summation order is needed.
+Once the support is [countably infinite](@mcs:def-countably-infinite),
 exchanging the order of summation needs a justification,
 which the Fubini--Tonelli theorem provides.
 

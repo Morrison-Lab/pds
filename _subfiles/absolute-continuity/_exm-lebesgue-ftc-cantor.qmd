@@ -77,7 +77,7 @@ tibble::tibble(`input, t` = t_cf, `Cantor function, C(t)` = height_cf) |>
 
 :::
 
-The Cantor [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function), drawn from the eighth step of its construction.
+The Cantor [function](@mcs:def-function), drawn from the eighth stage of its construction.
 Its [graph](https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph) is level [almost everywhere](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-almost-everywhere),
 and it still climbs from 0 to 1 without a jump.
 
