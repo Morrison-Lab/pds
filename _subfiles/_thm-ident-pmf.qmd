@@ -62,7 +62,8 @@ Since the PMFs are equal, $S$ is also the set of $u$ with $\P(X_i = u) > 0$,
 so $S \subseteq \rangef{X_i}$ and $S \subseteq \rangef{X_1}$.
 For every [real](@mcs:def-real-numbers) $t$,
 the event $\set{X_i \le t}$ is the disjoint union of the events $\set{X_i = u}$
-over the [countably many](@mcs:def-countable-set) $u \in \rangef{X_i}$ with $u \le t$, so:
+over the [countably many](@mcs:def-countable-set) $u \in \rangef{X_i}$ with $u \le t$,
+so:
 
 $$
 \ba
