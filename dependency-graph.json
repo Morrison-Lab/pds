@@ -276,16 +276,6 @@
    "url": "https://morrison-lab.github.io/lads/linear-algebra-determinants.html#thm-det-product"
   },
   {
-   "id": "lads/linear-algebra-determinants#thm-det-scalar-multiple",
-   "site": "lads",
-   "page": "linear-algebra-determinants",
-   "div": "thm-det-scalar-multiple",
-   "kind": "thm",
-   "title": "det scalar multiple",
-   "external": true,
-   "url": "https://morrison-lab.github.io/lads/linear-algebra-determinants.html#thm-det-scalar-multiple"
-  },
-  {
    "id": "lads/linear-algebra-mahalanobis#def-mahalanobis",
    "site": "lads",
    "page": "linear-algebra-mahalanobis",
@@ -6569,23 +6559,11 @@
   ],
   [
    "pds/gaussian-concentration#thm-conditional-mean-precision",
-   "lads/linear-algebra-matrices#def-matrix-column"
-  ],
-  [
-   "pds/gaussian-concentration#thm-conditional-mean-precision",
-   "lads/linear-algebra-matrices#def-matrix-row"
-  ],
-  [
-   "pds/gaussian-concentration#thm-conditional-mean-precision",
    "lads/linear-algebra-vectors#def-scalar"
   ],
   [
    "pds/gaussian-concentration#thm-conditional-mean-precision",
    "pds/gaussian-concentration#thm-precision-matrix-inverse"
-  ],
-  [
-   "pds/gaussian-concentration#thm-conditional-mean-precision",
-   "pds/multivariate-gaussian#def-mvn"
   ],
   [
    "pds/gaussian-concentration#thm-mvn-density-precision",
@@ -6650,10 +6628,6 @@
   [
    "pds/gaussian-concentration#thm-partial-correlation-precision",
    "pds/gaussian-concentration#thm-precision-matrix-inverse"
-  ],
-  [
-   "pds/gaussian-concentration#thm-partial-correlation-precision",
-   "pds/multivariate-gaussian#def-mvn"
   ],
   [
    "pds/gaussian-concentration#thm-partial-correlation-precision",
@@ -7688,6 +7662,10 @@
    "pds/mixture-distributions#def-mixture"
   ],
   [
+   "pds/mixture-distributions#thm-mixture-mean",
+   "pds/mixture-distributions#def-mixture-component"
+  ],
+  [
    "pds/mixture-distributions#thm-mixture-posterior",
    "pds/mixture-distributions#def-mixture"
   ],
@@ -7802,10 +7780,6 @@
   [
    "pds/multivariate-gaussian#cor-mvn-mahalanobis",
    "lads/linear-algebra-determinants#thm-det-product"
-  ],
-  [
-   "pds/multivariate-gaussian#cor-mvn-mahalanobis",
-   "lads/linear-algebra-determinants#thm-det-scalar-multiple"
   ],
   [
    "pds/multivariate-gaussian#cor-mvn-mahalanobis",

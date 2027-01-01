@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 20:06:04 (PST)
+Last modified: 2026-12-31 20:29:33 (PST)
 
 [Squared error loss](loss-risk.llms.md#def-squared-error-loss) and [absolute error loss](loss-risk.llms.md#def-absolute-error-loss) charge more for a [prediction](loss-risk.llms.md#def-prediction) that is further from the true value. When the values are categories, such as species or numbers of cylinders, a prediction is either right or wrong.
 
@@ -22,13 +22,13 @@ Last modified: 2026-12-31 20:06:04 (PST)
 
 > **NOTE:**
 >
-> **Exercise 1 (The loss from a wrong count)** You pack a set of spark plugs for a car after [predicting](loss-risk.llms.md#def-prediction) its number of cylinders. If the [prediction](loss-risk.llms.md#def-prediction) is wrong, the set does not fit, whichever wrong number you predicted.
+> **Exercise 1 (The loss from a wrong count)** You pack spark plugs for a car after [predicting](loss-risk.llms.md#def-prediction) its number of cylinders. If the [prediction](loss-risk.llms.md#def-prediction) is wrong, you have packed the wrong number of plugs, whichever wrong number you predicted.
 >
 > What [loss function](loss-risk.llms.md#def-loss-function) gives the same positive value to every wrong prediction and 0 to a correct one?
 
 > **NOTE:**
 >
-> *Solution 1*. Let $y$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the car’s number of cylinders, and let $\hat{y}$ denote the [prediction](loss-risk.llms.md#def-prediction). Count the loss in wrong sets. The loss is then 1 when $y\neq \hat{y}$, and 0 when $y= \hat{y}$. The [indicator](https://morrison-lab.github.io/mds/indicator-functions.html#def-predicate-indicator) ${\mathbb{1}\mathopen{}\left(y\neq \hat{y}\right)\mathclose{}}$ takes exactly these two values.
+> *Solution 1*. Let $y$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the car’s number of cylinders, and let $\hat{y}$ denote the [prediction](loss-risk.llms.md#def-prediction). Give each wrong [prediction](loss-risk.llms.md#def-prediction) a loss of 1. The loss is then 1 when $y\neq \hat{y}$, and 0 when $y= \hat{y}$. The [indicator](https://morrison-lab.github.io/mds/indicator-functions.html#def-predicate-indicator) ${\mathbb{1}\mathopen{}\left(y\neq \hat{y}\right)\mathclose{}}$ takes exactly these two values.
 
 > **NOTE:**
 >

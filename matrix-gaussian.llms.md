@@ -14,13 +14,13 @@ Code
 
 Published
 
-Last modified: 2026-12-31 20:06:04 (PST)
+Last modified: 2026-12-31 20:29:33 (PST)
 
 # 1 Definition
 
 > **NOTE:**
 >
-> **Definition 1 (Matrix Gaussian distribution, matrix normal distribution )** An $n\times p$ [random matrix](random-vectors.llms.md#def-random-matrix) $\mathbf{X}$ has the **matrix Gaussian [distribution](random-variables.llms.md#def-distribution)** (or **matrix normal distribution**) with mean parameter $\mathbf{M}\in \mathbb{R}^{n\times p}$, row covariance parameter $\mathbf{U}$, an $n\times n$ [positive definite matrix](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite), and column covariance parameter $\mathbf{V}$, a $p\times p$ positive definite matrix, denoted $\mathbf{X}\sim {\operatorname{MN}\mathopen{}\left(\mathbf{M}, \mathbf{U}, \mathbf{V}\right)\mathclose{}}$, if the $np$ entries of $\mathbf{X}$ have the [joint density](joint-conditional.llms.md#def-joint-pdf) $\mathbb{p}(\mathbf{X}= \mathbf{x})$ [\[1\]](#ref-wikipedia_matrix_gaussian_distribution):
+> **Definition 1 (Matrix Gaussian distribution, matrix normal distribution )** An $n\times p$ [random matrix](random-vectors.llms.md#def-random-matrix) $\mathbf{X}$ has the **matrix Gaussian [distribution](random-variables.llms.md#def-distribution)** (or **matrix normal distribution**) with mean parameter $\mathbf{M}\in \mathbb{R}^{n\times p}$, row covariance parameter $\mathbf{U}$, an $n\times n$ [positive definite matrix](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite), and column covariance parameter $\mathbf{V}$, a $p\times p$ positive definite matrix, [denoted](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) $\mathbf{X}\sim {\operatorname{MN}\mathopen{}\left(\mathbf{M}, \mathbf{U}, \mathbf{V}\right)\mathclose{}}$, if the $np$ entries of $\mathbf{X}$ have the [joint density](joint-conditional.llms.md#def-joint-pdf) $\mathbb{p}(\mathbf{X}= \mathbf{x})$ [\[1\]](#ref-wikipedia_matrix_gaussian_distribution):
 >
 > $$\mathbb{p}(\mathbf{X}= \mathbf{x}) \stackrel{\text{def}}{=}
 > \frac{
@@ -75,7 +75,7 @@ Last modified: 2026-12-31 20:06:04 (PST)
 > \end{aligned}
 > \tag{2}$$
 >
-> which is the [multivariate Gaussian density](multivariate-gaussian.llms.md#def-mvn) in [Corollary: The multivariate normal density decreases with Mahalanobis distance](multivariate-gaussian.llms.md#cor-mvn-mahalanobis) with $n$ entries, mean $\mathbf{M}$, and [variance](covariance-matrix.llms.md#def-cov-vec-x) $\mathbf{U}$. So $\mathbf{X}\sim {\operatorname{MN}\mathopen{}\left(\mathbf{M}, \mathbf{U}, \begin{pmatrix}1\end{pmatrix}\right)\mathclose{}}$ exactly when $\mathbf{X}$ has the [multivariate Gaussian distribution](multivariate-gaussian.llms.md#def-mvn) $\operatorname{N}_{n}\mathopen{}\left(\mathbf{M}, \mathbf{U}\right)\mathclose{}$.
+> which is the [multivariate Gaussian density](multivariate-gaussian.llms.md#def-mvn) in [Corollary: The multivariate normal density decreases with Mahalanobis distance](multivariate-gaussian.llms.md#cor-mvn-mahalanobis) with $n$ entries, mean $\mathbf{M}$, and [variance](covariance-matrix.llms.md#def-cov-vec-x) $\mathbf{U}$. So $\mathbf{X}\sim {\operatorname{MN}\mathopen{}\left(\mathbf{M}, \mathbf{U}, \begin{pmatrix}1\end{pmatrix}\right)\mathclose{}}$ [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) $\mathbf{X}$ has the [multivariate Gaussian distribution](multivariate-gaussian.llms.md#def-mvn) $\operatorname{N}_{n}\mathopen{}\left(\mathbf{M}, \mathbf{U}\right)\mathclose{}$.
 >
 > For instance, take two [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row), mean zero, and a [row covariance](#def-matrix-gaussian) with unequal variances:
 >
@@ -139,7 +139,7 @@ Last modified: 2026-12-31 20:06:04 (PST)
 > = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}_1 {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}_1}^{\top} + \cdots + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}_{n} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}_{n}}^{\top}
 > \tag{4}$$
 >
-> Substituting [Equation 4](#eq-matrix-gaussian-cross-product-rows) in the first step:
+> Substituting [Equation 4](#eq-matrix-gaussian-cross-product-rows) in the first equality:
 >
 > $$\begin{aligned}
 > {\operatorname{tr}\mathopen{}\left({\mathbf{V}^{-1}} {{\mathopen{}\left(\mathbf{x} - \mathbf{M}\right)\mathclose{}}}^{\top} {\mathopen{}\left(\mathbf{x} - \mathbf{M}\right)\mathclose{}}\right)\mathclose{}}
@@ -162,7 +162,7 @@ Last modified: 2026-12-31 20:06:04 (PST)
 
 > **NOTE:**
 >
-> **Theorem 1 (A matrix Gaussian matrix with identity row covariance has independent multivariate Gaussian rows)** Let $\mathbf{X}$ be an $n\times p$ [random matrix](random-vectors.llms.md#def-random-matrix) with [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_1}^{\top}, \ldots, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_{n}}^{\top}$, let $\mathbf{M}$ be an $n\times p$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) with rows ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1}^{\top}, \ldots, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_{n}}^{\top}$, and let $\mathbf{V}$ be a $p\times p$ [positive definite matrix](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite). Then $\mathbf{X}\sim {\operatorname{MN}\mathopen{}\left(\mathbf{M}, \mathbb{I}_{n}, \mathbf{V}\right)\mathclose{}}$ exactly when $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_{n}$ are [independent](independence.llms.md#def-indpt) and each row has a [multivariate Gaussian distribution](multivariate-gaussian.llms.md#def-mvn), with the parameters below:
+> **Theorem 1 (A matrix Gaussian matrix with identity row covariance has independent multivariate Gaussian rows)** Let $\mathbf{X}$ be an $n\times p$ [random matrix](random-vectors.llms.md#def-random-matrix) with [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_1}^{\top}, \ldots, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_{n}}^{\top}$, let $\mathbf{M}$ be an $n\times p$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) with rows ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1}^{\top}, \ldots, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_{n}}^{\top}$, and let $\mathbf{V}$ be a $p\times p$ [positive definite matrix](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite). Then $\mathbf{X}\sim {\operatorname{MN}\mathopen{}\left(\mathbf{M}, \mathbb{I}_{n}, \mathbf{V}\right)\mathclose{}}$ [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_{n}$ are [independent](independence.llms.md#def-indpt) and each row has a [multivariate Gaussian distribution](multivariate-gaussian.llms.md#def-mvn), with the parameters below:
 >
 > $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_1 \sim \operatorname{N}_{p}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1, \mathbf{V}\right)\mathclose{},
 > \quad \ldots, \quad
@@ -436,7 +436,7 @@ Last modified: 2026-12-31 20:06:04 (PST)
 >
 > which is the [trace](https://morrison-lab.github.io/lads/linear-algebra-trace.html#def-trace) in [Equation 1](#eq-matrix-gaussian-density).
 >
-> The step marked “symmetry” uses that ${\mathbf{V}^{-1}}$ is [symmetric](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-symmetric-matrix). The other steps use four results about [matrices](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix):
+> The equality marked “symmetry” uses that ${\mathbf{V}^{-1}}$ is [symmetric](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-symmetric-matrix). The other equalities use four [results](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-result) about [matrices](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix):
 >
 > - “[inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse)”: [the inverse of a Kronecker product](https://morrison-lab.github.io/lads/linear-algebra-kronecker.html#thm-kronecker-inverse)
 > - “[product](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-matrix-mult)”: [the vectorization of a product of three matrices](https://morrison-lab.github.io/lads/linear-algebra-kronecker.html#thm-vec-triple-product)
@@ -445,7 +445,7 @@ Last modified: 2026-12-31 20:06:04 (PST)
 
 > **NOTE:**
 >
-> **Theorem 2 (A random matrix is matrix Gaussian exactly when its vectorization is multivariate Gaussian)** Let $\mathbf{X}$ be an $n\times p$ [random matrix](random-vectors.llms.md#def-random-matrix), let $\mathbf{M}$ be an $n\times p$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix), and let $\mathbf{U}$ and $\mathbf{V}$ be $n\times n$ and $p\times p$ [positive definite matrices](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite). Then $\mathbf{X}$ has a [matrix Gaussian distribution](#def-matrix-gaussian) with mean $\mathbf{M}$, [row covariance](#def-matrix-gaussian) $\mathbf{U}$, and [column covariance](#def-matrix-gaussian) $\mathbf{V}$ exactly when its [vectorization](https://morrison-lab.github.io/lads/linear-algebra-orthonormal-bases.html#def-vectorization) has a [multivariate Gaussian distribution](multivariate-gaussian.llms.md#def-mvn) whose mean is the vectorization of $\mathbf{M}$ and whose [variance](covariance-matrix.llms.md#def-cov-vec-x) is the [Kronecker product](https://morrison-lab.github.io/lads/linear-algebra-orthonormal-bases.html#def-kronecker-product) of $\mathbf{V}$ and $\mathbf{U}$ [\[1\]](#ref-wikipedia_matrix_gaussian_distribution):
+> **Theorem 2 (A random matrix is matrix Gaussian exactly when its vectorization is multivariate Gaussian)** Let $\mathbf{X}$ be an $n\times p$ [random matrix](random-vectors.llms.md#def-random-matrix), let $\mathbf{M}$ be an $n\times p$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix), and let $\mathbf{U}$ and $\mathbf{V}$ be $n\times n$ and $p\times p$ [positive definite matrices](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite). Then $\mathbf{X}$ has a [matrix Gaussian distribution](#def-matrix-gaussian) with mean $\mathbf{M}$, [row covariance](#def-matrix-gaussian) $\mathbf{U}$, and [column covariance](#def-matrix-gaussian) $\mathbf{V}$ [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) its [vectorization](https://morrison-lab.github.io/lads/linear-algebra-orthonormal-bases.html#def-vectorization) has a [multivariate Gaussian distribution](multivariate-gaussian.llms.md#def-mvn) whose mean is the vectorization of $\mathbf{M}$ and whose [variance](covariance-matrix.llms.md#def-cov-vec-x) is the [Kronecker product](https://morrison-lab.github.io/lads/linear-algebra-orthonormal-bases.html#def-kronecker-product) of $\mathbf{V}$ and $\mathbf{U}$ [\[1\]](#ref-wikipedia_matrix_gaussian_distribution):
 >
 > $$\begin{aligned}
 > \mathbf{X}&\sim {\operatorname{MN}\mathopen{}\left(\mathbf{M}, \mathbf{U}, \mathbf{V}\right)\mathclose{}} \\
@@ -457,7 +457,7 @@ Last modified: 2026-12-31 20:06:04 (PST)
 >
 > *Proof*. The [Kronecker product of two positive definite matrices is positive definite](https://morrison-lab.github.io/lads/linear-algebra-kronecker.html#cor-kronecker-pd), so $\mathbf{V}\otimes \mathbf{U}$ can be the [variance](covariance-matrix.llms.md#def-cov-vec-x) parameter of a [multivariate Gaussian distribution](multivariate-gaussian.llms.md#def-mvn).
 >
-> The [random vector](random-vectors.llms.md#def-random-vector) ${\operatorname{vec}\mathopen{}\left(\mathbf{X}\right)\mathclose{}}$ holds the same $np$ entries as $\mathbf{X}$, in a set order. The two have the same [joint density](joint-conditional.llms.md#def-joint-pdf):
+> The [random vector](random-vectors.llms.md#def-random-vector) ${\operatorname{vec}\mathopen{}\left(\mathbf{X}\right)\mathclose{}}$ holds the same $np$ entries as $\mathbf{X}$, in a fixed order. The two have the same [joint density](joint-conditional.llms.md#def-joint-pdf):
 >
 > $${\mathbb{p}\mathopen{}\left({\operatorname{vec}\mathopen{}\left(\mathbf{X}\right)\mathclose{}} = {\operatorname{vec}\mathopen{}\left(\mathbf{x}\right)\mathclose{}}\right)\mathclose{}} = {\mathbb{p}\mathopen{}\left(\mathbf{X}= \mathbf{x}\right)\mathclose{}}
 > \tag{13}$$
@@ -487,7 +487,7 @@ Last modified: 2026-12-31 20:06:04 (PST)
 > \end{aligned}
 > \tag{14}$$
 >
-> The second step is [Equation 11](#eq-matrix-gaussian-vec-mahalanobis). The last step is [the determinant of a Kronecker product](https://morrison-lab.github.io/lads/linear-algebra-kronecker.html#thm-kronecker-det), ${\det\mathopen{}\left(\mathbf{V}\otimes \mathbf{U}\right)\mathclose{}} = {\det\mathopen{}\left(\mathbf{V}\right)\mathclose{}}^{n} {\det\mathopen{}\left(\mathbf{U}\right)\mathclose{}}^{p}$. The last line is the [multivariate Gaussian density, written with the squared Mahalanobis distance](multivariate-gaussian.llms.md#cor-mvn-mahalanobis), of $\operatorname{N}_{np}\mathopen{}\left({\operatorname{vec}\mathopen{}\left(\mathbf{M}\right)\mathclose{}}, \mathbf{V}\otimes \mathbf{U}\right)\mathclose{}$ at ${\operatorname{vec}\mathopen{}\left(\mathbf{x}\right)\mathclose{}}$.
+> The second equality is [Equation 11](#eq-matrix-gaussian-vec-mahalanobis). The last step is [the determinant of a Kronecker product](https://morrison-lab.github.io/lads/linear-algebra-kronecker.html#thm-kronecker-det), ${\det\mathopen{}\left(\mathbf{V}\otimes \mathbf{U}\right)\mathclose{}} = {\det\mathopen{}\left(\mathbf{V}\right)\mathclose{}}^{n} {\det\mathopen{}\left(\mathbf{U}\right)\mathclose{}}^{p}$. The last line is the [multivariate Gaussian density, written with the squared Mahalanobis distance](multivariate-gaussian.llms.md#cor-mvn-mahalanobis), of $\operatorname{N}_{np}\mathopen{}\left({\operatorname{vec}\mathopen{}\left(\mathbf{M}\right)\mathclose{}}, \mathbf{V}\otimes \mathbf{U}\right)\mathclose{}$ at ${\operatorname{vec}\mathopen{}\left(\mathbf{x}\right)\mathclose{}}$.
 >
 > Conversely, suppose ${\operatorname{vec}\mathopen{}\left(\mathbf{X}\right)\mathclose{}}$ has that multivariate Gaussian distribution. Its density is the last line of [Equation 14](#eq-matrix-gaussian-vec-density), and its first line is the [matrix Gaussian density](#def-matrix-gaussian) of $\mathbf{X}$.
 
@@ -516,7 +516,7 @@ Last modified: 2026-12-31 20:06:04 (PST)
 > \end{aligned}
 > \tag{16}$$
 >
-> The first line is the definition of the [Kronecker product](https://morrison-lab.github.io/lads/linear-algebra-orthonormal-bases.html#def-kronecker-product). The second multiplies out each [block](https://morrison-lab.github.io/lads/linear-algebra-cholesky.html#def-block-matrix).
+> The first line is the [definition](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition) of the [Kronecker product](https://morrison-lab.github.io/lads/linear-algebra-orthonormal-bases.html#def-kronecker-product). The second multiplies out each [block](https://morrison-lab.github.io/lads/linear-algebra-cholesky.html#def-block-matrix).
 >
 > [Figure 4](#fig-matrix-gaussian-vec) shows these numbers. Each block on the diagonal holds the [covariances](covariance.llms.md#def-cov) within one [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) of $\mathbf{X}$, and the other two blocks hold the covariances between its two [columns](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column). The two entries in [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) 2 of $\mathbf{X}$ have [covariance](covariance.llms.md#def-cov) $-1.2$, which is the row 2 variance, 2, times the covariance of the two columns, $-0.6$.
 >

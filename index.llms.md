@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 20:06:04 (PST)
+Last modified: 2026-12-31 20:29:33 (PST)
 
 # Welcome
 
@@ -13,14 +13,14 @@ Probability theory is the branch of mathematics concerned with formalizing and q
 These notes collect the probability that data science courses assume. Some key results are listed here, organized by topic:
 
 - [Notation](notation.llms.md)
-- [Probability basics](probability-basics.llms.md): sample spaces and events, probability axioms, conditional probability, and Bayes’ theorem
+- [Probability basics](probability-basics.llms.md): [sample spaces](probability-basics.llms.md#def-sample-space) and [events](probability-basics.llms.md#def-event), probability [axioms](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-axiom), [conditional probability](probability-basics.llms.md#def-conditional-prob), and Bayes’ [theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem)
 - [Random variables](random-variables.llms.md): [probability mass functions](random-variables.llms.md#def-pmf), [probability density functions](random-variables.llms.md#def-pdf), and the [Gaussian](random-variables.llms.md#def-normal) and [exponential distributions](random-variables.llms.md#def-exponential)
 - [Cumulative distributions and quantiles](cumulative-distributions.llms.md): [CDFs](cumulative-distributions.llms.md#def-cdf), [quantile functions](cumulative-distributions.llms.md#def-quantile-function), and [densities](random-variables.llms.md#def-pdf) from CDFs
 - [Functions of a random variable](transformations.llms.md): the [density of an increasing or decreasing function](transformations.llms.md#thm-density-monotone-function), and the [density of a linear function](transformations.llms.md#cor-density-linear-function)
 - [Absolute continuity](absolute-continuity.llms.md): the [fundamental theorem of Lebesgue integral calculus](absolute-continuity.llms.md#thm-lebesgue-ftc), and [densities from absolutely continuous CDFs](absolute-continuity.llms.md#cor-cdf-absolutely-continuous)
 - [Joint and conditional distributions](joint-conditional.llms.md): [joint](joint-conditional.llms.md#def-joint-distribution), [marginal](joint-conditional.llms.md#def-marginal), and [conditional](joint-conditional.llms.md#def-cond-distribution) distributions
 - [Survival and hazard functions](survival-hazard.llms.md): [survival](survival-hazard.llms.md#def-surv-fn), [hazard](survival-hazard.llms.md#def-hazard), and [cumulative hazard functions](survival-hazard.llms.md#def-cuhaz)
-- [Independence](independence.llms.md): independence, conditional independence, and (conditionally) IID random variables
+- [Independence](independence.llms.md): independence, [conditional independence](independence.llms.md#def-cind), and (conditionally) [IID](independence.llms.md#def-iid) random variables
 - [Markov chains](markov-chains.llms.md): the [definition](markov-chains.llms.md#def-markov-chain), the [transition matrix](markov-chains.llms.md#def-transition-matrix), and [stationary distributions](markov-chains.llms.md#def-stationary-distribution)
 - [Expectation](expectation.llms.md): expectation, LOTUS, and linearity
 - [Conditional expectation](conditional-expectation.llms.md): the [conditional expectation](conditional-expectation.llms.md#def-cond-expectation) given a value, the [conditional expectation function](conditional-expectation.llms.md#def-cond-expectation-function), and their properties

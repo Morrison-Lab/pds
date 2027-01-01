@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 20:06:04 (PST)
+Last modified: 2026-12-31 20:29:33 (PST)
 
 # 1 The beta function
 
@@ -228,7 +228,7 @@ Last modified: 2026-12-31 20:06:04 (PST)
 >
 > **Definition 2 (Beta distribution)**
 >
-> Let $\alpha$ and $\beta$ be positive numbers. A [continuous random variable](random-variables.llms.md#def-continuous-rv) $X$ has the **beta [distribution](random-variables.llms.md#def-distribution)** with shapes $\alpha$ and $\beta$, denoted $X \sim {\operatorname{Beta}\mathopen{}\left(\alpha, \beta\right)\mathclose{}}$, if $X$ has this [density](random-variables.llms.md#def-pdf) [\[3\]](#ref-wikipedia_beta_distribution), [\[4\]](#ref-wiktionary_beta_distribution), where $B$ is the [beta function](#def-beta-function):
+> Let $\alpha$ and $\beta$ be positive numbers. A [continuous random variable](random-variables.llms.md#def-continuous-rv) $X$ has the **beta [distribution](random-variables.llms.md#def-distribution)** with shapes $\alpha$ and $\beta$, [denoted](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) $X \sim {\operatorname{Beta}\mathopen{}\left(\alpha, \beta\right)\mathclose{}}$, if $X$ has this [density](random-variables.llms.md#def-pdf) [\[3\]](#ref-wikipedia_beta_distribution), [\[4\]](#ref-wiktionary_beta_distribution), where $B$ is the [beta function](#def-beta-function):
 >
 > $$f(x) \stackrel{\text{def}}{=}\begin{cases}
 > \frac{1}{B(\alpha, \beta)} \, x^{\alpha- 1} (1 - x)^{\beta- 1}, & x \in (0, 1) \\

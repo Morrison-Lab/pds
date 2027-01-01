@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 20:06:04 (PST)
+Last modified: 2026-12-31 20:29:33 (PST)
 
 # 1 Mixtures of densities
 
@@ -158,17 +158,17 @@ Last modified: 2026-12-31 20:06:04 (PST)
 
 > **NOTE:**
 >
-> *Remark*. [Theorem 1](#thm-mixture-two-stage) describes how to generate a draw from a mixture: first draw a component label $C$ with $\mathbb{P}(C = c) = w_c$, then draw $X$ from the component density ${\mathbb{p}_C}$. In applications, $C$ is often an unobserved [subpopulation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-subpopulation), such as a disease subtype. Mixtures of multivariate densities, such as mixtures of [multivariate normal densities](multivariate-gaussian.llms.md#def-mvn) (Gaussian mixture models), work the same way, with $p$-variable densities in place of densities on $\mathbb{R}$. The mixture is then the density of a [random vector](random-vectors.llms.md#def-random-vector). By the [corollary](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-corollary) [A marginal density is a weighted sum of conditional densities](random-vectors.llms.md#cor-total-prob-density), with the component label as the [discrete variable](random-variables.llms.md#def-discrete-rv), the [mixture density](#def-mixture) is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the component densities, each multiplied by the [probability](probability-basics.llms.md#def-probability) of its label.
+> *Remark*. [Theorem 1](#thm-mixture-two-stage) describes how to generate a draw from a [mixture](#def-mixture): first draw a [component](#def-mixture-component) [label](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-label) $C$ with $\mathbb{P}(C = c) = w_c$, then draw $X$ from the component [density](random-variables.llms.md#def-pdf) ${\mathbb{p}_C}$. In applications, $C$ is often an unobserved [subpopulation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-subpopulation), such as a disease subtype. Mixtures of multivariate densities, such as mixtures of [multivariate normal densities](multivariate-gaussian.llms.md#def-mvn) (Gaussian mixture models), work the same way, with $p$-variable densities in place of densities on $\mathbb{R}$. The mixture is then the density of a [random vector](random-vectors.llms.md#def-random-vector). By the [corollary](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-corollary) [A marginal density is a weighted sum of conditional densities](random-vectors.llms.md#cor-total-prob-density), with the component label as the [discrete variable](random-variables.llms.md#def-discrete-rv), the [mixture density](#def-mixture) is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the component densities, each multiplied by the [probability](probability-basics.llms.md#def-probability) of its label.
 
 > **NOTE:**
 >
-> **Theorem 2 (The mean of a mixture is the weighted mean of the component means)** If $X$ has density ${\mathbb{p}_{\text{mix}}}$ ([Definition 1](#def-mixture)), and each component ${\mathbb{p}_c}$ has a defined mean $\mu_c = \int_{-\infty}^{\infty} x \, {\mathbb{p}_c}(x)\,dx$, then:
+> **Theorem 2 (The mean of a mixture is the weighted mean of the component means)** If $X$ has density ${\mathbb{p}_{\text{mix}}}$ ([Definition 1](#def-mixture)), and each [component](#def-mixture-component) ${\mathbb{p}_c}$ has a defined mean $\mu_c = \int_{-\infty}^{\infty} x \, {\mathbb{p}_c}(x)\,dx$, then:
 >
 > $${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = \sum_{c=1}^{K} w_c \, \mu_c$$
 
 > **NOTE:**
 >
-> *Proof*. The integral defining ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$ converges absolutely, because $\int_{-\infty}^\infty \mathopen{}\left|x\right|\mathclose{} \, {\mathbb{p}_{\text{mix}}}(x)\,dx = \sum_{c=1}^{K} w_c \int_{-\infty}^\infty \mathopen{}\left|x\right|\mathclose{} \, {\mathbb{p}_c}(x)\,dx$, a finite sum of finite numbers. Then:
+> *Proof*. The [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) defining ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$ [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable), because $\int_{-\infty}^\infty \mathopen{}\left|x\right|\mathclose{} \, {\mathbb{p}_{\text{mix}}}(x)\,dx = \sum_{c=1}^{K} w_c \int_{-\infty}^\infty \mathopen{}\left|x\right|\mathclose{} \, {\mathbb{p}_c}(x)\,dx$, a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers). Then:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}
@@ -183,7 +183,7 @@ Last modified: 2026-12-31 20:06:04 (PST)
 > \end{aligned}
 > \tag{10}$$
 >
-> The first step is the [expectation of a continuous random variable](expectation.llms.md#cor-expectation-continuous).
+> The first equality is the [expectation of a continuous random variable](expectation.llms.md#cor-expectation-continuous).
 
 > **NOTE:**
 >
@@ -213,7 +213,7 @@ Last modified: 2026-12-31 20:06:04 (PST)
 
 > **NOTE:**
 >
-> *Remark*. [Theorem 3](#thm-mixture-posterior) has the form of [Bayes’ theorem](probability-basics.llms.md#thm-bayes), with densities in place of some probabilities: the prior probability $w_c$ of component $c$ is multiplied by the component density ${\mathbb{p}_c}(x)$ at the [observed value](random-variables.llms.md#def-realization) $x$ and divided by the overall density ${\mathbb{p}_{\text{mix}}}(x)$, which plays the role of the [law of total probability](probability-basics.llms.md#thm-total-prob-conditional).
+> *Remark*. [Theorem 3](#thm-mixture-posterior) has the form of [Bayes’ theorem](probability-basics.llms.md#thm-bayes), with [densities](random-variables.llms.md#def-pdf) in place of some [probabilities](probability-basics.llms.md#def-probability): the [prior probability](probability-basics.llms.md#def-prior-probability) $w_c$ of [component](#def-mixture-component) $c$ is multiplied by the component density ${\mathbb{p}_c}(x)$ at the [observed value](random-variables.llms.md#def-realization) $x$ and divided by the overall density ${\mathbb{p}_{\text{mix}}}(x)$, which plays the role of the [law of total probability](probability-basics.llms.md#thm-total-prob-conditional).
 
 > **NOTE:**
 >
@@ -226,7 +226,7 @@ Last modified: 2026-12-31 20:06:04 (PST)
 >
 > **Example 2 (A two-component normal mixture)**
 >
-> Let ${\mathbb{p}_1}$ be the ${\operatorname{N}\mathopen{}\left(0, 1\right)\mathclose{}}$ density and ${\mathbb{p}_2}$ the ${\operatorname{N}\mathopen{}\left(6, 1\right)\mathclose{}}$ density, with mixing weights $w_1 = 0.3$ and $w_2 = 0.7$, and let $X$ have density ${\mathbb{p}_{\text{mix}}} = 0.3\,{\mathbb{p}_1} + 0.7\,{\mathbb{p}_2}$. [Figure 2](#fig-mixture-gaussian) plots ${\mathbb{p}_{\text{mix}}}$.
+> Let ${\mathbb{p}_1}$ be the ${\operatorname{N}\mathopen{}\left(0, 1\right)\mathclose{}}$ [density](random-variables.llms.md#def-pdf) and ${\mathbb{p}_2}$ the ${\operatorname{N}\mathopen{}\left(6, 1\right)\mathclose{}}$ density, with [mixing weights](#def-mixing-weights) $w_1 = 0.3$ and $w_2 = 0.7$, and let $X$ have density ${\mathbb{p}_{\text{mix}}} = 0.3\,{\mathbb{p}_1} + 0.7\,{\mathbb{p}_2}$. [Figure 2](#fig-mixture-gaussian) plots ${\mathbb{p}_{\text{mix}}}$.
 >
 > Show code
 >
@@ -254,9 +254,9 @@ Last modified: 2026-12-31 20:06:04 (PST)
 >   &= 4.2.
 >   \end{aligned}$$
 >
-> - **Density.** ${\mathbb{p}_{\text{mix}}}$ has peaks near the two component means, ${\mathbb{p}_{\text{mix}}}(0) \approx 0.120$ and ${\mathbb{p}_{\text{mix}}}(6) \approx 0.279$, with a trough between them, ${\mathbb{p}_{\text{mix}}}(3) \approx 0.004$. The density at the mean, ${\mathbb{p}_{\text{mix}}}(4.2) \approx 0.055$, is less than half its value at either peak.
+> - **Density.** ${\mathbb{p}_{\text{mix}}}$ has peaks near the two [component](#def-mixture-component) means, ${\mathbb{p}_{\text{mix}}}(0) \approx 0.120$ and ${\mathbb{p}_{\text{mix}}}(6) \approx 0.279$, with a trough between them, ${\mathbb{p}_{\text{mix}}}(3) \approx 0.004$. The density at the mean, ${\mathbb{p}_{\text{mix}}}(4.2) \approx 0.055$, is less than half its value at either peak.
 >
-> - **Responsibilities.** The value $x = 3$ is halfway between the two component means, and the two components have the same [variance](variance-covariance.llms.md#def-variance). So ${\mathbb{p}_1}(3) = {\mathbb{p}_2}(3)$, and [Theorem 3](#thm-mixture-posterior) gives:
+> - **[Responsibilities](#def-responsibility).** The value $x = 3$ is halfway between the two component means, and the two components have the same [variance](variance-covariance.llms.md#def-variance). So ${\mathbb{p}_1}(3) = {\mathbb{p}_2}(3)$, and [Theorem 3](#thm-mixture-posterior) gives:
 >
 >   $$\begin{aligned}
 >   {{\mathbb{P}\mathopen{}\left(C = 2 \mid X = 3\right)\mathclose{}}}
@@ -273,7 +273,7 @@ Last modified: 2026-12-31 20:06:04 (PST)
 
 > **NOTE:**
 >
-> *Remark*. [Example 2](#exm-mixture-gaussian) shows that the mean of a mixture can fall where an [observed value](random-variables.llms.md#def-realization) is unlikely to land, so a single normal distribution fitted to such data would describe them poorly.
+> *Remark*. [Example 2](#exm-mixture-gaussian) shows that the mean of a [mixture](#def-mixture) can fall where an [observed value](random-variables.llms.md#def-realization) is unlikely to land, so a single [Gaussian distribution](random-variables.llms.md#def-normal) with the mean and [variance](variance-covariance.llms.md#def-variance) of such data would describe them poorly.
 
 > **NOTE:**
 >
@@ -361,7 +361,7 @@ Last modified: 2026-12-31 20:06:04 (PST)
 >
 > - **Mean.** ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$ is the weighted average of the component means. Here ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$ is 23.45 mpg. The mixture therefore has the same mean as the data: the mean fuel economy of the 385 models.
 > - **Density.** [Figure 3](#fig-mixture-mpg) compares the mixture with the data. The component for 8 cylinders makes the peak near 16 mpg, and the component for 4 cylinders makes the long right side.
-> - **Responsibilities.** Suppose that a model gets 20 mpg. [The probability of each number of cylinders is that component’s responsibility](#thm-mixture-posterior). The largest [responsibility](#def-responsibility) is 57%, for 6 cylinders. Among the 45 models that get between 19 and 21 mpg, 64% have 6 cylinders.
+> - **[Responsibilities](#def-responsibility).** Suppose that a model gets 20 mpg. [The probability of each number of cylinders is that component’s responsibility](#thm-mixture-posterior). The largest [responsibility](#def-responsibility) is 57%, for 6 cylinders. Among the 45 models that get between 19 and 21 mpg, 64% have 6 cylinders.
 >
 > Each bin of the histogram is 2.5 mpg wide, because then a bin holds about 24 models on [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean), enough for its height to be compared with a curve.
 >
@@ -471,7 +471,7 @@ Last modified: 2026-12-31 20:06:04 (PST)
 > \cdot \frac{\Gamma(\rho+ y)}{\Gamma(\rho) \cdot (\rho+ \mu)^y}
 > \cdot \mathopen{}\left(1+\frac{\mu}{\rho}\right)\mathclose{}^{-\rho}$$
 >
-> where $\Gamma$ is the [gamma function](https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function), which satisfies $\Gamma(x) = (x-1)!$ for positive integers $x$.
+> where $\Gamma$ is the [gamma function](https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function), which satisfies $\Gamma(x) = (x-1)!$ for [positive integers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer) $x$.
 
 > **NOTE:**
 >
@@ -511,7 +511,7 @@ Last modified: 2026-12-31 20:06:04 (PST)
 > && (\text{simplify})
 > \end{aligned}$$
 >
-> so, since the exponential function is continuous, $\mathopen{}\left(1 + \mu/\rho\right)\mathclose{}^{-\rho} \rightarrow {\operatorname{exp}\mathopen{}\left\{-\mu\right\}\mathclose{}}$. Each of the three factors has a limit, so their product does too:
+> so, since the [exponential function](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous), $\mathopen{}\left(1 + \mu/\rho\right)\mathclose{}^{-\rho} \rightarrow {\operatorname{exp}\mathopen{}\left\{-\mu\right\}\mathclose{}}$. Each of the three factors has a [limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit), so their product does too:
 >
 > $$\begin{aligned}
 > \lim_{\rho\rightarrow \infty} \mathbb{P}(Y_\rho= y)
@@ -521,7 +521,7 @@ Last modified: 2026-12-31 20:06:04 (PST)
 > && (\text{rearrange})
 > \end{aligned}$$
 >
-> which is the $\operatorname{Pois}(\mu)$ PMF.
+> which is the $\operatorname{Pois}(\mu)$ [PMF](random-variables.llms.md#def-pmf).
 
 > **NOTE:**
 >
@@ -718,7 +718,7 @@ Last modified: 2026-12-31 20:06:04 (PST)
 > &= 12,
 > \end{aligned}$$
 >
-> three times the variance of a $\operatorname{Pois}(4)$ count with the same mean.
+> three times the [variance](variance-covariance.llms.md#def-variance) of a $\operatorname{Pois}(4)$ count with the same mean.
 
 > **NOTE:**
 >
