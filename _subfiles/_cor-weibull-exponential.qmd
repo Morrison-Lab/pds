@@ -2,7 +2,7 @@
 #### The Weibull with shape 1 is the exponential
 <!-- check-literal-math-letters: ignore-file: T is a time, and t is a value of it, as in the definition of the Weibull distribution -->
 
-If $T$ has the [Weibull distribution](#def-weibull) with shape $\shape = 1$ and [rate](@mds:def-rate) $\rate$,
+If $T$ has the [Weibull distribution](#def-weibull) with shape $\shape = 1$ and [rate](#def-event-rate) $\rate$,
 then $T$ has the [exponential distribution with rate](#def-exponential) $\rate$,
 whose [density](#def-pdf) at $t \ge 0$ is:
 
