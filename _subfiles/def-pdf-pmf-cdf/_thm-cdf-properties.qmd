@@ -1,10 +1,18 @@
 :::{#thm-cdf-properties}
 #### Properties of a CDF
 
-The [CDF](#def-cdf) $\cdf$ of any random variable $X$ is non-decreasing,
-and:
+Let $X$ be a [random variable](#def-random-variable) with [CDF](#def-cdf) $\cdf$.
+Then $\cdf$ is non-decreasing,
+$\cdff{t}$ approaches 0 as $t$ decreases without bound,
+and $\cdff{t}$ approaches 1 as $t$ increases without bound:
 
-$$\lim_{t \to -\infty} \cdff{t} = 0, \qquad \lim_{t \to \infty} \cdff{t} = 1$$
+$$
+\ba
+s < t &\implies \cdff{s} \le \cdff{t} \\
+\lim_{t \to -\infty} \cdff{t} &= 0 \\
+\lim_{t \to \infty} \cdff{t} &= 1
+\ea
+$$ {#eq-cdf-properties}
 
 :::
 
