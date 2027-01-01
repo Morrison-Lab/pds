@@ -14,7 +14,7 @@ the peak of the [density](random-variables.qmd#def-pdf) of $\ndist{0, \sigma^2}$
 sds <- c(0.5, 1, 2)
 x_grid <- seq(-6, 6, length.out = 400)
 sd_label <- latex2exp::TeX("$\\sigma$")
-density_label <- latex2exp::TeX("$f(x)$")
+density_label <- "Density"
 
 normal_curves <-
   dplyr::tibble(sd = sds) |>

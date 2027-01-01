@@ -1,35 +1,33 @@
 :::{#thm-normalizing-constant-formula}
 #### The normalizing constant makes the density integrate to 1
+<!-- check-literal-math-letters: ignore-file: g is the kernel of a density, c its normalizing constant and x a real number -->
 
-If $g$ is a [kernel of a density](#def-kernel) $f$,
-its [normalizing constant](#def-normalizing-constant) is
+If $g$ is a [kernel of a density](#def-kernel) $\pdf$,
+then its [normalizing constant](#def-normalizing-constant) $c$ is the [reciprocal](@mcs:def-reciprocal) of the [integral](@mds:def-integral) of $g$:
 
-$$c = \frac{1}{\int_{-\infty}^{\infty} g(x)\,dx}.$$
+$$c = \frac{1}{\int_{-\infty}^{\infty} g(x)\,dx}$$ {#eq-normalizing-constant-formula}
 
 :::
 
 {{< slidebreak >}}
 
-::: {.content-hidden when-format="revealjs"}
-
 ::: proof
 
-A [density](#def-pdf) integrates to 1 over the whole line, so
+A [density](#def-pdf) integrates to 1 over the whole line.
+So:
 
 $$
 \ba
 1
-&= \int_{-\infty}^{\infty} f(x)\,dx
+&= \int_{-\infty}^{\infty} \pdf(x)\,dx
 && \text{(a density integrates to 1)} \\
 &= \int_{-\infty}^{\infty} c\, g(x)\,dx
 && \text{(@def-normalizing-constant)} \\
-&= c \int_{-\infty}^{\infty} g(x)\,dx.
+&= c \int_{-\infty}^{\infty} g(x)\,dx
 && \text{(constant factor out of the integral)}
 \ea
-$$
+$$ {#eq-prf-normalizing-constant-formula}
 
-Dividing by $\int g(x)\,dx$ gives the formula.
-
-:::
+Dividing by $\int_{-\infty}^{\infty} g(x)\,dx$ gives @eq-normalizing-constant-formula.
 
 :::

@@ -1,12 +1,13 @@
 :::{#def-mode}
 #### Mode of a density or mass function
+<!-- check-literal-math-letters: ignore-file: X is a general random variable and x one of its values -->
 
 Let $X$ be a [random variable](#def-random-variable)
-with [density](#def-pdf) or [mass function](#def-pmf) $f$.
-The **modes** of $f$ are the [elements](@mcs:def-element) of the [argmax](@mds:def-argmax) of $f$ over the [range](#def-range) of $X$:
+with [density](#def-pdf) or [mass function](#def-pmf) $\f$.
+The **modes** of $\f$ are the [elements](@mcs:def-element) of the [argmax](@mds:def-argmax) of $\f$ over the [range of](#def-range) $X$:
 
-$$\modef{f} = \argmax_{x \in \rangef{X}} f(x).$$
+$$\modef{\f} = \argmax_{x \in \rangef{X}} \f(x)$$ {#eq-def-mode}
 
-A **mode** of $f$ is an element of $\modef{f}$.
+A **mode** of $\f$ is an element of $\modef{\f}$.
 
 :::

@@ -1,9 +1,13 @@
 :::{#def-normalizing-constant}
 #### Normalizing constant of a density
+<!-- no-graph: the term is a number, not a function -->
+<!-- check-literal-math-letters: ignore-file: g is the kernel of a density, c its normalizing constant and x a real number -->
 
-Let $g$ be a [kernel of a density](#def-kernel) $f$.
-The **normalizing constant** of $g$ is the constant $c > 0$ with
+Let $g$ be a [kernel of a density](#def-kernel) $\pdf$.
+The **normalizing constant** of $g$ is the constant $c > 0$ with:
 
-$$f(x) = c\, g(x) \quad \text{for every } x.$$
+$$
+\pdf(x) = c \, g(x) \quad \forall x
+$$ {#eq-def-normalizing-constant}
 
 :::
