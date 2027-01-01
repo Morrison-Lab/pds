@@ -105,12 +105,12 @@ div.csl-indent {
 <link href="site_libs/bootstrap/bootstrap-0fad409a57cce355a586f1ccd5894282.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
 <link href="site_libs/bootstrap/bootstrap-dark-84498bde377347c0785e6684323bfd77.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="site_libs/bootstrap/bootstrap-0fad409a57cce355a586f1ccd5894282.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
-<script src="site_libs/quarto-contrib/qwx-a11y-0.19.2/a11y.js"></script>
-<link href="site_libs/quarto-contrib/qwx-a11y-0.19.2/a11y.css" rel="stylesheet">
-<script src="site_libs/quarto-contrib/qwx-collapse-all-0.19.2/collapse-all.js"></script>
-<link href="site_libs/quarto-contrib/qwx-collapse-all-0.19.2/collapse-all.css" rel="stylesheet">
-<script src="site_libs/quarto-contrib/qwx-zoom-equations-0.19.2/zoom-equations.js"></script>
-<link href="site_libs/quarto-contrib/qwx-zoom-equations-0.19.2/zoom-equations.css" rel="stylesheet">
+<script src="site_libs/quarto-contrib/qwx-a11y-0.19.5/a11y.js"></script>
+<link href="site_libs/quarto-contrib/qwx-a11y-0.19.5/a11y.css" rel="stylesheet">
+<script src="site_libs/quarto-contrib/qwx-collapse-all-0.19.5/collapse-all.js"></script>
+<link href="site_libs/quarto-contrib/qwx-collapse-all-0.19.5/collapse-all.css" rel="stylesheet">
+<script src="site_libs/quarto-contrib/qwx-zoom-equations-0.19.5/zoom-equations.js"></script>
+<link href="site_libs/quarto-contrib/qwx-zoom-equations-0.19.5/zoom-equations.css" rel="stylesheet">
 <link href="site_libs/quarto-contrib/code-language-labels-1.2.2/code-language-labels.css" rel="stylesheet">
 <script src="site_libs/quarto-contrib/callouty-theorem-1.9.1/callouty-theorem.js"></script>
 <link href="site_libs/quarto-contrib/callouty-theorem-1.9.1/callouty-theorem.css" rel="stylesheet">
@@ -226,15 +226,55 @@ cookieconsent.run({
 })();
 </script><link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script><style>
-div.callout-cor.callout {
-  border-left-color: #00838F;
+div.callout-exm.callout {
+  border-left-color: #6A1B9A;
 }
-div.callout-cor.callout-style-default .callout-header {
-  background-color: rgba(0, 131, 143, 0.13);
+div.callout-exm.callout-style-default .callout-header {
+  background-color: rgba(106, 27, 154, 0.13);
 }
-div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-solution.callout {
+  border-left-color: #4E342E;
+}
+div.callout-solution.callout-style-default .callout-header {
+  background-color: rgba(78, 52, 46, 0.13);
+}
+div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-def.callout {
+  border-left-color: #1B5E20;
+}
+div.callout-def.callout-style-default .callout-header {
+  background-color: rgba(27, 94, 32, 0.13);
+}
+div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-proof.callout {
+  border-left-color: #37474F;
+}
+div.callout-proof.callout-style-default .callout-header {
+  background-color: rgba(55, 71, 79, 0.13);
+}
+div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-cnj.callout {
+  border-left-color: #558B2F;
+}
+div.callout-cnj.callout-style-default .callout-header {
+  background-color: rgba(85, 139, 47, 0.13);
+}
+div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-prp.callout {
   border-left-color: #827717;
@@ -256,6 +296,56 @@ div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
+div.callout-cor.callout {
+  border-left-color: #00838F;
+}
+div.callout-cor.callout-style-default .callout-header {
+  background-color: rgba(0, 131, 143, 0.13);
+}
+div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-remark.callout {
+  border-left-color: #AD1457;
+}
+div.callout-remark.callout-style-default .callout-header {
+  background-color: rgba(173, 20, 87, 0.13);
+}
+div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-tbl.callout {
+  border-left-color: #757575;
+}
+div.callout-tbl.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
+}
+div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-fig.callout {
+  border-left-color: #757575;
+}
+div.callout-fig.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
+}
+div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-lem.callout {
+  border-left-color: #1565C0;
+}
+div.callout-lem.callout-style-default .callout-header {
+  background-color: rgba(21, 101, 192, 0.13);
+}
+div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 div.callout-videos.callout {
   border-left-color: #283593;
 }
@@ -269,96 +359,6 @@ div.callout-videos.callout-style-default .callout-icon::before, div.callout-vide
   font-style: normal;
   content: '\f144' !important;
   background-image: none;
-}
-div.callout-remark.callout {
-  border-left-color: #AD1457;
-}
-div.callout-remark.callout-style-default .callout-header {
-  background-color: rgba(173, 20, 87, 0.13);
-}
-div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-solution.callout {
-  border-left-color: #4E342E;
-}
-div.callout-solution.callout-style-default .callout-header {
-  background-color: rgba(78, 52, 46, 0.13);
-}
-div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-fig.callout {
-  border-left-color: #757575;
-}
-div.callout-fig.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
-}
-div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-def.callout {
-  border-left-color: #1B5E20;
-}
-div.callout-def.callout-style-default .callout-header {
-  background-color: rgba(27, 94, 32, 0.13);
-}
-div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-lem.callout {
-  border-left-color: #1565C0;
-}
-div.callout-lem.callout-style-default .callout-header {
-  background-color: rgba(21, 101, 192, 0.13);
-}
-div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-exm.callout {
-  border-left-color: #6A1B9A;
-}
-div.callout-exm.callout-style-default .callout-header {
-  background-color: rgba(106, 27, 154, 0.13);
-}
-div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-cnj.callout {
-  border-left-color: #558B2F;
-}
-div.callout-cnj.callout-style-default .callout-header {
-  background-color: rgba(85, 139, 47, 0.13);
-}
-div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-proof.callout {
-  border-left-color: #37474F;
-}
-div.callout-proof.callout-style-default .callout-header {
-  background-color: rgba(55, 71, 79, 0.13);
-}
-div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-tbl.callout {
-  border-left-color: #757575;
-}
-div.callout-tbl.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
-}
-div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
@@ -1145,30 +1145,6 @@ window.Quarto = {
         <strong>📋 Other Formats:</strong> <a href="simulation-tracked-changes.docx" download>📝 MS Word (tracked changes)</a> | <a href="simulation-slides.html">🎞️ Slides</a>
     </p>
 </div>
-
-<!-- gha-preview-page-banner:start -->
-<style class="preview-changes-style">
-.preview-page-changes-banner { background: #f8f9fa !important; border-left: 4px solid #0d6efd; padding: 10px 15px; margin: 15px 0; border-radius: 4px; }
-mark[class^="preview-"] { padding: 1px 2px; border-radius: 2px; }
-mark.preview-text-changed { background-color: #fff3cd !important; }
-mark.preview-text-added { background-color: #d1e7dd !important; }
-mark.preview-element-added { background-color: #cff4fc !important; }
-.preview-page-changes-banner, .preview-page-changes-banner p, .preview-page-changes-banner strong,
-mark[class^="preview-"], mark[class^="preview-"] * { color: #212529 !important; }
-mark[class^="preview-"] a, mark[class^="preview-"] a *, a mark[class^="preview-"] { color: #0a4275 !important; }
-mark[class^="preview-"] code { background-color: transparent !important; }
-</style>
-<div class="preview-page-changes-banner">
-    <p style="margin: 0;">
-        <strong>📝 Preview Changes:</strong> This page has been modified in this pull request (~34% of content changed).
-        <br>
-        <strong>🎨 Highlighting Legend:</strong> 
-        <mark class="preview-text-changed">Modified text (yellow)</mark> shows changed words/phrases, 
-        <mark class="preview-text-added">added text (green)</mark> shows new content, and 
-        <mark class="preview-element-added">new sections (blue)</mark> highlight entirely new paragraphs.
-    </p>
-</div>
-<!-- gha-preview-page-banner:end -->
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./distributions.html">Distributions</a></li><li class="breadcrumb-item"><a href="./simulation.html">Simulating random variables</a></li></ol></nav><div class="quarto-title">
 <div class="quarto-title-block"><div><h1 class="title">Simulating random variables</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
 </div>
@@ -1181,7 +1157,7 @@ mark[class^="preview-"] code { background-color: transparent !important; }
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2027-01-01 09:50:28 (PST)</p>
+      <p class="date">Last modified: 2027-01-01 11:11:28 (PST)</p>
     </div>
   </div>
   
@@ -1190,7 +1166,7 @@ mark[class^="preview-"] code { background-color: transparent !important; }
   
 
 
-</header><p>A computer draws numbers that behave like <a href="random-variables.html#def-uniform">uniform</a> numbers between 0 and 1. This page turns such numbers into draws from any other <a href="random-variables.html#def-distribution">distribution</a>.<mark class="preview-text-added"> It also shows how draws from one distribution can estimate an </mark><a href="expectation.html#def-expectation"><mark class="preview-text-added">expectation</mark></a><mark class="preview-text-added"> under another.</mark></p>
+</header><p>A computer draws numbers that behave like <a href="random-variables.html#def-uniform">uniform</a> numbers between 0 and 1. This page turns such numbers into draws from any other <a href="random-variables.html#def-distribution">distribution</a>. It also shows how draws from one distribution can estimate an <a href="expectation.html#def-expectation">expectation</a> under another.</p>
 <section id="sec-simulate-quantile" class="level1" data-number="1"><h1 data-number="1">
 <span class="header-section-number">1</span> Turning a uniform number into any distribution</h1>
 <div class="callouty-titled callout callout-style-default callout-lem callout-titled">
@@ -1677,8 +1653,8 @@ p
 </div>
 </div>
 </div>
-</section><section id="sec-importance-sampling" class="level1" data-number="3"><h1 data-number="3"><mark class="preview-element-added">
-<span class="header-section-number">3</span> Borrowing draws from another distribution</mark></h1>
+</section><section id="sec-importance-sampling" class="level1" data-number="3"><h1 data-number="3">
+<span class="header-section-number">3</span> Borrowing draws from another distribution</h1>
 <div class="callouty-titled callout callout-style-default callout-lem callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1692,13 +1668,13 @@ p
 <div id="callout-13" class="callout-13-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="thm-importance-sampling" class="theorem">
-<p><mark class="preview-element-added"><span class="theorem-title"><strong>Theorem 3 (An expectation under one distribution is a weighted expectation under another)</strong></span> <span class="callouty-title-only"></span></mark></p>
+<p><span class="theorem-title"><strong>Theorem 3 (An expectation under one distribution is a weighted expectation under another)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- check-literal-math-letters: ignore-file -->
 <!-- X is any random variable, x is a value, p and q are two mass functions or two densities, and h is a function. -->
-<p><mark class="preview-element-added">Let <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> be two <a href="random-variables.html#def-pmf">probability mass functions</a> on the same values, or two <a href="random-variables.html#def-pdf">probability density functions</a>. Let <span class="math inline">\(h\)</span> be a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> whose <a href="expectation.html#def-expectation">expectation</a> under <span class="math inline">\(p\)</span> is a <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">real number</a>. Suppose that <span class="math inline">\(q(x)\)</span> is positive at every <span class="math inline">\(x\)</span> where <span class="math inline">\(h(x) \, p(x)\)</span> is not <span class="math inline">\(0\)</span>. Count the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> <span class="math inline">\(p(x) / q(x)\)</span> as <span class="math inline">\(0\)</span> where <span class="math inline">\(q(x)\)</span> is <span class="math inline">\(0\)</span>. The <a href="expectation.html#def-expectation">expectation of</a> <span class="math inline">\(h(X)\)</span> under <span class="math inline">\(p\)</span> is the expectation under <span class="math inline">\(q\)</span> of <span class="math inline">\(h(X)\)</span> times the ratio <span class="math inline">\(p(X) / q(X)\)</span> <span class="citation" data-cites="owen2013montecarlo"><a href="#ref-owen2013montecarlo" role="doc-biblioref">[3, Sec. 9.1]</a></span>:</mark></p>
-<p><mark class="preview-element-added"><span id="eq-importance-sampling"><span class="math display">\[
+<p>Let <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> be two <a href="random-variables.html#def-pmf">probability mass functions</a> on the same values, or two <a href="random-variables.html#def-pdf">probability density functions</a>. Let <span class="math inline">\(h\)</span> be a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> whose <a href="expectation.html#def-expectation">expectation</a> under <span class="math inline">\(p\)</span> is a <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">real number</a>. Suppose that <span class="math inline">\(q(x)\)</span> is positive at every <span class="math inline">\(x\)</span> where <span class="math inline">\(h(x) \, p(x)\)</span> is not <span class="math inline">\(0\)</span>. Count the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> <span class="math inline">\(p(x) / q(x)\)</span> as <span class="math inline">\(0\)</span> where <span class="math inline">\(q(x)\)</span> is <span class="math inline">\(0\)</span>. The <a href="expectation.html#def-expectation">expectation of</a> <span class="math inline">\(h(X)\)</span> under <span class="math inline">\(p\)</span> is the expectation under <span class="math inline">\(q\)</span> of <span class="math inline">\(h(X)\)</span> times the ratio <span class="math inline">\(p(X) / q(X)\)</span> <span class="citation" data-cites="owen2013montecarlo"><a href="#ref-owen2013montecarlo" role="doc-biblioref">[3, Sec. 9.1]</a></span>:</p>
+<p><span id="eq-importance-sampling"><span class="math display">\[
 {\mathbb{E}_{X \sim p}\mathopen{}\left[h(X)\right]\mathclose{}} = {\mathbb{E}_{X \sim q}\mathopen{}\left[h(X) \, \frac{p(X)}{q(X)}\right]\mathclose{}}
-\tag{14}\]</span></span></mark></p>
+\tag{14}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -1716,8 +1692,8 @@ p
 <div id="callout-14" class="callout-14-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
-<p><mark class="preview-element-added"><span class="proof-title"><em>Proof</em>. </span>Take two <a href="random-variables.html#def-pmf">mass functions</a> first. Under <span class="math inline">\(q\)</span>, the variable <span class="math inline">\(X\)</span> takes only values with <span class="math inline">\(q(x) &gt; 0\)</span>:</mark></p>
-<p><mark class="preview-element-added"><span id="eq-prf-importance-sampling"><span class="math display">\[
+<p><span class="proof-title"><em>Proof</em>. </span>Take two <a href="random-variables.html#def-pmf">mass functions</a> first. Under <span class="math inline">\(q\)</span>, the variable <span class="math inline">\(X\)</span> takes only values with <span class="math inline">\(q(x) &gt; 0\)</span>:</p>
+<p><span id="eq-prf-importance-sampling"><span class="math display">\[
 \begin{aligned}
 &amp; {\mathbb{E}_{X \sim q}\mathopen{}\left[h(X) \, \frac{p(X)}{q(X)}\right]\mathclose{}} \\
 &amp;= \sum_{x : q(x) &gt; 0} h(x) \, \frac{p(x)}{q(x)} \, q(x)
@@ -1729,8 +1705,8 @@ p
 &amp;= {\mathbb{E}_{X \sim p}\mathopen{}\left[h(X)\right]\mathclose{}}
 &amp;&amp; \text{(expectation of a function of } X \text{)}
 \end{aligned}
-\tag{15}\]</span></span></mark></p>
-<p><mark class="preview-element-added">The first and last lines use the <a href="expectation.html#thm-lotus">law of the unconscious statistician</a>. The same lines with <span class="math inline">\(\mathopen{}\left|h\right|\mathclose{}\)</span> in place of <span class="math inline">\(h\)</span> show that the <a href="expectation.html#def-expectation">expectation</a> under <span class="math inline">\(q\)</span> is a <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">real number</a> too. For two <a href="random-variables.html#def-pdf">densities</a>, the same lines hold with <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral" class="cross-site-xref">integrals</a> in place of the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sums</a>.</mark></p>
+\tag{15}\]</span></span></p>
+<p>The first and last lines use the <a href="expectation.html#thm-lotus">law of the unconscious statistician</a>. The same lines with <span class="math inline">\(\mathopen{}\left|h\right|\mathclose{}\)</span> in place of <span class="math inline">\(h\)</span> show that the <a href="expectation.html#def-expectation">expectation</a> under <span class="math inline">\(q\)</span> is a <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">real number</a> too. For two <a href="random-variables.html#def-pdf">densities</a>, the same lines hold with <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral" class="cross-site-xref">integrals</a> in place of the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sums</a>.</p>
 </div>
 </div>
 </div>
@@ -1748,15 +1724,15 @@ p
 <div id="callout-15" class="callout-15-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-importance-coin" class="theorem example">
-<p><mark class="preview-element-added"><span class="theorem-title"><strong>Example 5 (Flips of a biased coin give the payout of a fair one)</strong></span> <span class="callouty-title-only"></span></mark></p>
+<p><span class="theorem-title"><strong>Example 5 (Flips of a biased coin give the payout of a fair one)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- check-literal-math-letters: ignore-file -->
 <!-- X is a coin flip, and h is a payout. -->
 <!-- no-figure: the example adds two terms -->
-<p><mark class="preview-element-added">A game pays 10 dollars for heads and nothing for tails. With a fair coin, the <a href="expectation.html#def-expectation">expectation of</a> the payout <span class="math inline">\(h(X)\)</span> is <span class="math inline">\(5\)</span> dollars.</mark></p>
-<p><mark class="preview-element-added">Flip a biased coin instead, which shows heads with <a href="probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.9\)</span>. The weight of a flip is its probability under the fair coin divided by its probability under the biased coin. So heads has weight <span class="math inline">\(\frac{0.5}{0.9}\)</span>, and tails has weight <span class="math inline">\(\frac{0.5}{0.1}\)</span>. The expectation of the weighted payout is again <span class="math inline">\(5\)</span> dollars:</mark></p>
-<p><mark class="preview-element-added"><span id="eq-exm-importance-coin"><span class="math display">\[
+<p>A game pays 10 dollars for heads and nothing for tails. With a fair coin, the <a href="expectation.html#def-expectation">expectation of</a> the payout <span class="math inline">\(h(X)\)</span> is <span class="math inline">\(5\)</span> dollars.</p>
+<p>Flip a biased coin instead, which shows heads with <a href="probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.9\)</span>. The weight of a flip is its probability under the fair coin divided by its probability under the biased coin. So heads has weight <span class="math inline">\(\frac{0.5}{0.9}\)</span>, and tails has weight <span class="math inline">\(\frac{0.5}{0.1}\)</span>. The expectation of the weighted payout is again <span class="math inline">\(5\)</span> dollars:</p>
+<p><span id="eq-exm-importance-coin"><span class="math display">\[
 0.9 \cdot 10 \cdot\frac{0.5}{0.9} + 0.1 \cdot 0 \cdot\frac{0.5}{0.1} = 5
-\tag{16}\]</span></span></mark></p>
+\tag{16}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -1774,13 +1750,13 @@ p
 <div id="callout-16" class="callout-16-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="def-importance-sampling" class="theorem definition">
-<p><mark class="preview-element-added"><span class="theorem-title"><strong>Definition 1 (Importance sampling)</strong></span> <span class="callouty-title-only"></span></mark></p>
+<p><span class="theorem-title"><strong>Definition 1 (Importance sampling)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- check-literal-math-letters: ignore-file -->
 <!-- X is any random variable, p and q are two mass functions or two densities, h is a function, n is a number of draws, and A_n is an average. -->
-<p><mark class="preview-element-added">Let <span class="math inline">\(p\)</span>, <span class="math inline">\(q\)</span>, and <span class="math inline">\(h\)</span> be as in <a href="#thm-importance-sampling" class="quarto-xref">Theorem&nbsp;3</a>, and let <span class="math inline">\(X_1, \ldots, X_n\)</span> be <a href="independence.html#def-iid">IID</a> draws from <span class="math inline">\(q\)</span>. <strong>Importance sampling</strong> is the method that estimates the <a href="expectation.html#def-expectation">expectation of</a> <span class="math inline">\(h(X)\)</span> under <span class="math inline">\(p\)</span> by an <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean" class="cross-site-xref">average</a> <span class="math inline">\(A_n\)</span> of the values <span class="math inline">\(h(X_i)\)</span>, each weighted by the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> of <span class="math inline">\(p\)</span> to <span class="math inline">\(q\)</span> <span class="citation" data-cites="wikipedia_importance_sampling"><a href="#ref-wikipedia_importance_sampling" role="doc-biblioref">[4]</a></span>:</mark></p>
-<p><mark class="preview-element-added"><span id="eq-def-importance-sampling"><span class="math display">\[
+<p>Let <span class="math inline">\(p\)</span>, <span class="math inline">\(q\)</span>, and <span class="math inline">\(h\)</span> be as in <a href="#thm-importance-sampling" class="quarto-xref">Theorem&nbsp;3</a>, and let <span class="math inline">\(X_1, \ldots, X_n\)</span> be <a href="independence.html#def-iid">IID</a> draws from <span class="math inline">\(q\)</span>. <strong>Importance sampling</strong> is the method that estimates the <a href="expectation.html#def-expectation">expectation of</a> <span class="math inline">\(h(X)\)</span> under <span class="math inline">\(p\)</span> by an <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean" class="cross-site-xref">average</a> <span class="math inline">\(A_n\)</span> of the values <span class="math inline">\(h(X_i)\)</span>, each weighted by the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> of <span class="math inline">\(p\)</span> to <span class="math inline">\(q\)</span> <span class="citation" data-cites="wikipedia_importance_sampling"><a href="#ref-wikipedia_importance_sampling" role="doc-biblioref">[4]</a></span>:</p>
+<p><span id="eq-def-importance-sampling"><span class="math display">\[
 A_n \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^nh(X_i) \, \frac{p(X_i)}{q(X_i)}
-\tag{17}\]</span></span></mark></p>
+\tag{17}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -1798,12 +1774,12 @@ A_n \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^nh(X_i) \, \frac{p(X_i)}{q(X_i
 <div id="callout-17" class="callout-17-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-importance-sampling" class="theorem example">
-<p><mark class="preview-element-added"><span class="theorem-title"><strong>Example 6 (Ten thousand draws find a probability of 3 in 100,000)</strong></span> <span class="callouty-title-only"></span></mark></p>
+<p><span class="theorem-title"><strong>Example 6 (Ten thousand draws find a probability of 3 in 100,000)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- check-literal-math-letters: ignore-file -->
 <!-- X is a Gaussian variable, x is a value, p and q are two densities, and h is an indicator function. -->
-<p><mark class="preview-element-added">A <a href="random-variables.html#def-normal">standard Gaussian</a> variable is larger than <span class="math inline">\(4\)</span> with <a href="probability-basics.html#def-probability">probability</a> about <span class="math inline">\(0.0000317\)</span>. Ten thousand standard Gaussian draws contain no such value at all with probability about <span class="math inline">\(0.73\)</span>.</mark></p>
-<p><mark class="preview-element-added">Draw instead from <span class="math inline">\(q\)</span>, the <a href="random-variables.html#def-normal">Gaussian density</a> with mean <span class="math inline">\(4\)</span> and <a href="variance-covariance.html#def-variance">variance</a> <span class="math inline">\(1\)</span>. About half of these draws are larger than <span class="math inline">\(4\)</span>. With <span class="math inline">\(p\)</span> the <a href="random-variables.html#def-normal">standard Gaussian density</a>, each draw <span class="math inline">\(x\)</span> has this weight:</mark></p>
-<p><mark class="preview-element-added"><span id="eq-exm-importance-weight"><span class="math display">\[
+<p>A <a href="random-variables.html#def-normal">standard Gaussian</a> variable is larger than <span class="math inline">\(4\)</span> with <a href="probability-basics.html#def-probability">probability</a> about <span class="math inline">\(0.0000317\)</span>. Ten thousand standard Gaussian draws contain no such value at all with probability about <span class="math inline">\(0.73\)</span>.</p>
+<p>Draw instead from <span class="math inline">\(q\)</span>, the <a href="random-variables.html#def-normal">Gaussian density</a> with mean <span class="math inline">\(4\)</span> and <a href="variance-covariance.html#def-variance">variance</a> <span class="math inline">\(1\)</span>. About half of these draws are larger than <span class="math inline">\(4\)</span>. With <span class="math inline">\(p\)</span> the <a href="random-variables.html#def-normal">standard Gaussian density</a>, each draw <span class="math inline">\(x\)</span> has this weight:</p>
+<p><span id="eq-exm-importance-weight"><span class="math display">\[
 \begin{aligned}
 \frac{p(x)}{q(x)}
 &amp;= \frac{\text{e}^{-x^2 / 2}}{\text{e}^{-(x - 4)^2 / 2}}
@@ -1813,8 +1789,8 @@ A_n \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^nh(X_i) \, \frac{p(X_i)}{q(X_i
 &amp;= \text{e}^{8 - 4x}
 &amp;&amp; \text{(expand the square)}
 \end{aligned}
-\tag{18}\]</span></span></mark></p>
-<p><mark class="preview-element-added"><a href="#def-importance-sampling" class="quarto-xref">Definition&nbsp;1</a> with <span class="math inline">\(h(x) = \mathbb{1}_{{\mathopen{}\left\{x &gt; 4\right\}\mathclose{}}}\)</span> adds up the weights of the draws larger than <span class="math inline">\(4\)</span>, and takes the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> of this total to the number of all draws. <a href="#fig-importance-sampling" class="quarto-xref">Figure&nbsp;3</a> compares the two kinds of estimate.</mark></p>
+\tag{18}\]</span></span></p>
+<p><a href="#def-importance-sampling" class="quarto-xref">Definition&nbsp;1</a> with <span class="math inline">\(h(x) = \mathbb{1}_{{\mathopen{}\left\{x &gt; 4\right\}\mathclose{}}}\)</span> adds up the weights of the draws larger than <span class="math inline">\(4\)</span>, and takes the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> of this total to the number of all draws. <a href="#fig-importance-sampling" class="quarto-xref">Figure&nbsp;3</a> compares the two kinds of estimate.</p>
 <div class="callout callout-style-simple callout-fig no-icon">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
@@ -1920,11 +1896,11 @@ Figure&nbsp;3: Estimates of the <a href="probability-basics.html#def-probability
 <div id="callout-18" class="callout-18-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exr-importance-weight-mean" class="theorem exercise">
-<p><mark class="preview-element-added"><span class="theorem-title"><strong>Exercise 2 (Averaging the weights)</strong></span> <span class="callouty-title-only"></span></mark></p>
+<p><span class="theorem-title"><strong>Exercise 2 (Averaging the weights)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- check-literal-math-letters: ignore-file -->
 <!-- X is any random variable, and p and q are two mass functions or two densities. -->
-<p><mark class="preview-element-added">Let <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> be two <a href="random-variables.html#def-pmf">probability mass functions</a> on the same values, or two <a href="random-variables.html#def-pdf">probability density functions</a>. Suppose that <span class="math inline">\(q(x)\)</span> is positive at every <span class="math inline">\(x\)</span> where <span class="math inline">\(p(x)\)</span> is positive.</mark></p>
-<p><mark class="preview-element-added">Find the <a href="expectation.html#def-expectation">expectation of</a> the weight <span class="math inline">\(p(X) / q(X)\)</span> when <span class="math inline">\(X\)</span> is drawn from <span class="math inline">\(q\)</span>.</mark></p>
+<p>Let <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> be two <a href="random-variables.html#def-pmf">probability mass functions</a> on the same values, or two <a href="random-variables.html#def-pdf">probability density functions</a>. Suppose that <span class="math inline">\(q(x)\)</span> is positive at every <span class="math inline">\(x\)</span> where <span class="math inline">\(p(x)\)</span> is positive.</p>
+<p>Find the <a href="expectation.html#def-expectation">expectation of</a> the weight <span class="math inline">\(p(X) / q(X)\)</span> when <span class="math inline">\(X\)</span> is drawn from <span class="math inline">\(q\)</span>.</p>
 </div>
 </div>
 </div>
@@ -1942,11 +1918,11 @@ Figure&nbsp;3: Estimates of the <a href="probability-basics.html#def-probability
 <div id="callout-19" class="callout-19-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-importance-weight-mean" class="proof solution">
-<p><mark class="preview-element-added"><span class="proof-title"><em>Solution 2</em> (Averaging the weights). </span><span class="callouty-title-only"></span></mark></p>
+<p><span class="proof-title"><em>Solution 2</em> (Averaging the weights). </span><span class="callouty-title-only"></span></p>
 <!-- check-literal-math-letters: ignore-file -->
 <!-- X is any random variable, p and q are two mass functions or two densities, and h is a function. -->
-<p><mark class="preview-element-added">Take the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-constant-function" class="cross-site-xref">constant function</a> <span class="math inline">\(h(x) = 1\)</span> in <a href="#thm-importance-sampling" class="quarto-xref">Theorem&nbsp;3</a>:</mark></p>
-<p><mark class="preview-element-added"><span id="eq-sol-importance-weight-mean"><span class="math display">\[
+<p>Take the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-constant-function" class="cross-site-xref">constant function</a> <span class="math inline">\(h(x) = 1\)</span> in <a href="#thm-importance-sampling" class="quarto-xref">Theorem&nbsp;3</a>:</p>
+<p><span id="eq-sol-importance-weight-mean"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}_{X \sim q}\mathopen{}\left[\frac{p(X)}{q(X)}\right]\mathclose{}}
 &amp;= {\mathbb{E}_{X \sim p}\mathopen{}\left[1\right]\mathclose{}}
@@ -1954,13 +1930,13 @@ Figure&nbsp;3: Estimates of the <a href="probability-basics.html#def-probability
 &amp;= 1
 &amp;&amp; \text{(expectation of a constant)}
 \end{aligned}
-\tag{19}\]</span></span></mark></p>
+\tag{19}\]</span></span></p>
 </div>
 </div>
 </div>
 </div>
-</section><section id="sec-importance-variance" class="level1" data-number="4"><h1 data-number="4"><mark class="preview-element-added">
-<span class="header-section-number">4</span> Choosing the distribution to draw from</mark></h1>
+</section><section id="sec-importance-variance" class="level1" data-number="4"><h1 data-number="4">
+<span class="header-section-number">4</span> Choosing the distribution to draw from</h1>
 <div class="callouty-titled callout callout-style-default callout-lem callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-20-contents" aria-controls="callout-20" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1974,14 +1950,14 @@ Figure&nbsp;3: Estimates of the <a href="probability-basics.html#def-probability
 <div id="callout-20" class="callout-20-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="thm-importance-variance" class="theorem">
-<p><mark class="preview-element-added"><span class="theorem-title"><strong>Theorem 4 (The variance of an importance sampling average depends on the weights where the function is not zero)</strong></span> <span class="callouty-title-only"></span></mark></p>
+<p><span class="theorem-title"><strong>Theorem 4 (The variance of an importance sampling average depends on the weights where the function is not zero)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- check-literal-math-letters: ignore-file -->
 <!-- X is any random variable, Y is a weighted value, x and y are values, A is an average, p and q are two mass functions or two densities, h is a function, and n is a number of draws. -->
-<p><mark class="preview-element-added">Let <span class="math inline">\(p\)</span>, <span class="math inline">\(q\)</span>, and <span class="math inline">\(h\)</span> be as in <a href="#thm-importance-sampling" class="quarto-xref">Theorem&nbsp;3</a>, and let <span class="math inline">\(\mu\)</span> be the <a href="expectation.html#def-expectation">expectation of</a> <span class="math inline">\(h(X)\)</span> under <span class="math inline">\(p\)</span>. Suppose that <span class="math inline">\({\mathbb{E}_{X \sim p}\mathopen{}\left[h(X)^2 \, p(X) / q(X)\right]\mathclose{}}\)</span> is less than <span class="math inline">\(\infty\)</span>. Let <span class="math inline">\(A_n\)</span> be the average in <a href="#def-importance-sampling" class="quarto-xref">Definition&nbsp;1</a>. Its <a href="expectation.html#def-expectation">expectation</a> <span class="math inline">\({\mathbb{E}\mathopen{}\left[A_n\right]\mathclose{}}\)</span> is <span class="math inline">\(\mu\)</span>, and its <a href="variance-covariance.html#def-variance">variance</a> <span class="math inline">\({\operatorname{Var}\mathopen{}\left(A_n\right)\mathclose{}}\)</span> is this multiple of <span class="math inline">\(\frac{1}{n}\)</span> <span class="citation" data-cites="owen2013montecarlo"><a href="#ref-owen2013montecarlo" role="doc-biblioref">[3, Sec. 9.1]</a></span>:</mark></p>
-<p><mark class="preview-element-added"><span id="eq-importance-variance"><span class="math display">\[
+<p>Let <span class="math inline">\(p\)</span>, <span class="math inline">\(q\)</span>, and <span class="math inline">\(h\)</span> be as in <a href="#thm-importance-sampling" class="quarto-xref">Theorem&nbsp;3</a>, and let <span class="math inline">\(\mu\)</span> be the <a href="expectation.html#def-expectation">expectation of</a> <span class="math inline">\(h(X)\)</span> under <span class="math inline">\(p\)</span>. Suppose that <span class="math inline">\({\mathbb{E}_{X \sim p}\mathopen{}\left[h(X)^2 \, p(X) / q(X)\right]\mathclose{}}\)</span> is less than <span class="math inline">\(\infty\)</span>. Let <span class="math inline">\(A_n\)</span> be the average in <a href="#def-importance-sampling" class="quarto-xref">Definition&nbsp;1</a>. Its <a href="expectation.html#def-expectation">expectation</a> <span class="math inline">\({\mathbb{E}\mathopen{}\left[A_n\right]\mathclose{}}\)</span> is <span class="math inline">\(\mu\)</span>, and its <a href="variance-covariance.html#def-variance">variance</a> <span class="math inline">\({\operatorname{Var}\mathopen{}\left(A_n\right)\mathclose{}}\)</span> is this multiple of <span class="math inline">\(\frac{1}{n}\)</span> <span class="citation" data-cites="owen2013montecarlo"><a href="#ref-owen2013montecarlo" role="doc-biblioref">[3, Sec. 9.1]</a></span>:</p>
+<p><span id="eq-importance-variance"><span class="math display">\[
 {\operatorname{Var}\mathopen{}\left(A_n\right)\mathclose{}}
 = \frac{1}{n} \mathopen{}\left({\mathbb{E}_{X \sim p}\mathopen{}\left[h(X)^2 \, \frac{p(X)}{q(X)}\right]\mathclose{}} - \mu^2\right)\mathclose{}
-\tag{20}\]</span></span></mark></p>
+\tag{20}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -1999,8 +1975,8 @@ Figure&nbsp;3: Estimates of the <a href="probability-basics.html#def-probability
 <div id="callout-21" class="callout-21-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
-<p><mark class="preview-element-added"><span class="proof-title"><em>Proof</em>. </span>Each term <span class="math inline">\(Y_i \stackrel{\text{def}}{=}h(X_i) \, p(X_i) / q(X_i)\)</span> has the <a href="expectation.html#def-expectation">expectation</a> <span class="math inline">\(\mu\)</span>, as <a href="#thm-importance-sampling" class="quarto-xref">Theorem&nbsp;3</a> shows. Apply <a href="#thm-importance-sampling" class="quarto-xref">Theorem&nbsp;3</a> again, to the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> <span class="math inline">\(h(x)^2 \, p(x) / q(x)\)</span> in place of <span class="math inline">\(h\)</span>:</mark></p>
-<p><mark class="preview-element-added"><span id="eq-prf-importance-variance"><span class="math display">\[
+<p><span class="proof-title"><em>Proof</em>. </span>Each term <span class="math inline">\(Y_i \stackrel{\text{def}}{=}h(X_i) \, p(X_i) / q(X_i)\)</span> has the <a href="expectation.html#def-expectation">expectation</a> <span class="math inline">\(\mu\)</span>, as <a href="#thm-importance-sampling" class="quarto-xref">Theorem&nbsp;3</a> shows. Apply <a href="#thm-importance-sampling" class="quarto-xref">Theorem&nbsp;3</a> again, to the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> <span class="math inline">\(h(x)^2 \, p(x) / q(x)\)</span> in place of <span class="math inline">\(h\)</span>:</p>
+<p><span id="eq-prf-importance-variance"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[Y_i^2\right]\mathclose{}}
 &amp;= {\mathbb{E}_{X \sim q}\mathopen{}\left[h(X)^2 \, \frac{p(X)}{q(X)} \cdot\frac{p(X)}{q(X)}\right]\mathclose{}}
@@ -2008,10 +1984,10 @@ Figure&nbsp;3: Estimates of the <a href="probability-basics.html#def-probability
 &amp;= {\mathbb{E}_{X \sim p}\mathopen{}\left[h(X)^2 \, \frac{p(X)}{q(X)}\right]\mathclose{}}
 &amp;&amp; \text{(}\href{#thm-importance-sampling}{\text{Theorem~3}}\text{)}
 \end{aligned}
-\tag{21}\]</span></span></mark></p>
-<p><mark class="preview-element-added">The <a href="variance-covariance.html#def-variance">variance</a> of <span class="math inline">\(Y_i\)</span> is <span class="math inline">\({\mathbb{E}\mathopen{}\left[Y_i^2\right]\mathclose{}} - \mu^2\)</span>, by <a href="variance-covariance.html#thm-variance">Theorem: Simplified expression for variance</a>. The average <span class="math inline">\(A_n\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of the terms <span class="math inline">\(\frac{1}{n} Y_i\)</span>, so <span class="math inline">\({\mathbb{E}\mathopen{}\left[A_n\right]\mathclose{}} = \mu\)</span> by <a href="expectation.html#lem-linearity-finite-sum">Lemma: Linearity of expectation for finite sums</a>.</mark></p>
-<p><mark class="preview-element-added">For two different draws <span class="math inline">\(X_i\)</span> and <span class="math inline">\(X_j\)</span>, the <a href="independence.html#def-indpt">independence</a> makes <span class="math inline">\(q(x) \, q(y)\)</span> their <a href="joint-conditional.html#def-joint-pdf">joint density</a> or <a href="joint-conditional.html#def-joint-pmf">joint mass function</a>. Take <a href="random-variables.html#def-pdf">densities</a>:</mark></p>
-<p><mark class="preview-element-added"><span id="eq-prf-importance-product"><span class="math display">\[
+\tag{21}\]</span></span></p>
+<p>The <a href="variance-covariance.html#def-variance">variance</a> of <span class="math inline">\(Y_i\)</span> is <span class="math inline">\({\mathbb{E}\mathopen{}\left[Y_i^2\right]\mathclose{}} - \mu^2\)</span>, by <a href="variance-covariance.html#thm-variance">Theorem: Simplified expression for variance</a>. The average <span class="math inline">\(A_n\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of the terms <span class="math inline">\(\frac{1}{n} Y_i\)</span>, so <span class="math inline">\({\mathbb{E}\mathopen{}\left[A_n\right]\mathclose{}} = \mu\)</span> by <a href="expectation.html#lem-linearity-finite-sum">Lemma: Linearity of expectation for finite sums</a>.</p>
+<p>For two different draws <span class="math inline">\(X_i\)</span> and <span class="math inline">\(X_j\)</span>, the <a href="independence.html#def-indpt">independence</a> makes <span class="math inline">\(q(x) \, q(y)\)</span> their <a href="joint-conditional.html#def-joint-pdf">joint density</a> or <a href="joint-conditional.html#def-joint-pmf">joint mass function</a>. Take <a href="random-variables.html#def-pdf">densities</a>:</p>
+<p><span id="eq-prf-importance-product"><span class="math display">\[
 \begin{aligned}
 &amp; {\mathbb{E}\mathopen{}\left[Y_i Y_j\right]\mathclose{}} \\
 &amp;= \int \mathopen{}\left(\int h(x) \, \frac{p(x)}{q(x)} \cdot h(y) \, \frac{p(y)}{q(y)} \, q(x) \, q(y) \, dy\right)\mathclose{} dx
@@ -2024,10 +2000,10 @@ Figure&nbsp;3: Estimates of the <a href="probability-basics.html#def-probability
 &amp;= \mu^2
 &amp;&amp; \text{(each is } \mu\text{)}
 \end{aligned}
-\tag{22}\]</span></span></mark></p>
-<p><mark class="preview-element-added">The first line is <a href="fubini-tonelli.html#cor-fubini-joint">Corollary: Joint-distribution form (without independence; corollary of Fubini–Tonelli)</a>. Its <a href="https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-predicate" class="cross-site-xref">condition</a> (b) holds, because the same lines with <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value" class="cross-site-xref">absolute values</a> give a product of two <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">real numbers</a>. For <a href="random-variables.html#def-pmf">mass functions</a>, sums replace the <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral" class="cross-site-xref">integrals</a>.</mark></p>
-<p><mark class="preview-element-added">So the <a href="covariance.html#def-cov">covariance</a> of <span class="math inline">\(Y_i\)</span> and <span class="math inline">\(Y_j\)</span> is <span class="math inline">\(\mu^2 - \mu\cdot\mu= 0\)</span>, by <a href="covariance.html#thm-alt-cov">Theorem: Alternative formula for covariance</a>. Use <a href="covariance-matrix.html#thm-var-lincom">Theorem: Variance of a linear combination</a> with every <span class="math inline">\(a_i = \frac{1}{n}\)</span>. Only the <span class="math inline">\(n\)</span> variances are left:</mark></p>
-<p><mark class="preview-element-added"><span id="eq-prf-importance-average"><span class="math display">\[
+\tag{22}\]</span></span></p>
+<p>The first line is <a href="fubini-tonelli.html#cor-fubini-joint">Corollary: Joint-distribution form (without independence; corollary of Fubini–Tonelli)</a>. Its <a href="https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-predicate" class="cross-site-xref">condition</a> (b) holds, because the same lines with <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value" class="cross-site-xref">absolute values</a> give a product of two <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">real numbers</a>. For <a href="random-variables.html#def-pmf">mass functions</a>, sums replace the <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral" class="cross-site-xref">integrals</a>.</p>
+<p>So the <a href="covariance.html#def-cov">covariance</a> of <span class="math inline">\(Y_i\)</span> and <span class="math inline">\(Y_j\)</span> is <span class="math inline">\(\mu^2 - \mu\cdot\mu= 0\)</span>, by <a href="covariance.html#thm-alt-cov">Theorem: Alternative formula for covariance</a>. Use <a href="covariance-matrix.html#thm-var-lincom">Theorem: Variance of a linear combination</a> with every <span class="math inline">\(a_i = \frac{1}{n}\)</span>. Only the <span class="math inline">\(n\)</span> variances are left:</p>
+<p><span id="eq-prf-importance-average"><span class="math display">\[
 \begin{aligned}
 {\operatorname{Var}\mathopen{}\left(A_n\right)\mathclose{}}
 &amp;= \sum_{i=1}^n\frac{1}{n^2} \, {\operatorname{Var}\mathopen{}\left(Y_i\right)\mathclose{}}
@@ -2037,7 +2013,7 @@ Figure&nbsp;3: Estimates of the <a href="probability-basics.html#def-probability
 &amp;= \frac{1}{n} \mathopen{}\left({\mathbb{E}\mathopen{}\left[Y_1^2\right]\mathclose{}} - \mu^2\right)\mathclose{}
 &amp;&amp; \text{(variance of } Y_1 \text{)}
 \end{aligned}
-\tag{23}\]</span></span></mark></p>
+\tag{23}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2055,14 +2031,14 @@ Figure&nbsp;3: Estimates of the <a href="probability-basics.html#def-probability
 <div id="callout-22" class="callout-22-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-importance-variance" class="theorem example">
-<p><mark class="preview-element-added"><span class="theorem-title"><strong>Example 7 (The shifted draws do the work of 7000 times as many direct draws)</strong></span> <span class="callouty-title-only"></span></mark></p>
+<p><span class="theorem-title"><strong>Example 7 (The shifted draws do the work of 7000 times as many direct draws)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- check-literal-math-letters: ignore-file -->
 <!-- X is a Gaussian variable, x is a value, p and q are two densities, h is an indicator function, and n is a number of draws. -->
 <!-- no-figure: the example computes two variances -->
-<p><mark class="preview-element-added">Compare the two kinds of estimate of <a href="#exm-importance-sampling" class="quarto-xref">Example&nbsp;6</a>, with <span class="math inline">\(\mu\approx 3.167 \times 10^{-5}\)</span>.</mark></p>
-<p><mark class="preview-element-added"><strong>Direct draws.</strong> Every weight is <span class="math inline">\(1\)</span>. The values of <span class="math inline">\(h\)</span> are <span class="math inline">\(0\)</span> and <span class="math inline">\(1\)</span>, so <span class="math inline">\(h\)</span> is its own <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">square</a>. Then <a href="#thm-importance-variance" class="quarto-xref">Theorem&nbsp;4</a> with <span class="math inline">\(q = p\)</span> gives a <a href="variance-covariance.html#def-variance">variance</a> of <span class="math inline">\((\mu- \mu^2) / n\)</span>, which is about <span class="math inline">\(3.17 \times 10^{-5} / n\)</span>.</mark></p>
-<p><mark class="preview-element-added"><strong>Draws centered at 4.</strong> The weight is <span class="math inline">\(\text{e}^{8 - 4x}\)</span>:</mark></p>
-<p><mark class="preview-element-added"><span id="eq-exm-importance-variance"><span class="math display">\[
+<p>Compare the two kinds of estimate of <a href="#exm-importance-sampling" class="quarto-xref">Example&nbsp;6</a>, with <span class="math inline">\(\mu\approx 3.167 \times 10^{-5}\)</span>.</p>
+<p><strong>Direct draws.</strong> Every weight is <span class="math inline">\(1\)</span>. The values of <span class="math inline">\(h\)</span> are <span class="math inline">\(0\)</span> and <span class="math inline">\(1\)</span>, so <span class="math inline">\(h\)</span> is its own <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">square</a>. Then <a href="#thm-importance-variance" class="quarto-xref">Theorem&nbsp;4</a> with <span class="math inline">\(q = p\)</span> gives a <a href="variance-covariance.html#def-variance">variance</a> of <span class="math inline">\((\mu- \mu^2) / n\)</span>, which is about <span class="math inline">\(3.17 \times 10^{-5} / n\)</span>.</p>
+<p><strong>Draws centered at 4.</strong> The weight is <span class="math inline">\(\text{e}^{8 - 4x}\)</span>:</p>
+<p><span id="eq-exm-importance-variance"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}_{X \sim p}\mathopen{}\left[h(X)^2 \, \frac{p(X)}{q(X)}\right]\mathclose{}}
 &amp;= \int_4^\infty \frac{\text{e}^{-x^2 / 2}}{\sqrt{2 \pi}} \, \text{e}^{8 - 4x} \, dx
@@ -2074,8 +2050,8 @@ Figure&nbsp;3: Estimates of the <a href="probability-basics.html#def-probability
 &amp;\approx 5.53 \times 10^{-9}
 &amp;&amp; \text{(compute)}
 \end{aligned}
-\tag{24}\]</span></span></mark></p>
-<p><mark class="preview-element-added">Here <span class="math inline">\(X\)</span> is a <a href="random-variables.html#def-normal">standard Gaussian</a> variable. Subtract <span class="math inline">\(\mu^2 \approx 1.00 \times 10^{-9}\)</span>: the variance is about <span class="math inline">\(4.52 \times 10^{-9} / n\)</span>. The <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> of the two variances is about <span class="math inline">\(7000\)</span>.</mark></p>
+\tag{24}\]</span></span></p>
+<p>Here <span class="math inline">\(X\)</span> is a <a href="random-variables.html#def-normal">standard Gaussian</a> variable. Subtract <span class="math inline">\(\mu^2 \approx 1.00 \times 10^{-9}\)</span>: the variance is about <span class="math inline">\(4.52 \times 10^{-9} / n\)</span>. The <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> of the two variances is about <span class="math inline">\(7000\)</span>.</p>
 </div>
 </div>
 </div>
@@ -2093,13 +2069,13 @@ Figure&nbsp;3: Estimates of the <a href="probability-basics.html#def-probability
 <div id="callout-23" class="callout-23-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="cor-importance-renyi" class="theorem corollary">
-<p><mark class="preview-element-added"><span class="theorem-title"><strong>Corollary 1 (The variance of the weight is an exponential of the Rényi divergence of order 2, minus 1)</strong></span> <span class="callouty-title-only"></span></mark></p>
+<p><span class="theorem-title"><strong>Corollary 1 (The variance of the weight is an exponential of the Rényi divergence of order 2, minus 1)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- check-literal-math-letters: ignore-file -->
 <!-- X is any random variable, p and q are two mass functions, and K is the number of values. -->
-<p><mark class="preview-element-added">Let <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> be <a href="random-variables.html#def-pmf">probability mass functions</a> on <span class="math inline">\({\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}\)</span>, all of whose values are positive. For <span class="math inline">\(X\)</span> drawn from <span class="math inline">\(q\)</span>, the <a href="variance-covariance.html#def-variance">variance</a> of the weight <span class="math inline">\(p(X) / q(X)\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function" class="cross-site-xref">exponential</a> of the <a href="divergences.html#def-renyi-divergence">Rényi divergence</a> of order <span class="math inline">\(2\)</span> of <span class="math inline">\(q\)</span> from <span class="math inline">\(p\)</span>, minus <span class="math inline">\(1\)</span>:</mark></p>
-<p><mark class="preview-element-added"><span id="eq-importance-renyi"><span class="math display">\[
+<p>Let <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> be <a href="random-variables.html#def-pmf">probability mass functions</a> on <span class="math inline">\({\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}\)</span>, all of whose values are positive. For <span class="math inline">\(X\)</span> drawn from <span class="math inline">\(q\)</span>, the <a href="variance-covariance.html#def-variance">variance</a> of the weight <span class="math inline">\(p(X) / q(X)\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function" class="cross-site-xref">exponential</a> of the <a href="divergences.html#def-renyi-divergence">Rényi divergence</a> of order <span class="math inline">\(2\)</span> of <span class="math inline">\(q\)</span> from <span class="math inline">\(p\)</span>, minus <span class="math inline">\(1\)</span>:</p>
+<p><span id="eq-importance-renyi"><span class="math display">\[
 {\operatorname{Var}\mathopen{}\left(\frac{p(X)}{q(X)}\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{{D_{2}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}\right\}\mathclose{}} - 1
-\tag{25}\]</span></span></mark></p>
+\tag{25}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2117,8 +2093,8 @@ Figure&nbsp;3: Estimates of the <a href="probability-basics.html#def-probability
 <div id="callout-24" class="callout-24-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
-<p><mark class="preview-element-added"><span class="proof-title"><em>Proof</em>. </span>Use <a href="#thm-importance-variance" class="quarto-xref">Theorem&nbsp;4</a> with <span class="math inline">\(n = 1\)</span> and <span class="math inline">\(h(x) = 1\)</span>, so that <span class="math inline">\(\mu= 1\)</span>. The last line uses <a href="divergences.html#def-renyi-divergence">Definition: Rényi divergence</a> with <span class="math inline">\(\alpha = 2\)</span>:</mark></p>
-<p><mark class="preview-element-added"><span id="eq-prf-importance-renyi"><span class="math display">\[
+<p><span class="proof-title"><em>Proof</em>. </span>Use <a href="#thm-importance-variance" class="quarto-xref">Theorem&nbsp;4</a> with <span class="math inline">\(n = 1\)</span> and <span class="math inline">\(h(x) = 1\)</span>, so that <span class="math inline">\(\mu= 1\)</span>. The last line uses <a href="divergences.html#def-renyi-divergence">Definition: Rényi divergence</a> with <span class="math inline">\(\alpha = 2\)</span>:</p>
+<p><span id="eq-prf-importance-renyi"><span class="math display">\[
 \begin{aligned}
 {\operatorname{Var}\mathopen{}\left(\frac{p(X)}{q(X)}\right)\mathclose{}}
 &amp;= {\mathbb{E}_{X \sim p}\mathopen{}\left[\frac{p(X)}{q(X)}\right]\mathclose{}} - 1
@@ -2126,7 +2102,7 @@ Figure&nbsp;3: Estimates of the <a href="probability-basics.html#def-probability
 &amp;= {\operatorname{exp}\mathopen{}\left\{{D_{2}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}\right\}\mathclose{}} - 1
 &amp;&amp; \text{(definition of } {D_{2}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} \text{)}
 \end{aligned}
-\tag{26}\]</span></span></mark></p>
+\tag{26}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2144,19 +2120,19 @@ Figure&nbsp;3: Estimates of the <a href="probability-basics.html#def-probability
 <div id="callout-25" class="callout-25-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-importance-renyi" class="theorem example">
-<p><mark class="preview-element-added"><span class="theorem-title"><strong>Example 8 (Draws from a coin that rarely shows tails give uneven weights)</strong></span> <span class="callouty-title-only"></span></mark></p>
+<p><span class="theorem-title"><strong>Example 8 (Draws from a coin that rarely shows tails give uneven weights)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- check-literal-math-letters: ignore-file -->
 <!-- X is a coin flip, and p and q are two mass functions. -->
 <!-- no-figure: the example compares two numbers -->
-<p><mark class="preview-element-added">Let <span class="math inline">\(p\)</span> be the <a href="random-variables.html#def-pmf">mass function</a> of a fair coin. Draw from a coin <span class="math inline">\(q\)</span> that shows heads with <a href="probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.9\)</span>. The weight of heads is <span class="math inline">\(\frac{0.5}{0.9}\)</span>. The weight of tails is <span class="math inline">\(\frac{0.5}{0.1}\)</span>:</mark></p>
-<p><mark class="preview-element-added"><span id="eq-exm-importance-renyi"><span class="math display">\[
+<p>Let <span class="math inline">\(p\)</span> be the <a href="random-variables.html#def-pmf">mass function</a> of a fair coin. Draw from a coin <span class="math inline">\(q\)</span> that shows heads with <a href="probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.9\)</span>. The weight of heads is <span class="math inline">\(\frac{0.5}{0.9}\)</span>. The weight of tails is <span class="math inline">\(\frac{0.5}{0.1}\)</span>:</p>
+<p><span id="eq-exm-importance-renyi"><span class="math display">\[
 \begin{aligned}
 {\operatorname{Var}\mathopen{}\left(\frac{p(X)}{q(X)}\right)\mathclose{}}
 &amp;= 0.5 \cdot\frac{0.5}{0.9} + 0.5 \cdot\frac{0.5}{0.1} - 1 \\
 &amp;\approx 1.78
 \end{aligned}
-\tag{27}\]</span></span></mark></p>
-<p><mark class="preview-element-added">With heads at probability <span class="math inline">\(0.6\)</span> instead, the same calculation gives about <span class="math inline">\(0.04\)</span>. Weights with a large <a href="variance-covariance.html#def-variance">variance</a> can still give an estimate with a small one. The weights in <a href="#exm-importance-variance" class="quarto-xref">Example&nbsp;7</a> vary far more than the weights here. The estimate there still has a variance about <span class="math inline">\(7000\)</span> times smaller than direct draws give, because its <span class="math inline">\(q\)</span> draws often where <span class="math inline">\(h\)</span> is not <span class="math inline">\(0\)</span>.</mark></p>
+\tag{27}\]</span></span></p>
+<p>With heads at probability <span class="math inline">\(0.6\)</span> instead, the same calculation gives about <span class="math inline">\(0.04\)</span>. Weights with a large <a href="variance-covariance.html#def-variance">variance</a> can still give an estimate with a small one. The weights in <a href="#exm-importance-variance" class="quarto-xref">Example&nbsp;7</a> vary far more than the weights here. The estimate there still has a variance about <span class="math inline">\(7000\)</span> times smaller than direct draws give, because its <span class="math inline">\(q\)</span> draws often where <span class="math inline">\(h\)</span> is not <span class="math inline">\(0\)</span>.</p>
 </div>
 </div>
 </div>
@@ -2174,12 +2150,12 @@ Figure&nbsp;3: Estimates of the <a href="probability-basics.html#def-probability
 <div id="callout-26" class="callout-26-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-importance-infinite" class="theorem example">
-<p><mark class="preview-element-added"><span class="theorem-title"><strong>Example 9 (Draws from a narrow bell curve give weights with an infinite second moment)</strong></span> <span class="callouty-title-only"></span></mark></p>
+<p><span class="theorem-title"><strong>Example 9 (Draws from a narrow bell curve give weights with an infinite second moment)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- check-literal-math-letters: ignore-file -->
 <!-- X is a Gaussian variable, x is a value, and p and q are two densities. -->
 <!-- no-figure: the integral has no finite value to draw -->
-<p><mark class="preview-element-added">Let <span class="math inline">\(p\)</span> be the <a href="random-variables.html#def-normal">standard Gaussian density</a>, and let <span class="math inline">\(q\)</span> be the <a href="random-variables.html#def-normal">Gaussian density</a> with mean <span class="math inline">\(0\)</span> and <a href="variance-covariance.html#def-variance">variance</a> <span class="math inline">\(\frac{1}{4}\)</span>. The weight grows quickly with <span class="math inline">\(x\)</span>:</mark></p>
-<p><mark class="preview-element-added"><span id="eq-exm-importance-infinite-weight"><span class="math display">\[
+<p>Let <span class="math inline">\(p\)</span> be the <a href="random-variables.html#def-normal">standard Gaussian density</a>, and let <span class="math inline">\(q\)</span> be the <a href="random-variables.html#def-normal">Gaussian density</a> with mean <span class="math inline">\(0\)</span> and <a href="variance-covariance.html#def-variance">variance</a> <span class="math inline">\(\frac{1}{4}\)</span>. The weight grows quickly with <span class="math inline">\(x\)</span>:</p>
+<p><span id="eq-exm-importance-infinite-weight"><span class="math display">\[
 \begin{aligned}
 \frac{p(x)}{q(x)}
 &amp;= \frac{\text{e}^{-x^2 / 2}}{2 \, \text{e}^{-2 x^2}}
@@ -2187,9 +2163,9 @@ Figure&nbsp;3: Estimates of the <a href="probability-basics.html#def-probability
 &amp;= \tfrac{1}{2} \, \text{e}^{3 x^2 / 2}
 &amp;&amp; \text{(subtract exponents)}
 \end{aligned}
-\tag{28}\]</span></span></mark></p>
-<p><mark class="preview-element-added">The <a href="expectation.html#def-expectation">expectation of</a> the weight is <span class="math inline">\(1\)</span> under <span class="math inline">\(q\)</span>. But the expectation of its <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">square</a> is infinite:</mark></p>
-<p><mark class="preview-element-added"><span id="eq-exm-importance-infinite"><span class="math display">\[
+\tag{28}\]</span></span></p>
+<p>The <a href="expectation.html#def-expectation">expectation of</a> the weight is <span class="math inline">\(1\)</span> under <span class="math inline">\(q\)</span>. But the expectation of its <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">square</a> is infinite:</p>
+<p><span id="eq-exm-importance-infinite"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}_{X \sim q}\mathopen{}\left[\mathopen{}\left(\frac{p(X)}{q(X)}\right)\mathclose{}^2\right]\mathclose{}}
 &amp;= \int \frac{p(x)}{q(x)} \, p(x) \, dx
@@ -2201,16 +2177,16 @@ Figure&nbsp;3: Estimates of the <a href="probability-basics.html#def-probability
 &amp;= \infty
 &amp;&amp; \text{(the integrand grows)}
 \end{aligned}
-\tag{29}\]</span></span></mark></p>
-<p><mark class="preview-element-added">So the weight has no variance in the sense of <a href="variance-covariance.html#def-variance">Definition: Variance</a>, and <a href="#thm-importance-variance" class="quarto-xref">Theorem&nbsp;4</a> does not apply to an <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean" class="cross-site-xref">average</a> of weights. One draw far from <span class="math inline">\(0\)</span> can move such an average noticeably, even after many draws.</mark></p>
-<p><mark class="preview-element-added">If <span class="math inline">\(h(x)\)</span> is not <span class="math inline">\(0\)</span> far from <span class="math inline">\(0\)</span>, choose a <span class="math inline">\(q\)</span> that falls no faster than <span class="math inline">\(p\)</span> there. The weights far from <span class="math inline">\(0\)</span> then stay below a fixed number.</mark></p>
+\tag{29}\]</span></span></p>
+<p>So the weight has no variance in the sense of <a href="variance-covariance.html#def-variance">Definition: Variance</a>, and <a href="#thm-importance-variance" class="quarto-xref">Theorem&nbsp;4</a> does not apply to an <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean" class="cross-site-xref">average</a> of weights. One draw far from <span class="math inline">\(0\)</span> can move such an average noticeably, even after many draws.</p>
+<p>If <span class="math inline">\(h(x)\)</span> is not <span class="math inline">\(0\)</span> far from <span class="math inline">\(0\)</span>, choose a <span class="math inline">\(q\)</span> that falls no faster than <span class="math inline">\(p\)</span> there. The weights far from <span class="math inline">\(0\)</span> then stay below a fixed number.</p>
 </div>
 </div>
 </div>
 </div>
-</section><section id="def-list-section" class="level1 unnumbered"><h1 class="unnumbered"><mark class="preview-element-added">Definitions on this page</mark></h1>
+</section><section id="def-list-section" class="level1 unnumbered"><h1 class="unnumbered">Definitions on this page</h1>
 <ul>
-<li><mark class="preview-element-added"><a href="#def-importance-sampling"><span class="quarto-xref">Definition&nbsp;1</span> (Importance sampling)</a></mark></li>
+<li><a href="#def-importance-sampling"><span class="quarto-xref">Definition&nbsp;1</span> (Importance sampling)</a></li>
 </ul></section><section id="references" class="level1 unnumbered"><h1 class="unnumbered">References</h1>
 <div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
 <div id="ref-wikipedia_inverse_transform_sampling" class="csl-entry" role="listitem">
@@ -2738,6 +2714,7 @@ window.addEventListener("hashchange", function () {
 // that holds it), match each fold to a tab by language, and move it to the top of that tab.
 // When the folds outnumber the tabs (a data div's preview has two chunks per tab, and a chunk
 // with several outputs has one fold per output), give each chunk's folds back to its output instead.
+// When the summaries cannot tell the chunks apart, match the folds to the outputs one by one.
 // The selectors cover both the website tabsets (Bootstrap) and the slide tabsets (tabby).
 document.querySelectorAll("div.panel-tabset").forEach(function (tabset) {
   var anchor = tabset.closest("div.quarto-float") || tabset;
@@ -2786,6 +2763,29 @@ document.querySelectorAll("div.panel-tabset").forEach(function (tabset) {
       });
     });
     if (cells.length !== groups.length) {
+      // On a site where every fold has the same summary, such as "Show code", adjacent chunks
+      // of one language merge into one group. Each output still has its own fold, in document
+      // order, so when the two counts agree, the i-th fold goes just above the i-th output.
+      // Move nothing when that would put a fold in another language's tab: the counts can also
+      // agree by chance, when one chunk hides its code and another has no output.
+      var allOutputs = [];
+      cells.forEach(function (cell) {
+        allOutputs.push.apply(allOutputs, Array.prototype.slice.call(cell.children));
+      });
+      var labels = tabs.map(function (tab) {
+        return tab.textContent.trim().toLowerCase();
+      });
+      var fits = allOutputs.length === folds.length && folds.every(function (fold, i) {
+        var pane = panes.findIndex(function (candidate) {
+          return candidate.contains(allOutputs[i]);
+        });
+        return labels.indexOf(language(fold)) < 0 || labels[pane] === language(fold);
+      });
+      if (fits) {
+        folds.forEach(function (fold, i) {
+          allOutputs[i].parentNode.insertBefore(fold, allOutputs[i]);
+        });
+      }
       return;
     }
     groups.forEach(function (group, i) {
@@ -2893,7 +2893,8 @@ document.querySelectorAll("div.panel-tabset").forEach(function (tabset) {
 // a third of the way down the window. Each time the page height changes, put
 // that place back where it was in the window, until the height has held still
 // for 1.5 s after MathJax finishes (or 30 s have passed). The CSS
-// scroll-margin-top in styles.css places a link target in the upper-middle.
+// scroll-margin-top in the site's stylesheet (styles.css or custom.scss)
+// places a link target in the upper-middle.
 // A text fragment is not in location.hash, so it is read from the navigation
 // entry (a browser that strips it leaves only the id behaviour).
 // Following another in-page link ends this: the browser's jump is the new place.

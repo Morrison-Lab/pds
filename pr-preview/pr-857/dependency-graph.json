@@ -3017,7 +3017,7 @@
    "kind": "def",
    "title": "Conditional density with respect to a measure",
    "external": false,
-   "position": 13
+   "position": 14
   },
   {
    "id": "pds/joint-conditional#def-cond-distribution",
@@ -3027,7 +3027,7 @@
    "kind": "def",
    "title": "Conditional distribution",
    "external": false,
-   "position": 14
+   "position": 15
   },
   {
    "id": "pds/joint-conditional#def-cond-distribution-integral",
@@ -3037,7 +3037,7 @@
    "kind": "def",
    "title": "Integral against a conditional distribution",
    "external": false,
-   "position": 15
+   "position": 16
   },
   {
    "id": "pds/joint-conditional#def-cond-pdf",
@@ -3047,7 +3047,7 @@
    "kind": "def",
    "title": "Conditional probability density function",
    "external": false,
-   "position": 12
+   "position": 13
   },
   {
    "id": "pds/joint-conditional#def-cond-pmf",
@@ -3120,6 +3120,16 @@
    "position": 4
   },
   {
+   "id": "pds/joint-conditional#thm-chain-rule-joint-pmf",
+   "site": "pds",
+   "page": "joint-conditional",
+   "div": "thm-chain-rule-joint-pmf",
+   "kind": "thm",
+   "title": "Chain rule for a joint PMF: the joint PMF is a product of conditional probabilities",
+   "external": false,
+   "position": 12
+  },
+  {
    "id": "pds/joint-conditional#thm-cond-distribution-integral",
    "site": "pds",
    "page": "joint-conditional",
@@ -3127,7 +3137,7 @@
    "kind": "thm",
    "title": "An integral against the conditional distribution is an integral against the conditional density",
    "external": false,
-   "position": 16
+   "position": 17
   },
   {
    "id": "pds/joint-conditional#thm-joint-distribution-rectangles",
@@ -7264,6 +7274,14 @@
   [
    "pds/joint-conditional#def-marginal",
    "pds/random-variables#def-pmf"
+  ],
+  [
+   "pds/joint-conditional#thm-chain-rule-joint-pmf",
+   "pds/joint-conditional#def-joint-pmf"
+  ],
+  [
+   "pds/joint-conditional#thm-chain-rule-joint-pmf",
+   "pds/joint-conditional#def-jointly-distributed"
   ],
   [
    "pds/joint-conditional#thm-cond-distribution-integral",

@@ -9,9 +9,9 @@
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="site_libs/quarto-html/light-border.css" rel="stylesheet">
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<script src="site_libs/quarto-contrib/qwx-a11y-0.19.2/a11y.js"></script>
-<link href="site_libs/quarto-contrib/qwx-a11y-0.19.2/a11y.css" rel="stylesheet">
-<script src="site_libs/quarto-contrib/qwx-slide-room-0.19.2/slide-room.js"></script>
+<script src="site_libs/quarto-contrib/qwx-a11y-0.19.5/a11y.js"></script>
+<link href="site_libs/quarto-contrib/qwx-a11y-0.19.5/a11y.css" rel="stylesheet">
+<script src="site_libs/quarto-contrib/qwx-slide-room-0.19.5/slide-room.js"></script>
 <link href="site_libs/quarto-contrib/code-language-labels-1.2.2/code-language-labels.css" rel="stylesheet">
 <script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 09:50:28 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 11:11:28 (PST)</p>
 </section><section id="sec-joint-marginal" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Joint distributions and marginalization</h2>
 <p><span id="sec-joint-conditional"></span></p>
@@ -1183,14 +1183,82 @@ Figure&nbsp;4: <a href="#/def-cond-pmf">Conditional PMF</a> of response level gi
 </figure>
 </div>
 </div>
+</section><section class="slide level2"><div id="thm-chain-rule-joint-pmf" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 5 (Chain rule for a joint PMF: the joint PMF is a product of conditional probabilities)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file: the X_i are any discrete random variables, x_i are their values, A_i is an event, and n counts the variables -->
+<p>Let <span class="math inline">\(X_1, \ldots, X_n\)</span> be <span class="math inline">\(n \ge 2\)</span> <a href="#/def-jointly-distributed">jointly distributed</a> <a href="random-variables.html#def-discrete-rv">discrete random variables</a>, and let <span class="math inline">\((x_1, \ldots, x_n)\)</span> be <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">real numbers</a> for which <span class="math inline">\(\mathbb{P}(X_1 = x_1, \ldots, X_{n-1} = x_{n-1})\)</span> is positive. The <a href="#/def-joint-pmf">joint PMF</a> <span class="math inline">\(\mathbb{P}(X_1=x_1, \ldots, X_n = x_n)\)</span> is the <a href="probability-basics.html#def-probability">probability</a> of the first value, times the <a href="probability-basics.html#def-conditional-prob">conditional probability</a> of each later value given all the values before it:</p>
+<p><span id="eq-chain-rule-joint-pmf"><span class="math display">\[
+\begin{aligned}
+&amp;\mathbb{P}(X_1=x_1, \ldots, X_n = x_n) \\
+&amp;= \mathbb{P}(X_1 = x_1) \prod_{i=2}^{n} {{\Pr\mathopen{}\left(X_i = x_i \mid X_1 = x_1, \ldots, X_{i-1} = x_{i-1}\right)\mathclose{}}}
+\end{aligned}
+\tag{30}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(A_i\)</span> be the <a href="probability-basics.html#def-event">event</a> <span class="math inline">\({\mathopen{}\left\{X_i = x_i\right\}\mathclose{}}\)</span>. The <a href="https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-intersection" class="cross-site-xref">intersection</a> <span class="math inline">\(A_1 \cap \cdots \cap A_{n-1}\)</span> has a positive <a href="probability-basics.html#def-probability">probability</a>, so <a href="probability-basics.html#thm-chain-rule-events">Theorem: Chain rule for several events: the probability of an intersection is a product of conditional probabilities</a> applies:</p>
+<p><span id="eq-prf-chain-rule-joint-pmf"><span class="math display">\[
+\begin{aligned}
+&amp;\mathbb{P}(X_1=x_1, \ldots, X_n = x_n) \\
+&amp;= \Pr(A_1 \cap \cdots \cap A_n)
+&amp;&amp; \text{(definition of the joint PMF)} \\
+&amp;= \Pr(A_1) \prod_{i=2}^{n} {{\Pr\mathopen{}\left(A_i \mid A_1 \cap \cdots \cap A_{i-1}\right)\mathclose{}}}
+&amp;&amp; \text{(chain rule for events)}
+\end{aligned}
+\tag{31}\]</span></span></p>
+<p>The event <span class="math inline">\(A_1 \cap \cdots \cap A_{i-1}\)</span> is <span class="math inline">\({\mathopen{}\left\{X_1 = x_1, \ldots, X_{i-1} = x_{i-1}\right\}\mathclose{}}\)</span>, so the last line is the right side of <a href="#/eq-chain-rule-joint-pmf" class="quarto-xref">Equation&nbsp;30</a>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-chain-rule-joint-pmf" class="theorem example">
+<p><span class="theorem-title"><strong>Example 14 (Three draws from an urn that gains a ball after each draw)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file: the X_i mark the colors of the draws -->
+<!-- no-figure: the example multiplies three fractions -->
+<p>An urn holds one red ball and one blue ball. Draw a ball, where every ball is equally likely. Put the ball back, and add one more ball of the same color. Draw two more times in the same way, and let <span class="math inline">\(X_i\)</span> be <span class="math inline">\(1\)</span> when draw <span class="math inline">\(i\)</span> is red and <span class="math inline">\(0\)</span> when it is blue.</p>
+<p>Every draw depends on all the draws before it. After one red draw, the urn holds two red balls and one blue ball. After two red draws, it holds three red balls and one blue ball. So by <a href="#/thm-chain-rule-joint-pmf" class="quarto-xref">Theorem&nbsp;5</a>, the order red, red, blue has this <a href="probability-basics.html#def-probability">probability</a>:</p>
+<p><span id="eq-exm-chain-rule-joint-pmf"><span class="math display">\[
+\begin{aligned}
+&amp;\mathbb{P}(X_1 = 1, X_2 = 1, X_3 = 0) \\
+&amp;= \mathbb{P}(X_1 = 1) \cdot{{\Pr\mathopen{}\left(X_2 = 1 \mid X_1 = 1\right)\mathclose{}}} \\
+&amp;\quad \cdot{{\Pr\mathopen{}\left(X_3 = 0 \mid X_1 = 1, X_2 = 1\right)\mathclose{}}}
+&amp;&amp; \text{(}\href{#thm-chain-rule-joint-pmf}{\text{Theorem~5}}\text{)} \\
+&amp;= \frac{1}{2} \cdot\frac{2}{3} \cdot\frac{1}{4}
+&amp;&amp; \text{(count the balls)} \\
+&amp;= \frac{1}{12}
+&amp;&amp; \text{(multiply)}
+\end{aligned}
+\tag{32}\]</span></span></p>
+<p>Now take the order blue, red, red. After the blue draw, the urn holds one red ball and two blue balls. After the red draw that follows, it holds two balls of each color. So the factors are <span class="math inline">\(\frac{1}{2}\)</span>, <span class="math inline">\(\frac{1}{3}\)</span>, and <span class="math inline">\(\frac{2}{4}\)</span>. They also multiply to <span class="math inline">\(\frac{1}{12}\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="exr-chain-rule-joint-pmf" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 1 (Three red draws in a row)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file: the X_i mark the colors of the draws -->
+<p>Draw three times from the urn of <a href="#/exm-chain-rule-joint-pmf" class="quarto-xref">Example&nbsp;14</a>.</p>
+<p>What is the <a href="probability-basics.html#def-probability">probability</a> <span class="math inline">\(\mathbb{P}(X_1 = 1, X_2 = 1, X_3 = 1)\)</span> that every draw is red?</p>
+</div>
+</section><section class="slide level2"><div id="sol-chain-rule-joint-pmf" class="proof solution">
+<p><span class="proof-title"><em>Solution 1</em> (Three red draws in a row). </span></p>
+<!-- check-literal-math-letters: ignore-file: the X_i mark the colors of the draws -->
+<p>Before the second draw, the urn holds two red balls and one blue ball. Before the third draw, it holds three red balls and one blue ball:</p>
+<p><span id="eq-sol-chain-rule-joint-pmf"><span class="math display">\[
+\begin{aligned}
+&amp;\mathbb{P}(X_1 = 1, X_2 = 1, X_3 = 1) \\
+&amp;= \mathbb{P}(X_1 = 1) \cdot{{\Pr\mathopen{}\left(X_2 = 1 \mid X_1 = 1\right)\mathclose{}}} \\
+&amp;\quad \cdot{{\Pr\mathopen{}\left(X_3 = 1 \mid X_1 = 1, X_2 = 1\right)\mathclose{}}}
+&amp;&amp; \text{(}\href{#thm-chain-rule-joint-pmf}{\text{Theorem~5}}\text{)} \\
+&amp;= \frac{1}{2} \cdot\frac{2}{3} \cdot\frac{3}{4}
+&amp;&amp; \text{(count the balls)} \\
+&amp;= \frac{1}{4}
+&amp;&amp; \text{(multiply)}
+\end{aligned}
+\tag{33}\]</span></span></p>
+<p>Three flips of a fair coin all land heads with <a href="probability-basics.html#def-probability">probability</a> <span class="math inline">\(\frac{1}{8}\)</span>, half as much.</p>
+</div>
 </section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: X and Y are any two random variables here, not a predictor and an outcome --><div id="def-cond-pdf" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 8 (Conditional probability density function)</strong></span> Let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> be <a href="#/def-jointly-distributed">jointly distributed</a> <a href="random-variables.html#def-continuous-rv">continuous random variables</a> with <a href="#/def-joint-pdf">joint density</a> <span class="math inline">\({\mathbb{p}\mathopen{}\left(X = x,\, Y = y\right)\mathclose{}}\)</span> and <a href="#/thm-marginal-density">marginal density</a> <span class="math inline">\({\mathbb{p}\mathopen{}\left(X = x\right)\mathclose{}}\)</span>. For each value <span class="math inline">\(x\)</span> with <span class="math inline">\({\mathbb{p}\mathopen{}\left(X = x\right)\mathclose{}} &gt; 0\)</span>, the <strong>conditional probability density function</strong> of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X = x\)</span> is <span class="citation" data-cites="wikipedia_conditional_probability_density_function"><a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>:</p>
 <p><span id="eq-def-cond-pdf"><span class="math display">\[
 {{\mathbb{p}\mathopen{}\left(Y = y \mid X = x\right)\mathclose{}}} \stackrel{\text{def}}{=}\frac{{\mathbb{p}\mathopen{}\left(X = x,\, Y = y\right)\mathclose{}}}{{\mathbb{p}\mathopen{}\left(X = x\right)\mathclose{}}}
-\tag{30}\]</span></span></p>
+\tag{34}\]</span></span></p>
 </div>
 </section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: X and Y are the gestational age and the birthweight that the example names --><div id="exm-cond-pdf" class="theorem example">
-<p><span class="theorem-title"><strong>Example 14 (Conditional PDF from a bivariate normal model of birthweight data)</strong></span> The <code>birthweight</code> dataset in the <code>dobson</code> package (<span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>, Table 2.3) records gestational age (weeks) and birthweight (grams) for 12 boys and 12 girls. Let <span class="math inline">\(X\)</span> be gestational age and <span class="math inline">\(Y\)</span> be birthweight, pooling both sexes into <span class="math inline">\(n = 24\)</span> observations.</p>
+<p><span class="theorem-title"><strong>Example 15 (Conditional PDF from a bivariate normal model of birthweight data)</strong></span> The <code>birthweight</code> dataset in the <code>dobson</code> package (<span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>, Table 2.3) records gestational age (weeks) and birthweight (grams) for 12 boys and 12 girls. Let <span class="math inline">\(X\)</span> be gestational age and <span class="math inline">\(Y\)</span> be birthweight, pooling both sexes into <span class="math inline">\(n = 24\)</span> observations.</p>
 <div class="cell">
 <details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a>birthweight <span class="ot">&lt;-</span> dobson<span class="sc">::</span>birthweight</span>
 <span id="cb10-2"><a aria-label="2"></a>ga <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
@@ -1258,7 +1326,7 @@ Figure&nbsp;4: <a href="#/def-cond-pmf">Conditional PMF</a> of response level gi
 \mathopen{}\left[\frac{(x-\mu_X)^2}{\sigma^2_X}
 - \frac{2\rho(x-\mu_X)(y-\mu_Y)}{\sigma_X\sigma_Y}
 + \frac{(y-\mu_Y)^2}{\sigma^2_Y}\right]\mathclose{}}
-\tag{31}\]</span></span></p>
+\tag{35}\]</span></span></p>
 <p>A further standard fact about the bivariate normal (<span class="citation" data-cites="CaseBerg01">Casella and Berger <a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>) is that the <a href="#/def-marginal">marginal distribution</a> of <span class="math inline">\(X\)</span> is <a href="random-variables.html#def-normal">normal</a>, <span class="math inline">\(X \sim {\operatorname{N}\mathopen{}\left(\mu_X, \sigma^2_X\right)\mathclose{}}\)</span>. At <span class="math inline">\(x = 40\)</span> weeks (a full-term pregnancy), <span class="math inline">\(\mu_X = 38.5417\)</span> and <span class="math inline">\(\sigma_X = 1.8173\)</span>, so:</p>
 <p><span id="eq-exm-cond-pdf-marginal"><span class="math display">\[
 \begin{aligned}
@@ -1271,15 +1339,15 @@ Figure&nbsp;4: <a href="#/def-cond-pmf">Conditional PMF</a> of response level gi
 \\&amp;\approx 0.1591
 &amp;&amp; \text{(evaluate)}
 \end{aligned}
-\tag{32}\]</span></span></p>
+\tag{36}\]</span></span></p>
 <p>The <a href="#/def-cond-pdf">conditional PDF</a> of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X = 40\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> of the joint density to this <a href="#/thm-marginal-density">marginal density</a>. Let <span class="math inline">\(u\)</span> and <span class="math inline">\(v\)</span> be the two standardized values:</p>
 <p><span id="eq-exm-cond-pdf-standardized"><span class="math display">\[
 \begin{aligned}
 u &amp;\stackrel{\text{def}}{=}\frac{40 - \mu_X}{\sigma_X} \\
 v &amp;\stackrel{\text{def}}{=}\frac{y - \mu_Y}{\sigma_Y}
 \end{aligned}
-\tag{33}\]</span></span></p>
-<p>The constant factor of this ratio comes from the factors of <a href="#/eq-exm-cond-pdf-joint" class="quarto-xref">Equation&nbsp;31</a> and <a href="#/eq-exm-cond-pdf-marginal" class="quarto-xref">Equation&nbsp;32</a>:</p>
+\tag{37}\]</span></span></p>
+<p>The constant factor of this ratio comes from the factors of <a href="#/eq-exm-cond-pdf-joint" class="quarto-xref">Equation&nbsp;35</a> and <a href="#/eq-exm-cond-pdf-marginal" class="quarto-xref">Equation&nbsp;36</a>:</p>
 <p><span id="eq-exm-cond-pdf-factor"><span class="math display">\[
 \begin{aligned}
 \frac{1}{2\pi\sigma_X\sigma_Y\sqrt{1-\rho^2}} \bigg/ \frac{1}{\sigma_X\sqrt{2\pi}}
@@ -1288,7 +1356,7 @@ v &amp;\stackrel{\text{def}}{=}\frac{y - \mu_Y}{\sigma_Y}
 \\&amp;= \frac{1}{\sigma_Y\sqrt{2\pi(1-\rho^2)}}
 &amp;&amp; \text{(cancel } \sigma_X\sqrt{2\pi} \text{)}
 \end{aligned}
-\tag{34}\]</span></span></p>
+\tag{38}\]</span></span></p>
 <p>Its <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-power-exponent" class="cross-site-xref">exponent</a> is the joint density’s exponent minus the marginal density’s:</p>
 <p><span id="eq-exm-cond-pdf-exponent"><span class="math display">\[
 \begin{aligned}
@@ -1300,7 +1368,7 @@ v &amp;\stackrel{\text{def}}{=}\frac{y - \mu_Y}{\sigma_Y}
 \\&amp;= -\frac{\mathopen{}\left(v - \rho u\right)\mathclose{}^2}{2(1-\rho^2)}
 &amp;&amp; \text{(perfect square)}
 \end{aligned}
-\tag{35}\]</span></span></p>
+\tag{39}\]</span></span></p>
 <p>The conditional PDF is therefore:</p>
 <p><span id="eq-exm-cond-pdf"><span class="math display">\[
 \begin{aligned}
@@ -1309,12 +1377,12 @@ v &amp;\stackrel{\text{def}}{=}\frac{y - \mu_Y}{\sigma_Y}
 &amp;&amp; \text{(conditional PDF)}
 \\&amp;= \frac{1}{\sigma_Y\sqrt{2\pi(1-\rho^2)}}
   \text{e}^{-\frac{\mathopen{}\left(v - \rho u\right)\mathclose{}^2}{2(1-\rho^2)}}
-&amp;&amp; \text{(}\href{#eq-exm-cond-pdf-factor}{\text{Equation~34}}\text{, }\href{#eq-exm-cond-pdf-exponent}{\text{Equation~35}}\text{)}
+&amp;&amp; \text{(}\href{#eq-exm-cond-pdf-factor}{\text{Equation~38}}\text{, }\href{#eq-exm-cond-pdf-exponent}{\text{Equation~39}}\text{)}
 \\&amp;= \frac{1}{\sigma_Y\sqrt{2\pi(1-\rho^2)}}
   \text{e}^{-\frac{\mathopen{}\left(y - \mathopen{}\left[\mu_Y + \rho\frac{\sigma_Y}{\sigma_X}(40-\mu_X)\right]\mathclose{}\right)\mathclose{}^2}{2\sigma^2_Y(1-\rho^2)}}
 &amp;&amp; \text{(substitute } u \text{ and } v \text{)}
 \end{aligned}
-\tag{36}\]</span></span></p>
+\tag{40}\]</span></span></p>
 <p>This ratio is a <a href="random-variables.html#def-normal">Gaussian density</a>. Its mean is shifted along the regression line, and its variance is <span class="math inline">\(1 - \rho^2\)</span> times the variance of <span class="math inline">\(Y\)</span>.</p>
 <p>So <span class="math inline">\(Y \mid X = 40 \sim {\operatorname{N}\mathopen{}\left(3136.15,\, 188.37^2\right)\mathclose{}}\)</span>: the conditional mean, 3136.15 g, is exactly the fitted regression line’s prediction at <span class="math inline">\(x=40\)</span> (<span class="math inline">\(-1484.9846 + 115.5283 \times 40 = 3136.15\)</span>), matching <code>R</code>’s <code>lm(wt ~ ga)</code> fit directly:</p>
 <div class="cell">
@@ -1382,10 +1450,10 @@ Figure&nbsp;5: <a href="#/def-cond-pdf">Conditional PDF</a> of birthweight at 40
 <!-- check-literal-math-letters: ignore-file: X and Y are any two random variables, x and y are their values, and v is a variable of integration -->
 <!-- local-definition-ok: the general case; def-cond-pmf, def-cond-pdf and def-cond-mixed are its cases for counting and Lebesgue reference measures -->
 <p>Let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> be <a href="./joint-conditional.html#def-jointly-distributed">jointly distributed random variables</a>, let <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\nu\)</span> be <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-sigma-finite"><span class="math inline">\(\sigma\)</span>-finite</a> <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure">measures</a> on the <a href="./random-variables.html#def-range">ranges</a> <span class="math inline">\(\mathcal{R}(X)\)</span> and <span class="math inline">\(\mathcal{R}(Y)\)</span>, and let <span class="math inline">\(\mathbb{p}(X = x,\, Y = y)\)</span> be a <a href="./random-variables.html#def-density-measure">density</a> of the <a href="./joint-conditional.html#def-joint-distribution">joint distribution</a> of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> with respect to the <a href="https://morrison-lab.github.io/mds/measures-product.html#def-product-measure">product measure</a> <span class="math inline">\(\mu\otimes \nu\)</span>. Let <span class="math inline">\(\mathbb{p}(X = x)\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes">denote</a> the <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral">integral</a> of <span class="math inline">\(\mathbb{p}(X = x,\, Y = v)\)</span> over <span class="math inline">\(v\)</span>, <span class="math inline">\(\int_{\mathcal{R}(Y)} \mathbb{p}(X = x,\, Y = v)\,d\nu(v)\)</span>. For each <span class="math inline">\(x\)</span> at which <span class="math inline">\(\mathbb{p}(X = x)\)</span> is positive and less than <span class="math inline">\(\infty\)</span>, the <strong>conditional density</strong> of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X = x\)</span> with respect to <span class="math inline">\(\nu\)</span> is the density of the joint distribution divided by <span class="math inline">\(\mathbb{p}(X = x)\)</span>:</p>
-<p><span id="eq-cond-density"><span class="math display">\[\mathbb{p}(Y = y \mid X = x) \stackrel{\text{def}}{=}\frac{\mathbb{p}(X = x,\, Y = y)}{\mathbb{p}(X = x)} \tag{37}\]</span></span></p>
+<p><span id="eq-cond-density"><span class="math display">\[\mathbb{p}(Y = y \mid X = x) \stackrel{\text{def}}{=}\frac{\mathbb{p}(X = x,\, Y = y)}{\mathbb{p}(X = x)} \tag{41}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-cond-density" class="theorem example">
-<p><span class="theorem-title"><strong>Example 15 (The waiting time, given the coin flip)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 16 (The waiting time, given the coin flip)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file: X and Y are general random variables, and x and y are their values -->
 <!-- no-figure: the conditional densities are two uniform densities, read off one line each -->
 <p>In the <a href="./joint-conditional.html#exm-joint-density-mass">coin flip and waiting time example</a>, <span class="math inline">\(X\)</span> is <a href="./random-variables.html#def-discrete-rv">discrete</a> and <span class="math inline">\(Y\)</span> is <a href="./random-variables.html#def-continuous-rv">continuous</a>, so take <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure">counting measure</a> for <span class="math inline">\(\mu\)</span> and <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure">Lebesgue measure</a> for <span class="math inline">\(\nu\)</span>. The <a href="./joint-conditional.html#def-joint-density-mass">joint density-mass function</a> is then a <a href="./random-variables.html#def-density-measure">density with respect to</a> <span class="math inline">\(\mu\otimes \nu\)</span>, and its <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral" class="cross-site-xref">integral</a> over <span class="math inline">\(y\)</span> at <span class="math inline">\(x = 1\)</span> is as follows, because the <a href="#/def-joint-density-mass">joint density</a> there is <span class="math inline">\(\tfrac{1}{4}\)</span> on <span class="math inline">\([0, 2]\)</span> and <span class="math inline">\(0\)</span> elsewhere:</p>
@@ -1399,7 +1467,7 @@ Figure&nbsp;5: <a href="#/def-cond-pdf">Conditional PDF</a> of birthweight at 40
 &amp;= \tfrac{1}{2}
 &amp;&amp; \text{(multiply)}
 \end{aligned}
-\tag{38}\]</span></span></p>
+\tag{42}\]</span></span></p>
 <p>So, by <a href="#/def-cond-density" class="quarto-xref">Definition&nbsp;9</a>, the <a href="#/def-cond-density">conditional density</a> of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X = 1\)</span> is:</p>
 <p><span id="eq-cond-density-coin"><span class="math display">\[
 \begin{aligned}
@@ -1409,20 +1477,20 @@ Figure&nbsp;5: <a href="#/def-cond-pdf">Conditional PDF</a> of birthweight at 40
 &amp;= \tfrac{1}{2}
 &amp;&amp; \text{(divide)}
 \end{aligned}
-\tag{39}\]</span></span></p>
+\tag{43}\]</span></span></p>
 <p>for <span class="math inline">\(y \in [0, 2]\)</span>, and <span class="math inline">\(0\)</span> elsewhere: given <span class="math inline">\(X = 1\)</span>, <span class="math inline">\(Y\)</span> is uniform on <span class="math inline">\([0, 2]\)</span>. The same calculation at <span class="math inline">\(x = 0\)</span> gives the <a href="random-variables.html#def-pdf">density</a> <span class="math inline">\(1\)</span> on <span class="math inline">\([0, 1]\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="def-cond-distribution" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 10 (Conditional distribution)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file: X and Y are any two random variables, x and y are their values, and A is a set of values of Y -->
 <p>Let <span class="math inline">\(X\)</span>, <span class="math inline">\(Y\)</span>, <span class="math inline">\(\nu\)</span> and <span class="math inline">\(x\)</span> be as in <a href="#/def-cond-density" class="quarto-xref">Definition&nbsp;9</a>. The <strong>conditional distribution</strong> of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X = x\)</span> is the <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure">measure</a> that gives each <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measurable-set">measurable set</a> <span class="math inline">\(A \subseteq \mathcal{R}(Y)\)</span> the <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral" class="cross-site-xref">integral</a> over <span class="math inline">\(A\)</span> of the <a href="#/def-cond-density">conditional density</a> <span class="math inline">\(\mathbb{p}(Y = y \mid X = x)\)</span> <span class="citation" data-cites="wikipedia_conditional_distribution"><a href="#/references" role="doc-biblioref" onclick="">[9]</a></span>:</p>
-<p><span id="eq-cond-distribution"><span class="math display">\[\Pr(Y \in A \mid X = x) \stackrel{\text{def}}{=}\int_{A} \mathbb{p}(Y = y \mid X = x)\,d\nu(y) \tag{40}\]</span></span></p>
+<p><span id="eq-cond-distribution"><span class="math display">\[\Pr(Y \in A \mid X = x) \stackrel{\text{def}}{=}\int_{A} \mathbb{p}(Y = y \mid X = x)\,d\nu(y) \tag{44}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-cond-distribution" class="theorem example">
-<p><span class="theorem-title"><strong>Example 16 (The chance of a short wait, given the coin flip)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 17 (The chance of a short wait, given the coin flip)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file: X is the coin flip, Y is the waiting time, and y is its value -->
 <!-- no-figure: one probability, the integral of a constant over an interval -->
-<p>In <a href="#/exm-cond-density" class="quarto-xref">Example&nbsp;15</a>, given <span class="math inline">\(X = 1\)</span> the <a href="#/def-cond-density">conditional density</a> of <span class="math inline">\(Y\)</span> is <span class="math inline">\(\tfrac{1}{2}\)</span> on <span class="math inline">\([0, 2]\)</span>. So, by <a href="#/def-cond-distribution" class="quarto-xref">Definition&nbsp;10</a>, the <a href="./probability-basics.html#def-probability">probability</a> that <span class="math inline">\(Y\)</span> is at most <span class="math inline">\(1\)</span>, given <span class="math inline">\(X = 1\)</span>, is:</p>
+<p>In <a href="#/exm-cond-density" class="quarto-xref">Example&nbsp;16</a>, given <span class="math inline">\(X = 1\)</span> the <a href="#/def-cond-density">conditional density</a> of <span class="math inline">\(Y\)</span> is <span class="math inline">\(\tfrac{1}{2}\)</span> on <span class="math inline">\([0, 2]\)</span>. So, by <a href="#/def-cond-distribution" class="quarto-xref">Definition&nbsp;10</a>, the <a href="./probability-basics.html#def-probability">probability</a> that <span class="math inline">\(Y\)</span> is at most <span class="math inline">\(1\)</span>, given <span class="math inline">\(X = 1\)</span>, is:</p>
 <p><span id="eq-cond-distribution-coin"><span class="math display">\[
 \begin{aligned}
 \Pr(Y \in [0, 1] \mid X = 1)
@@ -1431,39 +1499,39 @@ Figure&nbsp;5: <a href="#/def-cond-pdf">Conditional PDF</a> of birthweight at 40
 &amp;= \tfrac{1}{2}
 &amp;&amp; \text{(integral of a constant)}
 \end{aligned}
-\tag{41}\]</span></span></p>
+\tag{45}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="def-cond-distribution-integral" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 11 (Integral against a conditional distribution)</strong></span> &nbsp;</p>
 <!-- check-definition-expectation: allow -->
 <!-- This notation is what the expectation is defined from, so it cannot be expressed as one. -->
 <p>Let <span class="math inline">\(X\)</span>, <span class="math inline">\(Y\)</span>, <span class="math inline">\(\nu\)</span> and <span class="math inline">\(x\)</span> be as in <a href="#/def-cond-density" class="quarto-xref">Definition&nbsp;9</a>, and let <span class="math inline">\(g\)</span> be a <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function">measurable function</a> on <span class="math inline">\(\mathcal{R}(Y)\)</span>. The <strong>integral of <span class="math inline">\(g\)</span> against the <a href="#/def-cond-distribution">conditional distribution</a> of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X = x\)</span></strong> is the <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral">integral</a> of <span class="math inline">\(g\)</span> with respect to the <a href="#/def-cond-distribution">conditional distribution</a> of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X = x\)</span>, and is <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes" class="cross-site-xref">denoted</a> by:</p>
-<p><span id="eq-cond-distribution-integral-notation"><span class="math display">\[\int_{\mathcal{R}(Y)} g(y) \, \Pr(Y \in dy \mid X = x) \tag{42}\]</span></span></p>
+<p><span id="eq-cond-distribution-integral-notation"><span class="math display">\[\int_{\mathcal{R}(Y)} g(y) \, \Pr(Y \in dy \mid X = x) \tag{46}\]</span></span></p>
 <p>As in the <a href="./random-variables.html#def-distribution-integral">integral against a distribution</a>, <span class="math inline">\(dy\)</span> stands for a small <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-set">set</a> around <span class="math inline">\(y\)</span>, and <span class="math inline">\(\Pr(Y \in dy \mid X = x)\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes">denotes</a> the <a href="./probability-basics.html#def-probability">probability</a> that <span class="math inline">\(Y\)</span> lands in that set, given <span class="math inline">\(X = x\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-cond-distribution-integral-indicator" class="theorem example">
-<p><span class="theorem-title"><strong>Example 17 (Integrating an indicator against the conditional distribution of the waiting time)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 18 (Integrating an indicator against the conditional distribution of the waiting time)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file: X is the coin flip and Y is the waiting time of the example this one continues -->
 <!-- no-figure: one integral of an indicator function, whose value is one probability -->
-<p>In <a href="#/exm-cond-distribution" class="quarto-xref">Example&nbsp;16</a>, given <span class="math inline">\(X = 1\)</span>, the <a href="./probability-basics.html#def-probability">probability</a> that <span class="math inline">\(Y\)</span> is in <span class="math inline">\([0, 1]\)</span> is <span class="math inline">\(\tfrac{1}{2}\)</span>. Let <span class="math inline">\(g(y) = {\mathbb{1}\mathopen{}\left(y \in [0, 1]\right)\mathclose{}}\)</span>, the <a href="https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function">indicator function</a> of <span class="math inline">\([0, 1]\)</span>. As in <a href="random-variables.html#exm-distribution-integral">Example: Integrating an indicator against the distribution of the number of heads</a>, the <a href="#/def-cond-distribution-integral">integral</a> of an <a href="https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function">indicator</a> against the <a href="#/def-cond-distribution">conditional distribution</a> is the probability of its <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-set">set</a>, here under the conditional distribution:</p>
+<p>In <a href="#/exm-cond-distribution" class="quarto-xref">Example&nbsp;17</a>, given <span class="math inline">\(X = 1\)</span>, the <a href="./probability-basics.html#def-probability">probability</a> that <span class="math inline">\(Y\)</span> is in <span class="math inline">\([0, 1]\)</span> is <span class="math inline">\(\tfrac{1}{2}\)</span>. Let <span class="math inline">\(g(y) = {\mathbb{1}\mathopen{}\left(y \in [0, 1]\right)\mathclose{}}\)</span>, the <a href="https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function">indicator function</a> of <span class="math inline">\([0, 1]\)</span>. As in <a href="random-variables.html#exm-distribution-integral">Example: Integrating an indicator against the distribution of the number of heads</a>, the <a href="#/def-cond-distribution-integral">integral</a> of an <a href="https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function">indicator</a> against the <a href="#/def-cond-distribution">conditional distribution</a> is the probability of its <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-set">set</a>, here under the conditional distribution:</p>
 <p><span id="eq-exm-cond-distribution-integral-indicator"><span class="math display">\[
 \begin{aligned}
 &amp;\int_{\mathcal{R}(Y)} {\mathbb{1}\mathopen{}\left(y \in [0, 1]\right)\mathclose{}} \, \Pr(Y \in dy \mid X = 1) \\
 &amp;= \Pr(Y \in [0, 1] \mid X = 1)
 &amp;&amp; \text{(integral of an indicator)} \\
 &amp;= \tfrac{1}{2}
-&amp;&amp; \text{(}\href{#eq-cond-distribution-coin}{\text{Equation~41}}\text{)}
+&amp;&amp; \text{(}\href{#eq-cond-distribution-coin}{\text{Equation~45}}\text{)}
 \end{aligned}
-\tag{43}\]</span></span></p>
+\tag{47}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-cond-distribution-integral" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 5 (An integral against the conditional distribution is an integral against the conditional density)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Theorem 6 (An integral against the conditional distribution is an integral against the conditional density)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file: X and Y are as in the definition of a conditional density, and g is any measurable function -->
 <p>Let <span class="math inline">\(X\)</span>, <span class="math inline">\(Y\)</span>, <span class="math inline">\(\nu\)</span> and <span class="math inline">\(x\)</span> be as in <a href="#/def-cond-density" class="quarto-xref">Definition&nbsp;9</a>, and let <span class="math inline">\(g\)</span> be a <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function">measurable function</a> on <span class="math inline">\(\mathcal{R}(Y)\)</span>. Then the <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral">integral</a> of <span class="math inline">\(g\)</span> against the <a href="#/def-cond-distribution">conditional distribution</a> of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X = x\)</span> is the integral of <span class="math inline">\(g\)</span> times the <a href="#/def-cond-density">conditional density</a>, against <span class="math inline">\(\nu\)</span>, and one integral <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable" class="cross-site-xref">converges absolutely</a> <a href="https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff" class="cross-site-xref">exactly when</a> the other does:</p>
 <p><span id="eq-cond-distribution-integral"><span class="math display">\[
 \int_{\mathcal{R}(Y)} g(y) \, \Pr(Y \in dy \mid X = x)
 = \int_{\mathcal{R}(Y)} g(y) \, \mathbb{p}(Y = y \mid X = x) \, d\nu(y)
-\tag{44}\]</span></span></p>
+\tag{48}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(A \subseteq \mathcal{R}(Y)\)</span> be a <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measurable-set">measurable set</a>. The <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral">integral</a> of its <a href="https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function">indicator function</a> against the <a href="#/def-cond-distribution">conditional distribution</a> is <span class="math inline">\(\Pr(Y \in A \mid X = x)\)</span>, and so is its integral against <span class="math inline">\(\mathbb{p}(Y = y \mid X = x) \, d\nu(y)\)</span>, by <a href="#/def-cond-distribution" class="quarto-xref">Definition&nbsp;10</a>:</p>
@@ -1475,14 +1543,14 @@ Figure&nbsp;5: <a href="#/def-cond-pdf">Conditional PDF</a> of birthweight at 40
 &amp;= \int_{\mathcal{R}(Y)} {\mathbb{1}\mathopen{}\left(y \in A\right)\mathclose{}} \, \mathbb{p}(Y = y \mid X = x) \, d\nu(y)
 &amp;&amp; \text{(conditional distribution)}
 \end{aligned}
-\tag{45}\]</span></span></p>
-<p>Integrals are linear and pass to increasing <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit">limits</a>, so they agree for every non-negative <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function">measurable function</a>, and in particular for <span class="math inline">\(g^{+}\)</span> and <span class="math inline">\(g^{-}\)</span>, the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-positive-negative-parts">positive part</a> and <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-negative-part">negative part</a> of <span class="math inline">\(g\)</span>. Taking <span class="math inline">\(\mathopen{}\left|g\right|\mathclose{} = g^{+} + g^{-}\)</span> shows that one integral <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable" class="cross-site-xref">converges absolutely</a> <a href="https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff" class="cross-site-xref">exactly when</a> the other does, and taking <span class="math inline">\(g = g^{+} - g^{-}\)</span> gives <a href="#/eq-cond-distribution-integral" class="quarto-xref">Equation&nbsp;44</a>. This proof follows the proof of <a href="./expectation.html#thm-expectation-density">the density form of the expectation</a>.</p>
+\tag{49}\]</span></span></p>
+<p>Integrals are linear and pass to increasing <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit">limits</a>, so they agree for every non-negative <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function">measurable function</a>, and in particular for <span class="math inline">\(g^{+}\)</span> and <span class="math inline">\(g^{-}\)</span>, the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-positive-negative-parts">positive part</a> and <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-negative-part">negative part</a> of <span class="math inline">\(g\)</span>. Taking <span class="math inline">\(\mathopen{}\left|g\right|\mathclose{} = g^{+} + g^{-}\)</span> shows that one integral <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable" class="cross-site-xref">converges absolutely</a> <a href="https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff" class="cross-site-xref">exactly when</a> the other does, and taking <span class="math inline">\(g = g^{+} - g^{-}\)</span> gives <a href="#/eq-cond-distribution-integral" class="quarto-xref">Equation&nbsp;48</a>. This proof follows the proof of <a href="./expectation.html#thm-expectation-density">the density form of the expectation</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-cond-distribution-integral" class="theorem example">
-<p><span class="theorem-title"><strong>Example 18 (Integrating the waiting time against its conditional distribution)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 19 (Integrating the waiting time against its conditional distribution)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file: X is the coin flip, Y is the waiting time, y is its value, and g is the function to integrate -->
 <!-- no-figure: one integral of a linear function over an interval -->
-<p>In <a href="#/exm-cond-density" class="quarto-xref">Example&nbsp;15</a>, given <span class="math inline">\(X = 1\)</span> the <a href="#/def-cond-density">conditional density</a> of <span class="math inline">\(Y\)</span> is <span class="math inline">\(\tfrac{1}{2}\)</span> on <span class="math inline">\([0, 2]\)</span> and <span class="math inline">\(0\)</span> elsewhere, with respect to <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure">Lebesgue measure</a>. With <span class="math inline">\(g(y) = y\)</span>, <a href="#/thm-cond-distribution-integral" class="quarto-xref">Theorem&nbsp;5</a> gives:</p>
+<p>In <a href="#/exm-cond-density" class="quarto-xref">Example&nbsp;16</a>, given <span class="math inline">\(X = 1\)</span> the <a href="#/def-cond-density">conditional density</a> of <span class="math inline">\(Y\)</span> is <span class="math inline">\(\tfrac{1}{2}\)</span> on <span class="math inline">\([0, 2]\)</span> and <span class="math inline">\(0\)</span> elsewhere, with respect to <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure">Lebesgue measure</a>. With <span class="math inline">\(g(y) = y\)</span>, <a href="#/thm-cond-distribution-integral" class="quarto-xref">Theorem&nbsp;6</a> gives:</p>
 <p><span id="eq-cond-distribution-integral-coin"><span class="math display">\[
 \begin{aligned}
 \int_{\mathcal{R}(Y)} y \, \Pr(Y \in dy \mid X = 1)
@@ -1495,7 +1563,7 @@ Figure&nbsp;5: <a href="#/def-cond-pdf">Conditional PDF</a> of birthweight at 40
 &amp;= 1
 &amp;&amp; \text{(multiply)}
 \end{aligned}
-\tag{46}\]</span></span></p>
+\tag{50}\]</span></span></p>
 </div>
 </section><section id="references" class="slide level2 unnumbered"><h2>References</h2>
 </section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
@@ -1865,6 +1933,7 @@ Figure&nbsp;5: <a href="#/def-cond-pdf">Conditional PDF</a> of birthweight at 40
     // that holds it), match each fold to a tab by language, and move it to the top of that tab.
     // When the folds outnumber the tabs (a data div's preview has two chunks per tab, and a chunk
     // with several outputs has one fold per output), give each chunk's folds back to its output instead.
+    // When the summaries cannot tell the chunks apart, match the folds to the outputs one by one.
     // The selectors cover both the website tabsets (Bootstrap) and the slide tabsets (tabby).
     document.querySelectorAll("div.panel-tabset").forEach(function (tabset) {
       var anchor = tabset.closest("div.quarto-float") || tabset;
@@ -1913,6 +1982,29 @@ Figure&nbsp;5: <a href="#/def-cond-pdf">Conditional PDF</a> of birthweight at 40
           });
         });
         if (cells.length !== groups.length) {
+          // On a site where every fold has the same summary, such as "Show code", adjacent chunks
+          // of one language merge into one group. Each output still has its own fold, in document
+          // order, so when the two counts agree, the i-th fold goes just above the i-th output.
+          // Move nothing when that would put a fold in another language's tab: the counts can also
+          // agree by chance, when one chunk hides its code and another has no output.
+          var allOutputs = [];
+          cells.forEach(function (cell) {
+            allOutputs.push.apply(allOutputs, Array.prototype.slice.call(cell.children));
+          });
+          var labels = tabs.map(function (tab) {
+            return tab.textContent.trim().toLowerCase();
+          });
+          var fits = allOutputs.length === folds.length && folds.every(function (fold, i) {
+            var pane = panes.findIndex(function (candidate) {
+              return candidate.contains(allOutputs[i]);
+            });
+            return labels.indexOf(language(fold)) < 0 || labels[pane] === language(fold);
+          });
+          if (fits) {
+            folds.forEach(function (fold, i) {
+              allOutputs[i].parentNode.insertBefore(fold, allOutputs[i]);
+            });
+          }
           return;
         }
         groups.forEach(function (group, i) {
