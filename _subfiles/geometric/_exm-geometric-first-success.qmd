@@ -1,0 +1,22 @@
+::: {#exm-geometric-first-success}
+#### Flipping a fair coin until the first head
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is the number of flips, and x is a value of it. -->
+<!-- no-figure: the example lists three short sequences of flips -->
+
+Flip a fair coin until it lands heads,
+and let $X$ be the number of flips.
+@thm-geometric-first-success applies with $\prob = \frac{1}{2}$.
+Only one [sequence](@mcs:def-sequence) of flips gives each value of $X$:
+
+- **One flip:** heads at once, with [probability](#def-probability) $\frac{1}{2}$.
+- **Two flips:** tails and then heads, with probability $\frac{1}{4}$.
+- **Three flips:** two tails and then heads, with probability $\frac{1}{8}$.
+
+Here both factors in @eq-geometric-first-success are [powers](@mds:def-power) of one half:
+
+$$
+\Prf{X = x} = \paren{\frac{1}{2}}^{x}, \quad x \in \posints
+$$ {#eq-exm-geometric-first-success}
+
+:::

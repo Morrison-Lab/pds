@@ -1,0 +1,48 @@
+::: {#thm-geometric-first-success}
+#### The number of trials until the first success has a geometric distribution
+<!-- check-literal-math-letters: ignore-file -->
+<!-- The B_i are the trials, X is the number of trials until the first success, and i, n and x are positive integers. -->
+
+Let $B_1, B_2, \dots$ be [random variables](#def-random-variable),
+each with the [Bernoulli distribution](#def-bernoulli) $\Ber(\prob)$,
+where $\prob$ is [strictly](@mds:def-strict-inequality) between $0$ and $1$.
+Suppose that $B_1, \dots, B_n$ are [independent](#def-indpt) [for every](@mcs:def-universal-quantifier) [positive integer](@mcs:def-positive-integer) $n$.
+Let $X$ be the number of the first trial that succeeds,
+and let $X$ be $0$ if no trial succeeds.
+A trial succeeds [if](@mcs:def-implies) its variable is $1$.
+Then $X$ has the [geometric distribution](#def-geometric-dist) with success [probability](#def-probability) $\prob$:
+
+$$
+\Prf{X = x} = \prob \cd \paren{1 - \prob}^{x - 1}, \quad x \in \posints
+$$ {#eq-geometric-first-success}
+
+:::
+
+::: proof
+
+Let $x$ be a [positive integer](@mcs:def-positive-integer).
+The first trial that succeeds is trial $x$ [exactly when](@mcs:def-iff) the first $x - 1$ trials fail
+and trial $x$ succeeds:
+
+$$
+\ba
+&\Prf{X = x}
+\\
+&= \Prf{B_1 = 0, \dots, B_{x - 1} = 0, B_x = 1}
+&& \text{(definition of } X \text{)}
+\\
+&= \Prf{B_1 = 0} \cdots \Prf{B_{x - 1} = 0} \cd \Prf{B_x = 1}
+&& \text{(independence)}
+\\
+&= \paren{1 - \prob}^{x - 1} \cd \prob
+&& \text{(Bernoulli distribution)}
+\\
+&= \prob \cd \paren{1 - \prob}^{x - 1}
+&& \text{(reorder)}
+\ea
+$$ {#eq-prf-geometric-first-success}
+
+@lem-geometric-partial-sum shows that these [probabilities](#def-probability) add up to $1$,
+so $X = 0$ has probability $0$.
+
+:::

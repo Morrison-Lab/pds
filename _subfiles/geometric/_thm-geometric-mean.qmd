@@ -1,0 +1,61 @@
+::: {#thm-geometric-mean}
+#### The mean of a geometric distribution is one divided by its success probability
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is the number of trials, x is a value of it, and w is the index of a second sum. -->
+
+Let $X$ have the [geometric distribution](#def-geometric-dist) with success [probability](#def-probability) $\prob$.
+The [expectation of](#def-expectation) $X$ is one divided by the success probability $\prob$:
+
+$$
+\E{X} = \frac{1}{\prob}
+$$ {#eq-geometric-mean}
+
+:::
+
+::: proof
+
+A [positive integer](@mcs:def-positive-integer) $x$ is the number of [integers](@mcs:def-integers) $w$ from $0$ to $x - 1$.
+So the [sum](@mds:def-summation) that defines the [expectation](#def-expectation) is a double sum.
+Its terms are non-negative,
+so [Tonelli's theorem](@mds:thm-tonelli-measure) lets us add them in the other order:
+
+$$
+\ba
+\E{X}
+&= \sumto{x}{\infty} x \cd \Prf{X = x}
+&& \text{(definition of expectation)}
+\\
+&= \sumto{x}{\infty} \sum_{w = 0}^{x - 1} \Prf{X = x}
+&& \text{(} x \text{ equal terms)}
+\\
+&= \sum_{w = 0}^{\infty} \sum_{x = w + 1}^{\infty} \Prf{X = x}
+&& \text{(Tonelli's theorem)}
+\\
+&= \sum_{w = 0}^{\infty} \Prf{X > w}
+&& \text{(add the masses)}
+\ea
+$$ {#eq-prf-geometric-mean-tails}
+
+@thm-geometric-tail gives each of these [probabilities](#def-probability):
+
+$$
+\ba
+\sum_{w = 0}^{\infty} \Prf{X > w}
+&= \sum_{w = 0}^{\infty} \paren{1 - \prob}^w
+&& \text{(wait longer than } w \text{)}
+\\
+% <!-- check-macro-expansions: allow: the exponent belongs to each term, so sumtof does not fit -->
+&= \sumto{x}{\infty} \paren{1 - \prob}^{x - 1}
+&& \text{(} x = w + 1 \text{)}
+\\
+&= \frac{1}{\prob} \cd \sumto{x}{\infty} \prob \cd \paren{1 - \prob}^{x - 1}
+&& \text{(multiply and divide by } \prob \text{)}
+\\
+&= \frac{1}{\prob}
+&& \text{(the probabilities add up to } 1 \text{)}
+\ea
+$$ {#eq-prf-geometric-mean}
+
+The last line uses @lem-geometric-partial-sum.
+
+:::

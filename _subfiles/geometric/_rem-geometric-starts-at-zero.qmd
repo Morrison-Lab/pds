@@ -1,0 +1,19 @@
+::: {#rem-geometric-starts-at-zero}
+#### Some references count the failures instead of the trials
+<!-- check-literal-math-letters: ignore-file -->
+<!-- one-point-remark-ok: the second paragraph says what the other version counts -->
+<!-- X counts trials, Y counts failures, and y is a value of Y. -->
+
+Let $X$ have the [geometric distribution](#def-geometric-dist) with success [probability](#def-probability) $\prob$.
+Some references give the name "geometric distribution" to the [distribution](#def-distribution) of $Y = X - 1$ instead,
+which starts at $0$ [@wikipedia_geometric_distribution]:
+
+$$
+\Prf{Y = y} = \prob \cd \paren{1 - \prob}^{y}, \quad y \in \nonnegints
+$$ {#eq-geometric-starts-at-zero}
+
+If $X$ is the number of trials until the first success,
+then $Y$ is the number of failures before it.
+R's [`dgeom()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Geometric.html) computes @eq-geometric-starts-at-zero.
+
+:::

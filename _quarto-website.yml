@@ -93,6 +93,7 @@ website:
         menu:
           - distributions.qmd
           - categorical-multinomial.qmd
+          - geometric-distribution.qmd
           - beta-distribution.qmd
           - chaos.qmd
           - mixture-distributions.qmd
@@ -163,6 +164,7 @@ website:
         contents:
           - distributions.qmd
           - categorical-multinomial.qmd
+          - geometric-distribution.qmd
           - beta-distribution.qmd
           - chaos.qmd
           - mixture-distributions.qmd

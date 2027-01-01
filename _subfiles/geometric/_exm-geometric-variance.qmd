@@ -1,0 +1,36 @@
+::: {#exm-geometric-variance}
+#### The number of choices varies almost as much as its own mean
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is the number of choices. -->
+<!-- no-figure: the example substitutes one number into a formula -->
+
+@thm-geometric-variance gives the [variance](#def-variance) of the number of choices $X$ in @exm-geometric-mean:
+
+$$
+\ba
+\Var{X}
+&= \paren{1 - \frac{68}{392}} \cd \paren{\frac{392}{68}}^2
+&& \text{(substitute)}
+\\
+&\approx 27.47
+&& \text{(evaluate)}
+\ea
+$$ {#eq-exm-geometric-variance}
+
+The [standard deviation](#def-sd) is the [square root](@mds:def-square-root) of the variance,
+about $5.24$ choices.
+The standard deviation is close to the mean, $5.76$ choices.
+
+```{r}
+#| include: false
+success_share <- 68 / 392
+wait_variance <- (1 - success_share) / success_share^2
+variance_error <- abs(wait_variance - 27.47)
+deviation_error <- abs(wait_variance^0.5 - 5.24)
+stopifnot(
+  variance_error < 0.005,
+  deviation_error < 0.005
+)
+```
+
+:::

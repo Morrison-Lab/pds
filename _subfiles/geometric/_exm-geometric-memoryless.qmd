@@ -1,0 +1,26 @@
+::: {#exm-geometric-memoryless}
+#### Nine tails in a row do not make heads more likely
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is the number of flips. -->
+<!-- no-figure: the example computes one conditional probability -->
+
+Flip a fair coin until the first head,
+as in @exm-geometric-first-success,
+and suppose that the first nine flips were all tails.
+@thm-geometric-memoryless with $v = 9$ and $w = 1$ gives the [probability](#def-probability) that the tenth flip is a tail too:
+
+$$
+\ba
+\condPr{X > 10}{X > 9}
+&= \Prf{X > 1}
+&& \text{(memoryless)}
+\\
+&= \frac{1}{2}
+&& \text{(wait longer than } 1 \text{)}
+\ea
+$$ {#eq-exm-geometric-memoryless}
+
+The nine tails change nothing:
+the next flip is still as likely to be heads as tails.
+
+:::

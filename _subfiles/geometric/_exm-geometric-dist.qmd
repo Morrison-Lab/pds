@@ -1,0 +1,88 @@
+::: {#exm-geometric-dist}
+#### The number of cars chosen until the first European one
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is the number of choices. -->
+
+```{r}
+#| include: false
+#| file: pds/_subfiles/categorical-multinomial/_origin-shares.R
+```
+
+[Choose a car at random](#def-random-choice) from the [Auto data](#exm-random-choice-auto) [@james2021islr2e],
+put it back,
+and choose again,
+until the chosen car is European.
+Let $X$ be the number of choices.
+Of the 392 cars, 68 are European,
+so @thm-geometric-first-success will show that $X$ has the <!-- check-forward-crossrefs: allow: the theorem needs this definition, so it comes later on this page -->
+[geometric distribution](#def-geometric-dist)
+with success [probability](#def-probability) $\frac{68}{392}$.
+
+@fig-geometric-dist draws its [mass function](#def-pmf).
+One choice is the most likely number.
+Each further choice multiplies the probability by $1 - \frac{68}{392}$,
+which is about $0.83$.
+
+```{r}
+#| label: fig-geometric-dist
+#| fig-cap: >-
+#|   The geometric distribution with success probability 68/392,
+#|   drawn for 1 to 25 choices
+#| fig-alt: >-
+#|   Twenty-five vertical bars, one for each number of choices from 1 to 25.
+#|   The first bar is about 0.17 high.
+#|   Each bar is about 0.83 times as high as the bar before it,
+#|   so the bars shrink toward zero without reaching it.
+#| fig-width: 6
+#| fig-height: 3.5
+#| code-fold: true
+
+european_probability <- 68 / 392
+wait_label <- "Number of choices until the first European car"
+wait_probability_label <- "Probability"
+
+# dgeom() counts the failures before the first success,
+# which is one less than the number of choices
+wait_masses <-
+  tibble::tibble(choices = 1:25) |>
+  dplyr::mutate(
+    failures = choices - 1,
+    probability = dgeom(failures, prob = european_probability)
+  )
+
+wait_plot <-
+  wait_masses |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = choices,
+    y = probability
+  ) +
+  ggplot2::geom_col(
+    fill = "grey75",
+    colour = "black"
+  ) +
+  ggplot2::labs(
+    x = wait_label,
+    y = wait_probability_label
+  )
+
+print(wait_plot)
+```
+
+```{r}
+#| include: false
+# The claims that the prose and the alt text make.
+european_cars <- origin_shares$n[[2]]
+step_ratios <- wait_masses$probability[-1] / wait_masses$probability[-25]
+ratio_errors <- abs(step_ratios - 0.83)
+first_mass <- wait_masses$probability[[1]]
+first_error <- abs(first_mass - 0.17)
+stopifnot(
+  european_cars == 68,
+  nrow(auto) == 392,
+  ratio_errors < 0.005,
+  first_error < 0.005
+)
+```
+
+:::

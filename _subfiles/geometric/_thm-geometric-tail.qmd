@@ -1,0 +1,42 @@
+::: {#thm-geometric-tail}
+#### The probability of a wait longer than a given number of trials is a power
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is the number of trials, x is a value of it, and w is a number of trials. -->
+
+Let $X$ have the [geometric distribution](#def-geometric-dist) with success [probability](#def-probability) $\prob$.
+[For every](@mcs:def-universal-quantifier) [non-negative integer](@mcs:def-nonnegative-integers) $w$,
+the probability that $X$ is more than $w$ is the $w$th [power](@mds:def-power) of $1 - \prob$:
+
+$$
+\Prf{X > w} = \paren{1 - \prob}^w, \quad w \in \nonnegints
+$$ {#eq-geometric-tail}
+
+:::
+
+::: proof
+
+For $w = 0$, both sides are $1$,
+because $X$ is a [positive integer](@mcs:def-positive-integer) with [probability](#def-probability) $1$.
+For a positive integer $w$:
+
+$$
+\ba
+\Prf{X > w}
+&= 1 - \Prf{X \le w}
+&& \text{(complement rule)}
+\\
+&= 1 - \sumto{x}{w} \prob \cd \paren{1 - \prob}^{x - 1}
+&& \text{(add the masses)}
+\\
+&= 1 - \paren{1 - \paren{1 - \prob}^w}
+&& \text{(first } w \text{ probabilities)}
+\\
+&= \paren{1 - \prob}^w
+&& \text{(simplify)}
+\ea
+$$ {#eq-prf-geometric-tail}
+
+The first line uses @cor-p-neg0,
+and the third uses @lem-geometric-partial-sum.
+
+:::

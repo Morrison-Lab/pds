@@ -1,0 +1,81 @@
+::: {#thm-geometric-variance}
+#### The variance of a geometric distribution is the failure probability over the squared success probability
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is the number of trials, x is a value of it, and w is the index of a second sum. -->
+
+Let $X$ have the [geometric distribution](#def-geometric-dist) with success [probability](#def-probability) $\prob$.
+The [variance](#def-variance) of $X$ is the failure probability $1 - \prob$ divided by the [square](@mds:def-square) of the success probability $\prob$:
+
+$$
+\Var{X} = \frac{1 - \prob}{\prob^2}
+$$ {#eq-geometric-variance}
+
+:::
+
+::: proof
+
+The [integers](@mcs:def-integers) from $0$ to $x - 1$ add up to $\frac{x (x - 1)}{2}$,
+so $x (x - 1)$ is twice their [sum](@mds:def-summation).
+[LOTUS](#thm-lotus) and the same change of order as in the [proof](@mcs:def-proof) of @thm-geometric-mean give:
+
+$$
+\ba
+\E{X (X - 1)}
+&= \sumto{x}{\infty} x (x - 1) \cd \Prf{X = x}
+&& \text{(LOTUS)}
+\\
+&= 2 \cd \sumto{x}{\infty} \sum_{w = 0}^{x - 1} w \cd \Prf{X = x}
+&& \text{(twice the sum)}
+\\
+&= 2 \cd \sum_{w = 0}^{\infty} \sum_{x = w + 1}^{\infty} w \cd \Prf{X = x}
+&& \text{(Tonelli's theorem)}
+\\
+&= 2 \cd \sum_{w = 0}^{\infty} w \cd \Prf{X > w}
+&& \text{(add the masses)}
+\ea
+$$ {#eq-prf-geometric-variance-tails}
+
+The term for $w = 0$ is $0$.
+The other terms are multiples of the terms of $\E{X}$:
+
+$$
+\ba
+2 \cd \sumto{w}{\infty} w \cd \Prf{X > w}
+&= 2 \cd \sumto{w}{\infty} w \cd \paren{1 - \prob}^w
+&& \text{(wait longer than } w \text{)}
+\\
+&= \frac{2 \paren{1 - \prob}}{\prob} \cd \sumto{w}{\infty} w \cd \prob \cd \paren{1 - \prob}^{w - 1}
+&& \text{(factor)}
+\\
+&= \frac{2 \paren{1 - \prob}}{\prob} \cd \E{X}
+&& \text{(definition of expectation)}
+\\
+&= \frac{2 \paren{1 - \prob}}{\prob^2}
+&& \text{(mean } 1 / \prob \text{)}
+\ea
+$$ {#eq-prf-geometric-factorial-moment}
+
+Since $X^2 = X (X - 1) + X$,
+@thm-variance and [linearity of expectation](#thm-linearity-expectation) give:
+
+$$
+\ba
+\Var{X}
+&= \E{X^2} - \sqf{\E{X}}
+&& \text{(simplified variance)}
+\\
+&= \E{X (X - 1)} + \E{X} - \sqf{\E{X}}
+&& \text{(linearity)}
+\\
+&= \frac{2 \paren{1 - \prob}}{\prob^2} + \frac{1}{\prob} - \frac{1}{\prob^2}
+&& \text{(substitute)}
+\\
+&= \frac{2 - 2 \prob + \prob - 1}{\prob^2}
+&& \text{(common denominator)}
+\\
+&= \frac{1 - \prob}{\prob^2}
+&& \text{(simplify)}
+\ea
+$$ {#eq-prf-geometric-variance}
+
+:::
