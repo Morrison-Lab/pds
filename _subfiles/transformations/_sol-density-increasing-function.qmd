@@ -1,7 +1,7 @@
 ::: {#sol-density-increasing-function}
 
 <!-- check-literal-math-letters: ignore-file -->
-<!-- The letters are those of the exercise, and F is the CDF of X. -->
+<!-- The letters are those of the exercise. -->
 Let $\cdf$ be the [CDF](#def-cdf) of $X$.
 Take any two numbers $c < d$ in $J$.
 Since $g$ is increasing,
@@ -17,14 +17,14 @@ $$
 && \text{(additivity)} \\
 &= \int_c^d \deriv{y} \cdff{h(y)} \, dy
 && \text{(fundamental theorem of calculus)} \\
-&= \int_c^d f(h(y)) \, h'(y) \, dy
+&= \int_c^d \pdf(h(y)) \, h'(y) \, dy
 && \text{(chain rule)}
 \ea
 $$ {#eq-density-increasing-function-steps}
 
-The last line uses $\cdf' = f$ on $I$,
+The last line uses $\cdf' = \pdf$ on $I$,
 which @thm-cdf-derivative-is-density gives
-because $f$ is [continuous on](@mds:def-continuous-on-interval) $I$.
+because $\pdf$ is [continuous on](@mds:def-continuous-on-interval) $I$.
 
 The [random variable](#def-random-variable) $Y$ never falls outside $J$,
 so its [density](#def-pdf) can be $0$ there.
@@ -32,8 +32,8 @@ An [interval](@mcs:def-interval) that reaches an end of $J$ is a limiting case o
 A density of $Y$ is therefore:
 
 $$
-f_Y(y) = \begin{cases}
-f(h(y)) \, h'(y), & y \in J \\
+\pdf_Y(y) = \begin{cases}
+\pdf(h(y)) \, h'(y), & y \in J \\
 0, & \text{otherwise}
 \end{cases}
 $$ {#eq-density-increasing-function}

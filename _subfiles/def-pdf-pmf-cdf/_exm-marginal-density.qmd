@@ -1,31 +1,32 @@
 :::{#exm-marginal-density}
 #### Marginal densities on the triangle
+<!-- check-literal-math-letters: ignore-file: X and Y are two random variables, and x and y are their values -->
 <!-- no-figure: the two marginal densities are straight lines, given by their formulas -->
 
-For the [joint density](#def-joint-pdf) of @exm-joint-pdf and $x \in [0, 1]$,
-$f_{X,Y}(x, y) = 2$ [exactly when](@mcs:def-iff) $x \le y \le 1$, so:
+For the [joint density](#def-joint-pdf) of @exm-joint-pdf and $x \in \sb{0, 1}$,
+$\pdf_{X,Y}(x, y) = 2$
+[exactly when](@mcs:def-iff) $y \in \sb{x, 1}$.
+So:
 
 $$
 \ba
-f_X(x)
-&= \int_{-\infty}^{\infty} f_{X,Y}(x, y)\,dy
-&& \text{(marginal density from a joint density)} \\
+\pdf_X(x)
+&= \int_{-\infty}^{\infty} \pdf_{X,Y}(x, y)\,dy
+&& \text{(marginal density)} \\
 &= \int_x^1 2\,dy
-&& \text{(} f_{X,Y}(x, y) = 2 \text{ for } x \le y \le 1 \text{, else } 0 \text{)} \\
+&& \text{(density 2 for } y \in \sb{x, 1} \text{, else 0)} \\
 &= 2(1 - x)
 && \text{(integrate)}
 \ea
-$$
+$$ {#eq-exm-marginal-density-x}
 
-The same calculation with the roles swapped gives
+The same calculation with the roles swapped gives, for $y \in \sb{0, 1}$:
 
 $$
 \begin{aligned}
-f_Y(y) &= \int_0^y 2\,dx \\
+\pdf_Y(y) &= \int_0^y 2\,dx \\
 &= 2y
 \end{aligned}
-$$
-
-for $y \in [0, 1]$.
+$$ {#eq-exm-marginal-density-y}
 
 :::

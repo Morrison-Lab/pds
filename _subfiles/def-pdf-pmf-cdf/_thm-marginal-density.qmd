@@ -1,36 +1,37 @@
 :::{#thm-marginal-density}
 #### Marginal density from a joint density
-<!-- check-literal-math-letters: ignore-file: X and Y are any two random variables, and f is a density -->
+<!-- check-literal-math-letters: ignore-file: X and Y are any two random variables, x and y are their values, and a and b are the ends of an interval -->
 
-If $X$ and $Y$ have [joint density](#def-joint-pdf) $f_{X,Y}$,
-then $X$ has the [density](#def-pdf):
+If $X$ and $Y$ have [joint density](#def-joint-pdf) $\pdf_{X,Y}$,
+then the [integral](@mds:def-integral) of $\pdf_{X,Y}$ over $y$ is a [density](#def-pdf) $\pdf_X$ of $X$:
 
-$$f_X(x) = \int_{-\infty}^{\infty} f_{X,Y}(x, y)\,dy$$
+$$\pdf_X(x) = \int_{-\infty}^{\infty} \pdf_{X,Y}(x, y)\,dy$$ {#eq-marginal-density}
 
 :::
 
 ::: proof
 
-For $a \le b$, the [event](#def-event) $\{a \le X \le b\}$ is the event that $(X, Y)$ falls in the strip $[a, b] \times \reals$, so:
+For $a \le b$, the [event](#def-event) $\set{X \in \sb{a, b}}$ is the event that $(X, Y)$ falls in the strip $\sb{a, b} \times \reals$.
+So:
 
 $$
 \ba
-\Pr(a \le X \le b)
-&= \Pr((X, Y) \in [a, b] \times \reals)
+\Prf{X \in \sb{a, b}}
+&= \Prf{(X, Y) \in \sb{a, b} \times \reals}
 && \text{(same event)} \\
-&= \iint_{[a, b] \times \reals} f_{X,Y}(x, y)\,dx\,dy
-&& \text{(definition of a joint density)} \\
-&= \int_a^b \paren{\int_{-\infty}^{\infty} f_{X,Y}(x, y)\,dy}\,dx
-&& \text{(iterate the integral; Tonelli's theorem)} \\
-&= \int_a^b f_X(x)\,dx
-&& \text{(definition of } f_X \text{)}
+&= \iint_{\sb{a, b} \times \reals} \pdf_{X,Y}(x, y)\,dx\,dy
+&& \text{(joint density)} \\
+&= \int_a^b \paren{\int_{-\infty}^{\infty} \pdf_{X,Y}(x, y)\,dy}\,dx
+&& \text{(Tonelli's theorem)} \\
+&= \int_a^b \pdf_X(x)\,dx
+&& \text{(definition of } \pdf_X \text{)}
 \ea
-$$
+$$ {#eq-prf-marginal-density}
 
 Tonelli's [theorem](@mcs:def-theorem) allows the [iterated integral](@mds:def-iterated-integral)
-because $f_{X,Y} \ge 0$
-([Fubini--Tonelli theorem](https://morrison-lab.github.io/mds/calculus-double-integrals.html#thm-fubini-tonelli);
+because $\pdf_{X,Y} \ge 0$
+([Fubini--Tonelli theorem](@mds:thm-fubini-tonelli);
 @billingsley1995probability, Theorem 18.3).
-So $f_X$ satisfies @def-pdf.
+So $\pdf_X$ meets [the definition of a density](#def-pdf).
 
 :::

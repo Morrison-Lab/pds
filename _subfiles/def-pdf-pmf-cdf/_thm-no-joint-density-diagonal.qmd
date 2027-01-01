@@ -1,40 +1,45 @@
 :::{#thm-no-joint-density-diagonal}
 #### Not every pair of continuous random variables has a joint density
+<!-- check-literal-math-letters: ignore-file: X is any continuous random variable, h is any non-negative function, x and y are numbers, A is a region, and L is a line -->
 
 If $X$ is a [continuous random variable](#def-continuous-rv),
 then the [pair](@mcs:def-ordered-pair) $(X, X)$ has no [joint density](#def-joint-pdf).
+[For every](@mcs:def-universal-quantifier) non-negative [function](@mcs:def-function) $h$ on $\reals^2$, there is a region $A \subseteq \reals^2$ with:
+
+$$\Prf{(X, X) \in A} \ne \iint_A h(x, y)\,dx\,dy$$ {#eq-no-joint-density-diagonal}
 
 :::
 
 ::: proof
 
-Suppose $f$ were a [joint density](#def-joint-pdf) of $(X, X)$,
-and let $L = \set{(x, y) : y = x}$ be the diagonal line.
+Suppose $\pdf_{X,X}$ were a [joint density](#def-joint-pdf) of $(X, X)$.
+Let $L = \set{(x, y) : y = x}$ be the diagonal line.
 Every [outcome](#def-experiment-outcome) $\outcome$ has $X(\outcome) = X(\outcome)$,
 so $\set{(X, X) \in L} = \samplespace$.
-For each $x$, the [function](@mcs:def-function) $y \mapsto \1{y = x} f(x, y)$ is $0$ except at the single point $y = x$,
+For each $x$, the [function](@mcs:def-function) $y \mapsto \1{y = x} \pdf_{X,X}(x, y)$ is $0$ except at $y = x$,
 so its [integral](@mds:def-integral) over $y$ is $0$.
 Then:
 
 $$
 \ba
 1
-&= \Pr((X, X) \in L)
-&& \text{(} \set{(X, X) \in L} = \samplespace \text{, and } \Pr(\samplespace) = 1 \text{)} \\
-&= \iint_L f(x, y)\,dx\,dy
+&= \Prf{(X, X) \in L}
+&& \text{(} \Pr(\samplespace) = 1 \text{)} \\
+&= \iint_L \pdf_{X,X}(x, y)\,dx\,dy
 && \text{(definition of a joint density)} \\
-&= \int_{-\infty}^{\infty} \paren{\int_{-\infty}^{\infty} \1{y = x} f(x, y)\,dy}\,dx
-&& \text{(iterate the integral; Tonelli's theorem)} \\
+&= \int_{-\infty}^{\infty} \paren{\int_{-\infty}^{\infty} \1{y = x} \pdf_{X,X}(x, y)\,dy}\,dx
+&& \text{(Tonelli's theorem)} \\
 &= \int_{-\infty}^{\infty} 0\,dx
-&& \text{(the inner integrand is 0 except at } y = x \text{)} \\
+&& \text{(the inner integral is 0)} \\
 &= 0
 && \text{(integrate)}
 \ea
-$$
+$$ {#eq-prf-no-joint-density-diagonal}
 
-which is a [contradiction](@mcs:def-contradiction).
-Tonelli's [theorem](@mcs:def-theorem) allows the [iterated integral](@mds:def-iterated-integral) because $f \ge 0$
-([Fubini--Tonelli theorem](https://morrison-lab.github.io/mds/calculus-double-integrals.html#thm-fubini-tonelli);
+The equality $1 = 0$ is a [contradiction](@mcs:def-contradiction).
+Tonelli's [theorem](@mcs:def-theorem) allows the [iterated integral](@mds:def-iterated-integral)
+because $\pdf_{X,X} \ge 0$
+([Fubini--Tonelli theorem](@mds:thm-fubini-tonelli);
 @billingsley1995probability, Theorem 18.3).
 
 :::

@@ -1,14 +1,17 @@
 :::{#def-joint-pdf}
 #### Joint probability density function (joint density)
+<!-- check-literal-math-letters: ignore-file: X and Y are any two random variables, x and y are their values, and A is a region -->
 
-For [jointly distributed](#def-jointly-distributed) [continuous random variables](#def-continuous-rv) $X$ and $Y$,
-a **joint probability density function** (**joint density**) of $X$ and $Y$,
-[denoted](@mcs:def-denotes) $f_{X,Y}(x, y)$ or $\p(X = x,\, Y = y)$,
-is a [function](@mcs:def-function) $f_{X,Y}$ on $\reals^2$ that satisfies:
+Let $X$ and $Y$ be [jointly distributed](#def-jointly-distributed) [continuous random variables](#def-continuous-rv).
+A **joint probability density function** (**joint density**) of $X$ and $Y$
+is a [function](@mcs:def-function) $\pdf_{X,Y}$ on $\reals^2$ that satisfies:
 
-- $f_{X,Y}(x, y) \ge 0$ for every $(x, y)$.
-- The [integral](@mds:def-integral) of $f_{X,Y}$ over any region $A \subseteq \reals^2$
+- $\pdf_{X,Y}(x, y) \ge 0$ [for every](@mcs:def-universal-quantifier) $(x, y)$.
+- The [integral](@mds:def-integral) of $\pdf_{X,Y}$ over any region $A \subseteq \reals^2$
   is the [probability](#def-probability) that the [pair](@mcs:def-ordered-pair) $(X, Y)$ falls in $A$:
-  $$\Pr((X, Y) \in A) = \iint_A f_{X,Y}(x, y)\,dx\,dy$$
+
+  $$\Prf{(X, Y) \in A} = \iint_A \pdf_{X,Y}(x, y)\,dx\,dy$$ {#eq-def-joint-pdf}
+
+The value $\pdf_{X,Y}(x, y)$ is also [denoted](@mcs:def-denotes) $\p(X = x,\, Y = y)$.
 
 :::

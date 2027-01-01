@@ -1,17 +1,18 @@
 ::: {#exm-density-linear-function}
 #### Doubling a uniform random number halves its density
 <!-- check-literal-math-letters: ignore-file -->
-<!-- X is a random variable, f a density, and y an argument. -->
+<!-- X is a random variable, Y is its double, and y an argument. -->
 
 Let $X \sim \text{Uniform}(0, 1)$,
-so that $f(x) = 1$ for $x \in (0, 1)$.
+so that $\pdf(x) = 1$ for $x \in (0, 1)$.
+Let $Y \eqdef 2X$.
 Take $a = 2$ and $b = 0$ in @cor-density-linear-function:
 
 $$
-f_{2X}(y) = \frac{1}{2} f\paren{\frac{y}{2}}
+\pdf_{Y}(y) = \frac{1}{2} \pdf\paren{\frac{y}{2}}
 $$ {#eq-density-linear-function-double}
 
-The values of $2X$ cover an [interval](@mcs:def-interval) that is twice as long,
+The values of $Y$ cover an [interval](@mcs:def-interval) that is twice as long,
 so the [density](#def-pdf) has to be half as high for its [integral](@mds:def-integral) to stay $1$ (@fig-density-linear-function).
 
 ```{r}
