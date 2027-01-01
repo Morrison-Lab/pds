@@ -20,7 +20,7 @@ b1 <- senility_coefs[["x"]]
 pander::pander(senility_coefs)
 ```
 
-Modeling $\condPr{\Outvar = 1}{\Predvar = \predvar}$ with the [fitted](@sds:def-fitted-model) [logistic regression](@sds:def-logistic-regression):
+Modeling $\condPr{\Outvar = 1}{\Predvar = \predvar}$ with the [fitted](@sds:def-fitted-model) [logistic regression](@rme:def-logistic-regression):
 
 $$\logit \condPr{\Outvar = 1}{\Predvar = \predvar} = `r sprintf("%.4f", b0)` - `r sprintf("%.4f", abs(b1))`\, \predvar$$ {#eq-cond-mixed-senility-logit}
 
