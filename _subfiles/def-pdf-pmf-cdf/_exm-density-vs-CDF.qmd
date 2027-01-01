@@ -1,34 +1,82 @@
 :::{#exm-density-vs-CDF}
 #### CDF and density of a uniform random variable
-<!-- check-literal-math-letters: ignore-file: X is a uniform random variable, f is its density, and t and x are real numbers -->
-<!-- no-figure: on the interval from 0 to 1 the CDF is a straight line and the density is constant -->
+<!-- check-literal-math-letters: ignore-file: X is a uniform random variable, and t and x are real numbers -->
 
-For $X \sim \text{Uniform}(0, 1)$ with the [density](#def-pdf) $f$ of @def-uniform,
-and $t \in [0, 1]$:
+For $X \sim \text{Uniform}(0, 1)$ with the [density](#def-pdf) $\pdf$ of @def-uniform,
+and $t \in \sb{0, 1}$:
 
 $$
 \ba
 \cdff{t}
-&= \int_{-\infty}^{t} f(x)\,dx
+&= \int_{-\infty}^{t} \pdf(x)\,dx
 && \text{(the CDF is the integral of the density)} \\
 &= \int_{-\infty}^{0} 0\,dx + \int_{0}^{t} 1\,dx
-&& \text{(split at 0, and substitute } f \text{)} \\
+&& \text{(split at 0, and substitute } \pdf \text{)} \\
 &= t
 && \text{(integrate)}
 \ea
-$$
+$$ {#eq-exm-density-vs-cdf}
 
-For $t \in (0, 1)$, where $f$ is [continuous](@mds:def-continuous),
+For $t \in (0, 1)$, where $\pdf$ is [continuous](@mds:def-continuous):
 
 $$
 \begin{aligned}
 \deriv{t} \cdff{t} &= 1 \\
-&= f(t).
+&= \pdf(t)
 \end{aligned}
-$$
+$$ {#eq-exm-density-vs-cdf-derivative}
 
-At $t = 1$, $f$ jumps from 1 to 0,
-and $\cdf$ has no [derivative](@mds:def-derivative):
+At $t = 1$, $\pdf$ jumps from 1 to 0.
+There $\cdf$ has no [derivative](@mds:def-derivative):
 its [slope](@mds:def-slope) is 1 on the left and 0 on the right.
+
+@fig-exm-density-vs-cdf shows both [functions](@mcs:def-function).
+
+```{r}
+#| label: fig-exm-density-vs-cdf
+#| fig-cap: >-
+#|   The density (left) and the CDF (right) of a Uniform(0, 1) random variable
+#| fig-alt: >-
+#|   Two panels. On the left, the density is flat at height 1 from 0 to 1 and
+#|   at height 0 on both sides. On the right, the CDF is 0 up to 0, rises in a
+#|   straight line to 1 at 1, and stays at 1.
+#| fig-width: 7
+#| fig-height: 3
+#| code-fold: true
+
+uniform_pieces <- dplyr::tribble(
+  ~curve, ~from, ~to, ~start, ~end,
+  "Density", -0.5, 0, 0, 0,
+  "Density", 0, 1, 1, 1,
+  "Density", 1, 1.5, 0, 0,
+  "CDF", -0.5, 0, 0, 0,
+  "CDF", 0, 1, 0, 1,
+  "CDF", 1, 1.5, 1, 1
+) |>
+  dplyr::mutate(
+    curve = factor(curve, levels = c("Density", "CDF"))
+  )
+
+x_label <- "Value (t)"
+height_label <- "Height"
+
+uniform_plot <-
+  uniform_pieces |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = from,
+    xend = to,
+    y = start,
+    yend = end
+  ) +
+  ggplot2::geom_segment() +
+  ggplot2::facet_wrap("curve") +
+  ggplot2::labs(
+    x = x_label,
+    y = height_label
+  )
+
+print(uniform_plot)
+```
 
 :::

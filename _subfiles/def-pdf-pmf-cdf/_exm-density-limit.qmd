@@ -4,17 +4,18 @@
 <!-- no-figure: one limit is computed by hand; there is no data or curve to plot -->
 
 For $X \sim \text{Uniform}(0, 1)$ and $x \in [0, 1)$,
-$\Pr(x \le X < x + \change) = \change$ once $\change \le 1 - x$, so:
+$\Prf{X \in [x, x + \change)} = \change$ once $\change \le 1 - x$.
+So:
 
 $$
 \begin{aligned}
-f(x)
+\pdf(x)
 &= \lim_{\change \downarrow 0} \frac{\change}{\change} \\
 &= 1
 \end{aligned}
-$$
+$$ {#eq-exm-density-limit}
 
-For $x < 0$ or $x > 1$, the [interval](@mcs:def-interval) eventually misses $[0, 1]$,
+For $x < 0$ or $x > 1$, the [interval](@mcs:def-interval) eventually misses $\sb{0, 1}$,
 so the [limit](@mds:def-limit) is $0$.
 Both agree with the [density](#def-pdf) of @def-uniform.
 

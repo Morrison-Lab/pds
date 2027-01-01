@@ -1,14 +1,14 @@
 :::{#thm-density-limit}
 #### A density as a limit of interval probabilities
-<!-- check-literal-math-letters: ignore-file: X is a general random variable, f its density and x one of its values -->
+<!-- check-literal-math-letters: ignore-file: X is a general random variable and x one of its values -->
 
-If $X$ is a [continuous random variable](#def-continuous-rv) with [density](#def-pdf) $f$,
-and $f$ is [continuous at](@mds:def-continuous) $x$,
-then $f(x)$ is the [limit](@mds:def-limit) of the [probability](#def-probability) that $X$ falls in an [interval](@mcs:def-interval) starting at $x$,
+If $X$ is a [continuous random variable](#def-continuous-rv) with [density](#def-pdf) $\pdf$,
+and $\pdf$ is [continuous at](@mds:def-continuous) $x$,
+then $\pdf(x)$ is the [limit](@mds:def-limit) of the [probability](#def-probability) $\Prf{X \in [x, x + \change)}$ that $X$ falls in an [interval](@mcs:def-interval) starting at $x$,
 divided by the width of that interval,
 as that width shrinks to 0:
 
-$$f(x) = \lim_{\change \downarrow 0} \frac{\Pr(x \le X < x + \change)}{\change}$$
+$$\pdf(x) = \lim_{\change \downarrow 0} \frac{\Prf{X \in [x, x + \change)}}{\change}$$ {#eq-density-limit}
 
 :::
 
@@ -18,15 +18,16 @@ For $\change > 0$:
 
 $$
 \ba
-\frac{\Pr(x \le X < x + \change)}{\change}
-&= \frac{\Pr(x < X \le x + \change)}{\change}
+\frac{\Prf{X \in [x, x + \change)}}{\change}
+&= \frac{\Prf{X \in (x, x + \change]}}{\change}
 && \text{(} \Pr(X = x) = 0 \text{ and } \Pr(X = x + \change) = 0 \text{)} \\
 &= \frac{\cdff{x + \change} - \cdff{x}}{\change}
 && \text{(additivity, and the definition of the CDF)}
 \ea
-$$
+$$ {#eq-prf-density-limit}
 
-By @thm-cdf-derivative-is-density, $\cdf$ is [differentiable at](@mds:def-differentiable) $x$ with $\cdf'(x) = f(x)$,
-so this [difference quotient](@mds:def-difference-quotient) [tends to](@mds:def-limit) $f(x)$ as $\change \downarrow 0$.
+Because $\pdf$ is [continuous at](@mds:def-continuous) $x$,
+[the derivative of $\cdf$ at $x$ is $\pdf(x)$](#thm-cdf-derivative-is-density).
+So this [difference quotient](@mds:def-difference-quotient) [tends to](@mds:def-limit) $\pdf(x)$ as $\change \downarrow 0$.
 
 :::

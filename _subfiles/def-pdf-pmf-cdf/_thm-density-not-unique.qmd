@@ -5,7 +5,7 @@
 
 Let $\pdf$ be a [density](#def-pdf) of a [continuous random variable](#def-continuous-rv) $X$.
 Let $g$ be a non-negative [function](@mcs:def-function)
-that differs from $\pdf$ at only [finitely many](@mcs:def-finite-set) inputs.
+that differs from $\pdf$ at only [finitely many](@mcs:def-finite-set) [inputs](@mcs:def-argument).
 Then $g$ is also a density of $X$:
 
 $$\Prf{X \in \sb{a, b}} = \int_a^b g(x)\,dx \quad \text{for all } a \le b$$ {#eq-density-not-unique}
@@ -14,7 +14,7 @@ $$\Prf{X \in \sb{a, b}} = \int_a^b g(x)\,dx \quad \text{for all } a \le b$$ {#eq
 
 ::: proof
 
-The [difference](@mds:def-signed-difference) $g - \pdf$ is $0$ at all but [finitely many](@mcs:def-finite-set) inputs.
+The [difference](@mds:def-signed-difference) $g - \pdf$ is $0$ at all but [finitely many](@mcs:def-finite-set) [inputs](@mcs:def-argument).
 So for $a \le b$:
 
 $$
