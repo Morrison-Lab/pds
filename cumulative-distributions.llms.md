@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 09:06:43 (PST)
+Last modified: 2027-01-01 09:45:53 (PST)
 
 # 1 Cumulative distribution functions
 
@@ -722,7 +722,7 @@ Last modified: 2027-01-01 09:06:43 (PST)
 > \frac{{\Pr\mathopen{}\left(X \in [x, x + \Delta)\right)\mathclose{}}}{\Delta}
 > &= \frac{{\Pr\mathopen{}\left(X \in (x, x + \Delta]\right)\mathclose{}}}{\Delta}
 > && \text{(single values: probability 0)} \\
-> &= \frac{{\mathbb{F}\mathopen{}\left(x + \Delta\right)\mathclose{}} - {\mathbb{F}\mathopen{}\left(x\right)\mathclose{}}}{\Delta}
+> &= {\frac{\mathbb{F}\mathopen{}\left(x + \Delta\right)\mathclose{} - \mathbb{F}\mathopen{}\left(x\right)\mathclose{}}{\Delta}}
 > && \text{(additivity; } \mathbb{F}\text{ is the CDF)}
 > \end{aligned}
 > \tag{17}$$
@@ -754,12 +754,12 @@ Last modified: 2027-01-01 09:06:43 (PST)
 
 > **NOTE:**
 >
-> **Proposition 1 (The density limit is the right derivative of the CDF)** If $X$ is a [continuous random variable](random-variables.llms.md#def-continuous-rv) with [CDF](#def-cdf) $\mathbb{F}$, then for every $x$:
+> **Proposition 1 (The density limit is the right derivative of the CDF)** If $X$ is a [continuous random variable](random-variables.llms.md#def-continuous-rv) with [CDF](#def-cdf) $\mathbb{F}$, then at every $x$ where either [limit exists](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit), both exist and are equal:
 >
-> $$\lim_{\Delta\downarrow 0} \frac{\Pr(x \le X < x + \Delta)}{\Delta}
-> = \lim_{\Delta\downarrow 0} \frac{{\mathbb{F}\mathopen{}\left(x + \Delta\right)\mathclose{}} - {\mathbb{F}\mathopen{}\left(x\right)\mathclose{}}}{\Delta}$$
+> $$\lim_{\Delta\downarrow 0} \frac{{\Pr\mathopen{}\left(X \in [x, x + \Delta)\right)\mathclose{}}}{\Delta}
+> = \lim_{\Delta\downarrow 0} {\frac{\mathbb{F}\mathopen{}\left(x + \Delta\right)\mathclose{} - \mathbb{F}\mathopen{}\left(x\right)\mathclose{}}{\Delta}}. \tag{19}$$
 >
-> whenever either [limit exists](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit); the right-hand side is the right [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of $\mathbb{F}$ at $x$.
+> The right-hand side is the [right-hand derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-right-hand-derivative) of $\mathbb{F}$ at $x$, the [one-sided limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-one-sided-limit) of its [difference quotient](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-difference-quotient).
 
 > **NOTE:**
 >
@@ -780,7 +780,7 @@ Last modified: 2027-01-01 09:06:43 (PST)
 > &\quad = 0
 > && \text{(} \mathbb{f}= 0 \text{ on } (1, 1 + \Delta] \text{)}
 > \end{aligned}
-> \tag{19}$$
+> \tag{20}$$
 >
 > The value at the single input 1 does not change the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral). So the limit of ${\Pr\mathopen{}\left(X \in [1, 1 + \Delta)\right)\mathclose{}} / \Delta$ at $x = 1$ is 0, although $\mathbb{f}(1) = 1$. [This limit is also the right derivative](#prp-density-limit-right-derivative) of $\mathbb{F}$ at 1, matching the [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) of 0 on the right in [Example 4](#exm-density-vs-CDF).
 
@@ -790,7 +790,7 @@ Last modified: 2027-01-01 09:06:43 (PST)
 >
 > The [density](random-variables.llms.md#def-pdf) $\mathbb{f}$ of a [continuous random variable](random-variables.llms.md#def-continuous-rv) $X$ has [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) 1 from $-\infty$ to $\infty$:
 >
-> $$\int_{-\infty}^{\infty} \mathbb{f}(x)\, dx = 1 \tag{20}$$
+> $$\int_{-\infty}^{\infty} \mathbb{f}(x)\, dx = 1 \tag{21}$$
 
 > **NOTE:**
 >
@@ -803,7 +803,7 @@ Last modified: 2027-01-01 09:06:43 (PST)
 > &= 1
 > && \text{(limit of a CDF)}
 > \end{aligned}
-> \tag{21}$$
+> \tag{22}$$
 >
 > The last equality is [Theorem 1](#thm-cdf-properties).
 
@@ -817,7 +817,7 @@ Last modified: 2027-01-01 09:06:43 (PST)
 > \int_{-\infty}^{\infty} \mathbb{f}(x)\,dx &= \int_0^1 1\,dx \\
 > &= 1
 > \end{aligned}
-> \tag{22}$$
+> \tag{23}$$
 
 # 4 Linear functions of a Gaussian random variable
 
@@ -828,7 +828,7 @@ Last modified: 2027-01-01 09:06:43 (PST)
 > Let $X$ have a [Gaussian distribution](random-variables.llms.md#def-normal) with parameters $\mu$ and $\sigma^2$, $X \sim {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}$. Let $a$ and $b$ be numbers, where $a$ is not zero. Then $aX + b$ has a Gaussian distribution with parameters $a\mu+ b$ and $a^2\sigma^2$:
 >
 > $$aX + b \sim {\operatorname{N}\mathopen{}\left(a\mu+ b, a^2\sigma^2\right)\mathclose{}}
-> \tag{23}$$
+> \tag{24}$$
 
 > **NOTE:**
 >
@@ -843,7 +843,7 @@ Last modified: 2027-01-01 09:06:43 (PST)
 >   &= \mathbb{F}_X\mathopen{}\left(\frac{y-b}{a}\right)\mathclose{}
 >   && \text{(definition of the CDF)}
 >   \end{aligned}
->   \tag{24}$$
+>   \tag{25}$$
 >
 >   The [chain rule](https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule) gives the derivative:
 >
@@ -854,7 +854,7 @@ Last modified: 2027-01-01 09:06:43 (PST)
 >   &= \frac{1}{\mathopen{}\left|a\right|\mathclose{}} \mathbb{f}\mathopen{}\left(\frac{y-b}{a}\right)\mathclose{}
 >   && \text{(} \mathopen{}\left|a\right|\mathclose{} = a \text{)}
 >   \end{aligned}
->   \tag{25}$$
+>   \tag{26}$$
 >
 > - **Case** $a < 0$. Dividing by $a < 0$ turns $\le$ into $\ge$, and $\Pr(X = x) = 0$ [for every](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) $x$ because $X$ is a [continuous random variable](random-variables.llms.md#def-continuous-rv), so:
 >
@@ -865,7 +865,7 @@ Last modified: 2027-01-01 09:06:43 (PST)
 >   &= 1 - \mathbb{F}_X\mathopen{}\left(\frac{y-b}{a}\right)\mathclose{}
 >   && \text{(} \Pr(X = x) = 0 \text{)}
 >   \end{aligned}
->   \tag{26}$$
+>   \tag{27}$$
 >
 >   The chain rule gives the derivative:
 >
@@ -876,12 +876,12 @@ Last modified: 2027-01-01 09:06:43 (PST)
 >   &= \frac{1}{\mathopen{}\left|a\right|\mathclose{}} \mathbb{f}\mathopen{}\left(\frac{y-b}{a}\right)\mathclose{}
 >   && \text{(} \mathopen{}\left|a\right|\mathclose{} = -a \text{)}
 >   \end{aligned}
->   \tag{27}$$
+>   \tag{28}$$
 >
 > In both cases, $\mathbb{F}_Y$ has a derivative at every $y$, so $\mathbb{F}_Y$ is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous). The derivative is continuous too, so [Theorem 5](#thm-cdf-derivative-density) shows that the derivative is a density of $Y$:
 >
 > $$\mathbb{f}_Y\mathopen{}\left(y\right)\mathclose{} = \frac{1}{\mathopen{}\left|a\right|\mathclose{}} \mathbb{f}\mathopen{}\left(\frac{y-b}{a}\right)\mathclose{}
-> \tag{28}$$
+> \tag{29}$$
 >
 > Substitute the [Gaussian](random-variables.llms.md#def-normal) density of $X$:
 >
@@ -896,7 +896,7 @@ Last modified: 2027-01-01 09:06:43 (PST)
 > &= \frac{1}{\sqrt{a^2\sigma^2}\sqrt{2\pi}} \text{e}^{-\frac{{\mathopen{}\left(y - \mathopen{}\left(a\mu+b\right)\mathclose{}\right)\mathclose{}}^2}{2a^2\sigma^2}}
 > && \text{(} \mathopen{}\left|a\right|\mathclose{}\sigma= \sqrt{a^2\sigma^2} \text{)}
 > \end{aligned}
-> \tag{29}$$
+> \tag{30}$$
 >
 > The last line is the density of ${\operatorname{N}\mathopen{}\left(a\mu+ b, a^2\sigma^2\right)\mathclose{}}$ because $a^2\sigma^2> 0$.
 

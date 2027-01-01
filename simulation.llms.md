@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 09:06:43 (PST)
+Last modified: 2027-01-01 09:45:53 (PST)
 
 A computer draws numbers that behave like [uniform](random-variables.llms.md#def-uniform) numbers between 0 and 1. This page turns such numbers into draws from any other [distribution](random-variables.llms.md#def-distribution).
 
