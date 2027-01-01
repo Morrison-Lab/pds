@@ -107,14 +107,14 @@ wide_bounds <- tidyr::pivot_wider(
   names_from = "Probability",
   values_from = "value"
 )
-at_100 <- dplyr::filter(wide_bounds, bits == 100)
-at_300 <- dplyr::filter(wide_bounds, bits == 300)
+bounds100 <- dplyr::filter(wide_bounds, bits == 100)
+bounds300 <- dplyr::filter(wide_bounds, bits == 300)
 stopifnot(
   round(divergence, 4) == 0.0444,
-  round(at_100[["KL divergence"]], 3) == 0.012,
-  round(at_100[["Hoeffding"]], 3) == 0.135,
-  round(at_100[["exact"]], 3) == 0.002,
-  round(at_300[["Hoeffding"]], 3) == 0.002,
+  round(bounds100[["KL divergence"]], 3) == 0.012,
+  round(bounds100[["Hoeffding"]], 3) == 0.135,
+  round(bounds100[["exact"]], 3) == 0.002,
+  round(bounds300[["Hoeffding"]], 3) == 0.002,
   wide_bounds[["exact"]] < wide_bounds[["KL divergence"]],
   wide_bounds[["KL divergence"]] < wide_bounds[["Hoeffding"]]
 )
