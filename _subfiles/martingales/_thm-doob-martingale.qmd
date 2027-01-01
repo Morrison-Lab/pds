@@ -1,0 +1,53 @@
+::: {#thm-doob-martingale}
+#### The Doob martingale is a martingale
+<!-- check-literal-math-letters: ignore-file -->
+<!-- h is any function of the variables, Y is its value, and m and n are numbers of variables. -->
+
+Let $\dsn{\Rvar}$ and $Y = h(\dsn{\Rvar})$ meet the [conditions](@mcs:def-predicate) of @thm-tower-list.
+Then the [Doob martingale](#def-doob-martingale) $\martingale{0}, \ldots, \martingale{n}$ of $Y$ is a [martingale](#def-martingale):
+given the variables seen so far,
+the [conditional expectation](#def-cond-expectation-general) $\condE{\cdot}{\cdot}$ of each next term is the current term, with [probability](#def-probability) 1:
+
+$$
+\condE{\martingale{\iobs}}{\Rvar_1, \ldots, \Rvar_{\iobs - 1}} = \martingale{\iobs - 1}
+$$ {#eq-doob-martingale}
+
+:::
+
+::: proof
+
+Each $\martingale{\iobs}$ is a [function](@mcs:def-function) of $\Rvar_1, \ldots, \Rvar_\iobs$.
+The [mean](#def-expectation) of its [absolute value](@mds:def-absolute-value) is less than infinity:
+
+$$
+\ba
+\E{\abs{\martingale{\iobs}}}
+&= \E{\abs{\condE{Y}{\Rvar_1, \ldots, \Rvar_\iobs}}}
+&& \text{(@eq-doob-terms)} \\
+&\le \E{\condE{\abs{Y}}{\Rvar_1, \ldots, \Rvar_\iobs}}
+&& \text{(} \abs{\cdot} \text{ of an integral)} \\
+&= \E{\abs{Y}}
+&& \text{(@eq-tower-list-mean)} \\
+&< \infty
+&& \text{(given)}
+\ea
+$$ {#eq-doob-finite-mean}
+
+For $\iobs = 1$,
+the [martingale](#def-martingale) equation is $\E{\condE{Y}{\Rvar_1}} = \E{Y}$,
+which is @eq-tower-list-mean with $m = 1$.
+For $\iobs \ge 2$:
+
+$$
+\ba
+&\condE{\martingale{\iobs}}{\Rvar_1, \ldots, \Rvar_{\iobs - 1}}
+\\&= \condE{\condE{Y}{\Rvar_1, \ldots, \Rvar_\iobs}}{\Rvar_1, \ldots, \Rvar_{\iobs - 1}}
+&& \text{(@eq-doob-terms)}
+\\&= \condE{Y}{\Rvar_1, \ldots, \Rvar_{\iobs - 1}}
+&& \text{(@thm-tower-list)}
+\\&= \martingale{\iobs - 1}
+&& \text{(@eq-doob-terms)}
+\ea
+$$ {#eq-doob-martingale-proof}
+
+:::

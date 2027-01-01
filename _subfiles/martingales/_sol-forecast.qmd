@@ -1,0 +1,26 @@
+::: {#sol-forecast}
+
+After two flips,
+the third one adds $\tfrac{1}{2}$ head on average.
+If the second flip shows heads,
+the forecast will be $2 + \tfrac{1}{2}$.
+If it shows tails,
+the forecast will be $1 + \tfrac{1}{2}$.
+Each has [probability](#def-probability) $\tfrac{1}{2}$:
+
+$$
+\ba
+\tfrac{1}{2} \cd \tfrac{5}{2} + \tfrac{1}{2} \cd \tfrac{3}{2}
+&= \tfrac{5}{4} + \tfrac{3}{4}
+&& \text{(multiply)} \\
+&= 2
+&& \text{(add)}
+\ea
+$$ {#eq-sol-forecast}
+
+The [mean](#def-expectation) of the next forecast is $2$.
+The forecast now is also $2$:
+one head so far,
+and $1$ more on average from the two flips to come.
+
+:::

@@ -1,0 +1,100 @@
+::: {#thm-tower-list}
+#### Conditioning on more of the variables first changes nothing
+<!-- check-literal-math-letters: ignore-file -->
+<!-- h is any function of the variables, Y is its value, k, m and n are numbers of variables, U, V and W are groups of the variables, u, v and w are their values, and S is a set of values of U. -->
+
+Let $\dsn{\Rvar}$ be [jointly distributed random variables](#def-jointly-distributed).
+Each is [discrete](#def-discrete-rv) or [continuous](#def-continuous-rv).
+Let $\pdf$ be a [density of](#def-density-measure) their [joint distribution](#def-joint-distribution)
+with respect to a [product measure](@mds:def-product-measure),
+with one factor for each variable:
+[counting measure](@mds:def-counting-measure) if the variable is discrete,
+and [Lebesgue measure](@mds:def-lebesgue-measure) if it is continuous.
+Let $h$ be a [measurable function](@mds:def-measurable-function) of the $n$ variables,
+and let $Y \eqdef h(\dsn{\Rvar})$,
+where the [mean](#def-expectation) of $\abs{Y}$ is less than infinity.
+Let $k$ and $m$ be [positive integers](@mcs:def-positive-integer),
+where $k$ is at most $m$ and $m$ is at most $n$:
+$k \le m$ and $m \le n$.
+
+The [conditional expectation of $Y$ given](#def-cond-expectation-general) the first $m$ variables
+is itself a [random variable](#def-random-variable).
+Its [conditional expectation](#def-cond-expectation) given the first $k$ variables
+is that of $Y$ given those $k$ variables,
+with [probability](#def-probability) 1:
+
+$$
+\condE{\condE{Y}{\Rvar_1, \ldots, \Rvar_m}}{\Rvar_1, \ldots, \Rvar_k}
+= \condE{Y}{\Rvar_1, \ldots, \Rvar_k}
+$$ {#eq-tower-list}
+
+The mean of the conditional expectation given the first $m$ variables
+is the mean of $Y$:
+
+$$
+\E{\condE{Y}{\Rvar_1, \ldots, \Rvar_m}} = \E{Y}
+$$ {#eq-tower-list-mean}
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+Split the variables into three groups:
+
+- $U \eqdef (\Rvar_1, \ldots, \Rvar_k)$
+- $V \eqdef (\Rvar_{k + 1}, \ldots, \Rvar_m)$
+- $W \eqdef (\Rvar_{m + 1}, \ldots, \Rvar_n)$
+
+The [product measure](@mds:def-product-measure) splits in the same way,
+into $\measure_U \otimes \measure_V \otimes \measure_W$.
+If $k = m$,
+leave out $V$ and the [integral](@mds:def-integral) over its values.
+If $m = n$,
+do the same for $W$.
+
+Choose a value $u$ of $U$ where $\pf{U = u}$ is positive and less than infinity
+and $\condE{\abs{Y}}{U = u}$ is less than infinity.
+As in the [proofs](@mcs:def-proof) of @thm-lie and @thm-conditional-lie,
+$U$ takes such a value with [probability](#def-probability) 1.
+In the same way,
+$\pf{U = u,\, V = v}$ is positive and less than infinity for [almost every](@mds:def-almost-everywhere) $v$
+that adds to the integral over $v$.
+@cor-fubini-joint lets us write an integral over $v$ and $w$ as an [iterated integral](@mds:def-iterated-integral):
+
+$$
+\ba
+&\condE{\condE{Y}{U, V}}{U = u}
+\\&= \int \condE{Y}{U = u,\, V = v} \cd \frac{\pf{U = u,\, V = v}}{\pf{U = u}}\, \diffl\measure_V(v)
+&& \text{(definition)}
+\\&= \int \paren{\int h(u, v, w) \cd \frac{\pf{U = u,\, V = v,\, W = w}}{\pf{U = u,\, V = v}}\, \diffl\measure_W(w)}
+\\&\qquad \cd \frac{\pf{U = u,\, V = v}}{\pf{U = u}}\, \diffl\measure_V(v)
+&& \text{(definition)}
+\\&= \int \int h(u, v, w) \cd \frac{\pf{U = u,\, V = v,\, W = w}}{\pf{U = u}}\, \diffl\measure_W(w)\, \diffl\measure_V(v)
+&& \text{(cancel)}
+\\&= \condE{Y}{U = u}
+&& \text{(definition)}
+\ea
+$$ {#eq-tower-list-proof}
+
+The two sides are equal at every such $u$,
+so they are equal as [random variables](#def-random-variable) with probability 1.
+
+For the [mean](#def-expectation),
+take $k = m$, so that $U$ is $(\Rvar_1, \ldots, \Rvar_m)$.
+Let $S$ be the [set](@mcs:def-set) of values $u$ chosen above:
+
+$$
+\ba
+&\E{\condE{Y}{U}}
+\\&= \int_{S} \condE{Y}{U = u} \cd \pf{U = u}\, \diffl\measure_U(u)
+&& \text{(LOTUS)}
+\\&= \int_{S} \int h(u, w) \cd \pf{U = u,\, W = w}\, \diffl\measure_W(w)\, \diffl\measure_U(u)
+&& \text{(definition, cancel)}
+\\&= \E{Y}
+&& \text{(Fubini)}
+\ea
+$$ {#eq-tower-list-mean-proof}
+
+:::

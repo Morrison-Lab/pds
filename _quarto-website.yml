@@ -73,6 +73,7 @@ website:
           - jensens-inequality.qmd
           - conditional-expectation.qmd
           - fubini-tonelli.qmd
+          - martingales.qmd
       - text: "Entropy and Divergence"
         menu:
           - entropy.qmd
@@ -149,6 +150,7 @@ website:
           - jensens-inequality.qmd
           - conditional-expectation.qmd
           - fubini-tonelli.qmd
+          - martingales.qmd
       - section: "Entropy and Divergence"
         contents:
           - entropy.qmd

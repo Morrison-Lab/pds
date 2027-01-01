@@ -1,0 +1,81 @@
+::: {#exm-doob-martingale}
+#### Forecasts of the number of heads in three flips
+<!-- check-literal-math-letters: ignore-file -->
+<!-- Y is the number of heads. -->
+
+Flip a fair coin three times.
+Let $\Rvar_\iobs$ be $1$ if flip $\iobs$ shows heads, and $0$ otherwise,
+and let $Y \eqdef \Rvar_1 + \Rvar_2 + \Rvar_3$.
+After $\iobs$ flips,
+each of the $3 - \iobs$ flips to come adds $\tfrac{1}{2}$ head on average,
+so the [Doob martingale](#def-doob-martingale) of $Y$ is the forecast:
+
+$$
+\martingale{\iobs} = \Rvar_1 + \cdots + \Rvar_\iobs + \frac{3 - \iobs}{2}
+$$ {#eq-exm-doob-martingale}
+
+@fig-forecast-tree shows every possible forecast.
+The next flip moves the forecast up or down by $\tfrac{1}{2}$ with equal [probability](#def-probability).
+
+:::{#fig-forecast-tree}
+
+```{r}
+#| fig-alt: >-
+#|   A tree that grows from left to right. The forecast is 1.5 before any flip,
+#|   1 or 2 after one flip, 0.5, 1.5 or 2.5 after two flips, and 0, 1, 2 or 3
+#|   after three flips. Each point leads to one point half a unit above it and
+#|   one half a unit below it.
+#| fig-width: 6
+#| fig-height: 3.8
+
+branches <-
+  tidyr::expand_grid(
+    flips = 0:2,
+    heads = 0:2,
+    next_flip = 0:1
+  ) |>
+  dplyr::filter(heads <= flips) |>
+  dplyr::mutate(
+    forecast = heads + (3 - flips) / 2,
+    next_forecast = heads + next_flip + (2 - flips) / 2
+  )
+
+forecast_points <-
+  tidyr::expand_grid(
+    flips = 0:3,
+    heads = 0:3
+  ) |>
+  dplyr::filter(heads <= flips) |>
+  dplyr::mutate(forecast = heads + (3 - flips) / 2)
+
+forecast_plot <-
+  forecast_points |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = flips, y = forecast) +
+  ggplot2::geom_segment(
+    data = branches,
+    mapping = ggplot2::aes(
+      xend = flips + 1,
+      yend = next_forecast
+    ),
+    color = "gray50"
+  ) +
+  ggplot2::geom_point(size = 3) +
+  ggplot2::geom_text(
+    mapping = ggplot2::aes(label = forecast),
+    nudge_y = 0.22
+  ) +
+  ggplot2::labs(
+    x = "Number of flips seen",
+    y = "Forecast of the number of heads"
+  )
+
+print(forecast_plot)
+```
+
+Forecasts of the number of heads in three flips of a fair coin,
+after 0, 1, 2, and 3 flips.
+
+:::
+
+:::

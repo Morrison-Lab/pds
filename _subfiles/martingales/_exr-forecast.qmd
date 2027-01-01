@@ -1,0 +1,13 @@
+::: {#exr-forecast}
+#### The next forecast of the number of heads
+
+Flip a fair coin three times.
+After each flip,
+forecast the number of heads in all three flips
+by its [conditional expectation](#def-cond-expectation-rv) given the flips so far.
+The first flip shows heads.
+
+Before the second flip,
+what is the [mean](#def-expectation) of the forecast that you will make after it?
+
+:::

@@ -1,0 +1,21 @@
+::: {#sol-martingale-mean}
+
+Use the [martingale](#def-martingale) equation once for each draw:
+
+$$
+\ba
+\E{\martingale{2}}
+&= \E{\condE{\martingale{2}}{\Rvar_1}}
+&& \text{(iterated expectations)} \\
+&= \E{\martingale{1}}
+&& \text{(martingale)} \\
+&= \martingale{0}
+&& \text{(martingale)} \\
+&= \tfrac{1}{2}
+&& \text{(one ball of each color)}
+\ea
+$$ {#eq-sol-martingale-mean}
+
+The [mean](#def-expectation) share is still $\tfrac{1}{2}$.
+
+:::

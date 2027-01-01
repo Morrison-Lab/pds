@@ -1,0 +1,92 @@
+::: {#exm-martingale-urn}
+#### The share of red balls in an urn is a martingale
+
+An urn starts with one red ball and one blue ball.
+At each draw,
+[choose one ball at random](#def-random-choice),
+and put it back together with one new ball of the same color.
+This experiment is called Pólya's urn [@wikipedia_martingale].
+
+Let $\Rvar_\iobs$ be $1$ if the ball at draw $\iobs$ is red, and $0$ otherwise.
+Let $\martingale{\iobs}$ be the share of red balls after draw $\iobs$,
+with $\martingale{0} = \tfrac{1}{2}$.
+Before draw $\iobs$ the urn holds $\iobs + 1$ balls,
+and $(\iobs + 1) \cd \martingale{\iobs - 1}$ of them are red.
+After draw $\iobs$ the urn holds $\iobs + 2$ balls:
+
+$$
+\martingale{\iobs} = \frac{(\iobs + 1) \cd \martingale{\iobs - 1} + \Rvar_\iobs}{\iobs + 2}
+$$ {#eq-urn-step}
+
+Given the colors so far,
+$\martingale{\iobs - 1}$ is a [constant](@mcs:def-constant),
+and the next ball is red with [probability](#def-probability) $\martingale{\iobs - 1}$:
+
+$$
+\ba
+&\condE{\martingale{\iobs}}{\Rvar_1, \ldots, \Rvar_{\iobs - 1}}
+\\&= \frac{(\iobs + 1) \cd \martingale{\iobs - 1} + \condE{\Rvar_\iobs}{\Rvar_1, \ldots, \Rvar_{\iobs - 1}}}{\iobs + 2}
+&& \text{(linearity)}
+\\&= \frac{(\iobs + 1) \cd \martingale{\iobs - 1} + \martingale{\iobs - 1}}{\iobs + 2}
+&& \text{(probability of red)}
+\\&= \martingale{\iobs - 1}
+&& \text{(cancel } \iobs + 2 \text{)}
+\ea
+$$ {#eq-exm-martingale-urn}
+
+So the shares are a [martingale](#def-martingale).
+@fig-urn-paths shows the shares in five simulated urns.
+
+:::{#fig-urn-paths}
+
+```{r}
+#| file: pds/_subfiles/martingales/_urn-paths.R
+```
+
+```{r}
+#| fig-alt: >-
+#|   Five jagged lines of the share of red balls against the number of draws,
+#|   from 0 to 200. All start at one half. The lines jump a lot in the first
+#|   draws, then flatten: two near 0, two near one half, and one near 0.9.
+#| fig-width: 6.5
+#| fig-height: 4
+
+set.seed(20270101)
+n_urns <- 5
+urn_paths <-
+  seq_len(n_urns) |>
+  purrr::map(\(i_urn) draw_urn_path(n_draws = 200)) |>
+  purrr::list_rbind(names_to = "urn") |>
+  dplyr::mutate(Urn = factor(urn))
+
+draws_label <- "Number of draws"
+share_label <- "Share of red balls"
+
+urn_plot <-
+  urn_paths |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = draw,
+    y = share,
+    color = Urn,
+    linetype = Urn
+  ) +
+  ggplot2::geom_hline(yintercept = 0.5, color = "gray70") +
+  ggplot2::geom_line() +
+  ggplot2::scale_y_continuous(limits = c(0, 1)) +
+  ggplot2::theme(legend.position = "bottom") +
+  ggplot2::labs(
+    x = draws_label,
+    y = share_label
+  )
+
+print(urn_plot)
+```
+
+Share of red balls in five simulated urns.
+Each urn starts with one red ball and one blue ball.
+The gray line is at $\tfrac{1}{2}$.
+
+:::
+
+:::

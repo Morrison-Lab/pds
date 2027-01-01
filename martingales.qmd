@@ -1,0 +1,93 @@
+---
+title: "Martingales"
+format:
+  html: default
+  revealjs:
+    output-file: martingales-slides.html
+  pdf:
+    output-file: martingales-handout.pdf
+  docx:
+    output-file: martingales.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+In a fair game,
+your mean winnings after the next round are what you have now,
+no matter how the earlier rounds went.
+A [sequence](@mcs:def-sequence) of [random variables](#def-random-variable) with this property is a [martingale](#def-martingale).
+Shares, forecasts, and fair bets can all be martingales.
+
+# Conditioning on more and more variables {#sec-tower-list}
+
+{{< include pds/_subfiles/martingales/_thm-tower-list.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/martingales/_exm-tower-list.qmd >}}
+
+# Martingales {#sec-martingales}
+
+{{< include pds/_subfiles/martingales/_exr-urn-share.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/martingales/_sol-urn-share.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/martingales/_def-martingale.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/martingales/_exm-martingale-urn.qmd >}}
+
+# The mean of a martingale {#sec-martingale-mean}
+
+{{< include pds/_subfiles/martingales/_exr-martingale-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/martingales/_sol-martingale-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/martingales/_thm-martingale-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/martingales/_exm-martingale-mean.qmd >}}
+
+# Forecasts from growing data {#sec-doob-martingale}
+
+{{< include pds/_subfiles/martingales/_exr-forecast.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/martingales/_sol-forecast.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/martingales/_def-doob-martingale.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/martingales/_exm-doob-martingale.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/martingales/_thm-doob-martingale.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/martingales/_exm-doob-check.qmd >}}
+
+# Further reading
+
+- Section 35 of @billingsley1995probability defines [martingales](#def-martingale),
+  and proves much more about them.
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

@@ -61,6 +61,9 @@ Some key results are listed here, organized by topic:
 - [Fubini--Tonelli for expectations](fubini-tonelli.qmd): <!-- check-title-references: allow -->
   the Fubini--Tonelli theorem, the law of iterated expectations,
   and expectations of time-to-event variables
+- [Martingales](martingales.qmd): <!-- check-title-references: allow: this list names pages -->
+  the [definition](#def-martingale), its [constant mean](#thm-martingale-mean),
+  and the [Doob martingale](#def-doob-martingale) of a variable
 - [Surprisal and entropy](entropy.qmd): <!-- check-title-references: allow -->
   [surprisal](entropy.qmd#def-surprisal) and [entropy](entropy.qmd#def-entropy)
 - [Cross-entropy and Kullback-Leibler divergence](cross-entropy.qmd): <!-- check-title-references: allow -->
