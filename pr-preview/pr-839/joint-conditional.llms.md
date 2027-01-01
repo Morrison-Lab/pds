@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 04:22:18 (PST)
+Last modified: 2027-01-01 04:49:28 (PST)
 
 # 1 Joint distributions and marginalization
 
@@ -871,7 +871,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,dx \tag{22}$$
 >
 > **Definition 10 (Conditional distribution)**
 >
-> Let $X$, $Y$, $\nu$ and $x$ be as in [Definition 9](#def-cond-density). The **conditional distribution** of $Y$ given $X = x$ is the [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) that gives each [measurable set](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measurable-set) $A \subseteq \mathcal{R}(Y)$ the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of the [conditional density](#def-cond-density) over $A$:
+> Let $X$, $Y$, $\nu$ and $x$ be as in [Definition 9](#def-cond-density). The **conditional distribution** of $Y$ given $X = x$ is the [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) that gives each [measurable set](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measurable-set) $A \subseteq \mathcal{R}(Y)$ the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) over $A$ of the [conditional density](#def-cond-density) $\mathbb{p}(Y = y \mid X = x)$ [\[9\]](#ref-wikipedia_conditional_distribution):
 >
 > $$\Pr(Y \in A \mid X = x) \stackrel{\text{def}}{=}\int_{A} \mathbb{p}(Y = y \mid X = x)\,d\nu(y) \tag{36}$$
 
@@ -1006,5 +1006,9 @@ Wikipedia contributors, “Conditional probability density function — Wikipedi
 \[8\]
 
 G. Casella and R. Berger, *Statistical inference*, 2nd ed. Cengage Learning, 2002. Available: <https://www.cengage.com/c/statistical-inference-2e-casella-berger/9780534243128/>
+
+\[9\]
+
+Wikipedia contributors, “Conditional probability distribution — Wikipedia, the free encyclopedia.” 2027. Available: <https://en.wikipedia.org/wiki/Conditional_distribution>
 
 Back to top
