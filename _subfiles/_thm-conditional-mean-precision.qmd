@@ -3,7 +3,7 @@
 
 <!-- check-literal-math-letters: ignore-file: i and j number the elements of the vector, and S is a block's variance matrix given the other block -->
 
-Let $\vX \sim \Normal_p\paren{\vecf{\mean}, \matr{\covmat}}$ be a [Gaussian](multivariate-gaussian.qmd#def-mvn) vector with at least two elements ($p \ge 2$),
+Let $\vX \sim \Normal_p\paren{\vecf{\mean}, \matr{\covmat}}$ be a [Gaussian vector](#def-mvn) with at least two entries ($p \ge 2$),
 let $\vX_{-i}$ be $\vX$ without its $i$th element,
 and let $\vx_{-i}$ be a fixed value of $\vX_{-i}$.
 Then
@@ -20,7 +20,7 @@ where $\concmat(\vX)$ is the [concentration matrix](variance-covariance.qmd#def-
 
 ::: proof
 
-Reordering the elements of $\vX$ reorders the [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) and [columns of](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) both $\matr{\covmat}$ and $\concmat(\vX)$ in the same way,
+Reordering the entries of $\vX$ reorders the [rows](@lads:def-matrix-row) and [columns of](@lads:def-matrix-column) both $\matr{\covmat}$ and $\concmat(\vX)$ in the same way,
 so we may take $X_i$ to be the last element.
 Cut $\vX$, $\vecf{\mean}$ and $\matr{\covmat}$ into [blocks](https://morrison-lab.github.io/lads/linear-algebra-cholesky.html#def-block-matrix) with $\vX_{-i}$ first and $X_i$ last,
 as in @thm-mvn-conditional with $\vX_1 = \vX_{-i}$ and $\vX_2 = X_i$,

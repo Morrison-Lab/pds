@@ -1,5 +1,6 @@
 :::{#exm-mvn-density-mahalanobis}
 #### Elliptical contours of a bivariate normal density
+<!-- check-literal-math-letters: ignore-file: X_1 and X_2 are the entries of a random vector, not predictors -->
 
 Let $\vX \sim \Normal_2\paren{\vzero, \matr{\covmat}}$ with
 $\matr{\covmat} = \pmat{2 & 1 \\ 1 & 2}$,
@@ -16,7 +17,7 @@ and squeezed along $\tp{(1, -1)}$, with half-length $1$
 So the density is [constant](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-constant-function) on that ellipse,
 and is higher inside it than outside it.
 The ellipse leans along $\tp{(1, 1)}$:
-$X_1$ and $X_2$ tend to be large together,
+$X_1$ and $X_2$ are often large together,
 so they are positively correlated (@fig-mahalanobis-eigen).
 
 ```{r}

@@ -8,7 +8,7 @@ $$
 = \soprod{\vd_1} + \cdots + \soprod{\vd_{\nrows}}
 $$ {#eq-matrix-gaussian-cross-product-rows}
 
-Substituting @eq-matrix-gaussian-cross-product-rows in the first step:
+Substituting @eq-matrix-gaussian-cross-product-rows in the first equality:
 
 $$
 \ba

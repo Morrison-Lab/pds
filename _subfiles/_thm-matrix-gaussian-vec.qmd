@@ -5,7 +5,7 @@ Let $\Rmat$ be an $\nrows \times \ncols$ [random matrix](#def-random-matrix),
 let $\meanmat$ be an $\nrows \times \ncols$ [matrix](@lads:def-matrix),
 and let $\rowcov$ and $\colcov$ be $\nrows \times \nrows$ and $\ncols \times \ncols$ [positive definite matrices](@lads:def-positive-definite).
 Then $\Rmat$ has a [matrix Gaussian distribution](#def-matrix-gaussian) with mean $\meanmat$, [row covariance](#def-matrix-gaussian) $\rowcov$, and [column covariance](#def-matrix-gaussian) $\colcov$
-exactly when its [vectorization](@lads:def-vectorization) has a [multivariate Gaussian distribution](#def-mvn)
+[exactly when](@mcs:def-iff) its [vectorization](@lads:def-vectorization) has a [multivariate Gaussian distribution](#def-mvn)
 whose mean is the vectorization of $\meanmat$
 and whose [variance](#def-cov-vec-x) is the [Kronecker product](@lads:def-kronecker-product) of $\colcov$ and $\rowcov$
 [@wikipedia_matrix_gaussian_distribution]:
@@ -24,7 +24,7 @@ $$ {#eq-matrix-gaussian-vec}
 The [Kronecker product of two positive definite matrices is positive definite](@lads:cor-kronecker-pd),
 so $\colcov \otimes \rowcov$ can be the [variance](#def-cov-vec-x) parameter of a [multivariate Gaussian distribution](#def-mvn).
 
-The [random vector](#def-random-vector) $\vctf{\Rmat}$ holds the same $\nrows\ncols$ entries as $\Rmat$, in a set order.
+The [random vector](#def-random-vector) $\vctf{\Rmat}$ holds the same $\nrows\ncols$ entries as $\Rmat$, in a fixed order.
 The two have the same [joint density](#def-joint-pdf):
 
 $$
@@ -58,7 +58,7 @@ $$
 \ea
 $$ {#eq-matrix-gaussian-vec-density}
 
-The second step is @eq-matrix-gaussian-vec-mahalanobis.
+The second equality is @eq-matrix-gaussian-vec-mahalanobis.
 The last step is [the determinant of a Kronecker product](@lads:thm-kronecker-det),
 $\detf{\colcov \otimes \rowcov} = \detf{\colcov}^{\nrows} \detf{\rowcov}^{\ncols}$.
 The last line is the [multivariate Gaussian density, written with the squared Mahalanobis distance](#cor-mvn-mahalanobis), of $\Normal_{\nrows\ncols}\paren{\vctf{\meanmat}, \colcov \otimes \rowcov}$ at $\vctf{\rmat}$.

@@ -187,7 +187,7 @@ stopifnot(
 )
 ```
 
-@fig-partial-correlation-auto shows the difference.
+@fig-partial-correlation-auto shows how the two correlations differ.
 [Conditioning a Gaussian vector on one element](#thm-mvn-conditional) gives a [variance matrix](#def-cov-vec-x) of $\tp{(X_1, X_2)}$ that is the same for every weight.
 Only the [conditional means](#def-cond-expectation-function) change with the weight.
 Subtracting the conditional means takes out this change,

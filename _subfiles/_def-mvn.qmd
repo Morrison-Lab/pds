@@ -1,7 +1,7 @@
 :::{#def-mvn}
 #### Multivariate normal distribution (multivariate Gaussian distribution)
 
-A $p \times 1$ random vector $\vX = \tp{(X_1, \ldots, X_p)}$
+A $p \times 1$ [random vector](#def-random-vector) $\vX = \tp{(X_1, \ldots, X_p)}$
 has the **multivariate normal [distribution](random-variables.qmd#def-distribution)**
 (or **multivariate Gaussian distribution**)
 with mean parameter $\vecf{\mean} \in \reals^p$
@@ -9,7 +9,7 @@ and variance parameter $\matr{\covmat}$,
 a $p \times p$
 [positive definite matrix](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite),
 written $\vX \sim \Normal_p\paren{\vecf{\mean}, \matr{\covmat}}$,
-if $\vX$ has joint density:
+if $\vX$ has [joint density](#def-joint-pdf):
 
 $$
 \p(\vX = \vx) \eqdef

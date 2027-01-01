@@ -2,9 +2,9 @@
 
 #### The loss from a wrong count
 
-You pack a set of spark plugs for a car after [predicting](#def-prediction) its number of cylinders.
+You pack spark plugs for a car after [predicting](#def-prediction) its number of cylinders.
 If the [prediction](#def-prediction) is wrong,
-the set does not fit,
+you have packed the wrong number of plugs,
 whichever wrong number you predicted.
 
 What [loss function](#def-loss-function) gives the same positive value to every wrong prediction

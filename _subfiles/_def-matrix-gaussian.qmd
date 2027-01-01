@@ -10,7 +10,7 @@ an $\nrows \times \nrows$
 [positive definite matrix](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite),
 and column covariance parameter $\colcov$,
 a $\ncols \times \ncols$ positive definite matrix,
-denoted $\Rmat \sim \dMNf{\meanmat, \rowcov, \colcov}$,
+[denoted](@mcs:def-denotes) $\Rmat \sim \dMNf{\meanmat, \rowcov, \colcov}$,
 if the $\nrows \ncols$ entries of $\Rmat$ have the
 [joint density](joint-conditional.qmd#def-joint-pdf) $\p(\Rmat = \rmat)$
 [@wikipedia_matrix_gaussian_distribution]:

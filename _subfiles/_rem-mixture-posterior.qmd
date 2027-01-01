@@ -1,8 +1,8 @@
 ::: {.remark .notes}
 
 @thm-mixture-posterior has the form of [Bayes' theorem](probability-basics.qmd#thm-bayes),
-with densities in place of some probabilities:
-the prior probability $w_c$ of component $c$
+with [densities](#def-pdf) in place of some [probabilities](#def-probability):
+the [prior probability](#def-prior-probability) $w_c$ of [component](#def-mixture-component) $c$
 is multiplied by the component density ${\p_c}(x)$ at the [observed value](random-variables.qmd#def-realization) $x$
 and divided by the overall density ${\p_{\text{mix}}}(x)$,
 which plays the role of the [law of total probability](probability-basics.qmd#thm-total-prob-conditional).

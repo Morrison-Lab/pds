@@ -1,8 +1,8 @@
 ::: {.remark .notes}
 
-@exm-mixture-gaussian shows that the mean of a mixture
+@exm-mixture-gaussian shows that the mean of a [mixture](#def-mixture)
 can fall where an [observed value](random-variables.qmd#def-realization) is unlikely to land,
-so a single normal distribution fitted to such data
+so a single [Gaussian distribution](#def-normal) with the mean and [variance](#def-variance) of such data
 would describe them poorly.
 
 :::

@@ -1,8 +1,9 @@
 :::{#thm-partial-correlation-precision}
 #### The partial correlation is a scaled off-diagonal element of the concentration matrix
+<!-- check-literal-math-letters: ignore-file: p counts the entries of a random vector, and i and j number them -->
 
-Let $\vX \sim \Normal_p\paren{\vecf{\mean}, \matr{\covmat}}$ be a [Gaussian](multivariate-gaussian.qmd#def-mvn) vector with at least two elements ($p \ge 2$),
-and let $i$ and $j$ be two different indices ($i \ne j$).
+Let $\vX \sim \Normal_p\paren{\vecf{\mean}, \matr{\covmat}}$ be a [Gaussian vector](#def-mvn) with at least two entries ($p \ge 2$),
+and let $i$ and $j$ be two different [indices](@mcs:def-index-set) ($i \ne j$).
 Then the [partial correlation](#def-partial-correlation) of $X_i$ and $X_j$ given $\vX_{-ij}$ is
 
 $$

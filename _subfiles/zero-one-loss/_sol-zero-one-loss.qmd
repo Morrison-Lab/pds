@@ -2,7 +2,7 @@
 
 Let $\outvar$ [denote](@mcs:def-denotes) the car's number of cylinders,
 and let $\eoutvar$ denote the [prediction](#def-prediction).
-Count the loss in wrong sets.
+Give each wrong [prediction](#def-prediction) a loss of 1.
 The loss is then 1 when $\outvar \neq \eoutvar$,
 and 0 when $\outvar = \eoutvar$.
 The [indicator](@mds:def-predicate-indicator) $\indicp{\outvar \neq \eoutvar}$ takes exactly these two values.
