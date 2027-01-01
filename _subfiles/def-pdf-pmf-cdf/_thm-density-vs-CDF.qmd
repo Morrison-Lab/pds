@@ -1,10 +1,11 @@
 :::{#thm-density-vs-CDF}
 #### A density integrates to the CDF
+<!-- check-literal-math-letters: ignore-file: X is any continuous random variable, f is its density, and a, t and x are real numbers -->
 
 If $X$ is a [continuous random variable](#def-continuous-rv) with [density](#def-pdf) $f$ and [CDF](#def-cdf) $\cdf$,
-then for every $t$:
+then for every $t$, the value $\cdff{t}$ is the [integral](@mds:def-integral) of $f$ from $-\infty$ to $t$:
 
-$$\cdff{t} = \int_{-\infty}^{t} f(x)\,dx$$
+$$\cdff{t} = \int_{-\infty}^{t} f(x)\,dx$$ {#eq-density-vs-cdf}
 
 :::
 
@@ -12,7 +13,8 @@ $$\cdff{t} = \int_{-\infty}^{t} f(x)\,dx$$
 
 For any $a < t$,
 $\{X \le t\}$ is the [disjoint](@mcs:def-disjoint-sets) [union](@mcs:def-union) of $\{X \le a\}$ and $\{a < X \le t\}$,
-and $\Pr(X = a) = 0$ because $X$ is [continuous](#def-continuous-rv).
+and $\Pr(X = a) = 0$
+because $X$ is [continuous](#def-continuous-rv).
 So:
 
 $$
