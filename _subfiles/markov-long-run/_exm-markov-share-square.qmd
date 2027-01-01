@@ -1,0 +1,23 @@
+::: {#exm-markov-share-square}
+#### After 20,000 records, the share of hurricane records is expected to be close to 4/11
+<!-- check-literal-math-letters: ignore-file -->
+<!-- A with an index is a share of records, c is the sum of smallest entries, and n is a number of records. -->
+<!-- no-figure: the example computes one number -->
+
+In the storm model of @exm-transition-matrix, $c = 0.11$.
+Let $A_n$ be the share of the first $n$ records at which the storm is a hurricane.
+No storm lasts thousands of records,
+so this example is about the model only.
+
+For $n = 20\,000$, @thm-markov-share gives:
+
+$$
+\E{(A_n - \tfrac{4}{11})^2}
+< \frac{2}{0.11 \cd 20\,000}
+\approx 0.00091
+$$ {#eq-exm-markov-share-square}
+
+The [square root](@mds:def-square-root) of this [bound](@mcs:def-bound) is about $0.03$.
+So $A_n$ typically lands within about $0.03$ of $\frac{4}{11}$.
+
+:::

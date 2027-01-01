@@ -1,0 +1,78 @@
+---
+title: "Markov chains in the long run"
+format:
+  html: default
+  revealjs:
+    output-file: markov-long-run-slides.html
+  pdf:
+    output-file: markov-long-run-handout.pdf
+  docx:
+    output-file: markov-long-run.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+A [Markov chain](#def-markov-chain) that starts in a [stationary distribution](#def-stationary-distribution) [keeps it](#cor-stationary-stays).
+A chain that starts anywhere else can approach the stationary distribution.
+The [transition matrix](#def-transition-matrix) says how fast.
+
+# The distance after one transition {#sec-markov-closer}
+
+{{< include pds/_subfiles/markov-long-run/_thm-step-closer.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/markov-long-run/_exm-step-closer.qmd >}}
+
+# Converging to the stationary distribution {#sec-markov-converges}
+
+{{< include pds/_subfiles/markov-long-run/_thm-markov-converges.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/markov-long-run/_exm-markov-converges.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/markov-long-run/_cor-markov-limit.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/markov-long-run/_exm-markov-limit.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/markov-long-run/_exm-markov-alternates.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/markov-long-run/_rem-markov-limit.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/markov-long-run/_exr-storm-records-needed.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/markov-long-run/_sol-storm-records-needed.qmd >}}
+
+# The share of time at a value {#sec-markov-share}
+
+{{< include pds/_subfiles/markov-long-run/_thm-markov-share.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/markov-long-run/_exm-markov-share-square.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/markov-long-run/_cor-markov-share.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/markov-long-run/_exm-markov-share.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

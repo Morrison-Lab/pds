@@ -1,0 +1,117 @@
+::: {#thm-markov-share}
+#### The expected squared difference between a share of time and the stationary probability is less than a constant over the number of times
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is the chain, P its transition matrix with entries p, A is a share of time, D is a deviation, c is a sum of smallest entries, n is a number of times, h and k are times, d is a gap between times, and a, i, and j are values. -->
+
+Let $X_1, X_2, \ldots$ be a [time-homogeneous Markov chain](#def-time-homogeneous)
+with values in $\set{1, \ldots, m}$ and [transition matrix](#def-transition-matrix) $\matr{P}$.
+Suppose that at least one [column](@lads:def-matrix-column) of $\matr{P}$ has only positive entries.
+Then the [sum](@mds:def-summation) $c$ in @eq-step-closer-overlap is a positive number.
+Let $\stationary$ be the [probability mass function](#def-pmf) of a [stationary distribution](#def-stationary-distribution) of $\matr{P}$.
+For a value $j$, let $A_n$ be the share of the first $n$ times at which the chain is at $j$:
+
+$$
+A_n \eqdef \avgto{\tidx}{n} \indic{\set{X_\tidx = j}}
+$$ {#eq-markov-share-def}
+
+The [expectation](#def-expectation) $\E{(A_n - \stationary_j)^2}$ is less than a constant divided by $n$:
+
+$$
+\E{(A_n - \stationary_j)^2} < \frac{2}{c \, n}
+$$ {#eq-markov-share-square}
+
+:::
+
+::: proof
+
+For each time $\tidx$, let $D_\tidx \eqdef \indic{\set{X_\tidx = j}} - \stationary_j$.
+Every $D_\tidx$ is in $[-1, 1]$,
+and $A_n - \stationary_j$ is the [mean](@lads:def-mean) of the first $n$ of them.
+
+**Two times.**
+Let $h < \tidx$ be two times,
+and let $i$ be a value with $\Prf{X_h = i} > 0$.
+Given the [event](#def-event) $\set{X_h = i}$,
+the variables $X_h, X_{h + 1}, \ldots$ are a [time-homogeneous Markov chain](#def-time-homogeneous) with the same [transition matrix](#def-transition-matrix).
+To check this claim,
+take a history from time $h$ on with positive [probability](#def-probability),
+which starts at $i$ and ends at a value $a$.
+Split its event by the values at the times before $h$.
+Given each part with positive probability,
+the next value is $j$ with probability $p_{aj}$,
+by @def-markov-chain and @def-transition-matrix.
+The [law of total probability](#thm-total-prob-conditional) then gives $p_{aj}$ for the whole history.
+Every history that ends at $a$ gives this same number,
+so the value $a$ alone gives it too, by the same law.
+
+This chain starts at $i$,
+and $X_\tidx$ is its variable number $\tidx - h + 1$.
+The [conditional expectation](#def-cond-expectation) of $D_\tidx$ is $\condPr{X_\tidx = j}{X_h = i} - \stationary_j$.
+The event $\set{j}$ is one of the events in @def-tv-distance,
+so @thm-markov-converges gives:
+
+$$
+\abs{\condE{D_\tidx}{X_h = i}} \le (1 - c)^{\tidx - h}
+$$ {#eq-prf-markov-share-given}
+
+Given $X_h = i$, the number $D_h$ is the constant $\indic{\set{i = j}} - \stationary_j$.
+This constant is in $[-1, 1]$.
+In the next display, $i$ runs over the values with $\Prf{X_h = i} > 0$:
+
+$$
+\ba
+& \abs{\E{D_h D_\tidx}} \\
+&= \abs{\sum_i \Prf{X_h = i} \, \condE{D_h D_\tidx}{X_h = i}}
+&& \text{(iterated expectations)} \\
+&\le \sum_i \Prf{X_h = i} \, \abs{\condE{D_\tidx}{X_h = i}}
+&& \text{(} D_h \text{ is in } [-1, 1] \text{)} \\
+&\le \sum_i \Prf{X_h = i} \, (1 - c)^{\tidx - h}
+&& \text{(@eq-prf-markov-share-given)} \\
+&= (1 - c)^{\tidx - h}
+&& \text{(probabilities have sum 1)}
+\ea
+$$ {#eq-prf-markov-share-two}
+
+The first line uses the [law of iterated expectations for a function of two variables](#cor-lie-function).
+The product $D_h D_\tidx$ does not depend on the order of the two times.
+So for $\tidx < h$ the same [bound](@mcs:def-bound) holds with the [exponent](@mds:def-power-exponent) $h - \tidx$.
+
+**All times.**
+For $h = \tidx$, the [expectation of](#def-expectation) $D_h^2$ is at most $1$.
+For one time $h$, add the [bounds](@mcs:def-bound) over all times $\tidx$.
+Each gap $d = 1, 2, \ldots$ between two times comes at most twice:
+
+$$
+\ba
+\sumto{\tidx}{n} \abs{\E{D_h D_\tidx}}
+&\le 1 + 2 \sumto{d}{n} (1 - c)^d
+&& \text{(@eq-prf-markov-share-two)} \\
+&\le 1 + 2 \paren{\frac{1}{c} - 1}
+&& \text{(geometric sum)} \\
+&< \frac{2}{c}
+&& \text{(subtract)}
+\ea
+$$ {#eq-prf-markov-share-row}
+
+The second line uses @lem-geometric-partial-sum with success probability $c$:
+the terms $c \, (1 - c)^{d - 1}$ have a [sum](@mds:def-summation) of at most $1$,
+and $(1 - c)^d$ is $\frac{1 - c}{c}$ times such a term.
+For $c = 1$, every [power](@mds:def-power) in the sum is $0$,
+and so is $\frac{1}{c} - 1$.
+
+**The sum over both times.**
+There are $n$ times $h$, so:
+
+$$
+\ba
+\E{(A_n - \stationary_j)^2}
+&= \frac{1}{n^2} \sumto{h}{n} \sumto{\tidx}{n} \E{D_h D_\tidx}
+&& \text{(multiply out)} \\
+&< \frac{1}{n^2} \cd n \cd \frac{2}{c}
+&& \text{(@eq-prf-markov-share-row)} \\
+&= \frac{2}{c \, n}
+&& \text{(cancel } n \text{)}
+\ea
+$$ {#eq-prf-markov-share-square}
+
+:::

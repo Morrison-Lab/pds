@@ -1,0 +1,160 @@
+::: {#exm-markov-converges}
+#### The weather forgets its first day within two weeks
+<!-- check-literal-math-letters: ignore-file -->
+<!-- P is the transition matrix, q is the mass function on one day, and c is the sum of smallest entries. -->
+
+Suppose that each day is sunny (1), cloudy (2), or rainy (3),
+and that the days form a [time-homogeneous Markov chain](#def-time-homogeneous) with this [transition matrix](#def-transition-matrix):
+
+$$
+\matr{P} = \begin{bmatrix}
+0.7 & 0.3 & 0 \\
+0.3 & 0.4 & 0.3 \\
+0.2 & 0.4 & 0.4
+\end{bmatrix}
+$$ {#eq-weather-transition-matrix}
+
+The numbers are made up, to keep the arithmetic short.
+The [stationary distribution](#def-stationary-distribution) has the [probabilities](#def-probability) $\frac{8}{17}$, $\frac{6}{17}$, and $\frac{3}{17}$,
+as the equation in @def-stationary-distribution confirms:
+
+$$
+\ba
+\tfrac{8}{17} \cd 0.7 + \tfrac{6}{17} \cd 0.3 + \tfrac{3}{17} \cd 0.2
+&= \tfrac{5.6 + 1.8 + 0.6}{17} \\
+&= \tfrac{8}{17} \\[1ex]
+\tfrac{8}{17} \cd 0.3 + \tfrac{6}{17} \cd 0.4 + \tfrac{3}{17} \cd 0.4
+&= \tfrac{2.4 + 2.4 + 1.2}{17} \\
+&= \tfrac{6}{17} \\[1ex]
+\tfrac{8}{17} \cd 0 + \tfrac{6}{17} \cd 0.3 + \tfrac{3}{17} \cd 0.4
+&= \tfrac{0 + 1.8 + 1.2}{17} \\
+&= \tfrac{3}{17}
+\ea
+$$ {#eq-weather-stationary}
+
+The smallest entries in the three [columns](@lads:def-matrix-column) are $0.2$, $0.3$, and $0$.
+So $c = 0.5$.
+Let $q_\tidx$ be the [mass function](#def-pmf) of the weather on day $\tidx$,
+and let $\stationary$ be that of the stationary distribution.
+@thm-markov-converges gives:
+
+$$
+\tvdistf{q_\tidx}{\stationary} \le 0.5^{\tidx - 1}
+$$ {#eq-weather-bound}
+
+After two weeks, the [bound](@mcs:def-bound) is $0.5^{14}$, which is less than $0.0001$.
+By then the [probability](#def-probability) of rain is within $0.0001$ of $\frac{3}{17}$, whatever the first day was like.
+@fig-weather-converges compares the bound with the actual [total variation distances](#def-tv-distance).
+
+:::{#fig-weather-converges}
+
+```{r}
+#| fig-alt: >-
+#|   Distance to the stationary distribution against the day, on a logarithmic
+#|   scale, for a sunny, a cloudy, and a rainy first day. All three sets of
+#|   dots fall along nearly straight lines. A dashed line for the bound lies
+#|   above them and falls less steeply.
+#| fig-width: 6
+#| fig-height: 4
+#| code-fold: true
+
+weather_entries <- c(
+  0.7, 0.3, 0,
+  0.3, 0.4, 0.3,
+  0.2, 0.4, 0.4
+)
+weather_matrix <- matrix(
+  weather_entries,
+  nrow = 3,
+  byrow = TRUE
+)
+weather_stationary <- c(8, 6, 3) / 17
+weather_days <- 1:15
+
+# Row i holds the distribution on each day after first day i.
+day_rows <- diag(3)
+stationary_rows <- matrix(
+  weather_stationary,
+  nrow = 3,
+  ncol = 3,
+  byrow = TRUE
+)
+distance_table <- matrix(
+  0,
+  nrow = 3,
+  ncol = 15
+)
+for (day in weather_days) {
+  gaps <- abs(day_rows - stationary_rows)
+  distance_table[, day] <- rowSums(gaps) / 2 # nolint: base_subset_linter.
+  day_rows <- day_rows %*% weather_matrix
+}
+
+first_days <- c("Sunny", "Cloudy", "Rainy")
+weather_distances <-
+  tidyr::expand_grid(
+    day = weather_days,
+    `First day` = first_days
+  ) |>
+  dplyr::mutate(distance = as.vector(distance_table))
+weather_bound <- tibble::tibble(
+  day = weather_days,
+  distance = 0.5^(day - 1)
+)
+
+day_label <- "Day (k)"
+distance_label <- "Total variation distance"
+
+weather_plot <-
+  weather_distances |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = day,
+    y = distance
+  ) +
+  ggplot2::geom_line(
+    data = weather_bound,
+    linetype = "dashed"
+  ) +
+  ggplot2::geom_point(
+    ggplot2::aes(
+      color = `First day`,
+      shape = `First day`
+    )
+  ) +
+  ggplot2::scale_y_log10() +
+  ggplot2::theme(legend.position = "bottom") +
+  ggplot2::labs(
+    x = day_label,
+    y = distance_label
+  )
+
+print(weather_plot)
+```
+
+The [total variation distance](#def-tv-distance) between the [distribution](#def-distribution) of the weather on each day and the [stationary distribution](#def-stationary-distribution),
+for three first days (dots),
+and the [bound](@mcs:def-bound) of @eq-weather-bound (dashed line)
+
+:::
+
+```{r}
+#| include: false
+# The bound holds, and it is less than 0.0001 after two weeks.
+bound_suffix <- c("", "_bound")
+with_bound <- dplyr::left_join(
+  weather_distances,
+  weather_bound,
+  by = "day",
+  relationship = "many-to-one",
+  suffix = bound_suffix
+)
+last_gaps <- dplyr::filter(weather_distances, day == 15)
+stopifnot(
+  with_bound$distance <= with_bound$distance_bound + 1e-12,
+  0.5^14 < 0.0001,
+  last_gaps$distance < 0.0001
+)
+```
+
+:::

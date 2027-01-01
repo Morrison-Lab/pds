@@ -1,0 +1,23 @@
+::: {#exm-step-closer}
+#### One record brings a hurricane and a weaker storm closer by a factor of 0.89
+<!-- check-literal-math-letters: ignore-file -->
+<!-- r and s are two mass functions, and c is the sum of smallest entries. -->
+<!-- no-figure: the example compares four numbers -->
+
+In the storm model of @exm-transition-matrix,
+the smallest entries in the two [columns](@lads:def-matrix-column) are $0.07$ and $0.04$.
+The number $c$ of @thm-step-closer is their [sum](@mds:def-summation), $0.11$.
+
+Compare a storm that is a hurricane now with a storm that is weaker now.
+Their [mass functions](#def-pmf) are $r = (0, 1)$ and $s = (1, 0)$.
+The [total variation distance](#def-tv-distance) between these two is $1$.
+One record later, the mass functions are the two [rows](@lads:def-matrix-row) of the [transition matrix](#def-transition-matrix):
+
+$$
+r' = (0.07, 0.93), \qquad s' = (0.96, 0.04)
+$$ {#eq-exm-step-closer}
+
+The total variation distance is now $0.93 - 0.04$, which is $0.89$.
+This number is exactly the [bound](@mcs:def-bound) $(1 - c) \cd 1$ of @thm-step-closer.
+
+:::

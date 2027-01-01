@@ -1,0 +1,41 @@
+::: {#cor-markov-limit}
+#### The distribution of a Markov chain converges to its stationary distribution if one value can follow every value
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is the chain, P its transition matrix, q is the mass function at one time, c is a sum of smallest entries, m is the number of values, and j is a value. -->
+
+Let $X_1, X_2, \ldots$ be a [time-homogeneous Markov chain](#def-time-homogeneous)
+with values in $\set{1, \ldots, m}$ and [transition matrix](#def-transition-matrix) $\matr{P}$.
+Let $\stationary$ be the [probability mass function](#def-pmf) of a [stationary distribution](#def-stationary-distribution) of $\matr{P}$.
+Suppose that at least one [column](@lads:def-matrix-column) of $\matr{P}$ has only positive entries:
+the value of this column can follow every value.
+Then the [probability](#def-probability) $\Prf{X_\tidx = j}$ of each value $j$ [converges to](@mds:def-sequence-limit) its probability $\stationary_j$ under the stationary distribution,
+whatever value the chain starts with:
+
+$$
+\lim_{\tidx \to \infty} \Prf{X_\tidx = j} = \stationary_j
+$$ {#eq-markov-converges-limit}
+
+:::
+
+::: proof
+
+Let $q_\tidx$ be the [probability mass function](#def-pmf) of $X_\tidx$,
+and let $c$ be the [sum](@mds:def-summation) in @eq-step-closer-overlap.
+The [event](#def-event) $\set{j}$ is one of the events in @def-tv-distance:
+
+$$
+\ba
+& \abs{\Prf{X_\tidx = j} - \stationary_j} \\
+&\le \tvdistf{q_\tidx}{\stationary}
+&& \text{(one event)} \\
+&\le (1 - c)^{\tidx - 1}
+&& \text{(@thm-markov-converges)}
+\ea
+$$ {#eq-prf-markov-converges-limit}
+
+The [column](@lads:def-matrix-column) with only positive entries makes $c$ positive,
+and $c$ is at most $1$, by @thm-step-closer.
+So $1 - c$ is in $[0, 1)$,
+and its [powers](@mds:def-power) [converge to](@mds:def-sequence-limit) $0$.
+
+:::
