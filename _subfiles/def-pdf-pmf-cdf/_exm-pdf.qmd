@@ -11,7 +11,7 @@ $$
 &= \int_a^b \pdf(x)\,dx
 && \text{(definition of a density)} \\
 &= \int_a^b \frac{1}{\highend - \lowend}\,dx
-&& \text{(} \pdf(x) = \tfrac{1}{\highend - \lowend} \text{ on } [\lowend, \highend] \text{)} \\
+&& \text{(} \pdf(x) = \tfrac{1}{\highend - \lowend} \text{ on } \sb{\lowend, \highend} \text{)} \\
 &= \frac{b - a}{\highend - \lowend}
 && \text{(integrate)}
 \ea

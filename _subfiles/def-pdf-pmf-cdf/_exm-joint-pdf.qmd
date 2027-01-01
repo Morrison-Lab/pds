@@ -1,19 +1,83 @@
 :::{#exm-joint-pdf}
 #### A joint density on a triangle
+<!-- check-literal-math-letters: ignore-file: X and Y are two random variables, and x and y are their values -->
 
-Let $f_{X,Y}(x, y) = 2$ for $0 \le x \le y \le 1$, and $0$ otherwise.
-The triangle $\{(x, y) : 0 \le x \le y \le 1\}$ has area $1/2$,
-so $f_{X,Y}$ gives the whole plane [probability](#def-probability) $2 \cd \tfrac{1}{2} = 1$,
-and it is the [joint density](#def-joint-pdf) of a [pair](@mcs:def-ordered-pair) $(X, Y)$ with $X \le Y$ always.
-For example, the probability that both are at most $1/2$
-is $2$ times the area of the smaller triangle $\{0 \le x \le y \le 1/2\}$:
+Let $(X, Y)$ be a [pair](@mcs:def-ordered-pair) of [random](#def-random) numbers between 0 and 1,
+where $X$ is never larger than $Y$.
+Let their [joint density](#def-joint-pdf) be:
+
+$$
+\pdf_{X,Y}(x, y) = \begin{cases}
+2, & y \in \sb{0, 1} \text{ and } x \in \sb{0, y} \\
+0, & \text{otherwise}
+\end{cases}
+$$ {#eq-exm-joint-pdf}
+
+The joint density is 2 on a triangle with area $\frac{1}{2}$.
+So the whole plane has [probability](#def-probability) $2 \cd \frac{1}{2} = 1$.
+
+The probability that both numbers are at most $\frac{1}{2}$
+is 2 times the area of the darker triangle in @fig-exm-joint-pdf:
 
 $$
 \begin{aligned}
-\Pr(X \le \tfrac{1}{2}, Y \le \tfrac{1}{2})
+\Prf{X \le \tfrac{1}{2}, Y \le \tfrac{1}{2}}
 &= 2 \cd \tfrac{1}{8} \\
 &= \tfrac{1}{4}
 \end{aligned}
-$$
+$$ {#eq-exm-joint-pdf-half}
+
+```{r}
+#| label: fig-exm-joint-pdf
+#| fig-cap: >-
+#|   The triangle where the joint density is 2.
+#|   In the darker part, both numbers are at most one half
+#| fig-alt: >-
+#|   A unit square with x across and y up.
+#|   The triangle above the diagonal from (0, 0) to (1, 1) is shaded.
+#|   The smaller triangle in its lower left corner, with corners (0, 0),
+#|   (0, 0.5) and (0.5, 0.5), is darker.
+#| fig-width: 4
+#| fig-height: 4
+#| code-fold: true
+
+triangles <- dplyr::tribble(
+  ~part, ~x, ~y,
+  "All", 0, 0,
+  "All", 0, 1,
+  "All", 1, 1,
+  "Half", 0, 0,
+  "Half", 0, 0.5,
+  "Half", 0.5, 0.5
+)
+part_colors <- c(
+  "All" = "#56B4E9",
+  "Half" = "#0072B2"
+)
+
+x_label <- "Value of X (x)"
+y_label <- "Value of Y (y)"
+
+triangle_plot <-
+  triangles |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = x,
+    y = y,
+    fill = part
+  ) +
+  ggplot2::geom_polygon(show.legend = FALSE) +
+  ggplot2::scale_fill_manual(values = part_colors) +
+  ggplot2::coord_equal(
+    xlim = 0:1,
+    ylim = 0:1
+  ) +
+  ggplot2::labs(
+    x = x_label,
+    y = y_label
+  )
+
+print(triangle_plot)
+```
 
 :::

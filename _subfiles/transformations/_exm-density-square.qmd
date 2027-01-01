@@ -33,7 +33,7 @@ and for $y > 0$ it is:
 
 $$
 \ba
-f_Y(y)
+\pdf_Y(y)
 &= 2 \cd \frac{1}{\sqrt{2\pi}} \ef{-\frac{y}{2}} \cd \frac{1}{2\sqrt{y}}
 && \text{(chain rule, with } \normcdf' \text{ the density of } Z \text{)} \\
 &= \frac{1}{\sqrt{2\pi y}} \ef{-\frac{y}{2}}

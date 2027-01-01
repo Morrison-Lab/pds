@@ -1,10 +1,10 @@
 ::: {#exm-density-monotone-function-exp}
 #### If the log of a car's fuel economy is Gaussian, then the fuel economy has a skewed density
 <!-- check-literal-math-letters: ignore-file -->
-<!-- X and Y are the two random variables, f a density, g a function, h its inverse, and x and y their arguments. -->
+<!-- X and Y are the two random variables, g a function, h its inverse, and x and y their arguments. -->
 
 Model the natural log $X$ of a car's fuel economy in the Auto data with a [Gaussian distribution](#def-normal) $\ndist{\mean, \ss}$,
-and let $f$ be its [density](#def-pdf).
+and let $\pdf$ be its [density](#def-pdf).
 The fuel economy itself is $Y = \ef{X}$, in miles per gallon.
 Here $g(x) = \ef{x}$ is increasing and [maps](@mcs:def-function) all the [real numbers](@mcs:def-real-numbers) onto $(0, \infty)$.
 Its [inverse function](@mcs:def-inverse-function) is $h(y) = \logf{y}$, with $h'(y) = \frac{1}{y}$.
@@ -12,8 +12,8 @@ Then @thm-density-monotone-function gives the density of $Y$ for $y > 0$:
 
 $$
 \ba
-f_Y(y)
-&= f(\logf{y}) \, \abs{\frac{1}{y}}
+\pdf_Y(y)
+&= \pdf(\logf{y}) \, \abs{\frac{1}{y}}
 && \text{(substitute } h \text{ and } h' \text{)} \\
 &= \frac{1}{y} \cd \frac{1}{\sdpar\sqrt{2\pi}} \ef{-\frac{\devof{\logf{y}}{\mean}^2}{2\ss}}
 && \text{(Gaussian density, } y > 0 \text{)}

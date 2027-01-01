@@ -3,7 +3,7 @@
 <!-- check-literal-math-letters: ignore-file: X is a general random variable, x one of its values, g the kernel of its density and c a constant -->
 
 If $g$ is a [kernel](#def-kernel) of the [density function](#def-pdf) $\pdf$ of a [random variable](#def-random-variable) $X$,
-then the [modes](#def-mode) of $\pdf$ are the [elements](@mcs:def-element) of the [argmax](@mds:def-argmax) of $g$ over the [range of](#def-range) $X$:
+then the [modes](#def-mode) of $\pdf$ are the [elements](@mcs:def-element) of the [argmax](@mds:def-argmax) of $g$ over the [range](#def-range) of $X$:
 
 $$\modef{\pdf} = \argmax_{x \in \rangef{X}} g(x)$$ {#eq-kernel-same-mode}
 
