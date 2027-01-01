@@ -1,18 +1,22 @@
 :::{#sol-expected-density-uniform}
+<!-- check-literal-math-letters: ignore-file: X is any random variable, x is its value, and a and b are the ends of its range -->
 
-The [density](random-variables.qmd#def-pdf) is $\p(X=x) = \tfrac{1}{b-a}$ on $[a, b]$ and $0$ elsewhere:
+The [density](random-variables.qmd#def-pdf) is $\p(X=x) = \tfrac{1}{b-a}$ on $[a, b]$ and $0$ elsewhere,
+so the [integral](@mds:def-riemann-integral) of the squared density runs over $[a, b]$.
+The [integrand](@mds:def-integrand) does not depend on $x$ there,
+so the integral is the integrand times the length $b-a$:
 
 $$
 \ba
 \E{\p(X=X)}
 &= \int_a^b \paren{\frac{1}{b-a}}^2\,dx
-&& \text{(integral of the squared density; the density is } 0 \text{ outside } [a, b] \text{)}
+&& \text{(integral of the squared density)}
 \\&= \frac{1}{(b-a)^2} \cd (b-a)
-&& \text{(the integrand does not depend on } x \text{, so the integral is the integrand times the interval length } b-a \text{)}
+&& \text{(constant integrand)}
 \\&= \frac{1}{b-a}.
 && \text{(cancel one factor of } b-a \text{)}
 \ea
-$$
+$$ {#eq-sol-expected-density-uniform}
 
 The density takes the single value $\tfrac{1}{b-a}$ on $[a, b]$,
 so its [expectation](#def-expectation) is that same value.

@@ -1,10 +1,12 @@
 :::{#lem-linearity-finite-sum}
 #### Linearity of expectation for finite sums
+<!-- check-literal-math-letters: ignore-file: X is any random variable, a is a constant, and i is an index -->
 
 For [random variables](random-variables.qmd#def-random-variable) $\dsn{X}$ with defined [expectations](expectation.qmd#def-expectation),
-and [constants](@mcs:def-constant) $a_1, \ldots, a_n$:
+and [constants](@mcs:def-constant) $\dsn{a}$,
+the [expectation of](#def-expectation) the [sum](@mds:def-summation) of the terms $a_i X_i$ is the sum of their expectations $a_i \E{X_i}$:
 
-$$\E{\sumin a_i X_i} = \sumin a_i \E{X_i}$$
+$$\E{\sumin a_i X_i} = \sumin a_i \E{X_i}$$ {#eq-linearity-finite-sum}
 
 :::
 
@@ -24,20 +26,20 @@ $$
 &= \E{a_1 X_1 + 0 \cd X_1 + 0}
 && \text{(} v + 0 = v \text{)} \\
 &= a_1 \E{X_1} + 0 \cd \E{X_1} + 0
-&& \text{(linearity of expectation, } a = a_1, b = 0, c = 0 \text{)} \\
+&& \text{(linearity of expectation)} \\
 &= a_1 \E{X_1} + 0
 && \text{(} 0 \cd v = 0 \text{)} \\
 &= a_1 \E{X_1}
 && \text{(} v + 0 = v \text{)}
 \ea
-$$
+$$ {#eq-linearity-finite-sum-base}
 
 For the inductive step, assume the [lemma](@mcs:def-lemma) holds for $n - 1$ variables,
 and let $W \eqdef \sum_{i=1}^{n-1} a_i X_i$:
 
 $$
 \ba
-\E{\sumin a_i X_i}
+&\E{\sumin a_i X_i} \\
 &= \E{W + a_n X_n}
 && \text{(split off the last term)} \\
 &= \E{1 \cd W + a_n X_n}
@@ -45,7 +47,7 @@ $$
 &= \E{1 \cd W + a_n X_n + 0}
 && \text{(} v + 0 = v \text{)} \\
 &= 1 \cd \E{W} + a_n \E{X_n} + 0
-&& \text{(linearity of expectation, } a = 1, b = a_n, c = 0 \text{)} \\
+&& \text{(linearity of expectation)} \\
 &= \E{W} + a_n \E{X_n} + 0
 && \text{(} 1 \cd v = v \text{)} \\
 &= \E{W} + a_n \E{X_n}
@@ -53,8 +55,8 @@ $$
 &= \sum_{i=1}^{n-1} a_i \E{X_i} + a_n \E{X_n}
 && \text{(inductive hypothesis)} \\
 &= \sumin a_i \E{X_i}
-&& \text{(include the last term in the sum)}
+&& \text{(include the last term)}
 \ea
-$$
+$$ {#eq-linearity-finite-sum-step}
 
 :::

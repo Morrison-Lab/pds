@@ -80,7 +80,7 @@ $$
 \ba
 \sum_{\tupset_1} \prodto{\rvidx}{\splitidx} \P(\Rvar_{\rvidx} = \rvar_{\rvidx})
 &= \sum_{\tupset_1} \P(\Rvar_1 = \rvar_1, \ldots, \Rvar_{\splitidx} = \rvar_{\splitidx})
-&& \text{(first group independent)} \\
+&& \text{(independence)} \\
 &= \P(\fnRvar_1 = \fnrvar_1)
 && \text{(add over the events)}
 \ea

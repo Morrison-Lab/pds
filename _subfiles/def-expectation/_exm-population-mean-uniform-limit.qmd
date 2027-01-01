@@ -38,7 +38,7 @@ $$
 \ba
 \E{X}
 &= \int_0^1 x \cd 1 \,dx
-&& \text{(expectation of a continuous random variable, with density } 1 \text{)}
+&& \text{(expectation from a density)}
 \\&= \frac{1}{2}
 && \text{(integrate)}
 \ea

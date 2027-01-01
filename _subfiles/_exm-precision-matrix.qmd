@@ -1,5 +1,6 @@
 :::{#exm-precision-matrix}
 #### The concentration matrix of two standardized variables
+<!-- check-literal-math-letters: ignore-file: X is a random vector of two standardized variables, and rho is their correlation -->
 
 <!-- no-figure: a single 2 x 2 matrix and its inverse; nothing to plot -->
 
@@ -24,11 +25,15 @@ $$
 &= (a_1 + \rho a_2)^2 + (1 - \rho^2) a_2^2
 && \text{(complete the square)} \\
 &> 0
-&& \text{(} 1 - \rho^2 > 0 \text{, and } a_2 = 0 \text{ forces } a_1 \ne 0 \text{)}
+&& \text{(} \va \text{ is nonzero)}
 \ea
 $$ {#eq-exm-precision-matrix-pd}
 
-Its [concentration matrix](#def-precision-matrix) is
+The last step holds
+because $1 - \rho^2$ is positive,
+and $a_1$ is not $0$ if $a_2$ is.
+
+The [concentration matrix](#def-precision-matrix) of $\vX$ is
 
 $$
 \concmat(\vX) = \frac{1}{1 - \rho^2} \pmat{1 & -\rho \\ -\rho & 1}.
@@ -39,7 +44,7 @@ because
 
 $$
 \ba
-\pmat{1 & \rho \\ \rho & 1} \cdot \frac{1}{1 - \rho^2} \pmat{1 & -\rho \\ -\rho & 1}
+&\pmat{1 & \rho \\ \rho & 1} \cdot \frac{1}{1 - \rho^2} \pmat{1 & -\rho \\ -\rho & 1} \\
 &= \frac{1}{1 - \rho^2} \pmat{1 - \rho^2 & -\rho + \rho \\ \rho - \rho & -\rho^2 + 1}
 && \text{(multiply the matrices)} \\
 &= \matr{I}_2

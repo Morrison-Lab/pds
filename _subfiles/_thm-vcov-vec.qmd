@@ -17,15 +17,18 @@ $$
 
 ::: proof
 
-Start from @thm-vcov-outer-product:
+Start from @thm-vcov-outer-product.
+Then [linearity of expectation](#lem-linearity-finite-sum) applies to each entry,
+because $\Expp\vX$ is a [constant](@mcs:def-constant):
 
 $$
 \ba
-\Varf{\vX}
+&\Varf{\vX}
+\\
 &= \Expf{
     \soprod{\devn(\vX)}
   }
-&& \text{(outer-product form of the variance matrix)}
+&& \text{(@thm-vcov-outer-product)}
 \\
 &= \Expf{
     \soprod{\vX}
@@ -33,18 +36,18 @@ $$
     - \oprod{\paren{\Expp\vX}}{\vX}
     + \soprod{\paren{\Expp\vX}}
   }
-&& \text{(expand the product)}
+&& \text{(expand)}
 \\
 &= \Expf{\soprod{\vX}}
   - \soprod{\paren{\Expp\vX}}
   - \soprod{\paren{\Expp\vX}}
   + \soprod{\paren{\Expp\vX}}
-&& \text{(linearity, element-wise; } \Expp\vX \text{ is constant)}
+&& \text{(linearity)}
 \\
 &= \Expf{\soprod{\vX}}
   - \soprod{\paren{\Expp\vX}}
-&& \text{(combine like terms)}
+&& \text{(combine terms)}
 \ea
-$$
+$$ {#eq-vcov-vec-proof}
 
 :::

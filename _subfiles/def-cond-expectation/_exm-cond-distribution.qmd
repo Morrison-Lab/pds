@@ -11,9 +11,9 @@ $$
 \ba
 \Pr(Y \in [0, 1] \given X = 1)
 &= \int_{0}^{1} \tfrac{1}{2}\,dy
-&& \text{(conditional distribution; the conditional density is } \tfrac{1}{2} \text{ on } [0, 1] \text{)} \\
+&& \text{(conditional distribution)} \\
 &= \tfrac{1}{2}
-&& \text{(integral of a constant over an interval)}
+&& \text{(integral of a constant)}
 \ea
 $$ {#eq-cond-distribution-coin}
 

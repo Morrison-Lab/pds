@@ -1,36 +1,31 @@
 :::{#cor-var-sum-indpt}
 #### Variance of a sum of independent random variables
+<!-- check-literal-math-letters: ignore-file: X and Y are any two random variables, and a and b are constants -->
 
 If $X$ and $Y$ are [independent](independence.qmd#def-indpt),
-each [discrete](random-variables.qmd#def-discrete-rv) or [continuous](random-variables.qmd#def-continuous-rv),
-with $\E{X^2} < \infty$ and $\E{Y^2} < \infty$, then:
+each [discrete](#def-discrete-rv) or [continuous](#def-continuous-rv),
+and the [expectations](#def-expectation) $\E{X^2}$ and $\E{Y^2}$ are less than infinity,
+then the [variance](#def-variance) of $X + Y$ is the [sum](@mds:def-summation) of their variances:
 
-$$\Var{X + Y} = \Var{X} + \Var{Y}$$
+$$\Var{X + Y} = \Var{X} + \Var{Y}$$ {#eq-var-sum-indpt}
 
 :::
 
 ::: proof
 
 By @thm-indpt-uncorrelated, $\Cov{X,Y} = 0$.
-Applying @cor-var-lincom2 with
-
-$$
-\begin{aligned}
-a &= b \\
-&= 1:
-\end{aligned}
-$$
+Apply @cor-var-lincom2 with $a = 1$ and $b = 1$:
 
 $$
 \ba
-\Var{X + Y}
+&\Var{X + Y} \\
 &= 1^2 \Var{X} + 1^2 \Var{Y} + 2(1 \cd 1) \Cov{X,Y}
-&& \text{(variance of a sum of two random variables)} \\
+&& \text{(variance of a sum)} \\
 &= \Var{X} + \Var{Y} + 2 \Cov{X,Y}
 && \text{(simplify)} \\
 &= \Var{X} + \Var{Y}
 && \text{(} \Cov{X,Y} = 0 \text{)}
 \ea
-$$
+$$ {#eq-var-sum-indpt-proof}
 
 :::

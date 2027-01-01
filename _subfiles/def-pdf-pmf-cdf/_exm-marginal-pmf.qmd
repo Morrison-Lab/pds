@@ -1,19 +1,22 @@
 :::{#exm-marginal-pmf}
 #### Summing a row of the joint PMF
+<!-- check-literal-math-letters: ignore-file: X counts the heads, as in the example this one continues, and x is its value -->
+
+<!-- no-figure: one sum of three entries of a table that is printed already -->
 
 In @exm-joint-pmf, summing the $X_1 = 1$ row:
 
 $$
 \ba
 \P(X_1 = 1)
-&= \P(X_1 = 1, X = 0) + \P(X_1 = 1, X = 1) + \P(X_1 = 1, X = 2)
-&& \text{(marginal PMF from the joint PMF)} \\
+&= \sum_{x = 0}^{2} \P(X_1 = 1, X = x)
+&& \text{(marginal PMF)} \\
 &= 0 + \tfrac{1}{4} + \tfrac{1}{4}
 && \text{(read the table)} \\
 &= \tfrac{1}{2}
 && \text{(add)}
 \ea
-$$
+$$ {#eq-exm-marginal-pmf}
 
 which matches $X_1 \sim \Ber(1/2)$ from @exm-bernoulli-pmf.
 

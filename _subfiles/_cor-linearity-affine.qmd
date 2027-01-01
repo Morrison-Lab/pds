@@ -1,10 +1,12 @@
 :::{#cor-linearity-affine}
 #### Expectation of a linear function of one random variable
+<!-- check-literal-math-letters: ignore-file: X is any random variable, x is its value, and a, b and c are constants -->
 
 For a [random variable](#def-random-variable) $X$ with a defined [expectation](#def-expectation),
-and [constants](@mcs:def-constant) $a$ and $c$:
+and [constants](@mcs:def-constant) $a$ and $c$,
+the [expectation of](#def-expectation) $aX + c$ is $a$ times the expectation of $X$, plus $c$:
 
-$$\E{aX + c} = a\E{X} + c$$
+$$\E{aX + c} = a\E{X} + c$$ {#eq-linearity-affine}
 
 :::
 
@@ -16,14 +18,14 @@ apply @thm-lotus with $g(x) = ax + c$:
 
 $$
 \ba
-\E{aX + c}
+&\E{aX + c} \\
 &= \int_{x \in \rangef{X}} (ax + c) \cd \p(X=x)\,dx
 && \text{(LOTUS, continuous case)} \\
 &= a\int_{x \in \rangef{X}} x \cd \p(X=x)\,dx
- + c\int_{x \in \rangef{X}} \p(X=x)\,dx
 && \text{(linearity of the integral)} \\
+&\quad + c\int_{x \in \rangef{X}} \p(X=x)\,dx \\
 &= a\E{X} + c\int_{x \in \rangef{X}} \p(X=x)\,dx
-&& \text{(expectation of a continuous random variable)} \\
+&& \text{(expectation from a density)} \\
 &= a\E{X} + c \cd 1
 && \text{(a density integrates to 1)} \\
 &= a\E{X} + c

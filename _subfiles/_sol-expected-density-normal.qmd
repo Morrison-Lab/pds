@@ -1,20 +1,23 @@
 :::{#sol-expected-density-normal}
+<!-- check-literal-math-letters: ignore-file: X is any random variable, x is its value, and u is the variable of a substitution -->
 
-The [density](random-variables.qmd#def-pdf) is $\p(X=x) = \frac{1}{\sqrt{2\pi\ss}}\expf{-\frac{(x-\mean)^2}{2\ss}}$:
+The [density](random-variables.qmd#def-pdf) is $\p(X=x) = \frac{1}{\sqrt{2\pi\ss}}\expf{-\frac{(x-\mean)^2}{2\ss}}$.
+The calculation substitutes $u = (x-\mean)/\sigma$,
+so that $dx = \sigma\,du$:
 
 $$
 \ba
-\E{\p(X=X)}
+&\E{\p(X=X)} \\
 &= \int_{-\infty}^{\infty} \frac{1}{2\pi\ss}\expf{-\frac{(x-\mean)^2}{\ss}}\,dx
-&& \text{(integral of the squared density; square the density)}
+&& \text{(integral of the squared density)}
 \\&= \frac{1}{2\pi\ss} \int_{-\infty}^{\infty} \expf{-u^2}\,\sigma\,du
-&& \text{(substitute } u = (x-\mean)/\sigma \text{, so } dx = \sigma\,du \text{)}
+&& \text{(substitute } u \text{)}
 \\&= \frac{\sigma\sqrt{\pi}}{2\pi\ss}
 && \text{(the given integral)}
 \\&= \frac{1}{2\sigma\sqrt{\pi}}.
 && \text{(simplify)}
 \ea
-$$
+$$ {#eq-sol-expected-density-normal}
 
 A larger [standard deviation](variance-covariance.qmd#def-sd) $\sigma$ spreads the density out and lowers its [expected value](#def-expectation).
 

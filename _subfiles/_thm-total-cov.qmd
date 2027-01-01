@@ -65,8 +65,9 @@ $$ {#eq-total-cov-within}
 $$
 \ba
 &\Cov{\condE{Y}{X}, \condE{Z}{X}}
-\\&= \E{\condE{Y}{X} \cd \condE{Z}{X}} - \E{\condE{Y}{X}} \cd \E{\condE{Z}{X}}
+\\&= \E{\condE{Y}{X} \cd \condE{Z}{X}}
 && \text{(@thm-alt-cov)}
+\\&\quad - \E{\condE{Y}{X}} \cd \E{\condE{Z}{X}}
 \\&= \E{\condE{Y}{X} \cd \condE{Z}{X}} - \E{Y} \cd \E{Z}
 && \text{(iterated expectations)}
 \ea

@@ -11,14 +11,15 @@ and $\Pr(X \in A) = 0$ for every set $A$ that does not.
 
 The [positive part](https://morrison-lab.github.io/mds/algebra-basics.html#def-positive-negative-parts) of $x$ is $x^{+} = \max(x, 0)$.
 Split $\reals$ into $\set{c}$ and the rest, $\setdiff{\reals}{\set{c}}$.
-That split gives the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation):
+Outside $\set{c}$, the [infimum](@mds:def-infimum) of $x^{+}$ is $0$.
+The split gives the [sum](@mds:def-summation):
 
 $$
 \ba
-\paren{\inf_{x \in \set{c}} x^{+}} \Pr(X \in \set{c})
-+ \paren{\inf_{x \notin \set{c}} x^{+}} \Pr(X \notin \set{c})
+&\paren{\inf_{x \in \set{c}} x^{+}} \Pr(X \in \set{c})
++ \paren{\inf_{x \notin \set{c}} x^{+}} \Pr(X \notin \set{c}) \\
 &= c \cd 1 + 0 \cd 0
-&& \text{(} X = c \text{ on every outcome; } x^{+} \ge 0 \text{ has infimum } 0 \text{ off } \set{c} \text{)} \\
+&& \text{(} X = c \text{ on every outcome)} \\
 &= c
 && \text{(arithmetic)}
 \ea
