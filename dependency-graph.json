@@ -6283,15 +6283,15 @@
   ],
   [
    "pds/expectation#cor-linearity-affine",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/expectation#cor-linearity-affine",
    "pds/expectation#thm-linearity-expectation"
   ],
   [
    "pds/expectation#cor-linearity-affine",
    "pds/expectation#thm-lotus"
-  ],
-  [
-   "pds/expectation#def-expectation",
-   "mds/measures-integrals#def-absolutely-integrable"
   ],
   [
    "pds/expectation#def-expectation",
@@ -6306,8 +6306,8 @@
    "pds/random-variables#def-distribution-integral"
   ],
   [
-   "pds/expectation#def-expectation",
-   "pds/random-variables#def-random-variable"
+   "pds/expectation#def-expectation-matrix",
+   "pds/expectation#def-expectation"
   ],
   [
    "pds/expectation#def-expectation-matrix",
@@ -6383,10 +6383,6 @@
   ],
   [
    "pds/expectation#thm-expectation-density",
-   "mds/measures-integrals#def-absolutely-integrable"
-  ],
-  [
-   "pds/expectation#thm-expectation-density",
    "mds/measures-integrals#def-integral"
   ],
   [
@@ -6415,6 +6411,10 @@
   ],
   [
    "pds/expectation#thm-linearity-expectation",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/expectation#thm-linearity-expectation",
    "pds/expectation#thm-lotus"
   ],
   [
@@ -6431,6 +6431,10 @@
   ],
   [
    "pds/expectation#thm-lotus",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/expectation#thm-lotus",
    "pds/random-variables#def-continuous-rv"
   ],
   [
@@ -6444,6 +6448,10 @@
   [
    "pds/expectation#thm-lotus",
    "pds/random-variables#def-range"
+  ],
+  [
+   "pds/expectation#thm-sample-mean-expectation",
+   "pds/expectation#def-expectation"
   ],
   [
    "pds/expectation#thm-sample-mean-expectation",
