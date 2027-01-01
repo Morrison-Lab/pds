@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 07:58:44 (PST)
+Last modified: 2027-01-01 08:35:41 (PST)
 
 A [Markov chain](markov-chains.llms.md#def-markov-chain) that starts in a [stationary distribution](markov-chains.llms.md#def-stationary-distribution) [keeps it](markov-chains.llms.md#cor-stationary-stays). A chain that starts anywhere else can approach the stationary distribution. The [transition matrix](markov-chains.llms.md#def-transition-matrix) says how fast.
 
@@ -394,7 +394,7 @@ A [Markov chain](markov-chains.llms.md#def-markov-chain) that starts in a [stati
 > \approx 0.00091
 > \tag{24}$$
 >
-> The [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of this [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) is about $0.03$. So $A_n$ typically lands within about $0.03$ of $\frac{4}{11}$.
+> Take [square roots](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root): the root-mean-square [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) between $A_n$ and $\frac{4}{11}$ is less than about $0.03$.
 
 > **NOTE:**
 >

@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 07:58:44 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 08:35:41 (PST)</p>
 </section><section id="sec-loss-risk" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Loss, risk, and the best predictor</h2>
 
@@ -1052,7 +1052,7 @@ y - \hat y&amp; \text{if } \hat y\le y.
 </div>
 <div id="prp-reducible-risk-zero" class="theorem proposition">
 <p><span class="theorem-title"><strong>Proposition 1 (The reducible risk is zero only for the conditional mean)</strong></span> &nbsp;</p>
-<!-- check-literal-math-letters: ignore-file: Z is a helper variable of the proof -->
+<!-- check-literal-math-letters: ignore-file: Z is a helper variable of the proof, A is an event, and a and n are numbers -->
 <p>The <a href="#/def-reducible-risk">reducible risk</a> is zero <a href="https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff" class="cross-site-xref">if and only if</a> the <a href="#/def-prediction-function">prediction function</a> <span class="math inline">\(m\)</span> equals the <a href="conditional-expectation.html#def-cond-expectation-function">conditional expectation function</a> with <a href="probability-basics.html#def-probability">probability</a> 1: <!-- check-term-links: allow: "equals" is everyday equality of two functions --></p>
 <p><span id="eq-reducible-risk-zero"><span class="math display">\[
 {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} - {m\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}} = 0
@@ -1077,19 +1077,19 @@ y - \hat y&amp; \text{if } \hat y\le y.
 &amp;&amp; \text{(expectation of an indicator)}
 \end{aligned}
 \tag{41}\]</span></span></p>
-<p>A <a href="probability-basics.html#def-probability">probability</a> is never negative, so <span class="math inline">\(\Pr(Z \ge a) = 0\)</span> for every <span class="math inline">\(a &gt; 0\)</span>. The <a href="probability-basics.html#def-event">events</a> <span class="math inline">\({\mathopen{}\left\{Z \ge 1/n\right\}\mathclose{}}\)</span> for <span class="math inline">\(n = 1, 2, \ldots\)</span> increase to the event <span class="math inline">\({\mathopen{}\left\{Z &gt; 0\right\}\mathclose{}}\)</span>, so:</p>
+<p>A <a href="probability-basics.html#def-probability">probability</a> is never negative, so <span class="math inline">\(\Pr(Z \ge a) = 0\)</span> for every <span class="math inline">\(a &gt; 0\)</span>. For <span class="math inline">\(n = 1, 2, \ldots\)</span>, let <span class="math inline">\(A_n\)</span> be the <a href="probability-basics.html#def-event">event</a> that <span class="math inline">\(Z\)</span> is positive and smaller than <span class="math inline">\(1/n\)</span>. These events decrease as <span class="math inline">\(n\)</span> grows, and no <a href="probability-basics.html#def-experiment-outcome">outcome</a> is in all of them. The <a href="probability-basics.html#thm-continuity-probability">continuity of probability</a> shows that <span class="math inline">\(\Pr(A_n)\)</span> <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit" class="cross-site-xref">converges to</a> <span class="math inline">\(0\)</span>. Then:</p>
 <p><span id="eq-reducible-risk-zero-limit"><span class="math display">\[
 \begin{aligned}
 \Pr(Z &gt; 0)
-&amp;= \lim_{n \to \infty} \Pr(Z \ge 1/n)
-&amp;&amp; \text{(continuity of probability)}
-\\&amp;= \lim_{n \to \infty} 0
+&amp;= \Pr(A_n) + \Pr(Z \ge 1/n)
+&amp;&amp; \text{(two disjoint cases)}
+\\&amp;= \Pr(A_n)
 &amp;&amp; \text{(} a = 1/n \text{ above)}
-\\&amp;= 0
-&amp;&amp; \text{(limit of a constant)}
+\\&amp;\to 0
+&amp;&amp; \text{(continuity of probability)}
 \end{aligned}
 \tag{42}\]</span></span></p>
-<p>The first equality is the <a href="probability-basics.html#thm-continuity-probability">continuity of probability</a>. Because <span class="math inline">\(Z\)</span> is never negative, the only other possibility is <span class="math inline">\(Z = 0\)</span>:</p>
+<p>The left side does not depend on <span class="math inline">\(n\)</span>, so <span class="math inline">\(\Pr(Z &gt; 0) = 0\)</span>. <!-- inline-ok --> Because <span class="math inline">\(Z\)</span> is never negative, the only other possibility is <span class="math inline">\(Z = 0\)</span>:</p>
 <p><span id="eq-reducible-risk-zero-final"><span class="math display">\[
 \begin{aligned}
 \Pr(Z = 0)

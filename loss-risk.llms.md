@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 07:58:44 (PST)
+Last modified: 2027-01-01 08:35:41 (PST)
 
 # 1 Loss, risk, and the best predictor
 
@@ -844,20 +844,20 @@ Last modified: 2027-01-01 07:58:44 (PST)
 > \end{aligned}
 > \tag{41}$$
 >
-> A [probability](probability-basics.llms.md#def-probability) is never negative, so $\Pr(Z \ge a) = 0$ for every $a > 0$. The [events](probability-basics.llms.md#def-event) ${\mathopen{}\left\{Z \ge 1/n\right\}\mathclose{}}$ for $n = 1, 2, \ldots$ increase to the event ${\mathopen{}\left\{Z > 0\right\}\mathclose{}}$, so:
+> A [probability](probability-basics.llms.md#def-probability) is never negative, so $\Pr(Z \ge a) = 0$ for every $a > 0$. For $n = 1, 2, \ldots$, let $A_n$ be the [event](probability-basics.llms.md#def-event) that $Z$ is positive and smaller than $1/n$. These events decrease as $n$ grows, and no [outcome](probability-basics.llms.md#def-experiment-outcome) is in all of them. The [continuity of probability](probability-basics.llms.md#thm-continuity-probability) shows that $\Pr(A_n)$ [converges to](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit) $0$. Then:
 >
 > $$\begin{aligned}
 > \Pr(Z > 0)
-> &= \lim_{n \to \infty} \Pr(Z \ge 1/n)
-> && \text{(continuity of probability)}
-> \\&= \lim_{n \to \infty} 0
+> &= \Pr(A_n) + \Pr(Z \ge 1/n)
+> && \text{(two disjoint cases)}
+> \\&= \Pr(A_n)
 > && \text{(} a = 1/n \text{ above)}
-> \\&= 0
-> && \text{(limit of a constant)}
+> \\&\to 0
+> && \text{(continuity of probability)}
 > \end{aligned}
 > \tag{42}$$
 >
-> The first equality is the [continuity of probability](probability-basics.llms.md#thm-continuity-probability). Because $Z$ is never negative, the only other possibility is $Z = 0$:
+> The left side does not depend on $n$, so $\Pr(Z > 0) = 0$. Because $Z$ is never negative, the only other possibility is $Z = 0$:
 >
 > $$\begin{aligned}
 > \Pr(Z = 0)
