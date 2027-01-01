@@ -10,7 +10,7 @@ is a [function](@mcs:def-function) $\pdf_{X,Y}$ on $\reals^2$ that satisfies:
 - The [integral](@mds:def-integral) of $\pdf_{X,Y}$ over any region $A \subseteq \reals^2$
   is the [probability](#def-probability) that the [pair](@mcs:def-ordered-pair) $(X, Y)$ falls in $A$:
 
-  $$\Prf{(X, Y) \in A} = \iint_A \pdf_{X,Y}(x, y)\,dx\,dy$$ {#eq-def-joint-pdf}
+  $$\Prf{(X, Y) \in A} = \iint_A \pdf_{X,Y}(x, y)\,\diffl x\,\diffl y$$ {#eq-def-joint-pdf}
 
 The value $\pdf_{X,Y}(x, y)$ is also [denoted](@mcs:def-denotes) $\p(X = x,\, Y = y)$.
 

@@ -5,7 +5,7 @@
 If $X$ and $Y$ have [joint density](#def-joint-pdf) $\pdf_{X,Y}$,
 then the [integral](@mds:def-integral) of $\pdf_{X,Y}$ over $y$ is a [density](#def-pdf) $\pdf_X$ of $X$:
 
-$$\pdf_X(x) = \int_{-\infty}^{\infty} \pdf_{X,Y}(x, y)\,dy$$ {#eq-thm-marginal-density}
+$$\pdf_X(x) = \int_{-\infty}^{\infty} \pdf_{X,Y}(x, y)\,\diffl y$$ {#eq-thm-marginal-density}
 
 :::
 
@@ -19,11 +19,11 @@ $$
 \Prf{X \in \sb{a, b}}
 &= \Prf{(X, Y) \in \sb{a, b} \times \reals}
 && \text{(same event)} \\
-&= \iint_{\sb{a, b} \times \reals} \pdf_{X,Y}(x, y)\,dx\,dy
+&= \iint_{\sb{a, b} \times \reals} \pdf_{X,Y}(x, y)\,\diffl x\,\diffl y
 && \text{(joint density)} \\
-&= \int_a^b \paren{\int_{-\infty}^{\infty} \pdf_{X,Y}(x, y)\,dy}\,dx
+&= \int_a^b \paren{\int_{-\infty}^{\infty} \pdf_{X,Y}(x, y)\,\diffl y}\,\diffl x
 && \text{(Tonelli's theorem)} \\
-&= \int_a^b \pdf_X(x)\,dx
+&= \int_a^b \pdf_X(x)\,\diffl x
 && \text{(definition of } \pdf_X \text{)}
 \ea
 $$ {#eq-prf-marginal-density}

@@ -7,7 +7,7 @@ and let $q$ be a density on $\rangef{X}$.
 Then the [cross-entropy](#def-cross-entropy) is
 
 $$
-\crossentropyf{p}{q} = -\int_{x \in \rangef{X}} p(x) \log q(x) \, dx
+\crossentropyf{p}{q} = -\int_{x \in \rangef{X}} p(x) \log q(x) \, \diffl x
 $$ {#eq-cross-entropy-continuous}
 
 The [integrand](@mds:def-integrand) is taken to be $0$
@@ -27,10 +27,10 @@ $$
 \ba
 \crossentropyf{p}{q}
 &= \E{g(X)} && \text{(definition)} \\
-&= \int_{x \in \rangef{X}} g(x) \cd p(x) \, dx && \text{(LOTUS)} \\
-&= -\int_{x \in \rangef{X}} p(x) \log q(x) \, dx. && \text{(definition of } g \text{)}
+&= \int_{x \in \rangef{X}} g(x) \cd p(x) \, \diffl x && \text{(LOTUS)} \\
+&= -\int_{x \in \rangef{X}} p(x) \log q(x) \, \diffl x && \text{(definition of } g \text{)}
 \ea
-$$
+$$ {#eq-cross-entropy-continuous-proof}
 
 Now suppose $\P(q(X) = 0) > 0$.
 Then $-\log q(X) \ge 0$,

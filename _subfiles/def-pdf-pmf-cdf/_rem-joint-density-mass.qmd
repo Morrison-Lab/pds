@@ -3,6 +3,6 @@
 
 When $X$ is [continuous](#def-continuous-rv) and $Y$ is [discrete](#def-discrete-rv),
 the roles swap:
-$\Pr(X \in B,\, Y = y) = \int_B \p(X = x,\, Y = y)\,dx$.
+$\Pr(X \in B,\, Y = y) = \int_B \p(X = x,\, Y = y)\,\diffl x$.
 
 :::

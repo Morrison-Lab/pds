@@ -1,5 +1,6 @@
 :::{#exm-cond-distribution}
 #### The chance of a short wait, given the coin flip
+<!-- check-literal-math-letters: ignore-file: X is the coin flip, Y is the waiting time, and y is its value -->
 
 <!-- no-figure: one probability, the integral of a constant over an interval -->
 
@@ -10,7 +11,7 @@ the [probability](probability-basics.qmd#def-probability) that $Y$ is at most $1
 $$
 \ba
 \Pr(Y \in [0, 1] \given X = 1)
-&= \int_{0}^{1} \tfrac{1}{2}\,dy
+&= \int_{0}^{1} \tfrac{1}{2}\,\diffl y
 && \text{(conditional distribution)} \\
 &= \tfrac{1}{2}
 && \text{(integral of a constant)}

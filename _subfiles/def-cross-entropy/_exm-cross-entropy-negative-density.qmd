@@ -8,19 +8,51 @@ For a [counterexample](https://morrison-lab.github.io/mcs/chapters/predicates-qu
 halve the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) in @exm-cross-entropy-continuous:
 let $p(x) = 2$ and $q(x) = 8x$ for $x \in (0, \tfrac{1}{2})$.
 Both $p$ and $q$ are densities,
-since $\int_0^{1/2} 2 \, dx = 1$ and $\int_0^{1/2} 8x \, dx = 4 \cd \paren{\tfrac{1}{2}}^2 = 1$.
-An [antiderivative](https://morrison-lab.github.io/mds/calculus-integration.html#def-antiderivative) of $\log x$ is $x \log x - x$,
-so $\int_0^{1/2} \log x \, dx = \tfrac{1}{2} \log \tfrac{1}{2} - \tfrac{1}{2} = -\tfrac{1}{2} \log 2 - \tfrac{1}{2}$.
+because neither is ever negative,
+and the [integral](@mds:def-integral) of each one is $1$:
+
+$$
+\ba
+\int_0^{1/2} 2 \, \diffl x
+&= 1
+&& \text{(integral of a constant)} \\
+\int_0^{1/2} 8x \, \diffl x
+&= 4 \cd \paren{\tfrac{1}{2}}^2
+&& \text{(antiderivative } 4x^2 \text{)} \\
+&= 1
+&& \text{(evaluate)}
+\ea
+$$ {#eq-cross-entropy-negative-density-densities}
+
+An [antiderivative](@mds:def-antiderivative) of $\log x$ is $x \log x - x$,
+which [tends to](@mds:def-limit) $0$ as $x$ decreases to $0$.
+So:
+
+$$
+\ba
+\int_0^{1/2} \log x \, \diffl x
+&= \tfrac{1}{2} \log \tfrac{1}{2} - \tfrac{1}{2}
+&& \text{(antiderivative)} \\
+&= -\tfrac{1}{2} \log 2 - \tfrac{1}{2}
+&& \text{(} \log \tfrac{1}{2} = -\log 2 \text{)}
+\ea
+$$ {#eq-cross-entropy-negative-density-log}
+
 By @thm-cross-entropy-continuous, using the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log),
 
 $$
 \ba
 \crossentropyf{p}{q}
-&= -\int_0^{1/2} 2 \log (8x) \, dx \\
-&= -\log 8 - 2 \int_0^{1/2} \log x \, dx \\
-&= -3 \log 2 + \paren{\log 2 + 1} \\
-&= 1 - 2 \log 2 \\
-&\approx -0.386 \text{ nats}.
+&= -\int_0^{1/2} 2 \log (8x) \, \diffl x
+&& \text{(cross-entropy of two densities)} \\
+&= -\log 8 - 2 \int_0^{1/2} \log x \, \diffl x
+&& \text{(logarithm of a product)} \\
+&= -3 \log 2 + \paren{\log 2 + 1}
+&& \text{(integral of } \log x \text{)} \\
+&= 1 - 2 \log 2
+&& \text{(add)} \\
+&\approx -0.386 \text{ nats}
+&& \text{(evaluate)}
 \ea
 $$ {#eq-cross-entropy-negative-density}
 

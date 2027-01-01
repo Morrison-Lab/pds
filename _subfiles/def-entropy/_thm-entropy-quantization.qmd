@@ -21,11 +21,11 @@ $$\entropyf{X^\Delta} + \log \Delta \to \entropyf{X} \quad \text{as } \Delta \to
 Only [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) bins meet the [bounded](https://morrison-lab.github.io/mds/algebra-convexity.html#def-bounded) [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval),
 so $\entropyf{X^\Delta}$ is a [finite](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) over those bins.
 Because the [density](random-variables.qmd#def-pdf) is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous),
-in every bin it takes the value $\P(i\Delta \le X < (i+1)\Delta)/\Delta$ at some point $x_i$ of that bin.
+in every bin it takes the value $\Prf{X \in [i\Delta, (i+1)\Delta)}/\Delta$ at some number $x_i$ in that bin.
 If the density is [constant](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-constant-function) on the bin,
 any point of the bin takes that value.
-Otherwise $\P(i\Delta \le X < (i+1)\Delta)/\Delta$ equals $\frac{1}{\Delta}\int_{i\Delta}^{(i+1)\Delta} \p(X=x)\,dx$,
-the density's [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) over the bin divided by the bin's width,
+Otherwise $\Prf{X \in [i\Delta, (i+1)\Delta)}/\Delta$ equals $\frac{1}{\Delta}\int_{i\Delta}^{(i+1)\Delta} \p(X=x)\,\diffl x$,
+the density's [integral](@mds:def-riemann-integral) over the bin divided by the bin's width,
 so the value lies [strictly](@mds:def-strict-inequality) between the [minimum](@mds:def-minimum) and the [maximum](@mds:def-maximum) of the density on the closed bin,
 so by [continuity](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) the density takes it at a point strictly between the two,
 which is inside the bin.
@@ -49,7 +49,7 @@ Adding $\log \Delta$ to both sides leaves the first sum.
 A bin of probability $0$ has density $0$ throughout,
 because a continuous density is never negative,
 so that bin adds $0$ to this sum too, by the convention $0 \log 0 = 0$ of @thm-entropy-continuous.
-The sum is therefore a [Riemann sum](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-sum) for $-\int \p(X=x) \log \p(X=x)\, dx$ over the bounded interval,
+The sum is therefore a [Riemann sum](@mds:def-riemann-sum) for $-\int \p(X=x) \log \p(X=x)\, \diffl x$ over the bounded interval,
 with mesh $\Delta$
 (the bin grid need not line up with where the interval starts and ends,
 because the density is $0$ outside it),

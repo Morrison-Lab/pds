@@ -1,5 +1,6 @@
 :::{#exm-cond-distribution-integral}
 #### Integrating the waiting time against its conditional distribution
+<!-- check-literal-math-letters: ignore-file: X is the coin flip, Y is the waiting time, y is its value, and g is the function to integrate -->
 
 <!-- no-figure: one integral of a linear function over an interval -->
 
@@ -10,7 +11,7 @@ With $g(y) = y$, @thm-cond-distribution-integral gives:
 $$
 \ba
 \int_{\rangef{Y}} y \, \Pr(Y \in dy \given X = 1)
-&= \int_{0}^{2} y \cd \tfrac{1}{2} \, dy
+&= \int_{0}^{2} y \cd \tfrac{1}{2} \, \diffl y
 && \text{(conditional density)} \\
 &= \tfrac{1}{2} \cd \frac{2^2 - 0^2}{2}
 && \text{(antiderivative } y^2/2 \text{)} \\

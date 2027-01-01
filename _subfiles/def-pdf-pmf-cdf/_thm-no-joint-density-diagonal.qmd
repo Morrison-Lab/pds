@@ -6,7 +6,7 @@ If $X$ is a [continuous random variable](#def-continuous-rv),
 then the [pair](@mcs:def-ordered-pair) $(X, X)$ has no [joint density](#def-joint-pdf).
 [For every](@mcs:def-universal-quantifier) non-negative [function](@mcs:def-function) $h$ on $\reals^2$, there is a region $A \subseteq \reals^2$ with:
 
-$$\Prf{(X, X) \in A} \ne \iint_A h(x, y)\,dx\,dy$$ {#eq-no-joint-density-diagonal}
+$$\Prf{(X, X) \in A} \ne \iint_A h(x, y)\,\diffl x\,\diffl y$$ {#eq-no-joint-density-diagonal}
 
 :::
 
@@ -25,11 +25,11 @@ $$
 1
 &= \Prf{(X, X) \in L}
 && \text{(} \Pr(\samplespace) = 1 \text{)} \\
-&= \iint_L \pdf_{X,X}(x, y)\,dx\,dy
+&= \iint_L \pdf_{X,X}(x, y)\,\diffl x\,\diffl y
 && \text{(definition of a joint density)} \\
-&= \int_{-\infty}^{\infty} \paren{\int_{-\infty}^{\infty} \1{y = x} \pdf_{X,X}(x, y)\,dy}\,dx
+&= \int_{-\infty}^{\infty} \paren{\int_{-\infty}^{\infty} \1{y = x} \pdf_{X,X}(x, y)\,\diffl y}\,\diffl x
 && \text{(Tonelli's theorem)} \\
-&= \int_{-\infty}^{\infty} 0\,dx
+&= \int_{-\infty}^{\infty} 0\,\diffl x
 && \text{(the inner integral is 0)} \\
 &= 0
 && \text{(integrate)}

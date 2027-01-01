@@ -7,7 +7,7 @@ If $X$ and $Y$ have [joint density-mass function](#def-joint-density-mass) $\p(X
 then the [PMF](#def-pmf) of $X$ at each $x$ is the [integral](@mds:def-integral) of the joint density-mass function over $y$:
 
 $$
-\P(X = x) = \int_{-\infty}^{\infty} \p(X = x,\, Y = y)\,dy
+\P(X = x) = \int_{-\infty}^{\infty} \p(X = x,\, Y = y)\,\diffl y
 $$ {#eq-joint-density-mass-marginal}
 
 :::
@@ -25,7 +25,7 @@ $$
 && \text{(} \set{X = x} \subseteq \samplespace \text{)} \\
 &= \Pr(X = x,\, Y \in \reals)
 && \text{(} \set{Y \in \reals} = \samplespace \text{)} \\
-&= \int_{-\infty}^{\infty} \p(X = x,\, Y = y)\,dy
+&= \int_{-\infty}^{\infty} \p(X = x,\, Y = y)\,\diffl y
 && \text{(joint density-mass function)}
 \ea
 $$ {#eq-joint-density-mass-marginal-proof}

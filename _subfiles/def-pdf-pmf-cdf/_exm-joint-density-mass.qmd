@@ -1,5 +1,7 @@
 :::{#exm-joint-density-mass}
 #### A coin flip and a waiting time
+<!-- check-literal-math-letters: ignore-file: X is the coin flip, Y is the waiting time, and y is its value -->
+<!-- no-figure: the example computes one probability -->
 
 Let $\p(X = 0,\, Y = y) = 1/2$ for $y \in [0, 1]$,
 $\p(X = 1,\, Y = y) = 1/4$ for $y \in [0, 2]$,
@@ -11,9 +13,9 @@ For example, the [probability](#def-probability) that $X = 1$ and $Y \le 1$ is:
 $$
 \begin{aligned}
 \Pr(X = 1,\, Y \le 1)
-&= \int_0^1 \tfrac{1}{4}\,dy \\
+&= \int_0^1 \tfrac{1}{4}\,\diffl y \\
 &= \tfrac{1}{4}
 \end{aligned}
-$$
+$$ {#eq-joint-density-mass-example}
 
 :::
