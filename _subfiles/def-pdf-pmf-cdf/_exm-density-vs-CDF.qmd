@@ -1,5 +1,7 @@
 :::{#exm-density-vs-CDF}
 #### CDF and density of a uniform random variable
+<!-- check-literal-math-letters: ignore-file: X is a uniform random variable, f is its density, and t and x are real numbers -->
+<!-- no-figure: on the interval from 0 to 1 the CDF is a straight line and the density is constant -->
 
 For $X \sim \text{Uniform}(0, 1)$ with the [density](#def-pdf) $f$ of @def-uniform,
 and $t \in [0, 1]$:
@@ -25,7 +27,8 @@ $$
 \end{aligned}
 $$
 
-At $t = 1$, $f$ jumps from 1 to 0, and $\cdf$ has no [derivative](@mds:def-derivative):
+At $t = 1$, $f$ jumps from 1 to 0,
+and $\cdf$ has no [derivative](@mds:def-derivative):
 its [slope](@mds:def-slope) is 1 on the left and 0 on the right.
 
 :::
