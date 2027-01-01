@@ -1,5 +1,6 @@
 :::{#thm-marginal-density}
 #### Marginal density from a joint density
+<!-- check-literal-math-letters: ignore-file: X and Y are any two random variables, and f is a density -->
 
 If $X$ and $Y$ have [joint density](#def-joint-pdf) $f_{X,Y}$,
 then $X$ has the [density](#def-pdf):
@@ -26,7 +27,8 @@ $$
 \ea
 $$
 
-Tonelli's [theorem](@mcs:def-theorem) allows the [iterated integral](@mds:def-iterated-integral) because $f_{X,Y} \ge 0$
+Tonelli's [theorem](@mcs:def-theorem) allows the [iterated integral](@mds:def-iterated-integral)
+because $f_{X,Y} \ge 0$
 ([Fubini--Tonelli theorem](https://morrison-lab.github.io/mds/calculus-double-integrals.html#thm-fubini-tonelli);
 @billingsley1995probability, Theorem 18.3).
 So $f_X$ satisfies @def-pdf.

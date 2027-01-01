@@ -1,11 +1,13 @@
 :::{#thm-cond-distribution-integral}
 #### An integral against the conditional distribution is an integral against the conditional density
+<!-- check-literal-math-letters: ignore-file: X and Y are as in the definition of a conditional density, and g is any measurable function -->
 
 Let $X$, $Y$, $\measureb$ and $x$ be as in @def-cond-density,
 and let $g$ be a [measurable function](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function) on $\rangef{Y}$.
 Then the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of $g$ against the [conditional distribution](#def-cond-distribution) of $Y$ given $X = x$
 is the integral of $g$ times the [conditional density](#def-cond-density), against $\measureb$,
-and one integral [converges absolutely](@mds:def-absolutely-integrable) [exactly when](@mcs:def-iff) the other does:
+and one integral [converges absolutely](@mds:def-absolutely-integrable)
+[exactly when](@mcs:def-iff) the other does:
 
 $$
 \int_{\rangef{Y}} g(y) \, \Pr(Y \in dy \given X = x)
@@ -34,7 +36,8 @@ $$ {#eq-cond-distribution-integral-indicator}
 Integrals are linear and pass to increasing [limits](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit),
 so they agree for every non-negative [measurable function](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function),
 and in particular for $g^{+}$ and $g^{-}$, the [positive part](https://morrison-lab.github.io/mds/algebra-basics.html#def-positive-negative-parts) and [negative part](https://morrison-lab.github.io/mds/algebra-basics.html#def-negative-part) of $g$.
-Taking $\abs{g} = g^{+} + g^{-}$ shows that one integral [converges absolutely](@mds:def-absolutely-integrable) [exactly when](@mcs:def-iff) the other does,
+Taking $\abs{g} = g^{+} + g^{-}$ shows that one integral [converges absolutely](@mds:def-absolutely-integrable)
+[exactly when](@mcs:def-iff) the other does,
 and taking $g = g^{+} - g^{-}$ gives @eq-cond-distribution-integral.
 This proof follows the proof of [the density form of the expectation](expectation.qmd#thm-expectation-density).
 
