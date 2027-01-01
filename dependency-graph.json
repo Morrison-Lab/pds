@@ -5037,6 +5037,10 @@
   ],
   [
    "pds/covariance#thm-alt-cov",
+   "pds/covariance#def-cov"
+  ],
+  [
+   "pds/covariance#thm-alt-cov",
    "pds/expectation#def-expectation"
   ],
   [
@@ -5061,10 +5065,6 @@
   ],
   [
    "pds/covariance-matrix#cor-var-lincom2",
-   "pds/expectation#thm-linearity-expectation"
-  ],
-  [
-   "pds/covariance-matrix#cor-var-lincom2",
    "pds/random-variables#def-random-variable"
   ],
   [
@@ -5074,14 +5074,6 @@
   [
    "pds/covariance-matrix#cor-var-sum-indpt",
    "pds/independence#def-indpt"
-  ],
-  [
-   "pds/covariance-matrix#cor-var-sum-indpt",
-   "pds/random-variables#def-continuous-rv"
-  ],
-  [
-   "pds/covariance-matrix#cor-var-sum-indpt",
-   "pds/random-variables#def-discrete-rv"
   ],
   [
    "pds/covariance-matrix#cor-vcov-indpt-diagonal",
@@ -6257,7 +6249,7 @@
   ],
   [
    "pds/expectation#thm-bernoulli-mean",
-   "pds/random-variables#def-bernoulli"
+   "pds/expectation#def-expectation"
   ],
   [
    "pds/expectation#thm-expectation-density",

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 23:49:49 (PST)
+Last modified: 2027-01-01 00:24:24 (PST)
 
 # 1 Defining expectation
 
@@ -34,13 +34,13 @@ Last modified: 2026-12-31 23:49:49 (PST)
 >
 > Let $c > 0$ be a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers), and let $X$ take the value $c$ on every [outcome](probability-basics.llms.md#def-experiment-outcome). Then $\Pr(X \in A) = 1$ for every [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) $A$ that contains $c$, and $\Pr(X \in A) = 0$ for every set $A$ that does not.
 >
-> The [positive part](https://morrison-lab.github.io/mds/algebra-basics.html#def-positive-negative-parts) of $x$ is $x^{+} = \max(x, 0)$. Split $\mathbb{R}$ into ${\mathopen{}\left\{c\right\}\mathclose{}}$ and the rest, ${\mathbb{R} \setminus {\mathopen{}\left\{c\right\}\mathclose{}}}$. That split gives the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation):
+> The [positive part](https://morrison-lab.github.io/mds/algebra-basics.html#def-positive-negative-parts) of $x$ is $x^{+} = \max(x, 0)$. Split $\mathbb{R}$ into ${\mathopen{}\left\{c\right\}\mathclose{}}$ and the rest, ${\mathbb{R} \setminus {\mathopen{}\left\{c\right\}\mathclose{}}}$. Outside ${\mathopen{}\left\{c\right\}\mathclose{}}$, the [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infimum) of $x^{+}$ is $0$. The split gives the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation):
 >
 > $$\begin{aligned}
-> \mathopen{}\left(\inf_{x \in {\mathopen{}\left\{c\right\}\mathclose{}}} x^{+}\right)\mathclose{} \Pr(X \in {\mathopen{}\left\{c\right\}\mathclose{}})
-> + \mathopen{}\left(\inf_{x \notin {\mathopen{}\left\{c\right\}\mathclose{}}} x^{+}\right)\mathclose{} \Pr(X \notin {\mathopen{}\left\{c\right\}\mathclose{}})
+> &\mathopen{}\left(\inf_{x \in {\mathopen{}\left\{c\right\}\mathclose{}}} x^{+}\right)\mathclose{} \Pr(X \in {\mathopen{}\left\{c\right\}\mathclose{}})
+> + \mathopen{}\left(\inf_{x \notin {\mathopen{}\left\{c\right\}\mathclose{}}} x^{+}\right)\mathclose{} \Pr(X \notin {\mathopen{}\left\{c\right\}\mathclose{}}) \\
 > &= c \cdot 1 + 0 \cdot 0
-> && \text{(} X = c \text{ on every outcome; } x^{+} \ge 0 \text{ has infimum } 0 \text{ off } {\mathopen{}\left\{c\right\}\mathclose{}} \text{)} \\
+> && \text{(} X = c \text{ on every outcome)} \\
 > &= c
 > && \text{(arithmetic)}
 > \end{aligned}
@@ -71,7 +71,7 @@ Last modified: 2026-12-31 23:49:49 (PST)
 > *Proof*. Let $A$ be a [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) for which ${\mathopen{}\left\{X \in A\right\}\mathclose{}}$ is an [event](probability-basics.llms.md#def-event). The [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of its [indicator function](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) against the [distribution](random-variables.llms.md#def-distribution) is $\Pr(X \in A)$, and so is its integral against $\mathbb{f}_X \, d\mu$, because $\mathbb{f}_X$ is a [density](random-variables.llms.md#def-density-measure):
 >
 > $$\begin{aligned}
-> \int_{\mathbb{R}} {\mathbb{1}\mathopen{}\left(x \in A\right)\mathclose{}} \, \Pr(X \in dx)
+> &\int_{\mathbb{R}} {\mathbb{1}\mathopen{}\left(x \in A\right)\mathclose{}} \, \Pr(X \in dx) \\
 > &= \Pr(X \in A)
 > && \text{(indicator)} \\
 > &= \int_{\mathbb{R}} {\mathbb{1}\mathopen{}\left(x \in A\right)\mathclose{}} \, \mathbb{f}_X(x) \, d\mu(x)
@@ -99,7 +99,7 @@ Last modified: 2026-12-31 23:49:49 (PST)
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}
 > &= \int x \, \mathbb{f}_X(x) \, d\mu(x)
-> && \text{(mean from a density)} \\
+> && \text{(expectation from a density)} \\
 > &= 0 \cdot\tfrac{1}{4} + 1 \cdot\tfrac{1}{2} + 2 \cdot\tfrac{1}{4}
 > && \text{(integral as a sum)} \\
 > &= 1
@@ -153,7 +153,7 @@ Last modified: 2026-12-31 23:49:49 (PST)
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
 > &= \sum_{y \in {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}} y \cdot\mathbb{P}(Y=y)
-> && \text{(expectation of a discrete random variable)}\\
+> && \text{(expectation from a PMF)}\\
 > &= \mathopen{}\left(1 + 2 + 3 + 4 + 5 + 6\right)\mathclose{} \cdot\frac{1}{6}
 > && \text{(every weight is } 1/6 \text{)}\\
 > &= \frac{21}{6}
@@ -216,12 +216,12 @@ Last modified: 2026-12-31 23:49:49 (PST)
 >
 > **Example 4 (Expectation of a uniform random variable)**
 >
-> Let $X$ have the [uniform distribution](random-variables.llms.md#def-uniform) on $[\alpha, \beta]$, with [density](random-variables.llms.md#def-pdf) $\mathbb{p}(X=x) = \frac{1}{\beta- \alpha}$ for $x \in [\alpha, \beta]$ and $0$ elsewhere. [Corollary 2](#cor-expectation-continuous) gives the [expectation](#def-expectation):
+> Let $X$ have the [uniform distribution](random-variables.llms.md#def-uniform) on $[\alpha, \beta]$, with [density](random-variables.llms.md#def-pdf) $\mathbb{p}(X=x) = \frac{1}{\beta- \alpha}$ for $x \in [\alpha, \beta]$ and $0$ elsewhere. [Corollary 2](#cor-expectation-continuous) gives the [expectation](#def-expectation). The density is $0$ outside $[\alpha, \beta]$, so the [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) runs over that [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval):
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}
 > &= \int_{\alpha}^{\beta} x \cdot\frac{1}{\beta- \alpha}\,dx
-> && \text{(expectation of a continuous random variable; the density is } 0 \text{ outside } [\alpha, \beta] \text{)} \\
+> && \text{(expectation from a density)} \\
 > &= \frac{1}{\beta- \alpha} \cdot\frac{\beta^2 - \alpha^2}{2}
 > && \text{(antiderivative } x^2/2 \text{)} \\
 > &= \frac{1}{\beta- \alpha} \cdot\frac{(\beta- \alpha)(\beta+ \alpha)}{2}
@@ -239,18 +239,22 @@ Last modified: 2026-12-31 23:49:49 (PST)
 
 > **NOTE:**
 >
-> **Proposition 1 (The mean of numbers is the expectation of one chosen at random)** Let $a_1, \ldots, a_n$ be distinct [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers), and let $Y$ be one of them [chosen at random](probability-basics.llms.md#def-random-choice). Then the [expectation](#def-expectation) of $Y$ is the [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of the numbers:
+> **Proposition 1 (The mean of numbers is the expectation of one chosen at random)**
+>
+> Let $a_1, \ldots, a_n$ be distinct [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers), and let $Y$ be one of them [chosen at random](probability-basics.llms.md#def-random-choice). Then the [expectation](#def-expectation) of $Y$ is the [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of the numbers:
 >
 > $${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = \frac{1}{n}\sum_{i=1}^na_i$$
 
 > **NOTE:**
 >
-> *Proof*. $$\begin{aligned}
+> *Proof*. The [range of](random-variables.llms.md#def-range) $Y$ is ${\mathopen{}\left\{a_1, \ldots, a_n\right\}\mathclose{}}$, and $Y$ is each of these $n$ numbers with [probability](probability-basics.llms.md#def-probability) $1/n$.
+>
+> $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
 > &= \sum_{i=1}^na_i \cdot\mathbb{P}(Y = a_i)
-> && \text{(expectation of a discrete random variable; the range of } Y \text{ is } {\mathopen{}\left\{a_1, \ldots, a_n\right\}\mathclose{}} \text{)}
+> && \text{(expectation from a PMF)}
 > \\&= \sum_{i=1}^na_i \cdot\frac{1}{n}
-> && \text{(each of the } n \text{ numbers is chosen with probability } 1/n \text{)}
+> && \text{(random choice)}
 > \\&= \frac{1}{n}\sum_{i=1}^na_i
 > && \text{(definition of the mean)}
 > \end{aligned}
@@ -272,24 +276,26 @@ Last modified: 2026-12-31 23:49:49 (PST)
 
 > **NOTE:**
 >
-> **Proposition 2 (The expectation of a randomly chosen unit’s value is the average over the population)** Let a population of $n$ units have values $a_1, \ldots, a_n$, which need not be distinct. Let $U$ be one of the units $1, \ldots, n$, [chosen at random](probability-basics.llms.md#def-random-choice), and let $Y = a_U$ be the value of the chosen unit. Then the [expectation](#def-expectation) of $Y$ is the [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of the values over the whole population:
+> **Proposition 2 (The expectation of a randomly chosen unit’s value is the average over the population)**
+>
+> Let a population of $n$ units have values $a_1, \ldots, a_n$, which need not be distinct. Let $U$ be one of the units $1, \ldots, n$, [chosen at random](probability-basics.llms.md#def-random-choice), and let $Y = a_U$ be the value of the chosen unit. Then the [expectation](#def-expectation) of $Y$ is the [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of the values over the whole population:
 >
 > $${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = \frac{1}{n}\sum_{i=1}^na_i$$
 
 > **NOTE:**
 >
-> *Proof*. For each possible value $y$ of $Y$, let $n_y$ be the number of units whose value is $y$.
+> *Proof*. For each possible value $y$ of $Y$, let $n_y$ be the number of units whose value is $y$. Each unit is chosen with [probability](probability-basics.llms.md#def-probability) $1/n$, so $n_y / n$ is the probability that $Y = y$. The product $y \cdot n_y$ is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the $n_y$ values equal to $y$. Each unit has exactly one value, so a sum over each value $y$ and each unit with that value counts every unit once.
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
 > &= \sum_{y \in \mathcal{R}(Y)} y \cdot\mathbb{P}(Y = y)
-> && \text{(expectation of a discrete random variable)}
+> && \text{(expectation from a PMF)}
 > \\&= \sum_{y \in \mathcal{R}(Y)} y \cdot\frac{n_y}{n}
-> && \text{(each unit is chosen with probability } 1/n \text{, and } n_y \text{ units have value } y \text{)}
+> && \text{(random choice)}
 > \\&= \frac{1}{n} \sum_{y \in \mathcal{R}(Y)} \; \sum_{i : a_i = y} a_i
-> && \text{(} y \cdot n_y \text{ is the sum of the } n_y \text{ values equal to } y \text{)}
+> && \text{(write } y \cdot n_y \text{ as a sum)}
 > \\&= \frac{1}{n}\sum_{i=1}^na_i
-> && \text{(each unit has exactly one value, so the double sum counts every unit once)}
+> && \text{(every unit counted once)}
 > \end{aligned}
 > \tag{15}$$
 >
@@ -378,7 +384,7 @@ Last modified: 2026-12-31 23:49:49 (PST)
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}
 > &= \int_0^1 x \cdot 1 \,dx
-> && \text{(expectation of a continuous random variable, with density } 1 \text{)}
+> && \text{(expectation from a density)}
 > \\&= \frac{1}{2}
 > && \text{(integrate)}
 > \end{aligned}
@@ -427,22 +433,24 @@ Last modified: 2026-12-31 23:49:49 (PST)
 
 > **NOTE:**
 >
-> **Theorem 2 (Expectation of the Bernoulli distribution)** If $X \sim \operatorname{Ber}(\pi)$ ([Bernoulli distribution](random-variables.llms.md#def-bernoulli)), that is, $\mathbb{P}(X = 1) = \pi$ and $\mathbb{P}(X = 0) = 1 - \pi$, then:
+> **Theorem 2 (Expectation of the Bernoulli distribution)**
 >
-> $${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = \pi$$
+> Let $X$ have the [Bernoulli distribution](random-variables.llms.md#def-bernoulli) $\operatorname{Ber}(\pi)$, so that $\mathbb{P}(X = 1) = \pi$ and $\mathbb{P}(X = 0) = 1 - \pi$. The [expectation of](#def-expectation) $X$ is $\pi$:
+>
+> $${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = \pi \tag{17}$$
 
 > **NOTE:**
 >
 > *Proof*. $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}
-> &= \sum_{x\in \mathcal{R}(X)} x \cdot\mathbb{P}(X=x) && \text{(expectation of a discrete random variable)}
-> \\&= \sum_{x\in {\mathopen{}\left\{0,1\right\}\mathclose{}}} x \cdot\mathbb{P}(X=x) && \text{(range of Bernoulli r.v. is } \{0, 1\} \text{)}
-> \\&= \mathopen{}\left(0 \cdot\mathbb{P}(X=0)\right)\mathclose{} + \mathopen{}\left(1 \cdot\mathbb{P}(X=1)\right)\mathclose{} && \text{(expand sum over } x = 0 \text{ and } x = 1 \text{)}
-> \\&= \mathopen{}\left(0 \cdot(1-\pi)\right)\mathclose{} + \mathopen{}\left(1 \cdot\pi\right)\mathclose{} && \text{(substitute Bernoulli PMF values)}
+> &= \sum_{x\in \mathcal{R}(X)} x \cdot\mathbb{P}(X=x) && \text{(expectation from a PMF)}
+> \\&= \sum_{x\in {\mathopen{}\left\{0,1\right\}\mathclose{}}} x \cdot\mathbb{P}(X=x) && \text{(range of } X \text{)}
+> \\&= \mathopen{}\left(0 \cdot\mathbb{P}(X=0)\right)\mathclose{} + \mathopen{}\left(1 \cdot\mathbb{P}(X=1)\right)\mathclose{} && \text{(expand the sum)}
+> \\&= \mathopen{}\left(0 \cdot(1-\pi)\right)\mathclose{} + \mathopen{}\left(1 \cdot\pi\right)\mathclose{} && \text{(Bernoulli PMF)}
 > \\&= 0 + \pi&& \text{(multiplication by 0 and 1)}
 > \\&= \pi&& \text{(addition of 0)}
 > \end{aligned}
-> \tag{17}$$
+> \tag{18}$$
 
 > **NOTE:**
 >
@@ -483,11 +491,11 @@ Last modified: 2026-12-31 23:49:49 (PST)
 >
 > **[Discrete](random-variables.llms.md#def-discrete-rv) case.** For any function $g$ of a *discrete* random variable $X$ [\[6\]](#ref-wikipedia_law_of_the_unconscious_statistician):
 >
-> $${\mathbb{E}\mathopen{}\left[g(X)\right]\mathclose{}} = \sum_{x \in \mathcal{R}(X)} g(x) \cdot\mathbb{P}(X=x) \tag{18}$$
+> $${\mathbb{E}\mathopen{}\left[g(X)\right]\mathclose{}} = \sum_{x \in \mathcal{R}(X)} g(x) \cdot\mathbb{P}(X=x) \tag{19}$$
 >
 > **[Continuous](random-variables.llms.md#def-continuous-rv) case.** For any function $g$ of a *continuous* random variable $X$:
 >
-> $${\mathbb{E}\mathopen{}\left[g(X)\right]\mathclose{}} = \int_{x \in \mathcal{R}(X)} g(x) \cdot\mathbb{p}(X=x)\, dx \tag{19}$$
+> $${\mathbb{E}\mathopen{}\left[g(X)\right]\mathclose{}} = \int_{x \in \mathcal{R}(X)} g(x) \cdot\mathbb{p}(X=x)\, dx \tag{20}$$
 
 > **NOTE:**
 >
@@ -496,26 +504,28 @@ Last modified: 2026-12-31 23:49:49 (PST)
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[g(X)\right]\mathclose{}}
 > &= {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} && \text{(substitution } Y = g(X) \text{)}
-> \\&= \sum_{y \in \mathcal{R}(Y)} y \cdot\mathbb{P}(Y=y) && \text{(expectation of a discrete random variable)}
-> \\&= \sum_{y \in \mathcal{R}(Y)} y \cdot\sum_{\substack{x \in \mathcal{R}(X) \\ g(x) = y}} \mathbb{P}(X=x) && \text{(countable additivity over the disjoint events } \{X = x\} \text{)}
-> \\&= \sum_{y \in \mathcal{R}(Y)} \sum_{\substack{x \in \mathcal{R}(X) \\ g(x) = y}} y \cdot\mathbb{P}(X=x) && \text{(distribute } y \text{ into the inner sum)}
-> \\&= \sum_{y \in \mathcal{R}(Y)} \sum_{\substack{x \in \mathcal{R}(X) \\ g(x) = y}} g(x) \cdot\mathbb{P}(X=x) && \text{(} y = g(x) \text{ for every term of the inner sum)}
-> \\&= \sum_{x \in \mathcal{R}(X)} g(x) \cdot\mathbb{P}(X=x) && \text{(the groups partition } \mathcal{R}(X) \text{)}
+> \\&= \sum_{y \in \mathcal{R}(Y)} y \cdot\mathbb{P}(Y=y) && \text{(expectation from a PMF)}
+> \\&= \sum_{y \in \mathcal{R}(Y)} y \cdot\sum_{\substack{x \in \mathcal{R}(X) \\ g(x) = y}} \mathbb{P}(X=x) && \text{(countable additivity)}
+> \\&= \sum_{y \in \mathcal{R}(Y)} \sum_{\substack{x \in \mathcal{R}(X) \\ g(x) = y}} y \cdot\mathbb{P}(X=x) && \text{(move } y \text{ inside)}
+> \\&= \sum_{y \in \mathcal{R}(Y)} \sum_{\substack{x \in \mathcal{R}(X) \\ g(x) = y}} g(x) \cdot\mathbb{P}(X=x) && \text{(} y = g(x) \text{ in each term)}
+> \\&= \sum_{x \in \mathcal{R}(X)} g(x) \cdot\mathbb{P}(X=x) && \text{(groups partition } \mathcal{R}(X) \text{)}
 > \end{aligned}
-> \tag{20}$$
+> \tag{21}$$
+>
+> The third equality uses [countable additivity](https://morrison-lab.github.io/mds/measures-additivity.html#def-countable-additivity) over the disjoint events $\{X = x\}$.
 >
 > The last equality regroups a possibly [infinite sum](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-infinite-sum), which is valid because ${\mathbb{E}\mathopen{}\left[g(X)\right]\mathclose{}}$ is defined only when the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable).
 >
-> We prove the case of a [continuous random variable](random-variables.llms.md#def-continuous-rv) $X$ and a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $g$ that is [strictly](https://morrison-lab.github.io/mds/algebra-basics.html#def-strict-inequality) increasing and continuously [differentiable on](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable) $\mathcal{R}(X)$, with [inverse function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-inverse-function) $h = {\mathopen{}\left(g\right)\mathclose{}}^{-1}$. Let $Y = g(X)$. Because $g$ is strictly increasing, $\{Y \le y\} = \{X \le h(y)\}$, so the [CDF](cumulative-distributions.llms.md#def-cdf) of $Y$ is $\Pr(Y \le y) = \Pr(X \le h(y))$. Differentiating with the chain rule gives the [density](random-variables.llms.md#def-pdf) of $Y$: $\mathbb{p}(Y=y) = \mathbb{p}(X=h(y)) \cdot h'(y)$.
+> We prove the case of a [continuous random variable](random-variables.llms.md#def-continuous-rv) $X$ and a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $g$ that is [strictly](https://morrison-lab.github.io/mds/algebra-basics.html#def-strict-inequality) increasing and continuously [differentiable on](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable) $\mathcal{R}(X)$, with [inverse function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-inverse-function) $h = {\mathopen{}\left(g\right)\mathclose{}}^{-1}$. Let $Y = g(X)$. Because $g$ is strictly increasing, $\{Y \le y\} = \{X \le h(y)\}$, so the [CDF](cumulative-distributions.llms.md#def-cdf) of $Y$ is $\Pr(Y \le y) = \Pr(X \le h(y))$. Differentiating with the chain rule gives the [density](random-variables.llms.md#def-pdf) of $Y$: $\mathbb{p}(Y=y) = \mathbb{p}(X=h(y)) \cdot h'(y)$. The calculation substitutes $y = g(x)$, so that $h(y) = x$ and $h'(y)\,dy = dx$.
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[g(X)\right]\mathclose{}}
 > &= {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} && \text{(substitution } Y = g(X) \text{)}
-> \\&= \int y \cdot\mathbb{p}(Y=y)\,dy && \text{(expectation of a continuous random variable)}
+> \\&= \int y \cdot\mathbb{p}(Y=y)\,dy && \text{(expectation from a density)}
 > \\&= \int y \cdot\mathbb{p}(X=h(y)) \cdot h'(y)\,dy && \text{(density of } Y \text{)}
-> \\&= \int g(x) \cdot\mathbb{p}(X=x)\,dx && \text{(substitute } y = g(x) \text{, so } h(y) = x \text{ and } h'(y)\,dy = dx \text{)}
+> \\&= \int g(x) \cdot\mathbb{p}(X=x)\,dx && \text{(substitute } y = g(x) \text{)}
 > \end{aligned}
-> \tag{21}$$
+> \tag{22}$$
 >
 > Each [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) runs over the [range of](random-variables.llms.md#def-range) its variable, and $g$ carries $\mathcal{R}(X)$ onto $\mathcal{R}(Y)$. For a strictly decreasing $g$, the same calculation holds with $\Pr(Y \le y) = \Pr(X \ge h(y))$ and $\mathopen{}\left|h'(y)\right|\mathclose{}$ in place of $h'(y)$.
 
@@ -570,12 +580,13 @@ Last modified: 2026-12-31 23:49:49 (PST)
 > Apply [Theorem 3](#thm-lotus) to a [continuous random variable](random-variables.llms.md#def-continuous-rv), with $g(x) = \mathbb{p}(X=x)$:
 >
 > $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[\mathbb{p}(X=X)\right]\mathclose{}}
+> &{\mathbb{E}\mathopen{}\left[\mathbb{p}(X=X)\right]\mathclose{}} \\
 > &= \int_{x \in \mathcal{R}(X)} \mathbb{p}(X=x) \cdot\mathbb{p}(X=x)\,dx
-> && \text{(LOTUS, continuous case, with } g(x) = \mathbb{p}(X=x) \text{)}
+> && \text{(LOTUS)}
 > \\&= \int_{x \in \mathcal{R}(X)} \mathopen{}\left[\mathbb{p}(X=x)\right]\mathclose{}^2\,dx.
 > && \text{(combine the two factors)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{23}$$
 >
 > The [expectation](#def-expectation) of the [density](random-variables.llms.md#def-pdf) is the [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) of the squared density. It is large when the density is concentrated, because then $X$ lands more often where the density is high.
 
@@ -587,17 +598,20 @@ Last modified: 2026-12-31 23:49:49 (PST)
 
 > **NOTE:**
 >
-> *Solution 4*. The [density](random-variables.llms.md#def-pdf) is $\mathbb{p}(X=x) = \tfrac{1}{b-a}$ on $[a, b]$ and $0$ elsewhere:
+> *Solution 4*.
+>
+> The [density](random-variables.llms.md#def-pdf) is $\mathbb{p}(X=x) = \tfrac{1}{b-a}$ on $[a, b]$ and $0$ elsewhere, so the [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) of the squared density runs over $[a, b]$. The [integrand](https://morrison-lab.github.io/mds/calculus-integration.html#def-integrand) does not depend on $x$ there, so the integral is the integrand times the length $b-a$:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[\mathbb{p}(X=X)\right]\mathclose{}}
 > &= \int_a^b \mathopen{}\left(\frac{1}{b-a}\right)\mathclose{}^2\,dx
-> && \text{(integral of the squared density; the density is } 0 \text{ outside } [a, b] \text{)}
+> && \text{(integral of the squared density)}
 > \\&= \frac{1}{(b-a)^2} \cdot(b-a)
-> && \text{(the integrand does not depend on } x \text{, so the integral is the integrand times the interval length } b-a \text{)}
+> && \text{(constant integrand)}
 > \\&= \frac{1}{b-a}.
 > && \text{(cancel one factor of } b-a \text{)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{24}$$
 >
 > The density takes the single value $\tfrac{1}{b-a}$ on $[a, b]$, so its [expectation](#def-expectation) is that same value.
 
@@ -609,19 +623,22 @@ Last modified: 2026-12-31 23:49:49 (PST)
 
 > **NOTE:**
 >
-> *Solution 5*. The [density](random-variables.llms.md#def-pdf) is $\mathbb{p}(X=x) = \frac{1}{\sqrt{2\pi\sigma^2}}{\operatorname{exp}\mathopen{}\left\{-\frac{(x-\mu)^2}{2\sigma^2}\right\}\mathclose{}}$:
+> *Solution 5*.
+>
+> The [density](random-variables.llms.md#def-pdf) is $\mathbb{p}(X=x) = \frac{1}{\sqrt{2\pi\sigma^2}}{\operatorname{exp}\mathopen{}\left\{-\frac{(x-\mu)^2}{2\sigma^2}\right\}\mathclose{}}$. The calculation substitutes $u = (x-\mu)/\sigma$, so that $dx = \sigma\,du$:
 >
 > $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[\mathbb{p}(X=X)\right]\mathclose{}}
+> &{\mathbb{E}\mathopen{}\left[\mathbb{p}(X=X)\right]\mathclose{}} \\
 > &= \int_{-\infty}^{\infty} \frac{1}{2\pi\sigma^2}{\operatorname{exp}\mathopen{}\left\{-\frac{(x-\mu)^2}{\sigma^2}\right\}\mathclose{}}\,dx
-> && \text{(integral of the squared density; square the density)}
+> && \text{(integral of the squared density)}
 > \\&= \frac{1}{2\pi\sigma^2} \int_{-\infty}^{\infty} {\operatorname{exp}\mathopen{}\left\{-u^2\right\}\mathclose{}}\,\sigma\,du
-> && \text{(substitute } u = (x-\mu)/\sigma \text{, so } dx = \sigma\,du \text{)}
+> && \text{(substitute } u \text{)}
 > \\&= \frac{\sigma\sqrt{\pi}}{2\pi\sigma^2}
 > && \text{(the given integral)}
 > \\&= \frac{1}{2\sigma\sqrt{\pi}}.
 > && \text{(simplify)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{25}$$
 >
 > A larger [standard deviation](variance-covariance.llms.md#def-sd) $\sigma$ spreads the density out and lowers its [expected value](#def-expectation).
 
@@ -629,36 +646,43 @@ Last modified: 2026-12-31 23:49:49 (PST)
 
 > **NOTE:**
 >
-> **Theorem 4 (Linearity of expectation)** For [random variables](random-variables.llms.md#def-random-variable) $X$ and $Y$ with defined [expectations](#def-expectation), and [constants](https://morrison-lab.github.io/mcs/chapters/functions.html#def-constant) $a$, $b$, and $c$:
+> **Theorem 4 (Linearity of expectation)**
 >
-> $${\mathbb{E}\mathopen{}\left[aX + bY + c\right]\mathclose{}} = a{\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} + b{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} + c$$
+> For [random variables](random-variables.llms.md#def-random-variable) $X$ and $Y$ with defined [expectations](#def-expectation), and [constants](https://morrison-lab.github.io/mcs/chapters/functions.html#def-constant) $a$, $b$, and $c$, the [expectation of](#def-expectation) $aX + bY + c$ is $a$ times the expectation of $X$, plus $b$ times the expectation of $Y$, plus $c$:
+>
+> $${\mathbb{E}\mathopen{}\left[aX + bY + c\right]\mathclose{}} = a{\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} + b{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} + c \tag{26}$$
 
 > **NOTE:**
 >
 > *Proof*. We prove the [discrete](random-variables.llms.md#def-discrete-rv) case, applying [Theorem 3](#thm-lotus) to the [pair](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) $(X, Y)$, which is a single discrete random object with values $(x, y)$, and $g(x, y) = ax + by + c$:
 >
 > $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[aX + bY + c\right]\mathclose{}}
+> &{\mathbb{E}\mathopen{}\left[aX + bY + c\right]\mathclose{}} \\
 > &= \sum_{x \in \mathcal{R}(X)}\sum_{y \in \mathcal{R}(Y)} (ax + by + c) \cdot\mathbb{P}(X=x, Y=y)
-> && \text{(LOTUS for the pair } (X, Y) \text{)}\\
+> && \text{(LOTUS)}\\
 > &= a\sum_{x \in \mathcal{R}(X)}\sum_{y \in \mathcal{R}(Y)} x \cdot\mathbb{P}(X=x, Y=y)
-> + b\sum_{x \in \mathcal{R}(X)}\sum_{y \in \mathcal{R}(Y)} y \cdot\mathbb{P}(X=x, Y=y)
-> + c\sum_{x \in \mathcal{R}(X)}\sum_{y \in \mathcal{R}(Y)} \mathbb{P}(X=x, Y=y)
-> && \text{(distribute the sum over the terms; constants factor out)}\\
-> &= a\sum_{x \in \mathcal{R}(X)}\sum_{y \in \mathcal{R}(Y)} x \cdot\mathbb{P}(X=x, Y=y)
-> + b\sum_{y \in \mathcal{R}(Y)}\sum_{x \in \mathcal{R}(X)} y \cdot\mathbb{P}(X=x, Y=y)
-> + c\sum_{x \in \mathcal{R}(X)}\sum_{y \in \mathcal{R}(Y)} \mathbb{P}(X=x, Y=y)
-> && \text{(exchange the order of summation in the second term)}\\
+> && \text{(factor out } a \text{)}\\
+> &\quad + b\sum_{x \in \mathcal{R}(X)}\sum_{y \in \mathcal{R}(Y)} y \cdot\mathbb{P}(X=x, Y=y)
+> && \text{(factor out } b \text{)}\\
+> &\quad + c\sum_{x \in \mathcal{R}(X)}\sum_{y \in \mathcal{R}(Y)} \mathbb{P}(X=x, Y=y)
+> && \text{(factor out } c \text{)}\\
+> &= a\sum_{x \in \mathcal{R}(X)}\sum_{y \in \mathcal{R}(Y)} x \cdot\mathbb{P}(X=x, Y=y)\\
+> &\quad + b\sum_{y \in \mathcal{R}(Y)}\sum_{x \in \mathcal{R}(X)} y \cdot\mathbb{P}(X=x, Y=y)
+> && \text{(exchange the sums)}\\
+> &\quad + c\sum_{x \in \mathcal{R}(X)}\sum_{y \in \mathcal{R}(Y)} \mathbb{P}(X=x, Y=y)\\
 > &= a\sum_{x \in \mathcal{R}(X)} x \sum_{y \in \mathcal{R}(Y)} \mathbb{P}(X=x, Y=y)
-> + b\sum_{y \in \mathcal{R}(Y)} y \sum_{x \in \mathcal{R}(X)} \mathbb{P}(X=x, Y=y)
-> + c \cdot 1
-> && \text{(factor } x \text{ and } y \text{ out of the inner sums; total probability is 1)}\\
-> &= a\sum_{x \in \mathcal{R}(X)} x \cdot\mathbb{P}(X=x) + b\sum_{y \in \mathcal{R}(Y)} y \cdot\mathbb{P}(Y=y) + c
-> && \text{(marginalize: countable additivity)}\\
+> && \text{(factor out } x \text{)}\\
+> &\quad + b\sum_{y \in \mathcal{R}(Y)} y \sum_{x \in \mathcal{R}(X)} \mathbb{P}(X=x, Y=y)
+> && \text{(factor out } y \text{)}\\
+> &\quad + c \cdot 1
+> && \text{(total probability is 1)}\\
+> &= a\sum_{x \in \mathcal{R}(X)} x \cdot\mathbb{P}(X=x)
+> && \text{(countable additivity)}\\
+> &\quad + b\sum_{y \in \mathcal{R}(Y)} y \cdot\mathbb{P}(Y=y) + c\\
 > &= a{\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} + b{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} + c
-> && \text{(expectation of a discrete random variable)}
+> && \text{(expected values)}
 > \end{aligned}
-> \tag{22}$$
+> \tag{27}$$
 >
 > Splitting and exchanging the [sums](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is valid because the sums [converge absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable), since $\mathopen{}\left|ax + by + c\right|\mathclose{} \le \mathopen{}\left|a\right|\mathclose{}\mathopen{}\left|x\right|\mathclose{} + \mathopen{}\left|b\right|\mathclose{}\mathopen{}\left|y\right|\mathclose{} + \mathopen{}\left|c\right|\mathclose{}$ and ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$ and ${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$ are defined.
 >
@@ -691,29 +715,31 @@ Last modified: 2026-12-31 23:49:49 (PST)
 
 > **NOTE:**
 >
-> **Corollary 3 (Expectation of a linear function of one random variable)** For a [random variable](random-variables.llms.md#def-random-variable) $X$ with a defined [expectation](#def-expectation), and [constants](https://morrison-lab.github.io/mcs/chapters/functions.html#def-constant) $a$ and $c$:
+> **Corollary 3 (Expectation of a linear function of one random variable)**
 >
-> $${\mathbb{E}\mathopen{}\left[aX + c\right]\mathclose{}} = a{\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} + c$$
+> For a [random variable](random-variables.llms.md#def-random-variable) $X$ with a defined [expectation](#def-expectation), and [constants](https://morrison-lab.github.io/mcs/chapters/functions.html#def-constant) $a$ and $c$, the [expectation of](#def-expectation) $aX + c$ is $a$ times the expectation of $X$, plus $c$:
+>
+> $${\mathbb{E}\mathopen{}\left[aX + c\right]\mathclose{}} = a{\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} + c \tag{28}$$
 
 > **NOTE:**
 >
 > *Proof*. For [discrete](random-variables.llms.md#def-discrete-rv) $X$, this [identity](https://morrison-lab.github.io/mds/algebra-basics.html#def-identity) is [Theorem 4](#thm-linearity-expectation) with $b = 0$. For [continuous](random-variables.llms.md#def-continuous-rv) $X$ with [density](random-variables.llms.md#def-pdf) $\mathbb{p}(X=x)$, apply [Theorem 3](#thm-lotus) with $g(x) = ax + c$:
 >
 > $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[aX + c\right]\mathclose{}}
+> &{\mathbb{E}\mathopen{}\left[aX + c\right]\mathclose{}} \\
 > &= \int_{x \in \mathcal{R}(X)} (ax + c) \cdot\mathbb{p}(X=x)\,dx
 > && \text{(LOTUS, continuous case)} \\
 > &= a\int_{x \in \mathcal{R}(X)} x \cdot\mathbb{p}(X=x)\,dx
-> + c\int_{x \in \mathcal{R}(X)} \mathbb{p}(X=x)\,dx
 > && \text{(linearity of the integral)} \\
+> &\quad + c\int_{x \in \mathcal{R}(X)} \mathbb{p}(X=x)\,dx \\
 > &= a{\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} + c\int_{x \in \mathcal{R}(X)} \mathbb{p}(X=x)\,dx
-> && \text{(expectation of a continuous random variable)} \\
+> && \text{(expectation from a density)} \\
 > &= a{\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} + c \cdot 1
 > && \text{(a density integrates to 1)} \\
 > &= a{\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} + c
 > && \text{(simplify)}
 > \end{aligned}
-> \tag{23}$$
+> \tag{29}$$
 >
 > Splitting the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) is valid because both pieces [converge absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable): the first because ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$ is defined, and the second because its [integrand](https://morrison-lab.github.io/mds/calculus-integration.html#def-integrand) is a non-negative density.
 
@@ -740,9 +766,11 @@ Last modified: 2026-12-31 23:49:49 (PST)
 
 > **NOTE:**
 >
-> **Lemma 1 (Linearity of expectation for finite sums)** For [random variables](random-variables.llms.md#def-random-variable) $X_1, \ldots, X_n$ with defined [expectations](expectation.llms.md#def-expectation), and [constants](https://morrison-lab.github.io/mcs/chapters/functions.html#def-constant) $a_1, \ldots, a_n$:
+> **Lemma 1 (Linearity of expectation for finite sums)**
 >
-> $${\mathbb{E}\mathopen{}\left[\sum_{i=1}^na_i X_i\right]\mathclose{}} = \sum_{i=1}^na_i {\mathbb{E}\mathopen{}\left[X_i\right]\mathclose{}}$$
+> For [random variables](random-variables.llms.md#def-random-variable) $X_1, \ldots, X_n$ with defined [expectations](expectation.llms.md#def-expectation), and [constants](https://morrison-lab.github.io/mcs/chapters/functions.html#def-constant) $a_1, \ldots, a_n$, the [expectation of](#def-expectation) the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the terms $a_i X_i$ is the sum of their expectations $a_i {\mathbb{E}\mathopen{}\left[X_i\right]\mathclose{}}$:
+>
+> $${\mathbb{E}\mathopen{}\left[\sum_{i=1}^na_i X_i\right]\mathclose{}} = \sum_{i=1}^na_i {\mathbb{E}\mathopen{}\left[X_i\right]\mathclose{}} \tag{30}$$
 
 > **NOTE:**
 >
@@ -757,17 +785,18 @@ Last modified: 2026-12-31 23:49:49 (PST)
 > &= {\mathbb{E}\mathopen{}\left[a_1 X_1 + 0 \cdot X_1 + 0\right]\mathclose{}}
 > && \text{(} v + 0 = v \text{)} \\
 > &= a_1 {\mathbb{E}\mathopen{}\left[X_1\right]\mathclose{}} + 0 \cdot{\mathbb{E}\mathopen{}\left[X_1\right]\mathclose{}} + 0
-> && \text{(linearity of expectation, } a = a_1, b = 0, c = 0 \text{)} \\
+> && \text{(linearity of expectation)} \\
 > &= a_1 {\mathbb{E}\mathopen{}\left[X_1\right]\mathclose{}} + 0
 > && \text{(} 0 \cdot v = 0 \text{)} \\
 > &= a_1 {\mathbb{E}\mathopen{}\left[X_1\right]\mathclose{}}
 > && \text{(} v + 0 = v \text{)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{31}$$
 >
 > For the inductive step, assume the [lemma](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-lemma) holds for $n - 1$ variables, and let $W \stackrel{\text{def}}{=}\sum_{i=1}^{n-1} a_i X_i$:
 >
 > $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[\sum_{i=1}^na_i X_i\right]\mathclose{}}
+> &{\mathbb{E}\mathopen{}\left[\sum_{i=1}^na_i X_i\right]\mathclose{}} \\
 > &= {\mathbb{E}\mathopen{}\left[W + a_n X_n\right]\mathclose{}}
 > && \text{(split off the last term)} \\
 > &= {\mathbb{E}\mathopen{}\left[1 \cdot W + a_n X_n\right]\mathclose{}}
@@ -775,7 +804,7 @@ Last modified: 2026-12-31 23:49:49 (PST)
 > &= {\mathbb{E}\mathopen{}\left[1 \cdot W + a_n X_n + 0\right]\mathclose{}}
 > && \text{(} v + 0 = v \text{)} \\
 > &= 1 \cdot{\mathbb{E}\mathopen{}\left[W\right]\mathclose{}} + a_n {\mathbb{E}\mathopen{}\left[X_n\right]\mathclose{}} + 0
-> && \text{(linearity of expectation, } a = 1, b = a_n, c = 0 \text{)} \\
+> && \text{(linearity of expectation)} \\
 > &= {\mathbb{E}\mathopen{}\left[W\right]\mathclose{}} + a_n {\mathbb{E}\mathopen{}\left[X_n\right]\mathclose{}} + 0
 > && \text{(} 1 \cdot v = v \text{)} \\
 > &= {\mathbb{E}\mathopen{}\left[W\right]\mathclose{}} + a_n {\mathbb{E}\mathopen{}\left[X_n\right]\mathclose{}}
@@ -783,8 +812,9 @@ Last modified: 2026-12-31 23:49:49 (PST)
 > &= \sum_{i=1}^{n-1} a_i {\mathbb{E}\mathopen{}\left[X_i\right]\mathclose{}} + a_n {\mathbb{E}\mathopen{}\left[X_n\right]\mathclose{}}
 > && \text{(inductive hypothesis)} \\
 > &= \sum_{i=1}^na_i {\mathbb{E}\mathopen{}\left[X_i\right]\mathclose{}}
-> && \text{(include the last term in the sum)}
-> \end{aligned}$$
+> && \text{(include the last term)}
+> \end{aligned}
+> \tag{32}$$
 
 > **NOTE:**
 >
@@ -861,7 +891,7 @@ Last modified: 2026-12-31 23:49:49 (PST)
 > &= 1
 > && \text{(1 is positive)}
 > \end{aligned}
-> \tag{24}$$
+> \tag{33}$$
 >
 > The [expectation of](#def-expectation) the absolute value is:
 >
@@ -874,7 +904,7 @@ Last modified: 2026-12-31 23:49:49 (PST)
 > &= 2
 > && \text{(add)}
 > \end{aligned}
-> \tag{25}$$
+> \tag{34}$$
 >
 > The second is larger, because the loss is subtracted from the win in ${\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}$ and added to it in ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}}$.
 
@@ -885,7 +915,7 @@ Last modified: 2026-12-31 23:49:49 (PST)
 > Let $Z$ be a [random variable](random-variables.llms.md#def-random-variable) whose [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) has a mean ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}}$ that is less than $\infty$. The absolute value of the [expectation of](#def-expectation) $Z$ is at most the expectation of its absolute value:
 >
 > $$\mathopen{}\left|{\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}\right|\mathclose{} \le {\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}}
-> \tag{26}$$
+> \tag{35}$$
 
 > **NOTE:**
 >
@@ -895,7 +925,7 @@ Last modified: 2026-12-31 23:49:49 (PST)
 > {\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}} &= {\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{} - Z\right]\mathclose{}} \ge 0 \\
 > {\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}} + {\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}} &= {\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{} + Z\right]\mathclose{}} \ge 0
 > \end{aligned}
-> \tag{27}$$
+> \tag{36}$$
 >
 > The first says that ${\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}$ is at most ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}}$. The second says that $-{\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}$ is at most ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}}$. One of ${\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}$ and $-{\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}$ is $\mathopen{}\left|{\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}\right|\mathclose{}$, so $\mathopen{}\left|{\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}\right|\mathclose{}$ is at most ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}}$ too.
 
@@ -912,7 +942,7 @@ Last modified: 2026-12-31 23:49:49 (PST)
 > &= -\tfrac{1}{19}
 > && \text{(add)}
 > \end{aligned}
-> \tag{28}$$
+> \tag{37}$$
 >
 > The bet loses about 5 cents on average, so $\mathopen{}\left|{\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}\right|\mathclose{} = \frac{1}{19}$. But every spin moves exactly 1 dollar, so ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}} = 1$. The [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of the mean is the smaller of the two, as [Theorem 6](#thm-abs-expectation) says. [Figure 1](#fig-abs-expectation) draws both.
 >
