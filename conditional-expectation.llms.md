@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 06:34:53 (PST)
+Last modified: 2027-01-01 06:58:01 (PST)
 
 # 1 Conditioning on a value
 
@@ -399,7 +399,7 @@ Last modified: 2027-01-01 06:34:53 (PST)
 > >
 > > Table 1: Fitted coefficients for senility symptoms by WAIS score
 >
-> Modeling ${{\Pr\mathopen{}\left(Y= 1 \mid X= x\right)\mathclose{}}}$ with the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [logistic regression](https://morrison-lab.github.io/sds/#def-logistic-regression):
+> Modeling ${{\Pr\mathopen{}\left(Y= 1 \mid X= x\right)\mathclose{}}}$ with the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [logistic regression](https://morrison-lab.github.io/rme/chapters/logistic-regression.html#def-logistic-regression):
 >
 > $$\operatorname{logit}{{\Pr\mathopen{}\left(Y= 1 \mid X= x\right)\mathclose{}}} = 2.4040 - 0.3235\, x \tag{14}$$
 >
