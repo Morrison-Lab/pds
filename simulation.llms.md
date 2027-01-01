@@ -4,9 +4,9 @@ Code
 
 Published
 
-Last modified: 2027-01-01 09:45:53 (PST)
+Last modified: 2027-01-01 10:23:19 (PST)
 
-A computer draws numbers that behave like [uniform](random-variables.llms.md#def-uniform) numbers between 0 and 1. This page turns such numbers into draws from any other [distribution](random-variables.llms.md#def-distribution).
+A computer draws numbers that behave like [uniform](random-variables.llms.md#def-uniform) numbers between 0 and 1. This page turns such numbers into draws from any other [distribution](random-variables.llms.md#def-distribution). It also shows how draws from one distribution can estimate an [expectation](expectation.llms.md#def-expectation) under another.
 
 # 1 Turning a uniform number into any distribution
 
@@ -303,6 +303,333 @@ A computer draws numbers that behave like [uniform](random-variables.llms.md#def
 >
 > [Theorem 2](#thm-cdf-uniform) does not apply here, because this CDF has jumps.
 
+# 3 Borrowing draws from another distribution
+
+> **NOTE:**
+>
+> **Theorem 3 (An expectation under one distribution is a weighted expectation under another)**
+>
+> Let $p$ and $q$ be two [probability mass functions](random-variables.llms.md#def-pmf) on the same values, or two [probability density functions](random-variables.llms.md#def-pdf). Let $h$ be a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) whose [expectation](expectation.llms.md#def-expectation) under $p$ is a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers). Suppose that $q(x)$ is positive at every $x$ where $h(x) \, p(x)$ is not $0$. Count the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) $p(x) / q(x)$ as $0$ where $q(x)$ is $0$. The [expectation of](expectation.llms.md#def-expectation) $h(X)$ under $p$ is the expectation under $q$ of $h(X)$ times the ratio $p(X) / q(X)$ [\[3, Sec. 9.1\]](#ref-owen2013montecarlo):
+>
+> $${\mathbb{E}_{X \sim p}\mathopen{}\left[h(X)\right]\mathclose{}} = {\mathbb{E}_{X \sim q}\mathopen{}\left[h(X) \, \frac{p(X)}{q(X)}\right]\mathclose{}}
+> \tag{14}$$
+
+> **NOTE:**
+>
+> *Proof*. Take two [mass functions](random-variables.llms.md#def-pmf) first. Under $q$, the variable $X$ takes only values with $q(x) > 0$:
+>
+> $$\begin{aligned}
+> & {\mathbb{E}_{X \sim q}\mathopen{}\left[h(X) \, \frac{p(X)}{q(X)}\right]\mathclose{}} \\
+> &= \sum_{x : q(x) > 0} h(x) \, \frac{p(x)}{q(x)} \, q(x)
+> && \text{(expectation of a function of } X \text{)} \\
+> &= \sum_{x : q(x) > 0} h(x) \, p(x)
+> && \text{(cancel } q(x) \text{)} \\
+> &= \sum_x h(x) \, p(x)
+> && \text{(the other terms are } 0 \text{)} \\
+> &= {\mathbb{E}_{X \sim p}\mathopen{}\left[h(X)\right]\mathclose{}}
+> && \text{(expectation of a function of } X \text{)}
+> \end{aligned}
+> \tag{15}$$
+>
+> The first and last lines use the [law of the unconscious statistician](expectation.llms.md#thm-lotus). The same lines with $\mathopen{}\left|h\right|\mathclose{}$ in place of $h$ show that the [expectation](expectation.llms.md#def-expectation) under $q$ is a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) too. For two [densities](random-variables.llms.md#def-pdf), the same lines hold with [integrals](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) in place of the [sums](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation).
+
+> **NOTE:**
+>
+> **Example 5 (Flips of a biased coin give the payout of a fair one)**
+>
+> A game pays 10 dollars for heads and nothing for tails. With a fair coin, the [expectation of](expectation.llms.md#def-expectation) the payout $h(X)$ is $5$ dollars.
+>
+> Flip a biased coin instead, which shows heads with [probability](probability-basics.llms.md#def-probability) $0.9$. The weight of a flip is its probability under the fair coin divided by its probability under the biased coin. So heads has weight $\frac{0.5}{0.9}$, and tails has weight $\frac{0.5}{0.1}$. The expectation of the weighted payout is again $5$ dollars:
+>
+> $$0.9 \cdot 10 \cdot\frac{0.5}{0.9} + 0.1 \cdot 0 \cdot\frac{0.5}{0.1} = 5
+> \tag{16}$$
+
+> **NOTE:**
+>
+> **Definition 1 (Importance sampling)**
+>
+> Let $p$, $q$, and $h$ be as in [Theorem 3](#thm-importance-sampling), and let $X_1, \ldots, X_n$ be [IID](independence.llms.md#def-iid) draws from $q$. **Importance sampling** is the method that estimates the [expectation of](expectation.llms.md#def-expectation) $h(X)$ under $p$ by an [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) $A_n$ of the values $h(X_i)$, each weighted by the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of $p$ to $q$ [\[4\]](#ref-wikipedia_importance_sampling):
+>
+> $$A_n \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^nh(X_i) \, \frac{p(X_i)}{q(X_i)}
+> \tag{17}$$
+
+> **NOTE:**
+>
+> **Example 6 (Ten thousand draws find a probability of 3 in 100,000)**
+>
+> A [standard Gaussian](random-variables.llms.md#def-normal) variable is larger than $4$ with [probability](probability-basics.llms.md#def-probability) about $0.0000317$. Ten thousand standard Gaussian draws contain no such value at all with probability about $0.73$.
+>
+> Draw instead from $q$, the [Gaussian density](random-variables.llms.md#def-normal) with mean $4$ and [variance](variance-covariance.llms.md#def-variance) $1$. About half of these draws are larger than $4$. With $p$ the [standard Gaussian density](random-variables.llms.md#def-normal), each draw $x$ has this weight:
+>
+> $$\begin{aligned}
+> \frac{p(x)}{q(x)}
+> &= \frac{\text{e}^{-x^2 / 2}}{\text{e}^{-(x - 4)^2 / 2}}
+> && \text{(the constants cancel)} \\
+> &= \text{e}^{-x^2 / 2 + (x - 4)^2 / 2}
+> && \text{(subtract exponents)} \\
+> &= \text{e}^{8 - 4x}
+> && \text{(expand the square)}
+> \end{aligned}
+> \tag{18}$$
+>
+> [Definition 1](#def-importance-sampling) with $h(x) = \mathbb{1}_{{\mathopen{}\left\{x > 4\right\}\mathclose{}}}$ adds up the weights of the draws larger than $4$, and takes the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of this total to the number of all draws. [Figure 3](#fig-importance-sampling) compares the two kinds of estimate.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > set.seed(8480)
+> > n_runs <- 5
+> > n_draws <- 10000
+> > run_numbers <- seq_len(n_runs)
+> > draw_numbers <- seq_len(n_draws)
+> > tail_probability <- stats::pnorm(4, lower.tail = FALSE)
+> > centers <- c(0, 4)
+> > panel_names <- c(
+> >   "Standard Gaussian draws",
+> >   "Draws centered at 4, with weights"
+> > )
+> > shown_range <- c(0, 5)
+> >
+> > tail_estimates <-
+> >   tidyr::expand_grid(
+> >     center = centers,
+> >     run = run_numbers,
+> >     draw = draw_numbers
+> >   ) |>
+> >   dplyr::mutate(
+> >     noise = stats::rnorm(dplyr::n()),
+> >     value = center + noise,
+> >     weight = exp(center^2 / 2 - center * value),
+> >     term = weight * (value > 4)
+> >   ) |>
+> >   dplyr::mutate(
+> >     estimate = cumsum(term) / draw,
+> >     .by = c("center", "run")
+> >   ) |>
+> >   dplyr::mutate(
+> >     Run = factor(run),
+> >     multiple = estimate / tail_probability,
+> >     panel = factor(
+> >       center,
+> >       labels = panel_names
+> >     )
+> >   )
+> >
+> > draws_label <- "Number of draws (n)"
+> > estimate_label <- "Estimate / exact probability"
+> >
+> > tail_plot <-
+> >   tail_estimates |>
+> >   dplyr::filter(draw >= 100) |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = draw,
+> >     y = multiple,
+> >     color = Run
+> >   ) +
+> >   ggplot2::geom_hline(
+> >     yintercept = 1,
+> >     linetype = "dashed"
+> >   ) +
+> >   ggplot2::geom_line() +
+> >   ggplot2::facet_wrap("panel") +
+> >   ggplot2::coord_cartesian(ylim = shown_range) +
+> >   ggplot2::theme(legend.position = "bottom") +
+> >   ggplot2::labs(
+> >     x = draws_label,
+> >     y = estimate_label
+> >   )
+> >
+> > print(tail_plot)
+> > ```
+> >
+> > [![Two panels of estimates, as multiples of the exact probability, against the number of draws from 100 to 10,000, with five runs in each. With standard Gaussian draws, three lines stay at 0 throughout. The other two jump above 5 at their first value above 4, and then fall together to about 3.2. With draws centered at 4, all five lines settle near the dashed line at 1.](simulation_files/figure-html/unnamed-chunk-3-1.png)](simulation_files/figure-html/unnamed-chunk-3-1.png "Figure 3: Estimates of the probability that a standard Gaussian variable is larger than 4, in five runs of each kind, divided by the exact probability. An exact estimate lies on the dashed line. Estimates of more than five times the probability are outside the panel. In the left panel, three runs find no value above 4 and lie on top of each other at 0. The other two find one value each.")
+> >
+> > Figure 3: Estimates of the [probability](probability-basics.llms.md#def-probability) that a [standard Gaussian](random-variables.llms.md#def-normal) variable is larger than $4$, in five runs of each kind, divided by the exact probability. An exact estimate lies on the dashed line. Estimates of more than five times the probability are outside the panel. In the left panel, three runs find no value above $4$ and lie on top of each other at $0$. The other two find one value each.
+
+> **NOTE:**
+>
+> **Exercise 2 (Averaging the weights)**
+>
+> Let $p$ and $q$ be two [probability mass functions](random-variables.llms.md#def-pmf) on the same values, or two [probability density functions](random-variables.llms.md#def-pdf). Suppose that $q(x)$ is positive at every $x$ where $p(x)$ is positive.
+>
+> Find the [expectation of](expectation.llms.md#def-expectation) the weight $p(X) / q(X)$ when $X$ is drawn from $q$.
+
+> **NOTE:**
+>
+> *Solution 2* (Averaging the weights).
+>
+> Take the [constant function](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-constant-function) $h(x) = 1$ in [Theorem 3](#thm-importance-sampling):
+>
+> $$\begin{aligned}
+> {\mathbb{E}_{X \sim q}\mathopen{}\left[\frac{p(X)}{q(X)}\right]\mathclose{}}
+> &= {\mathbb{E}_{X \sim p}\mathopen{}\left[1\right]\mathclose{}}
+> && \text{(}\href{#eq-importance-sampling}{\text{Equation~14}}\text{)} \\
+> &= 1
+> && \text{(expectation of a constant)}
+> \end{aligned}
+> \tag{19}$$
+
+# 4 Choosing the distribution to draw from
+
+> **NOTE:**
+>
+> **Theorem 4 (The variance of an importance sampling average depends on the weights where the function is not zero)**
+>
+> Let $p$, $q$, and $h$ be as in [Theorem 3](#thm-importance-sampling), and let $\mu$ be the [expectation of](expectation.llms.md#def-expectation) $h(X)$ under $p$. Suppose that ${\mathbb{E}_{X \sim p}\mathopen{}\left[h(X)^2 \, p(X) / q(X)\right]\mathclose{}}$ is less than $\infty$. Let $A_n$ be the average in [Definition 1](#def-importance-sampling). Its [expectation](expectation.llms.md#def-expectation) ${\mathbb{E}\mathopen{}\left[A_n\right]\mathclose{}}$ is $\mu$, and its [variance](variance-covariance.llms.md#def-variance) ${\operatorname{Var}\mathopen{}\left(A_n\right)\mathclose{}}$ is this multiple of $\frac{1}{n}$ [\[3, Sec. 9.1\]](#ref-owen2013montecarlo):
+>
+> $${\operatorname{Var}\mathopen{}\left(A_n\right)\mathclose{}}
+> = \frac{1}{n} \mathopen{}\left({\mathbb{E}_{X \sim p}\mathopen{}\left[h(X)^2 \, \frac{p(X)}{q(X)}\right]\mathclose{}} - \mu^2\right)\mathclose{}
+> \tag{20}$$
+
+> **NOTE:**
+>
+> *Proof*. Each term $Y_i \stackrel{\text{def}}{=}h(X_i) \, p(X_i) / q(X_i)$ has the [expectation](expectation.llms.md#def-expectation) $\mu$, as [Theorem 3](#thm-importance-sampling) shows. Apply [Theorem 3](#thm-importance-sampling) again, to the [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $h(x)^2 \, p(x) / q(x)$ in place of $h$:
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[Y_i^2\right]\mathclose{}}
+> &= {\mathbb{E}_{X \sim q}\mathopen{}\left[h(X)^2 \, \frac{p(X)}{q(X)} \cdot\frac{p(X)}{q(X)}\right]\mathclose{}}
+> && \text{(square)} \\
+> &= {\mathbb{E}_{X \sim p}\mathopen{}\left[h(X)^2 \, \frac{p(X)}{q(X)}\right]\mathclose{}}
+> && \text{(}\href{#thm-importance-sampling}{\text{Theorem~3}}\text{)}
+> \end{aligned}
+> \tag{21}$$
+>
+> The [variance](variance-covariance.llms.md#def-variance) of $Y_i$ is ${\mathbb{E}\mathopen{}\left[Y_i^2\right]\mathclose{}} - \mu^2$, by [Theorem: Simplified expression for variance](variance-covariance.llms.md#thm-variance). The average $A_n$ is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the terms $\frac{1}{n} Y_i$, so ${\mathbb{E}\mathopen{}\left[A_n\right]\mathclose{}} = \mu$ by [Lemma: Linearity of expectation for finite sums](expectation.llms.md#lem-linearity-finite-sum).
+>
+> For two different draws $X_i$ and $X_j$, the [independence](independence.llms.md#def-indpt) makes $q(x) \, q(y)$ their [joint density](joint-conditional.llms.md#def-joint-pdf) or [joint mass function](joint-conditional.llms.md#def-joint-pmf). Take [densities](random-variables.llms.md#def-pdf):
+>
+> $$\begin{aligned}
+> & {\mathbb{E}\mathopen{}\left[Y_i Y_j\right]\mathclose{}} \\
+> &= \int \mathopen{}\left(\int h(x) \, \frac{p(x)}{q(x)} \cdot h(y) \, \frac{p(y)}{q(y)} \, q(x) \, q(y) \, dy\right)\mathclose{} dx
+> && \text{(Fubini)} \\
+> &= \mathopen{}\left(\int h(x) \, \frac{p(x)}{q(x)} \, q(x) \, dx\right)\mathclose{}
+> \mathopen{}\left(\int h(y) \, \frac{p(y)}{q(y)} \, q(y) \, dy\right)\mathclose{}
+> && \text{(factor out)} \\
+> &= {\mathbb{E}\mathopen{}\left[Y_i\right]\mathclose{}} \, {\mathbb{E}\mathopen{}\left[Y_j\right]\mathclose{}}
+> && \text{(LOTUS)} \\
+> &= \mu^2
+> && \text{(each is } \mu\text{)}
+> \end{aligned}
+> \tag{22}$$
+>
+> The first line is [Corollary: Joint-distribution form (without independence; corollary of Fubini–Tonelli)](fubini-tonelli.llms.md#cor-fubini-joint). Its [condition](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-predicate) (b) holds, because the same lines with [absolute values](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) give a product of two [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers). For [mass functions](random-variables.llms.md#def-pmf), sums replace the [integrals](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral).
+>
+> So the [covariance](covariance.llms.md#def-cov) of $Y_i$ and $Y_j$ is $\mu^2 - \mu\cdot\mu= 0$, by [Theorem: Alternative formula for covariance](covariance.llms.md#thm-alt-cov). Use [Theorem: Variance of a linear combination](covariance-matrix.llms.md#thm-var-lincom) with every $a_i = \frac{1}{n}$. Only the $n$ variances are left:
+>
+> $$\begin{aligned}
+> {\operatorname{Var}\mathopen{}\left(A_n\right)\mathclose{}}
+> &= \sum_{i=1}^n\frac{1}{n^2} \, {\operatorname{Var}\mathopen{}\left(Y_i\right)\mathclose{}}
+> && \text{(the covariances are } 0 \text{)} \\
+> &= \frac{1}{n} \, {\operatorname{Var}\mathopen{}\left(Y_1\right)\mathclose{}}
+> && \text{(} n \text{ equal terms)} \\
+> &= \frac{1}{n} \mathopen{}\left({\mathbb{E}\mathopen{}\left[Y_1^2\right]\mathclose{}} - \mu^2\right)\mathclose{}
+> && \text{(variance of } Y_1 \text{)}
+> \end{aligned}
+> \tag{23}$$
+
+> **NOTE:**
+>
+> **Example 7 (The shifted draws do the work of 7000 times as many direct draws)**
+>
+> Compare the two kinds of estimate of [Example 6](#exm-importance-sampling), with $\mu\approx 3.167 \times 10^{-5}$.
+>
+> **Direct draws.** Every weight is $1$. The values of $h$ are $0$ and $1$, so $h$ is its own [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square). Then [Theorem 4](#thm-importance-variance) with $q = p$ gives a [variance](variance-covariance.llms.md#def-variance) of $(\mu- \mu^2) / n$, which is about $3.17 \times 10^{-5} / n$.
+>
+> **Draws centered at 4.** The weight is $\text{e}^{8 - 4x}$:
+>
+> $$\begin{aligned}
+> {\mathbb{E}_{X \sim p}\mathopen{}\left[h(X)^2 \, \frac{p(X)}{q(X)}\right]\mathclose{}}
+> &= \int_4^\infty \frac{\text{e}^{-x^2 / 2}}{\sqrt{2 \pi}} \, \text{e}^{8 - 4x} \, dx
+> && \text{(}\href{#eq-exm-importance-weight}{\text{Equation~18}}\text{)} \\
+> &= \text{e}^{16} \int_4^\infty \frac{\text{e}^{-(x + 4)^2 / 2}}{\sqrt{2 \pi}} \, dx
+> && \text{(complete the square)} \\
+> &= \text{e}^{16} \, {\Pr\mathopen{}\left(X > 8\right)\mathclose{}}
+> && \text{(shift by 4)} \\
+> &\approx 5.53 \times 10^{-9}
+> && \text{(compute)}
+> \end{aligned}
+> \tag{24}$$
+>
+> Here $X$ is a [standard Gaussian](random-variables.llms.md#def-normal) variable. Subtract $\mu^2 \approx 1.00 \times 10^{-9}$: the variance is about $4.52 \times 10^{-9} / n$. The [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the two variances is about $7000$.
+
+> **NOTE:**
+>
+> **Corollary 1 (The variance of the weight is an exponential of the Rényi divergence of order 2, minus 1)**
+>
+> Let $p$ and $q$ be [probability mass functions](random-variables.llms.md#def-pmf) on ${\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}$, all of whose values are positive. For $X$ drawn from $q$, the [variance](variance-covariance.llms.md#def-variance) of the weight $p(X) / q(X)$ is the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of the [Rényi divergence](divergences.llms.md#def-renyi-divergence) of order $2$ of $q$ from $p$, minus $1$:
+>
+> $${\operatorname{Var}\mathopen{}\left(\frac{p(X)}{q(X)}\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{{D_{2}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}\right\}\mathclose{}} - 1
+> \tag{25}$$
+
+> **NOTE:**
+>
+> *Proof*. Use [Theorem 4](#thm-importance-variance) with $n = 1$ and $h(x) = 1$, so that $\mu= 1$. The last line uses [Definition: Rényi divergence](divergences.llms.md#def-renyi-divergence) with $\alpha = 2$:
+>
+> $$\begin{aligned}
+> {\operatorname{Var}\mathopen{}\left(\frac{p(X)}{q(X)}\right)\mathclose{}}
+> &= {\mathbb{E}_{X \sim p}\mathopen{}\left[\frac{p(X)}{q(X)}\right]\mathclose{}} - 1
+> && \text{(}\href{#eq-importance-variance}{\text{Equation~20}}\text{)} \\
+> &= {\operatorname{exp}\mathopen{}\left\{{D_{2}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}\right\}\mathclose{}} - 1
+> && \text{(definition of } {D_{2}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} \text{)}
+> \end{aligned}
+> \tag{26}$$
+
+> **NOTE:**
+>
+> **Example 8 (Draws from a coin that rarely shows tails give uneven weights)**
+>
+> Let $p$ be the [mass function](random-variables.llms.md#def-pmf) of a fair coin. Draw from a coin $q$ that shows heads with [probability](probability-basics.llms.md#def-probability) $0.9$. The weight of heads is $\frac{0.5}{0.9}$. The weight of tails is $\frac{0.5}{0.1}$:
+>
+> $$\begin{aligned}
+> {\operatorname{Var}\mathopen{}\left(\frac{p(X)}{q(X)}\right)\mathclose{}}
+> &= 0.5 \cdot\frac{0.5}{0.9} + 0.5 \cdot\frac{0.5}{0.1} - 1 \\
+> &\approx 1.78
+> \end{aligned}
+> \tag{27}$$
+>
+> With heads at probability $0.6$ instead, the same calculation gives about $0.04$. Weights with a large [variance](variance-covariance.llms.md#def-variance) can still give an estimate with a small one. The weights in [Example 7](#exm-importance-variance) vary far more than the weights here. The estimate there still has a variance about $7000$ times smaller than direct draws give, because its $q$ draws often where $h$ is not $0$.
+
+> **NOTE:**
+>
+> **Example 9 (Draws from a narrow bell curve give weights with an infinite second moment)**
+>
+> Let $p$ be the [standard Gaussian density](random-variables.llms.md#def-normal), and let $q$ be the [Gaussian density](random-variables.llms.md#def-normal) with mean $0$ and [variance](variance-covariance.llms.md#def-variance) $\frac{1}{4}$. The weight grows quickly with $x$:
+>
+> $$\begin{aligned}
+> \frac{p(x)}{q(x)}
+> &= \frac{\text{e}^{-x^2 / 2}}{2 \, \text{e}^{-2 x^2}}
+> && \text{(} 2 \text{ is one over the square root of } \tfrac{1}{4} \text{)} \\
+> &= \tfrac{1}{2} \, \text{e}^{3 x^2 / 2}
+> && \text{(subtract exponents)}
+> \end{aligned}
+> \tag{28}$$
+>
+> The [expectation of](expectation.llms.md#def-expectation) the weight is $1$ under $q$. But the expectation of its [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) is infinite:
+>
+> $$\begin{aligned}
+> {\mathbb{E}_{X \sim q}\mathopen{}\left[\mathopen{}\left(\frac{p(X)}{q(X)}\right)\mathclose{}^2\right]\mathclose{}}
+> &= \int \frac{p(x)}{q(x)} \, p(x) \, dx
+> && \text{(cancel one } q(x) \text{)} \\
+> &= \int \tfrac{1}{2} \, \text{e}^{3 x^2 / 2} \cdot\frac{\text{e}^{-x^2 / 2}}{\sqrt{2 \pi}} \, dx
+> && \text{(}\href{#eq-exm-importance-infinite-weight}{\text{Equation~28}}\text{)} \\
+> &= \int \frac{\text{e}^{x^2}}{2 \sqrt{2 \pi}} \, dx
+> && \text{(add exponents)} \\
+> &= \infty
+> && \text{(the integrand grows)}
+> \end{aligned}
+> \tag{29}$$
+>
+> So the weight has no variance in the sense of [Definition: Variance](variance-covariance.llms.md#def-variance), and [Theorem 4](#thm-importance-variance) does not apply to an [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of weights. One draw far from $0$ can move such an average noticeably, even after many draws.
+>
+> If $h(x)$ is not $0$ far from $0$, choose a $q$ that falls no faster than $p$ there. The weights far from $0$ then stay below a fixed number.
+
+# Definitions on this page
+
+- [Definition 1 (Importance sampling)](#def-importance-sampling)
+
 # References
 
 \[1\]
@@ -312,5 +639,13 @@ Wikipedia contributors, “Inverse transform sampling — Wikipedia, the free en
 \[2\]
 
 Wikipedia contributors, “Probability integral transform — Wikipedia, the free encyclopedia.” 2027. Available: <https://en.wikipedia.org/wiki/Probability_integral_transform>
+
+\[3\]
+
+A. B. Owen, “Monte Carlo theory, methods and examples.” 2013. Available: <https://artowen.su.domains/mc/>
+
+\[4\]
+
+Wikipedia contributors, “Importance sampling — Wikipedia, the free encyclopedia.” 2027. Available: <https://en.wikipedia.org/wiki/Importance_sampling>
 
 Back to top

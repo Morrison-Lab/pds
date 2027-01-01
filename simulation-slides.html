@@ -360,8 +360,8 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 09:45:53 (PST)</p>
-</section><section class="slide level2"><p>A computer draws numbers that behave like <a href="random-variables.html#def-uniform">uniform</a> numbers between 0 and 1. This page turns such numbers into draws from any other <a href="random-variables.html#def-distribution">distribution</a>.</p>
+  <p class="date">Last modified: 2027-01-01 10:23:19 (PST)</p>
+</section><section class="slide level2"><p>A computer draws numbers that behave like <a href="random-variables.html#def-uniform">uniform</a> numbers between 0 and 1. This page turns such numbers into draws from any other <a href="random-variables.html#def-distribution">distribution</a>. It also shows how draws from one distribution can estimate an <a href="expectation.html#def-expectation">expectation</a> under another.</p>
 </section><section id="sec-simulate-quantile" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Turning a uniform number into any distribution</h2>
 </section><section class="slide level2"><div id="lem-quantile-cdf" class="theorem lemma">
@@ -650,6 +650,318 @@ p
 \tag{13}\]</span></span></p>
 <p><a href="#/thm-cdf-uniform" class="quarto-xref">Theorem&nbsp;2</a> does not apply here, because this CDF has jumps.</p>
 </div>
+</section><section id="sec-importance-sampling" class="slide level2" data-number="3"><h2>
+<span class="header-section-number">3</span> Borrowing draws from another distribution</h2>
+</section><section class="slide level2"><div id="thm-importance-sampling" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 3 (An expectation under one distribution is a weighted expectation under another)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is any random variable, x is a value, p and q are two mass functions or two densities, and h is a function. -->
+<p>Let <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> be two <a href="random-variables.html#def-pmf">probability mass functions</a> on the same values, or two <a href="random-variables.html#def-pdf">probability density functions</a>. Let <span class="math inline">\(h\)</span> be a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> whose <a href="expectation.html#def-expectation">expectation</a> under <span class="math inline">\(p\)</span> is a <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">real number</a>. Suppose that <span class="math inline">\(q(x)\)</span> is positive at every <span class="math inline">\(x\)</span> where <span class="math inline">\(h(x) \, p(x)\)</span> is not <span class="math inline">\(0\)</span>. Count the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> <span class="math inline">\(p(x) / q(x)\)</span> as <span class="math inline">\(0\)</span> where <span class="math inline">\(q(x)\)</span> is <span class="math inline">\(0\)</span>. The <a href="expectation.html#def-expectation">expectation of</a> <span class="math inline">\(h(X)\)</span> under <span class="math inline">\(p\)</span> is the expectation under <span class="math inline">\(q\)</span> of <span class="math inline">\(h(X)\)</span> times the ratio <span class="math inline">\(p(X) / q(X)\)</span> <span class="citation" data-cites="owen2013montecarlo"><a href="#/references" role="doc-biblioref" onclick="">[3, Sec. 9.1]</a></span>:</p>
+<p><span id="eq-importance-sampling"><span class="math display">\[
+{\mathbb{E}_{X \sim p}\mathopen{}\left[h(X)\right]\mathclose{}} = {\mathbb{E}_{X \sim q}\mathopen{}\left[h(X) \, \frac{p(X)}{q(X)}\right]\mathclose{}}
+\tag{14}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Take two <a href="random-variables.html#def-pmf">mass functions</a> first. Under <span class="math inline">\(q\)</span>, the variable <span class="math inline">\(X\)</span> takes only values with <span class="math inline">\(q(x) &gt; 0\)</span>:</p>
+<p><span id="eq-prf-importance-sampling"><span class="math display">\[
+\begin{aligned}
+&amp; {\mathbb{E}_{X \sim q}\mathopen{}\left[h(X) \, \frac{p(X)}{q(X)}\right]\mathclose{}} \\
+&amp;= \sum_{x : q(x) &gt; 0} h(x) \, \frac{p(x)}{q(x)} \, q(x)
+&amp;&amp; \text{(expectation of a function of } X \text{)} \\
+&amp;= \sum_{x : q(x) &gt; 0} h(x) \, p(x)
+&amp;&amp; \text{(cancel } q(x) \text{)} \\
+&amp;= \sum_x h(x) \, p(x)
+&amp;&amp; \text{(the other terms are } 0 \text{)} \\
+&amp;= {\mathbb{E}_{X \sim p}\mathopen{}\left[h(X)\right]\mathclose{}}
+&amp;&amp; \text{(expectation of a function of } X \text{)}
+\end{aligned}
+\tag{15}\]</span></span></p>
+<p>The first and last lines use the <a href="expectation.html#thm-lotus">law of the unconscious statistician</a>. The same lines with <span class="math inline">\(\mathopen{}\left|h\right|\mathclose{}\)</span> in place of <span class="math inline">\(h\)</span> show that the <a href="expectation.html#def-expectation">expectation</a> under <span class="math inline">\(q\)</span> is a <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">real number</a> too. For two <a href="random-variables.html#def-pdf">densities</a>, the same lines hold with <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral" class="cross-site-xref">integrals</a> in place of the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sums</a>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-importance-coin" class="theorem example">
+<p><span class="theorem-title"><strong>Example 5 (Flips of a biased coin give the payout of a fair one)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is a coin flip, and h is a payout. -->
+<!-- no-figure: the example adds two terms -->
+<p>A game pays 10 dollars for heads and nothing for tails. With a fair coin, the <a href="expectation.html#def-expectation">expectation of</a> the payout <span class="math inline">\(h(X)\)</span> is <span class="math inline">\(5\)</span> dollars.</p>
+<p>Flip a biased coin instead, which shows heads with <a href="probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.9\)</span>. The weight of a flip is its probability under the fair coin divided by its probability under the biased coin. So heads has weight <span class="math inline">\(\frac{0.5}{0.9}\)</span>, and tails has weight <span class="math inline">\(\frac{0.5}{0.1}\)</span>. The expectation of the weighted payout is again <span class="math inline">\(5\)</span> dollars:</p>
+<p><span id="eq-exm-importance-coin"><span class="math display">\[
+0.9 \cdot 10 \cdot\frac{0.5}{0.9} + 0.1 \cdot 0 \cdot\frac{0.5}{0.1} = 5
+\tag{16}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="def-importance-sampling" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 1 (Importance sampling)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is any random variable, p and q are two mass functions or two densities, h is a function, n is a number of draws, and A_n is an average. -->
+<p>Let <span class="math inline">\(p\)</span>, <span class="math inline">\(q\)</span>, and <span class="math inline">\(h\)</span> be as in <a href="#/thm-importance-sampling" class="quarto-xref">Theorem&nbsp;3</a>, and let <span class="math inline">\(X_1, \ldots, X_n\)</span> be <a href="independence.html#def-iid">IID</a> draws from <span class="math inline">\(q\)</span>. <strong>Importance sampling</strong> is the method that estimates the <a href="expectation.html#def-expectation">expectation of</a> <span class="math inline">\(h(X)\)</span> under <span class="math inline">\(p\)</span> by an <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean" class="cross-site-xref">average</a> <span class="math inline">\(A_n\)</span> of the values <span class="math inline">\(h(X_i)\)</span>, each weighted by the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> of <span class="math inline">\(p\)</span> to <span class="math inline">\(q\)</span> <span class="citation" data-cites="wikipedia_importance_sampling"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>:</p>
+<p><span id="eq-def-importance-sampling"><span class="math display">\[
+A_n \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^nh(X_i) \, \frac{p(X_i)}{q(X_i)}
+\tag{17}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="exm-importance-sampling" class="theorem example">
+<p><span class="theorem-title"><strong>Example 6 (Ten thousand draws find a probability of 3 in 100,000)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is a Gaussian variable, x is a value, p and q are two densities, and h is an indicator function. -->
+<p>A <a href="random-variables.html#def-normal">standard Gaussian</a> variable is larger than <span class="math inline">\(4\)</span> with <a href="probability-basics.html#def-probability">probability</a> about <span class="math inline">\(0.0000317\)</span>. Ten thousand standard Gaussian draws contain no such value at all with probability about <span class="math inline">\(0.73\)</span>.</p>
+<p>Draw instead from <span class="math inline">\(q\)</span>, the <a href="random-variables.html#def-normal">Gaussian density</a> with mean <span class="math inline">\(4\)</span> and <a href="variance-covariance.html#def-variance">variance</a> <span class="math inline">\(1\)</span>. About half of these draws are larger than <span class="math inline">\(4\)</span>. With <span class="math inline">\(p\)</span> the <a href="random-variables.html#def-normal">standard Gaussian density</a>, each draw <span class="math inline">\(x\)</span> has this weight:</p>
+<p><span id="eq-exm-importance-weight"><span class="math display">\[
+\begin{aligned}
+\frac{p(x)}{q(x)}
+&amp;= \frac{\text{e}^{-x^2 / 2}}{\text{e}^{-(x - 4)^2 / 2}}
+&amp;&amp; \text{(the constants cancel)} \\
+&amp;= \text{e}^{-x^2 / 2 + (x - 4)^2 / 2}
+&amp;&amp; \text{(subtract exponents)} \\
+&amp;= \text{e}^{8 - 4x}
+&amp;&amp; \text{(expand the square)}
+\end{aligned}
+\tag{18}\]</span></span></p>
+<p><a href="#/def-importance-sampling" class="quarto-xref">Definition&nbsp;1</a> with <span class="math inline">\(h(x) = \mathbb{1}_{{\mathopen{}\left\{x &gt; 4\right\}\mathclose{}}}\)</span> adds up the weights of the draws larger than <span class="math inline">\(4\)</span>, and takes the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> of this total to the number of all draws. <a href="#/fig-importance-sampling" class="quarto-xref">Figure&nbsp;3</a> compares the two kinds of estimate.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">8480</span>)</span>
+<span id="cb3-2"><a aria-label="2"></a>n_runs <span class="ot">&lt;-</span> <span class="dv">5</span></span>
+<span id="cb3-3"><a aria-label="3"></a>n_draws <span class="ot">&lt;-</span> <span class="dv">10000</span></span>
+<span id="cb3-4"><a aria-label="4"></a>run_numbers <span class="ot">&lt;-</span> <span class="fu">seq_len</span>(n_runs)</span>
+<span id="cb3-5"><a aria-label="5"></a>draw_numbers <span class="ot">&lt;-</span> <span class="fu">seq_len</span>(n_draws)</span>
+<span id="cb3-6"><a aria-label="6"></a>tail_probability <span class="ot">&lt;-</span> stats<span class="sc">::</span><span class="fu">pnorm</span>(<span class="dv">4</span>, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb3-7"><a aria-label="7"></a>centers <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">4</span>)</span>
+<span id="cb3-8"><a aria-label="8"></a>panel_names <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb3-9"><a aria-label="9"></a>  <span class="st">"Standard Gaussian draws"</span>,</span>
+<span id="cb3-10"><a aria-label="10"></a>  <span class="st">"Draws centered at 4, with weights"</span></span>
+<span id="cb3-11"><a aria-label="11"></a>)</span>
+<span id="cb3-12"><a aria-label="12"></a>shown_range <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">5</span>)</span>
+<span id="cb3-13"><a aria-label="13"></a></span>
+<span id="cb3-14"><a aria-label="14"></a>tail_estimates <span class="ot">&lt;-</span></span>
+<span id="cb3-15"><a aria-label="15"></a>  tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(</span>
+<span id="cb3-16"><a aria-label="16"></a>    <span class="at">center =</span> centers,</span>
+<span id="cb3-17"><a aria-label="17"></a>    <span class="at">run =</span> run_numbers,</span>
+<span id="cb3-18"><a aria-label="18"></a>    <span class="at">draw =</span> draw_numbers</span>
+<span id="cb3-19"><a aria-label="19"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb3-20"><a aria-label="20"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb3-21"><a aria-label="21"></a>    <span class="at">noise =</span> stats<span class="sc">::</span><span class="fu">rnorm</span>(dplyr<span class="sc">::</span><span class="fu">n</span>()),</span>
+<span id="cb3-22"><a aria-label="22"></a>    <span class="at">value =</span> center <span class="sc">+</span> noise,</span>
+<span id="cb3-23"><a aria-label="23"></a>    <span class="at">weight =</span> <span class="fu">exp</span>(center<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> <span class="dv">2</span> <span class="sc">-</span> center <span class="sc">*</span> value),</span>
+<span id="cb3-24"><a aria-label="24"></a>    <span class="at">term =</span> weight <span class="sc">*</span> (value <span class="sc">&gt;</span> <span class="dv">4</span>)</span>
+<span id="cb3-25"><a aria-label="25"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb3-26"><a aria-label="26"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb3-27"><a aria-label="27"></a>    <span class="at">estimate =</span> <span class="fu">cumsum</span>(term) <span class="sc">/</span> draw,</span>
+<span id="cb3-28"><a aria-label="28"></a>    <span class="at">.by =</span> <span class="fu">c</span>(<span class="st">"center"</span>, <span class="st">"run"</span>)</span>
+<span id="cb3-29"><a aria-label="29"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb3-30"><a aria-label="30"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb3-31"><a aria-label="31"></a>    <span class="at">Run =</span> <span class="fu">factor</span>(run),</span>
+<span id="cb3-32"><a aria-label="32"></a>    <span class="at">multiple =</span> estimate <span class="sc">/</span> tail_probability,</span>
+<span id="cb3-33"><a aria-label="33"></a>    <span class="at">panel =</span> <span class="fu">factor</span>(</span>
+<span id="cb3-34"><a aria-label="34"></a>      center,</span>
+<span id="cb3-35"><a aria-label="35"></a>      <span class="at">labels =</span> panel_names</span>
+<span id="cb3-36"><a aria-label="36"></a>    )</span>
+<span id="cb3-37"><a aria-label="37"></a>  )</span>
+<span id="cb3-38"><a aria-label="38"></a></span>
+<span id="cb3-39"><a aria-label="39"></a>draws_label <span class="ot">&lt;-</span> <span class="st">"Number of draws (n)"</span></span>
+<span id="cb3-40"><a aria-label="40"></a>estimate_label <span class="ot">&lt;-</span> <span class="st">"Estimate / exact probability"</span></span>
+<span id="cb3-41"><a aria-label="41"></a></span>
+<span id="cb3-42"><a aria-label="42"></a>tail_plot <span class="ot">&lt;-</span></span>
+<span id="cb3-43"><a aria-label="43"></a>  tail_estimates <span class="sc">|&gt;</span></span>
+<span id="cb3-44"><a aria-label="44"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(draw <span class="sc">&gt;=</span> <span class="dv">100</span>) <span class="sc">|&gt;</span></span>
+<span id="cb3-45"><a aria-label="45"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb3-46"><a aria-label="46"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb3-47"><a aria-label="47"></a>    <span class="at">x =</span> draw,</span>
+<span id="cb3-48"><a aria-label="48"></a>    <span class="at">y =</span> multiple,</span>
+<span id="cb3-49"><a aria-label="49"></a>    <span class="at">color =</span> Run</span>
+<span id="cb3-50"><a aria-label="50"></a>  ) <span class="sc">+</span></span>
+<span id="cb3-51"><a aria-label="51"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(</span>
+<span id="cb3-52"><a aria-label="52"></a>    <span class="at">yintercept =</span> <span class="dv">1</span>,</span>
+<span id="cb3-53"><a aria-label="53"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
+<span id="cb3-54"><a aria-label="54"></a>  ) <span class="sc">+</span></span>
+<span id="cb3-55"><a aria-label="55"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb3-56"><a aria-label="56"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(<span class="st">"panel"</span>) <span class="sc">+</span></span>
+<span id="cb3-57"><a aria-label="57"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_cartesian</span>(<span class="at">ylim =</span> shown_range) <span class="sc">+</span></span>
+<span id="cb3-58"><a aria-label="58"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>) <span class="sc">+</span></span>
+<span id="cb3-59"><a aria-label="59"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb3-60"><a aria-label="60"></a>    <span class="at">x =</span> draws_label,</span>
+<span id="cb3-61"><a aria-label="61"></a>    <span class="at">y =</span> estimate_label</span>
+<span id="cb3-62"><a aria-label="62"></a>  )</span>
+<span id="cb3-63"><a aria-label="63"></a></span>
+<span id="cb3-64"><a aria-label="64"></a><span class="fu">print</span>(tail_plot)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-importance-sampling" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-importance-sampling-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Estimates of the <a href="probability-basics.html#def-probability">probability</a> that a <a href="random-variables.html#def-normal">standard Gaussian</a> variable is larger than <span class="math inline">\(4\)</span>, in five runs of each kind, divided by the exact probability. An exact estimate lies on the dashed line. Estimates of more than five times the probability are outside the panel. In the left panel, three runs find no value above <span class="math inline">\(4\)</span> and lie on top of each other at <span class="math inline">\(0\)</span>. The other two find one value each.
+</figcaption><div aria-describedby="fig-importance-sampling-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="simulation_files/figure-html/unnamed-chunk-3-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Estimates of the probability that a standard Gaussian variable is larger than 4, in five runs of each kind, divided by the exact probability. An exact estimate lies on the dashed line. Estimates of more than five times the probability are outside the panel. In the left panel, three runs find no value above 4 and lie on top of each other at 0. The other two find one value each."><img data-src="simulation_files/figure-html/unnamed-chunk-3-1.png" alt="Two panels of estimates, as multiples of the exact probability, against the number of draws from 100 to 10,000, with five runs in each. With standard Gaussian draws, three lines stay at 0 throughout. The other two jump above 5 at their first value above 4, and then fall together to about 3.2. With draws centered at 4, all five lines settle near the dashed line at 1." width="624"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section class="slide level2"><div id="exr-importance-weight-mean" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 2 (Averaging the weights)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is any random variable, and p and q are two mass functions or two densities. -->
+<p>Let <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> be two <a href="random-variables.html#def-pmf">probability mass functions</a> on the same values, or two <a href="random-variables.html#def-pdf">probability density functions</a>. Suppose that <span class="math inline">\(q(x)\)</span> is positive at every <span class="math inline">\(x\)</span> where <span class="math inline">\(p(x)\)</span> is positive.</p>
+<p>Find the <a href="expectation.html#def-expectation">expectation of</a> the weight <span class="math inline">\(p(X) / q(X)\)</span> when <span class="math inline">\(X\)</span> is drawn from <span class="math inline">\(q\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="sol-importance-weight-mean" class="proof solution">
+<p><span class="proof-title"><em>Solution 2</em> (Averaging the weights). </span></p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is any random variable, p and q are two mass functions or two densities, and h is a function. -->
+<p>Take the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-constant-function" class="cross-site-xref">constant function</a> <span class="math inline">\(h(x) = 1\)</span> in <a href="#/thm-importance-sampling" class="quarto-xref">Theorem&nbsp;3</a>:</p>
+<p><span id="eq-sol-importance-weight-mean"><span class="math display">\[
+\begin{aligned}
+{\mathbb{E}_{X \sim q}\mathopen{}\left[\frac{p(X)}{q(X)}\right]\mathclose{}}
+&amp;= {\mathbb{E}_{X \sim p}\mathopen{}\left[1\right]\mathclose{}}
+&amp;&amp; \text{(}\href{#eq-importance-sampling}{\text{Equation~14}}\text{)} \\
+&amp;= 1
+&amp;&amp; \text{(expectation of a constant)}
+\end{aligned}
+\tag{19}\]</span></span></p>
+</div>
+</section><section id="sec-importance-variance" class="slide level2" data-number="4"><h2>
+<span class="header-section-number">4</span> Choosing the distribution to draw from</h2>
+</section><section class="slide level2"><div id="thm-importance-variance" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 4 (The variance of an importance sampling average depends on the weights where the function is not zero)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is any random variable, Y is a weighted value, x and y are values, A is an average, p and q are two mass functions or two densities, h is a function, and n is a number of draws. -->
+<p>Let <span class="math inline">\(p\)</span>, <span class="math inline">\(q\)</span>, and <span class="math inline">\(h\)</span> be as in <a href="#/thm-importance-sampling" class="quarto-xref">Theorem&nbsp;3</a>, and let <span class="math inline">\(\mu\)</span> be the <a href="expectation.html#def-expectation">expectation of</a> <span class="math inline">\(h(X)\)</span> under <span class="math inline">\(p\)</span>. Suppose that <span class="math inline">\({\mathbb{E}_{X \sim p}\mathopen{}\left[h(X)^2 \, p(X) / q(X)\right]\mathclose{}}\)</span> is less than <span class="math inline">\(\infty\)</span>. Let <span class="math inline">\(A_n\)</span> be the average in <a href="#/def-importance-sampling" class="quarto-xref">Definition&nbsp;1</a>. Its <a href="expectation.html#def-expectation">expectation</a> <span class="math inline">\({\mathbb{E}\mathopen{}\left[A_n\right]\mathclose{}}\)</span> is <span class="math inline">\(\mu\)</span>, and its <a href="variance-covariance.html#def-variance">variance</a> <span class="math inline">\({\operatorname{Var}\mathopen{}\left(A_n\right)\mathclose{}}\)</span> is this multiple of <span class="math inline">\(\frac{1}{n}\)</span> <span class="citation" data-cites="owen2013montecarlo"><a href="#/references" role="doc-biblioref" onclick="">[3, Sec. 9.1]</a></span>:</p>
+<p><span id="eq-importance-variance"><span class="math display">\[
+{\operatorname{Var}\mathopen{}\left(A_n\right)\mathclose{}}
+= \frac{1}{n} \mathopen{}\left({\mathbb{E}_{X \sim p}\mathopen{}\left[h(X)^2 \, \frac{p(X)}{q(X)}\right]\mathclose{}} - \mu^2\right)\mathclose{}
+\tag{20}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Each term <span class="math inline">\(Y_i \stackrel{\text{def}}{=}h(X_i) \, p(X_i) / q(X_i)\)</span> has the <a href="expectation.html#def-expectation">expectation</a> <span class="math inline">\(\mu\)</span>, as <a href="#/thm-importance-sampling" class="quarto-xref">Theorem&nbsp;3</a> shows. Apply <a href="#/thm-importance-sampling" class="quarto-xref">Theorem&nbsp;3</a> again, to the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> <span class="math inline">\(h(x)^2 \, p(x) / q(x)\)</span> in place of <span class="math inline">\(h\)</span>:</p>
+<p><span id="eq-prf-importance-variance"><span class="math display">\[
+\begin{aligned}
+{\mathbb{E}\mathopen{}\left[Y_i^2\right]\mathclose{}}
+&amp;= {\mathbb{E}_{X \sim q}\mathopen{}\left[h(X)^2 \, \frac{p(X)}{q(X)} \cdot\frac{p(X)}{q(X)}\right]\mathclose{}}
+&amp;&amp; \text{(square)} \\
+&amp;= {\mathbb{E}_{X \sim p}\mathopen{}\left[h(X)^2 \, \frac{p(X)}{q(X)}\right]\mathclose{}}
+&amp;&amp; \text{(}\href{#thm-importance-sampling}{\text{Theorem~3}}\text{)}
+\end{aligned}
+\tag{21}\]</span></span></p>
+<p>The <a href="variance-covariance.html#def-variance">variance</a> of <span class="math inline">\(Y_i\)</span> is <span class="math inline">\({\mathbb{E}\mathopen{}\left[Y_i^2\right]\mathclose{}} - \mu^2\)</span>, by <a href="variance-covariance.html#thm-variance">Theorem: Simplified expression for variance</a>. The average <span class="math inline">\(A_n\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of the terms <span class="math inline">\(\frac{1}{n} Y_i\)</span>, so <span class="math inline">\({\mathbb{E}\mathopen{}\left[A_n\right]\mathclose{}} = \mu\)</span> by <a href="expectation.html#lem-linearity-finite-sum">Lemma: Linearity of expectation for finite sums</a>.</p>
+<p>For two different draws <span class="math inline">\(X_i\)</span> and <span class="math inline">\(X_j\)</span>, the <a href="independence.html#def-indpt">independence</a> makes <span class="math inline">\(q(x) \, q(y)\)</span> their <a href="joint-conditional.html#def-joint-pdf">joint density</a> or <a href="joint-conditional.html#def-joint-pmf">joint mass function</a>. Take <a href="random-variables.html#def-pdf">densities</a>:</p>
+<p><span id="eq-prf-importance-product"><span class="math display">\[
+\begin{aligned}
+&amp; {\mathbb{E}\mathopen{}\left[Y_i Y_j\right]\mathclose{}} \\
+&amp;= \int \mathopen{}\left(\int h(x) \, \frac{p(x)}{q(x)} \cdot h(y) \, \frac{p(y)}{q(y)} \, q(x) \, q(y) \, dy\right)\mathclose{} dx
+&amp;&amp; \text{(Fubini)} \\
+&amp;= \mathopen{}\left(\int h(x) \, \frac{p(x)}{q(x)} \, q(x) \, dx\right)\mathclose{}
+\mathopen{}\left(\int h(y) \, \frac{p(y)}{q(y)} \, q(y) \, dy\right)\mathclose{}
+&amp;&amp; \text{(factor out)} \\
+&amp;= {\mathbb{E}\mathopen{}\left[Y_i\right]\mathclose{}} \, {\mathbb{E}\mathopen{}\left[Y_j\right]\mathclose{}}
+&amp;&amp; \text{(LOTUS)} \\
+&amp;= \mu^2
+&amp;&amp; \text{(each is } \mu\text{)}
+\end{aligned}
+\tag{22}\]</span></span></p>
+<p>The first line is <a href="fubini-tonelli.html#cor-fubini-joint">Corollary: Joint-distribution form (without independence; corollary of Fubini–Tonelli)</a>. Its <a href="https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-predicate" class="cross-site-xref">condition</a> (b) holds, because the same lines with <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value" class="cross-site-xref">absolute values</a> give a product of two <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">real numbers</a>. For <a href="random-variables.html#def-pmf">mass functions</a>, sums replace the <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral" class="cross-site-xref">integrals</a>.</p>
+<p>So the <a href="covariance.html#def-cov">covariance</a> of <span class="math inline">\(Y_i\)</span> and <span class="math inline">\(Y_j\)</span> is <span class="math inline">\(\mu^2 - \mu\cdot\mu= 0\)</span>, by <a href="covariance.html#thm-alt-cov">Theorem: Alternative formula for covariance</a>. Use <a href="covariance-matrix.html#thm-var-lincom">Theorem: Variance of a linear combination</a> with every <span class="math inline">\(a_i = \frac{1}{n}\)</span>. Only the <span class="math inline">\(n\)</span> variances are left:</p>
+<p><span id="eq-prf-importance-average"><span class="math display">\[
+\begin{aligned}
+{\operatorname{Var}\mathopen{}\left(A_n\right)\mathclose{}}
+&amp;= \sum_{i=1}^n\frac{1}{n^2} \, {\operatorname{Var}\mathopen{}\left(Y_i\right)\mathclose{}}
+&amp;&amp; \text{(the covariances are } 0 \text{)} \\
+&amp;= \frac{1}{n} \, {\operatorname{Var}\mathopen{}\left(Y_1\right)\mathclose{}}
+&amp;&amp; \text{(} n \text{ equal terms)} \\
+&amp;= \frac{1}{n} \mathopen{}\left({\mathbb{E}\mathopen{}\left[Y_1^2\right]\mathclose{}} - \mu^2\right)\mathclose{}
+&amp;&amp; \text{(variance of } Y_1 \text{)}
+\end{aligned}
+\tag{23}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="exm-importance-variance" class="theorem example">
+<p><span class="theorem-title"><strong>Example 7 (The shifted draws do the work of 7000 times as many direct draws)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is a Gaussian variable, x is a value, p and q are two densities, h is an indicator function, and n is a number of draws. -->
+<!-- no-figure: the example computes two variances -->
+<p>Compare the two kinds of estimate of <a href="#/exm-importance-sampling" class="quarto-xref">Example&nbsp;6</a>, with <span class="math inline">\(\mu\approx 3.167 \times 10^{-5}\)</span>.</p>
+<p><strong>Direct draws.</strong> Every weight is <span class="math inline">\(1\)</span>. The values of <span class="math inline">\(h\)</span> are <span class="math inline">\(0\)</span> and <span class="math inline">\(1\)</span>, so <span class="math inline">\(h\)</span> is its own <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">square</a>. Then <a href="#/thm-importance-variance" class="quarto-xref">Theorem&nbsp;4</a> with <span class="math inline">\(q = p\)</span> gives a <a href="variance-covariance.html#def-variance">variance</a> of <span class="math inline">\((\mu- \mu^2) / n\)</span>, which is about <span class="math inline">\(3.17 \times 10^{-5} / n\)</span>.</p>
+<p><strong>Draws centered at 4.</strong> The weight is <span class="math inline">\(\text{e}^{8 - 4x}\)</span>:</p>
+<p><span id="eq-exm-importance-variance"><span class="math display">\[
+\begin{aligned}
+{\mathbb{E}_{X \sim p}\mathopen{}\left[h(X)^2 \, \frac{p(X)}{q(X)}\right]\mathclose{}}
+&amp;= \int_4^\infty \frac{\text{e}^{-x^2 / 2}}{\sqrt{2 \pi}} \, \text{e}^{8 - 4x} \, dx
+&amp;&amp; \text{(}\href{#eq-exm-importance-weight}{\text{Equation~18}}\text{)} \\
+&amp;= \text{e}^{16} \int_4^\infty \frac{\text{e}^{-(x + 4)^2 / 2}}{\sqrt{2 \pi}} \, dx
+&amp;&amp; \text{(complete the square)} \\
+&amp;= \text{e}^{16} \, {\Pr\mathopen{}\left(X &gt; 8\right)\mathclose{}}
+&amp;&amp; \text{(shift by 4)} \\
+&amp;\approx 5.53 \times 10^{-9}
+&amp;&amp; \text{(compute)}
+\end{aligned}
+\tag{24}\]</span></span></p>
+<p>Here <span class="math inline">\(X\)</span> is a <a href="random-variables.html#def-normal">standard Gaussian</a> variable. Subtract <span class="math inline">\(\mu^2 \approx 1.00 \times 10^{-9}\)</span>: the variance is about <span class="math inline">\(4.52 \times 10^{-9} / n\)</span>. The <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> of the two variances is about <span class="math inline">\(7000\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="cor-importance-renyi" class="theorem corollary">
+<p><span class="theorem-title"><strong>Corollary 1 (The variance of the weight is an exponential of the Rényi divergence of order 2, minus 1)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is any random variable, p and q are two mass functions, and K is the number of values. -->
+<p>Let <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> be <a href="random-variables.html#def-pmf">probability mass functions</a> on <span class="math inline">\({\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}\)</span>, all of whose values are positive. For <span class="math inline">\(X\)</span> drawn from <span class="math inline">\(q\)</span>, the <a href="variance-covariance.html#def-variance">variance</a> of the weight <span class="math inline">\(p(X) / q(X)\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function" class="cross-site-xref">exponential</a> of the <a href="divergences.html#def-renyi-divergence">Rényi divergence</a> of order <span class="math inline">\(2\)</span> of <span class="math inline">\(q\)</span> from <span class="math inline">\(p\)</span>, minus <span class="math inline">\(1\)</span>:</p>
+<p><span id="eq-importance-renyi"><span class="math display">\[
+{\operatorname{Var}\mathopen{}\left(\frac{p(X)}{q(X)}\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{{D_{2}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}\right\}\mathclose{}} - 1
+\tag{25}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Use <a href="#/thm-importance-variance" class="quarto-xref">Theorem&nbsp;4</a> with <span class="math inline">\(n = 1\)</span> and <span class="math inline">\(h(x) = 1\)</span>, so that <span class="math inline">\(\mu= 1\)</span>. The last line uses <a href="divergences.html#def-renyi-divergence">Definition: Rényi divergence</a> with <span class="math inline">\(\alpha = 2\)</span>:</p>
+<p><span id="eq-prf-importance-renyi"><span class="math display">\[
+\begin{aligned}
+{\operatorname{Var}\mathopen{}\left(\frac{p(X)}{q(X)}\right)\mathclose{}}
+&amp;= {\mathbb{E}_{X \sim p}\mathopen{}\left[\frac{p(X)}{q(X)}\right]\mathclose{}} - 1
+&amp;&amp; \text{(}\href{#eq-importance-variance}{\text{Equation~20}}\text{)} \\
+&amp;= {\operatorname{exp}\mathopen{}\left\{{D_{2}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}\right\}\mathclose{}} - 1
+&amp;&amp; \text{(definition of } {D_{2}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} \text{)}
+\end{aligned}
+\tag{26}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="exm-importance-renyi" class="theorem example">
+<p><span class="theorem-title"><strong>Example 8 (Draws from a coin that rarely shows tails give uneven weights)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is a coin flip, and p and q are two mass functions. -->
+<!-- no-figure: the example compares two numbers -->
+<p>Let <span class="math inline">\(p\)</span> be the <a href="random-variables.html#def-pmf">mass function</a> of a fair coin. Draw from a coin <span class="math inline">\(q\)</span> that shows heads with <a href="probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.9\)</span>. The weight of heads is <span class="math inline">\(\frac{0.5}{0.9}\)</span>. The weight of tails is <span class="math inline">\(\frac{0.5}{0.1}\)</span>:</p>
+<p><span id="eq-exm-importance-renyi"><span class="math display">\[
+\begin{aligned}
+{\operatorname{Var}\mathopen{}\left(\frac{p(X)}{q(X)}\right)\mathclose{}}
+&amp;= 0.5 \cdot\frac{0.5}{0.9} + 0.5 \cdot\frac{0.5}{0.1} - 1 \\
+&amp;\approx 1.78
+\end{aligned}
+\tag{27}\]</span></span></p>
+<p>With heads at probability <span class="math inline">\(0.6\)</span> instead, the same calculation gives about <span class="math inline">\(0.04\)</span>. Weights with a large <a href="variance-covariance.html#def-variance">variance</a> can still give an estimate with a small one. The weights in <a href="#/exm-importance-variance" class="quarto-xref">Example&nbsp;7</a> vary far more than the weights here. The estimate there still has a variance about <span class="math inline">\(7000\)</span> times smaller than direct draws give, because its <span class="math inline">\(q\)</span> draws often where <span class="math inline">\(h\)</span> is not <span class="math inline">\(0\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-importance-infinite" class="theorem example">
+<p><span class="theorem-title"><strong>Example 9 (Draws from a narrow bell curve give weights with an infinite second moment)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is a Gaussian variable, x is a value, and p and q are two densities. -->
+<!-- no-figure: the integral has no finite value to draw -->
+<p>Let <span class="math inline">\(p\)</span> be the <a href="random-variables.html#def-normal">standard Gaussian density</a>, and let <span class="math inline">\(q\)</span> be the <a href="random-variables.html#def-normal">Gaussian density</a> with mean <span class="math inline">\(0\)</span> and <a href="variance-covariance.html#def-variance">variance</a> <span class="math inline">\(\frac{1}{4}\)</span>. The weight grows quickly with <span class="math inline">\(x\)</span>:</p>
+<p><span id="eq-exm-importance-infinite-weight"><span class="math display">\[
+\begin{aligned}
+\frac{p(x)}{q(x)}
+&amp;= \frac{\text{e}^{-x^2 / 2}}{2 \, \text{e}^{-2 x^2}}
+&amp;&amp; \text{(} 2 \text{ is one over the square root of } \tfrac{1}{4} \text{)} \\
+&amp;= \tfrac{1}{2} \, \text{e}^{3 x^2 / 2}
+&amp;&amp; \text{(subtract exponents)}
+\end{aligned}
+\tag{28}\]</span></span></p>
+<p>The <a href="expectation.html#def-expectation">expectation of</a> the weight is <span class="math inline">\(1\)</span> under <span class="math inline">\(q\)</span>. But the expectation of its <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">square</a> is infinite:</p>
+<p><span id="eq-exm-importance-infinite"><span class="math display">\[
+\begin{aligned}
+{\mathbb{E}_{X \sim q}\mathopen{}\left[\mathopen{}\left(\frac{p(X)}{q(X)}\right)\mathclose{}^2\right]\mathclose{}}
+&amp;= \int \frac{p(x)}{q(x)} \, p(x) \, dx
+&amp;&amp; \text{(cancel one } q(x) \text{)} \\
+&amp;= \int \tfrac{1}{2} \, \text{e}^{3 x^2 / 2} \cdot\frac{\text{e}^{-x^2 / 2}}{\sqrt{2 \pi}} \, dx
+&amp;&amp; \text{(}\href{#eq-exm-importance-infinite-weight}{\text{Equation~28}}\text{)} \\
+&amp;= \int \frac{\text{e}^{x^2}}{2 \sqrt{2 \pi}} \, dx
+&amp;&amp; \text{(add exponents)} \\
+&amp;= \infty
+&amp;&amp; \text{(the integrand grows)}
+\end{aligned}
+\tag{29}\]</span></span></p>
+<p>So the weight has no variance in the sense of <a href="variance-covariance.html#def-variance">Definition: Variance</a>, and <a href="#/thm-importance-variance" class="quarto-xref">Theorem&nbsp;4</a> does not apply to an <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean" class="cross-site-xref">average</a> of weights. One draw far from <span class="math inline">\(0\)</span> can move such an average noticeably, even after many draws.</p>
+<p>If <span class="math inline">\(h(x)\)</span> is not <span class="math inline">\(0\)</span> far from <span class="math inline">\(0\)</span>, choose a <span class="math inline">\(q\)</span> that falls no faster than <span class="math inline">\(p\)</span> there. The weights far from <span class="math inline">\(0\)</span> then stay below a fixed number.</p>
+</div>
 </section><section id="references" class="slide level2 unnumbered"><h2>References</h2>
 </section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
 <div id="ref-wikipedia_inverse_transform_sampling" class="csl-entry" role="listitem">
@@ -660,6 +972,16 @@ p
 <div id="ref-wikipedia_probability_integral_transform" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[2] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Probability integral transform — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2027. Available: <a href="https://en.wikipedia.org/wiki/Probability_integral_transform">https://en.wikipedia.org/wiki/Probability_integral_transform</a>
+</div>
+</div>
+<div id="ref-owen2013montecarlo" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div>
+<div class="csl-right-inline">A. B. Owen, <span>“<span>Monte Carlo</span> theory, methods and examples.”</span> 2013. Available: <a href="https://artowen.su.domains/mc/">https://artowen.su.domains/mc/</a>
+</div>
+</div>
+<div id="ref-wikipedia_importance_sampling" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Importance sampling — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2027. Available: <a href="https://en.wikipedia.org/wiki/Importance_sampling">https://en.wikipedia.org/wiki/Importance_sampling</a>
 </div>
 </div>
 </div>

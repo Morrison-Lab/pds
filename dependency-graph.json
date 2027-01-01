@@ -4760,6 +4760,26 @@
    "position": 0
   },
   {
+   "id": "pds/simulation#cor-importance-renyi",
+   "site": "pds",
+   "page": "simulation",
+   "div": "cor-importance-renyi",
+   "kind": "cor",
+   "title": "The variance of the weight is an exponential of the R\u00e9nyi divergence of order 2, minus 1",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "pds/simulation#def-importance-sampling",
+   "site": "pds",
+   "page": "simulation",
+   "div": "def-importance-sampling",
+   "kind": "def",
+   "title": "Importance sampling",
+   "external": false,
+   "position": 4
+  },
+  {
    "id": "pds/simulation#lem-quantile-cdf",
    "site": "pds",
    "page": "simulation",
@@ -4778,6 +4798,26 @@
    "title": "The CDF of a variable, at the variable itself, is uniform if the CDF is continuous",
    "external": false,
    "position": 2
+  },
+  {
+   "id": "pds/simulation#thm-importance-sampling",
+   "site": "pds",
+   "page": "simulation",
+   "div": "thm-importance-sampling",
+   "kind": "thm",
+   "title": "An expectation under one distribution is a weighted expectation under another",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "pds/simulation#thm-importance-variance",
+   "site": "pds",
+   "page": "simulation",
+   "div": "thm-importance-variance",
+   "kind": "thm",
+   "title": "The variance of an importance sampling average depends on the weights where the function is not zero",
+   "external": false,
+   "position": 5
   },
   {
    "id": "pds/simulation#thm-quantile-transform",
@@ -9318,8 +9358,24 @@
    "pds/random-variables#def-random-variable"
   ],
   [
+   "pds/simulation#cor-importance-renyi",
+   "pds/simulation#thm-importance-variance"
+  ],
+  [
+   "pds/simulation#def-importance-sampling",
+   "pds/simulation#thm-importance-sampling"
+  ],
+  [
    "pds/simulation#thm-cdf-uniform",
    "pds/simulation#lem-quantile-cdf"
+  ],
+  [
+   "pds/simulation#thm-importance-variance",
+   "pds/simulation#def-importance-sampling"
+  ],
+  [
+   "pds/simulation#thm-importance-variance",
+   "pds/simulation#thm-importance-sampling"
   ],
   [
    "pds/simulation#thm-quantile-transform",
