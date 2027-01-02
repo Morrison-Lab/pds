@@ -1,0 +1,56 @@
+::: {#exm-simple-random-walk}
+#### Betting one dollar on each flip
+<!-- check-literal-math-letters: ignore-file -->
+<!-- S with an index is the winnings, p is the probability of heads, and n is the number of flips. -->
+
+A player bets one dollar on heads at each flip of a fair coin.
+The winnings $S_n$ after $n$ flips are a [simple random walk](#def-simple-random-walk) with $p = \tfrac{1}{2}$.
+The flips heads, heads, tails, heads give the walk in @fig-simple-random-walk.
+
+After two flips the winnings are $0$
+if one flip is heads and the other is tails.
+Two of the four equally likely [outcomes](#def-experiment-outcome) have one of each,
+so the [probability](#def-probability) of winnings of $0$ after two flips is $\tfrac{1}{2}$.
+
+::: {#fig-simple-random-walk}
+
+```{r}
+#| fig-height: 2.8
+#| fig-width: 5
+#| fig-alt: >-
+#|   Points joined by lines, for 0 to 4 flips. The winnings are 0, 1, 2, 1,
+#|   and 2 dollars.
+moves <- c(1, 1, -1, 1)
+winnings <- cumsum(moves)
+flip_steps <- 0:4
+positions <- c(0, winnings)
+bets <- tibble::tibble(
+  flip = flip_steps,
+  position = positions
+)
+flip_label <- "Number of flips"
+winnings_label <- "Winnings (dollars)"
+
+bets |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = flip,
+    y = position
+  ) +
+  ggplot2::geom_line(color = "#0072B2") +
+  ggplot2::geom_point(
+    color = "#0072B2",
+    size = 2.5
+  ) +
+  ggplot2::labs(
+    x = flip_label,
+    y = winnings_label
+  ) +
+  ggplot2::theme_minimal()
+```
+
+The winnings after the flips heads, heads, tails, heads.
+
+:::
+
+:::

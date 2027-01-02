@@ -1,0 +1,26 @@
+::: {#exm-walk-leaves}
+#### The game of Ann and Bob ends
+<!-- no-figure: the example finds one number -->
+<!-- check-literal-math-letters: ignore-file -->
+<!-- T is the number of flips, and S with an index is what Ann has won. -->
+
+In @exr-all-the-money, let $S_n$ be what Ann has won after $n$ flips.
+It is a [simple random walk](#def-simple-random-walk) that moves up with [probability](#def-probability) $\tfrac{1}{2}$.
+The game ends when $S_n$ is at $-2$ or at $3$.
+@thm-walk-leaves says that the game ends with probability $1$.
+The [expected](#def-expectation) number of flips $\E{T}$ is at most $160$:
+
+$$
+\ba
+\E{T}
+&\le \frac{2 + 3}{(1/2)^5}
+&& \text{(@thm-walk-leaves)} \\
+&= 160
+&& \text{(} 5 \cd 32 \text{)}
+\ea
+$$ {#eq-exm-walk-leaves}
+
+The true number is much smaller,
+because most games end long before five heads come one after another.
+
+:::

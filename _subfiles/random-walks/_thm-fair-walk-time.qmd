@@ -1,0 +1,82 @@
+::: {#thm-fair-walk-time}
+#### With equal chances up and down, the expected time to reach one of two levels is the product of their distances from the start
+<!-- check-literal-math-letters: ignore-file -->
+<!-- S with an index is the position, -a and b are the levels, T is the time, and n is a number of moves. -->
+
+Let $S_0, S_1, \ldots$ be a [simple random walk](#def-simple-random-walk) that moves up with [probability](#def-probability) $\tfrac{1}{2}$.
+Let $a$ and $b$ be [positive integers](@mcs:def-positive-integer),
+and let $T$ be the first time at which the walk is at $-a$ or at $b$.
+The [expectation](#def-expectation) $\E{T}$ is $a$ times $b$
+[@wikipedia_random_walk]:
+
+$$
+\E{T} = a b
+$$ {#eq-fair-walk-time}
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+**A [martingale](#def-martingale).**
+Let $\martingale{n} \eqdef S_n^2 - n$.
+The [square](@mds:def-power) of a move is always $1$.
+Given the first $\iobs - 1$ moves,
+the position $S_{\iobs - 1}$ is known,
+and the next move still has the [expectation](#def-expectation) $0$:
+
+$$
+\ba
+&\condE{S_\iobs^2}{\Rvar_1, \ldots, \Rvar_{\iobs - 1}} \\
+&= \condE{S_{\iobs - 1}^2 + 2 S_{\iobs - 1} \Rvar_\iobs + \Rvar_\iobs^2}{\Rvar_1, \ldots, \Rvar_{\iobs - 1}}
+&& \text{(multiply out)} \\
+&= S_{\iobs - 1}^2 + 2 S_{\iobs - 1} \cd 0 + 1
+&& \text{(linearity)}
+\ea
+$$ {#eq-fair-walk-time-square}
+
+Subtract $\iobs$ from both sides:
+given the earlier moves, $\martingale{\iobs}$ has the expectation $\martingale{\iobs - 1}$.
+Its [absolute value](@mds:def-absolute-value) is never more than $\iobs^2 + \iobs$.
+So $\martingale{0}, \martingale{1}, \ldots$ is a martingale with $\martingale{0} = 0$.
+
+**Stopping at time $n$ at the latest.**
+Let $n$ be a [positive integer](@mcs:def-positive-integer),
+and let $T_n$ be the smaller of $T$ and $n$.
+For each $\iobs$, the first $\iobs$ moves decide whether $T_n = \iobs$,
+so $T_n$ is a [stopping time](#def-stopping-time).
+It is never larger than $n$,
+so @thm-optional-stopping says that $\martingale{T_n}$ has the expectation $0$:
+
+$$
+\E{T_n} = \E{S_{T_n}^2}
+$$ {#eq-fair-walk-time-stopped}
+
+**Larger and larger $n$.**
+$T_n$ and $T$ are equal unless $T > n$.
+Both $S_{T_n}^2$ and $S_T^2$ are at most $(a + b)^2$,
+so their expectations differ by at most $(a + b)^2 \cd \Prf{T > n}$.
+@thm-walk-leaves says that $\E{T}$ is less than infinity,
+and @thm-mean-tail-sum says that the [probabilities](#def-probability) $\Prf{T \ge \iobs}$ have the [infinite sum](@mds:def-infinite-sum) $\E{T}$.
+So these probabilities [converge to](@mds:def-sequence-limit) $0$ as $\iobs$ grows,
+and so does $(a + b)^2 \cd \Prf{T > n}$.
+The [expectation](#def-expectation) $\E{T_n}$ is the [sum](@mds:def-summation) of the first $n$ of them,
+so it [converges to](@mds:def-sequence-limit) $\E{T}$.
+So @eq-fair-walk-time-stopped becomes an equation for $T$ itself:
+
+$$
+\ba
+\E{T}
+&= \E{S_T^2}
+&& \text{(larger and larger } n \text{)} \\
+&= b^2 \cd \frac{a}{a + b} + a^2 \cd \frac{b}{a + b}
+&& \text{(@thm-fair-walk-levels)} \\
+&= \frac{a b \, (b + a)}{a + b}
+&& \text{(factor out } a b \text{)} \\
+&= a b
+&& \text{(cancel)}
+\ea
+$$ {#eq-fair-walk-time-proof}
+
+:::

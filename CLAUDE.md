@@ -20,7 +20,8 @@ Authoritative style guide: [UCD-SERG Lab Manual](https://ucd-serg.github.io/lab-
     `absolute-continuity.qmd`, `joint-conditional.qmd`, `survival-hazard.qmd`,
     `independence.qmd`, `markov-chains.qmd`
   - Expectation: `expectation.qmd`, `jensens-inequality.qmd`,
-    `conditional-expectation.qmd`, `fubini-tonelli.qmd`, `martingales.qmd`
+    `conditional-expectation.qmd`, `fubini-tonelli.qmd`, `martingales.qmd`,
+    `random-walks.qmd`
   - Entropy and Divergence: `entropy.qmd`, `cross-entropy.qmd`,
     `divergences.qmd`, `wasserstein-distance.qmd`
   - Variance and Covariance: `variance-covariance.qmd`, `covariance.qmd`,

@@ -1,0 +1,15 @@
+::: {#exm-fair-walk-levels}
+#### A player with more money wins more often
+<!-- no-figure: the example finds two numbers -->
+<!-- check-literal-math-letters: ignore-file -->
+<!-- a and b are the distances of the levels. -->
+
+In @exr-all-the-money Ann can lose 2 dollars and can win 3 dollars.
+@thm-fair-walk-levels with $a = 2$ and $b = 3$ gives her the [probability](#def-probability) $\tfrac{2}{5}$ of getting all the money,
+as in @sol-all-the-money.
+
+Against a casino with $98$ dollars for her $2$,
+the probability is only $\tfrac{2}{100}$,
+even though each flip is fair.
+
+:::

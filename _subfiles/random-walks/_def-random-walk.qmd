@@ -1,0 +1,18 @@
+::: {#def-random-walk}
+#### Random walk
+<!-- check-literal-math-letters: ignore-file -->
+<!-- S with an index is the position, and n is the number of moves. -->
+
+Let $\Rvar_1, \Rvar_2, \ldots$ be a [sequence](@mcs:def-sequence) of [random variables](#def-random-variable),
+where the first $n$ of them are [independent and identically distributed](#def-iid) [for every](@mcs:def-universal-quantifier) $n$.
+Each variable is a move.
+The positions $S_0, S_1, S_2, \ldots$ are a **random walk**:
+the walk starts at $0$,
+and each position is the [sum](@mds:def-summation) of the moves so far
+[@wikipedia_random_walk; @wiktionary_random_walk]:
+
+$$
+S_n \eqdef \Rvar_1 + \cdots + \Rvar_n, \quad S_0 \eqdef 0
+$$ {#eq-def-random-walk}
+
+:::

@@ -1,0 +1,13 @@
+::: {#exr-all-the-money}
+#### Playing until one player has all the money
+<!-- no-figure: the answer is one number -->
+
+Ann has 2 dollars and Bob has 3 dollars.
+They flip a fair coin again and again.
+Heads moves one dollar from Bob to Ann,
+and tails moves one dollar from Ann to Bob.
+They stop when one of them has all 5 dollars.
+
+What is the [probability](#def-probability) that Ann gets all the money?
+
+:::
