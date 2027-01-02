@@ -1,0 +1,96 @@
+::: {#exm-binomial-poisson-limit}
+#### Two events on average, among more and more tries
+<!-- check-literal-math-letters: ignore-file -->
+<!-- S with the index n is a binomial variable with n trials, and N is a Poisson variable. -->
+
+Let $\mean = 2$,
+and let $N \sim \Pois(2)$.
+@fig-binomial-poisson-limit compares the [binomial](#def-binomial) variable $S_n$ of @thm-binomial-poisson-limit with $N$ for three values of $n$.
+The [probability](#def-probability) of exactly two [events](#def-event) comes close quickly:
+
+$$
+\ba
+\Prf{S_4 = 2} &\approx 0.3750 \\
+\Prf{S_{10} = 2} &\approx 0.3020 \\
+\Prf{S_{100} = 2} &\approx 0.2734 \\
+\Prf{N = 2} &\approx 0.2707
+\ea
+$$ {#eq-exm-binomial-poisson-limit}
+
+With $4$ tries,
+the event probability is $\tfrac{1}{2}$.
+Such an event is not rare,
+and the two [distributions](#def-distribution) are far apart.
+With $100$ tries,
+the event probability is $\tfrac{1}{50}$,
+and the error is about $0.0027$.
+The [proof](@mcs:def-proof) of @thm-binomial-poisson-limit allows up to $\tfrac{2^2}{100} = 0.04$.
+
+:::{#fig-binomial-poisson-limit}
+
+```{r}
+#| fig-alt: >-
+#|   Three panels for 4, 10, and 100 tries. Grey bars show the binomial
+#|   probabilities of 0 to 7 events, and dots show the same Poisson
+#|   probabilities in every panel. With 4 tries the bars are too high at 2 and
+#|   too low at 0. With 10 tries they are closer. With 100 tries the dots are
+#|   at the tops of the bars.
+#| fig-width: 7
+#| fig-height: 3.2
+
+mean_events <- 2
+try_counts <- c(4, 10, 100)
+panel_names <- c("4 tries", "10 tries", "100 tries")
+
+limit_probs <-
+  tidyr::expand_grid(
+    tries = try_counts,
+    events = 0:7
+  ) |>
+  dplyr::mutate(
+    binomial = stats::dbinom(
+      events,
+      size = tries,
+      prob = mean_events / tries
+    ),
+    poisson = stats::dpois(
+      events,
+      lambda = mean_events
+    ),
+    panel = paste(tries, "tries"),
+    panel = factor(
+      panel,
+      levels = panel_names
+    )
+  )
+
+events_label <- "Number of events"
+limit_label <- "Probability"
+
+limit_plot <-
+  limit_probs |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = factor(events)) +
+  ggplot2::geom_col(
+    mapping = ggplot2::aes(y = binomial),
+    fill = "grey75"
+  ) +
+  ggplot2::geom_point(
+    mapping = ggplot2::aes(y = poisson),
+    size = 1.5
+  ) +
+  ggplot2::facet_wrap(facets = ggplot2::vars(panel)) +
+  ggplot2::labs(
+    x = events_label,
+    y = limit_label
+  )
+
+print(limit_plot)
+```
+
+[Binomial](#def-binomial) [probabilities](#def-probability) (bars) and [Poisson](#def-poisson) probabilities (dots),
+all with [mean](#def-expectation) 2.
+
+:::
+
+:::

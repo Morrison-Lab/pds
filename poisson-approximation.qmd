@@ -1,0 +1,75 @@
+---
+title: "Counting rare events with the Poisson distribution"
+format:
+  html: default
+  revealjs:
+    output-file: poisson-approximation-slides.html
+  pdf:
+    output-file: poisson-approximation-handout.pdf
+  docx:
+    output-file: poisson-approximation.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+Each of many [independent](#def-indpt) [events](#def-event) is rare,
+and we count the ones that happen.
+The count is close to a variable with a [Poisson distribution](#def-poisson),
+and the error has a simple [upper bound](@mds:def-upper-bound).
+
+# One rare event {#sec-one-rare-event}
+
+{{< include pds/_subfiles/poisson-approximation/_exr-rare-event-count.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/poisson-approximation/_sol-rare-event-count.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/poisson-approximation/_thm-bernoulli-poisson-coupling.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/poisson-approximation/_exm-bernoulli-poisson-coupling.qmd >}}
+
+# Many rare events {#sec-many-rare-events}
+
+{{< include pds/_subfiles/poisson-approximation/_exr-flipped-bits.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/poisson-approximation/_sol-flipped-bits.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/poisson-approximation/_thm-poisson-approximation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/poisson-approximation/_exm-poisson-approximation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/poisson-approximation/_exm-poisson-unequal.qmd >}}
+
+# The Poisson limit of the binomial distribution {#sec-poisson-limit}
+
+{{< include pds/_subfiles/poisson-approximation/_exr-one-in-n.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/poisson-approximation/_sol-one-in-n.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/poisson-approximation/_thm-binomial-poisson-limit.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/poisson-approximation/_exm-binomial-poisson-limit.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

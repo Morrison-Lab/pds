@@ -1,0 +1,25 @@
+::: {#exm-poisson-unequal}
+#### Three sensors with different chances to fail
+<!-- check-literal-math-letters: ignore-file -->
+<!-- S is the number of sensors that fail, and N is a Poisson variable. -->
+<!-- no-figure: the example compares two numbers, and there is nothing to plot -->
+
+Three sensors fail [independently](#def-indpt) during a week,
+with [probabilities](#def-probability) $0.01$, $0.02$, and $0.03$.
+Let $S$ be the number of sensors that fail.
+The [mean](#def-expectation) of $S$ is $0.06$,
+so let $N \sim \Pois(0.06)$.
+
+The probability that at least one sensor fails is close to the [Poisson](#def-poisson) value:
+
+$$
+\ba
+\Prf{S \ge 1} &= 1 - 0.99 \cd 0.98 \cd 0.97 \approx 0.0589 \\
+\Prf{N \ge 1} &= 1 - \ef{-0.06} \approx 0.0582
+\ea
+$$ {#eq-exm-poisson-unequal}
+
+The error is about $0.0007$.
+@thm-poisson-approximation allows up to $0.01^2 + 0.02^2 + 0.03^2 = 0.0014$.
+
+:::

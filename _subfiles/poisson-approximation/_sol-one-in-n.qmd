@@ -1,0 +1,27 @@
+::: {#sol-one-in-n}
+<!-- check-literal-math-letters: ignore-file -->
+<!-- S is the number of events, N is a Poisson variable, and n is the number of tries. -->
+
+Let $S$ be the number of tries on which the [event](#def-event) happens.
+Its [mean](#def-expectation) is $n \cd \tfrac{1}{n} = 1$,
+so let $N \sim \Pois(1)$.
+Use @thm-poisson-approximation with the [set](@mcs:def-set) $\set{0}$:
+
+$$
+\ba
+\abs{\Prf{S = 0} - \ef{-1}}
+&= \abs{\Prf{S = 0} - \Prf{N = 0}}
+&& \text{(Poisson mass function)} \\
+&\le n \cd \paren{\tfrac{1}{n}}^2
+&& \text{(@eq-poisson-approximation)} \\
+&= \tfrac{1}{n}
+&& \text{(cancel } n \text{)}
+\ea
+$$ {#eq-sol-one-in-n}
+
+The error goes to $0$ as $n$ grows,
+so the [probability](#def-probability) of no event approaches $\ef{-1} \approx 0.368$.
+With a million tries,
+the error is at most one in a million.
+
+:::

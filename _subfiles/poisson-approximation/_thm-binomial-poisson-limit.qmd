@@ -1,0 +1,43 @@
+::: {#thm-binomial-poisson-limit}
+#### The Poisson limit: binomial probabilities with a fixed mean approach Poisson probabilities
+<!-- check-literal-math-letters: ignore-file -->
+<!-- S with the index n is a binomial variable with n trials, N is a Poisson variable, k is a count, and X with an index is a Bernoulli variable. -->
+
+Let $\mean$ be a positive number: $\mean > 0$.
+For each [integer](@mcs:def-integers) $n \ge \mean$,
+let $S_n$ have the [binomial distribution](#def-binomial) with $n$ trials and [event](#def-event) [probability](#def-probability) $\tfrac{\mean}{n}$.
+For each [non-negative integer](@mcs:def-nonnegative-integers) $k$,
+the probability that $S_n = k$ approaches the [Poisson](#def-poisson) probability of $k$ as $n$ grows
+[@billingsley1995probability, {Theorem 23.2}]
+[@wikipedia_poisson_limit_theorem]:
+
+$$
+\lim_{n \to \infty} \Prf{S_n = k} = \frac{\mean^k \, \ef{-\mean}}{k!}
+$$ {#eq-binomial-poisson-limit}
+
+:::
+
+::: proof
+
+Let $\dsn{X}$ be [independent](#def-indpt) [Bernoulli](#def-bernoulli) variables with [probability](#def-probability) $\tfrac{\mean}{n}$.
+By @thm-binomial-sum-bernoulli their [sum](@mds:def-summation) has the same [distribution](#def-distribution) as $S_n$.
+Its [mean](#def-expectation) is $n \cd \tfrac{\mean}{n} = \mean$,
+so let $N \sim \Pois(\mean)$.
+Use @thm-poisson-approximation with the [set](@mcs:def-set) $\set{k}$:
+
+$$
+\ba
+\abs{\Prf{S_n = k} - \Prf{N = k}}
+&\le n \cd \paren{\frac{\mean}{n}}^2
+&& \text{(@eq-poisson-approximation)} \\
+&= \frac{\mean^2}{n}
+&& \text{(cancel } n \text{)}
+\ea
+$$ {#eq-prf-binomial-poisson-limit}
+
+The right side goes to $0$ as $n$ grows,
+because $\mean$ is fixed.
+So $\Prf{S_n = k}$ [converges to](@mds:def-sequence-limit) $\Prf{N = k}$,
+which is the [Poisson](#def-poisson) probability in @eq-binomial-poisson-limit.
+
+:::
