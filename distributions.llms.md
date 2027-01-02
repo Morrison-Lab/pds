@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 19:53:40 (PST)
+Last modified: 2027-01-01 20:38:43 (PST)
 
 > **NOTE:**
 >
@@ -962,7 +962,7 @@ Last modified: 2027-01-01 19:53:40 (PST)
 > \end{cases}
 > \tag{27}$$
 >
-> where $\Gamma$ is the [gamma function](https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function).
+> where $\Gamma$ is the [gamma function](https://morrison-lab.github.io/mds/calculus-improper-integrals.html#def-gamma-function).
 
 > **NOTE:**
 >
@@ -1028,14 +1028,14 @@ Last modified: 2027-01-01 19:53:40 (PST)
 >
 > **Theorem 11 (Moments of the gamma distribution)**
 >
-> If $T \sim {\operatorname{Gam}\mathopen{}\left(\alpha, {\lambda}\right)\mathclose{}}$, then [for every](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) [integer](https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers) $k \ge 0$, the [expectation of](expectation.llms.md#def-expectation) $T^k$ is the [gamma function](https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function) at $\alpha+ k$, divided by both the gamma function at $\alpha$ and ${\lambda}^k$:
+> If $T \sim {\operatorname{Gam}\mathopen{}\left(\alpha, {\lambda}\right)\mathclose{}}$, then [for every](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) [integer](https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers) $k \ge 0$, the [expectation of](expectation.llms.md#def-expectation) $T^k$ is the [gamma function](https://morrison-lab.github.io/mds/calculus-improper-integrals.html#def-gamma-function) at $\alpha+ k$, divided by both the gamma function at $\alpha$ and ${\lambda}^k$:
 >
 > $${\mathbb{E}\mathopen{}\left[T^k\right]\mathclose{}} = \frac{\Gamma(\alpha+ k)}{\Gamma(\alpha) \, {\lambda}^k}
 > \tag{29}$$
 
 > **NOTE:**
 >
-> *Proof*. Let $T$ have the [density](random-variables.llms.md#def-pdf) of [Definition 7](#def-gamma). The substitution $u = {\lambda}t$ reduces the [expectation](expectation.llms.md#def-expectation) to the [gamma function](https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function):
+> *Proof*. Let $T$ have the [density](random-variables.llms.md#def-pdf) of [Definition 7](#def-gamma). The substitution $u = {\lambda}t$ reduces the [expectation](expectation.llms.md#def-expectation) to the [gamma function](https://morrison-lab.github.io/mds/calculus-improper-integrals.html#def-gamma-function):
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[T^k\right]\mathclose{}}
@@ -1193,7 +1193,7 @@ Last modified: 2027-01-01 19:53:40 (PST)
 >
 > **Theorem 13 (Weibull mean)**
 >
-> If $T$ has the [Weibull distribution](#def-weibull) with shape $\alpha$ and rate ${\lambda}$, then the [mean](expectation.llms.md#def-expectation) of $T$ is the [gamma function](https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function) at $1 + 1/\alpha$, times ${\lambda}$ to the [power](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-exponent) $-1/\alpha$:
+> If $T$ has the [Weibull distribution](#def-weibull) with shape $\alpha$ and rate ${\lambda}$, then the [mean](expectation.llms.md#def-expectation) of $T$ is the [gamma function](https://morrison-lab.github.io/mds/calculus-improper-integrals.html#def-gamma-function) at $1 + 1/\alpha$, times ${\lambda}$ to the [power](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-exponent) $-1/\alpha$:
 >
 > $${\mathbb{E}\mathopen{}\left[T\right]\mathclose{}} = \Gamma(1 + 1/\alpha) \cdot{\lambda}^{-1/\alpha}
 > \tag{38}$$

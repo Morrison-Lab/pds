@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 19:53:40 (PST)
+Last modified: 2027-01-01 20:38:43 (PST)
 
 # 1 The beta function
 
@@ -83,14 +83,14 @@ Last modified: 2027-01-01 19:53:40 (PST)
 >
 > **Theorem 1 (The beta function is a ratio of gamma functions)**
 >
-> Let $\alpha$ and $\beta$ be positive numbers. The value $B(\alpha, \beta)$ of the [beta function](#def-beta-function) is a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers). It equals the product of the [gamma function](https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function) at $\alpha$ and at $\beta$, divided by the gamma function at $\alpha+ \beta$:
+> Let $\alpha$ and $\beta$ be positive numbers. The value $B(\alpha, \beta)$ of the [beta function](#def-beta-function) is a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers). It equals the product of the [gamma function](https://morrison-lab.github.io/mds/calculus-improper-integrals.html#def-gamma-function) at $\alpha$ and at $\beta$, divided by the gamma function at $\alpha+ \beta$:
 >
 > $$B(\alpha, \beta) = \frac{\Gamma(\alpha) \, \Gamma(\beta)}{\Gamma(\alpha+ \beta)}
 > \tag{3}$$
 
 > **NOTE:**
 >
-> *Proof*. Express the product of the two [gamma functions](https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function) as one [iterated integral](https://morrison-lab.github.io/mds/calculus-double-integrals.html#def-iterated-integral). Then change its variables one at a time:
+> *Proof*. Express the product of the two [gamma functions](https://morrison-lab.github.io/mds/calculus-improper-integrals.html#def-gamma-function) as one [iterated integral](https://morrison-lab.github.io/mds/calculus-double-integrals.html#def-iterated-integral). Then change its variables one at a time:
 >
 > $$\begin{aligned}
 > \Gamma(\alpha) \, \Gamma(\beta)
@@ -139,7 +139,7 @@ Last modified: 2027-01-01 19:53:40 (PST)
 >
 > **Example 2 (R gives the same value of the beta function in two ways)**
 >
-> In R, [`beta()`](https://rdrr.io/r/base/Special.html) computes the [beta function](#def-beta-function) $B$, and [`gamma()`](https://rdrr.io/r/base/Special.html) computes the [gamma function](https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function) $\Gamma$. [Listing 1](#lst-beta-function-two-ways) computes $B(2, 3)$ with each of them, using [Theorem 1](#thm-beta-function-gamma) for the second. Both numbers are $\frac{1}{12}$, as in [Example 1](#exm-beta-function).
+> In R, [`beta()`](https://rdrr.io/r/base/Special.html) computes the [beta function](#def-beta-function) $B$, and [`gamma()`](https://rdrr.io/r/base/Special.html) computes the [gamma function](https://morrison-lab.github.io/mds/calculus-improper-integrals.html#def-gamma-function) $\Gamma$. [Listing 1](#lst-beta-function-two-ways) computes $B(2, 3)$ with each of them, using [Theorem 1](#thm-beta-function-gamma) for the second. Both numbers are $\frac{1}{12}$, as in [Example 1](#exm-beta-function).
 >
 > Show code
 >

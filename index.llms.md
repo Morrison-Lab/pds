@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 19:53:40 (PST)
+Last modified: 2027-01-01 20:38:43 (PST)
 
 # Welcome
 
@@ -55,7 +55,7 @@ These notes collect the probability that data science courses assume. Some key r
 - [Counting rare events](poisson-approximation.llms.md): [Le Cam’s theorem](poisson-approximation.llms.md#thm-poisson-approximation) on the number of independent rare events, and the [Poisson limit of the binomial distribution](poisson-approximation.llms.md#thm-binomial-poisson-limit)
 - [Markov chains in the long run](markov-long-run.llms.md): the [approach to the stationary distribution](markov-long-run.llms.md#cor-markov-limit), and the [share of time at each value](markov-long-run.llms.md#cor-markov-share)
 - [Simulating random variables](simulation.llms.md): draws from any distribution [from uniform numbers](simulation.llms.md#thm-quantile-transform), the [uniform value of a CDF](simulation.llms.md#thm-cdf-uniform), and [importance sampling](simulation.llms.md#def-importance-sampling)
-- [The delta method](delta-method.llms.md): the [limit in distribution](limit-theorems.llms.md#def-convergence-in-distribution) of a function of an estimate
+- [The delta method](delta-method.llms.md): the [continuous mapping theorem](delta-method.llms.md#thm-continuous-mapping), and the [limit in distribution](limit-theorems.llms.md#def-convergence-in-distribution) of a function of an estimate
 
 Most of this material should be review from an introductory probability or mathematical statistics course (e.g., UC Davis’s Epi 202). These notes began as the probability chapter of the Morrison Lab’s [*Regression Models for Epidemiology*](https://morrison-lab.github.io/rme/), which applies them to regression and survival models (see [Additional resources](#sec-additional-resources)).
 
