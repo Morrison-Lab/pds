@@ -1,0 +1,46 @@
+::: {#thm-continuous-mapping}
+#### Continuous mapping theorem: a continuous function keeps convergence in probability to a constant
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n is the position in the sequence, g is a function of a real number, and t is a number near theta. -->
+<!-- The id eq-delta-method-slope-near is kept from the delta method's lemma, where this statement used to be. -->
+
+Let the [random variables](#def-random-variable) $\Rvar_1, \Rvar_2, \ldots$ [converge in probability](#def-convergence-in-probability) to a constant $\th$.
+Let $g$ be a [function](@mcs:def-function) from the [real numbers](@mcs:def-real-numbers) to the real numbers
+that is [continuous at](@mds:def-continuous) $\th$.
+Then $g(\Rvar_1), g(\Rvar_2), \ldots$ converge in probability to $g(\th)$
+[@billingsley1995probability, {Theorem 25.7, Corollary 2}]
+[@wikipedia_continuous_mapping_theorem]:
+
+$$
+g(\Rvar_n) \inprob g(\th)
+$$ {#eq-continuous-mapping}
+
+:::
+
+::: proof
+
+Take any $\smallconst > 0$.
+Because $g$ is [continuous at](@mds:def-continuous) $\th$,
+there is a number $\delta > 0$ with:
+
+$$
+g(t) \in (g(\th) - \smallconst, g(\th) + \smallconst)
+\quad \text{for every } t \in (\th - \delta, \th + \delta)
+$$ {#eq-delta-method-slope-near}
+
+If $g(\Rvar_n)$ is at least $\smallconst$ away from $g(\th)$,
+then $\Rvar_n$ is outside the [interval](@mcs:def-interval) $(\th - \delta, \th + \delta)$.
+It is then at least $\delta$ away from $\th$,
+so @thm-prob-monotone gives:
+
+$$
+\ba
+\Prf{\abs{g(\Rvar_n) - g(\th)} \ge \smallconst}
+&\le \Prf{\abs{\Rvar_n - \th} \ge \delta}
+&& \text{(larger event)} \\
+&\to 0
+&& \text{(convergence in probability)}
+\ea
+$$ {#eq-prf-continuous-mapping}
+
+:::

@@ -1,0 +1,13 @@
+::: {#sol-two-estimates}
+
+If both estimates are less than $\tfrac{1}{2}$ away from their targets,
+then their [sum](@mds:def-summation) is less than $1$ away from the sum of the targets.
+So a sum that is $1$ or more away needs at least one estimate that is $\tfrac{1}{2}$ or more away.
+The [addition rule](#thm-prob-union) adds the [probabilities](#def-probability) of the two large errors
+and subtracts the probability of both.
+Without the subtraction the number can only be larger,
+so the probability of at least one such estimate is at most $\tfrac{1}{100} + \tfrac{1}{100} = \tfrac{2}{100}$.
+The probability that the sum is $1$ or more away is no larger,
+as @thm-prob-monotone says.
+
+:::

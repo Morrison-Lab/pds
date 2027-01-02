@@ -1,0 +1,27 @@
+::: {#sol-estimated-entropy-off}
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n is the number of tosses. -->
+
+If the share of heads $\samplemean{\Rvar}{n}$ is in $[0.4, 0.6]$,
+then the estimated [entropy](#def-entropy) is less than $0.021$ away from $\log 2$.
+So an error of $0.021$ or more needs a share outside that [interval](@mcs:def-interval).
+One toss has a [Bernoulli distribution](#def-bernoulli) with [variance](#def-variance) $\tfrac{1}{2} \cd \tfrac{1}{2} = \tfrac{1}{4}$.
+A share outside the interval is at least $\tfrac{1}{10}$ away from $\tfrac{1}{2}$,
+so @thm-prob-monotone gives:
+
+$$
+\ba
+\Prf{\samplemean{\Rvar}{n} \notin [0.4, 0.6]}
+&\le \Prf{\abs{\samplemean{\Rvar}{n} - \tfrac{1}{2}} \ge \tfrac{1}{10}}
+&& \text{(larger event)} \\
+&\le \frac{1/4}{1000 \cd (1/10)^2}
+&& \text{(Chebyshev's inequality)} \\
+&= 0.025
+&& \text{(divide)}
+\ea
+$$ {#eq-sol-estimated-entropy-off}
+
+The [probability](#def-probability) of an entropy error of $0.021$ or more is no larger,
+again by @thm-prob-monotone.
+
+:::

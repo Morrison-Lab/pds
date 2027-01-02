@@ -18,6 +18,52 @@ The [central limit theorem](#thm-clt) describes the error of a [sample mean](@la
 The delta method describes the error of a [function](@mcs:def-function) of that mean,
 such as the [log-odds](#def-log-odds) of an estimated [probability](#def-probability).
 
+The first two sections ask a simpler question: what value does such a function settle at?
+
+# A continuous function of an estimate {#sec-continuous-mapping}
+
+{{< include pds/_subfiles/continuous-mapping/_exr-estimated-entropy-off.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/continuous-mapping/_sol-estimated-entropy-off.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/continuous-mapping/_thm-continuous-mapping.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/continuous-mapping/_exm-continuous-mapping.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/continuous-mapping/_exm-continuous-mapping-jump.qmd >}}
+
+# Sums of estimates {#sec-sum-in-probability}
+
+{{< include pds/_subfiles/continuous-mapping/_exr-two-estimates.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/continuous-mapping/_sol-two-estimates.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/continuous-mapping/_thm-sum-in-probability.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/continuous-mapping/_exm-sum-in-probability.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/continuous-mapping/_thm-estimated-entropy-in-probability.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/continuous-mapping/_exm-estimated-entropy-in-probability.qmd >}}
+
 # Small terms and factors {#sec-indist-small-terms}
 
 {{< include pds/_subfiles/delta-method/_lem-indist-plus-small.qmd >}}

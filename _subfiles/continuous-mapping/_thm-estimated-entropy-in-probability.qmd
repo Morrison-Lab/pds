@@ -1,0 +1,68 @@
+::: {#thm-estimated-entropy-in-probability}
+#### The estimated entropy of a variable with finitely many values converges in probability to its entropy
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n is the number of draws, i numbers them, k is the number of values, j numbers them, g is a function of a real number, and t is its argument. -->
+
+Let $\Rvar$ be a [discrete random variable](#def-discrete-rv) with $k$ possible values $\rvar_1, \ldots, \rvar_k$.
+Let $\prob_j \eqdef \Prf{\Rvar = \rvar_j}$ be positive [for every](@mcs:def-universal-quantifier) $j$.
+Let $\Rvar_1, \Rvar_2, \ldots$ be [IID](#def-iid) with the [distribution](#def-distribution) of $\Rvar$,
+and let $\eprob_{n,j}$ be the share of the variables $\dsn{\Rvar}$ that equal $\rvar_j$.
+Let $g$ be this [function](@mcs:def-function) of a [real number](@mcs:def-real-numbers):
+
+$$
+g(t) \eqdef
+\begin{cases}
+-t \log t & \text{if } t > 0 \\
+0 & \text{if } t \le 0
+\end{cases}
+$$ {#eq-entropy-term-function}
+
+The plug-in estimate $\sumto{j}{k} g(\eprob_{n,j})$ of the [entropy](#def-entropy) of $\Rvar$ puts the shares $\eprob_{n,j}$ in place of the [probabilities](#def-probability) $\prob_j$.
+This estimated entropy [converges in probability](#def-convergence-in-probability) to the entropy:
+
+$$
+\sumto{j}{k} g(\eprob_{n,j}) \inprob \entropyf{\Rvar}
+$$ {#eq-estimated-entropy-in-probability}
+
+:::
+
+::: proof
+
+**One value.**
+If $k = 1$,
+then every draw equals $\rvar_1$,
+so its share and its [probability](#def-probability) are both $1$.
+The estimate and the [entropy](#def-entropy) are both $0$.
+
+**Two or more values.**
+Every $\prob_j$ is then in $(0, 1)$.
+
+*Each share settles.*
+Fix $j$.
+Let the [indicator](@mds:def-indicator-function) of draw $i$ be $1$ if $\Rvar_i = \rvar_j$ and $0$ if not.
+These indicators are [IID](#def-iid) with a [Bernoulli distribution](#def-bernoulli) that has [mean](#def-expectation) $\prob_j$
+and [variance](#def-variance) $\prob_j (1 - \prob_j) > 0$.
+Their average is $\eprob_{n,j}$,
+so $\eprob_{n,j} \inprob \prob_j$,
+as @thm-wlln says.
+
+*Each term settles.*
+The [function](@mcs:def-function) $g$ is [continuous at](@mds:def-continuous) the positive number $\prob_j$,
+so $g(\eprob_{n,j}) \inprob g(\prob_j)$,
+as @thm-continuous-mapping says.
+
+*The [sum](@mds:def-summation) settles.*
+@thm-sum-in-probability shows that the estimate [converges in probability](#def-convergence-in-probability) to $\sumto{j}{k} g(\prob_j)$.
+@thm-entropy-discrete shows that this sum is the entropy:
+
+$$
+\ba
+\sumto{j}{k} g(\prob_j)
+&= -\sumto{j}{k} \prob_j \log \prob_j
+&& \text{(definition of } g \text{)} \\
+&= \entropyf{\Rvar}
+&& \text{(entropy formula)}
+\ea
+$$ {#eq-prf-estimated-entropy-in-probability}
+
+:::

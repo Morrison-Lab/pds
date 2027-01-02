@@ -1,0 +1,44 @@
+::: {#thm-sum-in-probability}
+#### A sum of convergent sequences converges in probability to the sum of their limits
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n is the position in each sequence, k is the number of sequences, and j numbers them. -->
+
+Let $k$ be a [positive integer](@mcs:def-positive-integer),
+and let $\th_1, \ldots, \th_k$ be [constants](@mcs:def-constant).
+For each $j \in \set{1, \ldots, k}$,
+let the [random variables](#def-random-variable) $\Rvar_{1,j}, \Rvar_{2,j}, \ldots$ [converge in probability](#def-convergence-in-probability) to $\th_j$.
+For each $n$,
+let $\Rvar_{n,1}, \ldots, \Rvar_{n,k}$ come from the same [random experiment](#def-random-experiment).
+Then the [sums](@mds:def-summation) over $j$ converge in probability to the sum of the $\th_j$
+[@billingsley1995probability, {Problem 20.20}]:
+
+$$
+\sumto{j}{k} \Rvar_{n,j} \inprob \sumto{j}{k} \th_j
+$$ {#eq-sum-in-probability}
+
+:::
+
+::: proof
+
+Take any $\smallconst > 0$.
+If each $\Rvar_{n,j}$ is less than $\tfrac{\smallconst}{k}$ away from $\th_j$,
+then the $k$ errors add up to less than $\smallconst$ in [absolute value](@mds:def-absolute-value).
+So if the two [sums](@mds:def-summation) are at least $\smallconst$ apart,
+then at least one $\Rvar_{n,j}$ is at least $\tfrac{\smallconst}{k}$ away from $\th_j$.
+
+The [union bound](#thm-countable-union-bound) takes a [sequence](@mcs:def-sequence) of [events](#def-event),
+so let every event after number $k$ be impossible.
+With @thm-prob-monotone,
+the union bound gives:
+
+$$
+\ba
+&\Prf{\abs{\sumto{j}{k} \Rvar_{n,j} - \sumto{j}{k} \th_j} \ge \smallconst} \\
+&\le \sumto{j}{k} \Prf{\abs{\Rvar_{n,j} - \th_j} \ge \tfrac{\smallconst}{k}}
+&& \text{(union bound)} \\
+&\to 0
+&& \text{(each of the } k \text{ terms goes to } 0 \text{)}
+\ea
+$$ {#eq-prf-sum-in-probability}
+
+:::

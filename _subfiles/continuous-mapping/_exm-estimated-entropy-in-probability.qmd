@@ -1,0 +1,118 @@
+::: {#exm-estimated-entropy-in-probability}
+#### The estimated entropy of the number of cylinders settles in five simulations
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n is the number of draws. -->
+
+Draw cars [at random](#def-random-choice), with replacement, from the Auto data of @exm-wlln-auto,
+and let $\Rvar$ be the number of cylinders of one draw.
+It has five possible values: $3$, $4$, $5$, $6$, and $8$.
+@thm-estimated-entropy-in-probability says that the [entropy](#def-entropy) estimated from the first $n$ draws [converges in probability](#def-convergence-in-probability) to $\entropyf{\Rvar}$.
+@fig-estimated-entropy-in-probability draws $5000$ cars in each of five simulations.
+
+:::{#fig-estimated-entropy-in-probability}
+
+```{r}
+#| fig-alt: >-
+#|   Five paths of the estimated entropy against the number of draws from 10 to
+#|   5000, on a logarithmic axis. The paths are spread out at 10 draws. They
+#|   come together along a dashed line at 1.11, and all are within 0.05 of it
+#|   from 2000 draws on.
+#| fig-width: 6.5
+#| fig-height: 4
+#| code-fold: true
+
+set.seed(883)
+auto <- readr::read_csv(
+  "data/auto.csv",
+  show_col_types = FALSE
+)
+cylinder_shares <-
+  auto |>
+  dplyr::count(cylinders) |>
+  dplyr::mutate(
+    share = n / sum(n),
+    term = -share * log(share)
+  )
+cylinder_entropy <- sum(cylinder_shares$term)
+n_simulations <- 5
+n_draws <- 5000
+simulation_numbers <- seq_len(n_simulations)
+draw_numbers <- seq_len(n_draws)
+
+entropy_paths <-
+  tidyr::expand_grid(
+    simulation = simulation_numbers,
+    draws = draw_numbers
+  ) |>
+  dplyr::mutate(
+    drawn = sample(
+      auto$cylinders,
+      size = dplyr::n(),
+      replace = TRUE
+    )
+  ) |>
+  tidyr::expand_grid(cylinders = cylinder_shares$cylinders) |>
+  dplyr::mutate(
+    share = cumsum(drawn == cylinders) / draws,
+    term = dplyr::if_else(
+      share > 0,
+      -share * log(share),
+      0
+    ),
+    .by = c("simulation", "cylinders")
+  ) |>
+  dplyr::summarize(
+    entropy = sum(term),
+    .by = c("simulation", "draws")
+  ) |>
+  dplyr::mutate(Simulation = factor(simulation)) |>
+  dplyr::filter(draws >= 10)
+
+draws_label <- "Number of draws (n)"
+estimate_label <- "Estimated entropy"
+
+entropy_plot <-
+  entropy_paths |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = draws,
+    y = entropy,
+    color = Simulation
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::geom_hline(
+    yintercept = cylinder_entropy,
+    linetype = "dashed"
+  ) +
+  ggplot2::expand_limits(y = 0) +
+  ggplot2::scale_x_log10() +
+  ggplot2::theme(legend.position = "bottom") +
+  ggplot2::labs(
+    x = draws_label,
+    y = estimate_label
+  )
+
+print(entropy_plot)
+```
+
+[Entropy](#def-entropy) of the number of cylinders, estimated from the first $n$ draws in five simulations,
+with dashes at the entropy in the data.
+
+:::
+
+```{r}
+#| include: false
+# The claims in the text and in the alt text.
+late_paths <- dplyr::filter(entropy_paths, draws >= 2000)
+late_gaps <- abs(late_paths$entropy - cylinder_entropy)
+stopifnot(
+  late_gaps < 0.05,
+  abs(cylinder_entropy - 1.11) < 0.005
+)
+```
+
+The entropy in the data is $\entropyf{\Rvar} \approx$ `{r} sprintf("%.2f", cylinder_entropy)`, with [natural logarithms](@mds:def-natural-log).
+From draw $2000$ on,
+no estimate in the figure is more than `{r} sprintf("%.3f", ceiling(1000 * max(late_gaps)) / 1000)` away from it.
+
+:::

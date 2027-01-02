@@ -1,0 +1,110 @@
+::: {#exm-continuous-mapping}
+#### The estimated entropy of a coin converges in probability to its entropy
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n is the number of tosses, g is the entropy as a function of the probability of heads, and t is its argument. -->
+
+A coin lands heads with [probability](#def-probability) $\prob \in (0, 1)$.
+Toss it again and again, [independently](#def-indpt).
+The share of heads $\samplemean{\Rvar}{n}$ among the first $n$ tosses [converges in probability](#def-convergence-in-probability) to $\prob$,
+as @thm-wlln says.
+
+Let $g(t)$ be the [entropy](#def-entropy) of a toss of a coin that lands heads with probability $t$,
+for $t \in (0, 1)$.
+Let $g(t) \eqdef 0$
+if $t$ is any other [real number](@mcs:def-real-numbers).
+This [function](@mcs:def-function) is [continuous at](@mds:def-continuous) $\prob$,
+so the [continuous mapping theorem](#thm-continuous-mapping) gives:
+
+$$
+g(\samplemean{\Rvar}{n}) \inprob g(\prob)
+$$ {#eq-exm-continuous-mapping}
+
+The entropy estimated from $n$ tosses converges in probability to the entropy of the coin.
+
+@fig-continuous-mapping shows why, for $\prob = 0.3$.
+A share of heads in $[0.2, 0.4]$ gives an estimated entropy in $[0.500, 0.674]$.
+A narrower band of shares gives a narrower band of entropies.
+
+:::{#fig-continuous-mapping}
+
+```{r}
+#| fig-alt: >-
+#|   An arch shows the entropy of a coin against the probability of heads.
+#|   It is 0 at both ends and about 0.69 at 0.5. A vertical band covers the
+#|   probabilities from 0.2 to 0.4. Where it meets the arch, a horizontal band
+#|   runs left to the axis and covers the entropies from 0.50 to 0.67. A dot
+#|   on the arch at 0.3 is inside both bands.
+#| fig-width: 6
+#| fig-height: 3.8
+#| code-fold: true
+
+toss_entropy <-
+  tibble::tibble(heads = seq_len(999) / 1000) |>
+  dplyr::mutate(entropy = -heads * log(heads) - (1 - heads) * log(1 - heads))
+
+band_ends <-
+  toss_entropy |>
+  dplyr::filter(
+    dplyr::near(heads, 0.2) | dplyr::near(heads, 0.4)
+  )
+true_coin <- dplyr::filter(toss_entropy, dplyr::near(heads, 0.3))
+
+heads_label <- "Probability or share of heads"
+toss_label <- "Entropy"
+low <- min(band_ends$entropy)
+high <- max(band_ends$entropy)
+band_color <- "skyblue3"
+
+mapping_plot <-
+  toss_entropy |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = heads,
+    y = entropy
+  ) +
+  ggplot2::annotate(
+    "rect",
+    xmin = 0.2,
+    xmax = 0.4,
+    ymin = 0,
+    ymax = high,
+    fill = band_color,
+    alpha = 0.3
+  ) +
+  ggplot2::annotate(
+    "rect",
+    xmin = 0,
+    xmax = 0.4,
+    ymin = low,
+    ymax = high,
+    fill = band_color,
+    alpha = 0.3
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::geom_point(
+    data = true_coin,
+    size = 2
+  ) +
+  ggplot2::labs(
+    x = heads_label,
+    y = toss_label
+  )
+
+print(mapping_plot)
+```
+
+[Entropy](#def-entropy) of a coin toss.
+The dot is a coin with [probability](#def-probability) $0.3$ of heads.
+The bands show the shares of heads within $0.1$ of $0.3$ and the entropies that they give.
+
+:::
+
+```{r}
+#| include: false
+stopifnot(
+  low > 0.500,
+  high < 0.674
+)
+```
+
+:::
