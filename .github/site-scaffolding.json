@@ -55,6 +55,33 @@
       "source_ref": "main"
     },
     {
+      "path": "dependency-graph.js",
+      "source_path": "build-dependency-graph/dependency-graph.js",
+      "commit": "d51ababb9d00b0b50997ed59d5c9da3f4d47570c",
+      "sha256": "75db2a0a3a4675778d6d47064a0068bf3d67bae5ab7d7824459291960106de4c",
+      "source_url": "https://github.com/Morrison-Lab/gha/blob/d51ababb9d00b0b50997ed59d5c9da3f4d47570c/build-dependency-graph/dependency-graph.js",
+      "source_repo": "Morrison-Lab/gha",
+      "source_ref": "main"
+    },
+    {
+      "path": "tools/build_dependency_graph.py",
+      "source_path": "build-dependency-graph/build_dependency_graph.py",
+      "commit": "dbaf876479fcd4d33f258da917bc4fe211d2f8a6",
+      "sha256": "ea75880d706e6b90ced23fedc811826c037aefefe3d612e9705cf0d30f234384",
+      "source_url": "https://github.com/Morrison-Lab/gha/blob/dbaf876479fcd4d33f258da917bc4fe211d2f8a6/build-dependency-graph/build_dependency_graph.py",
+      "source_repo": "Morrison-Lab/gha",
+      "source_ref": "main"
+    },
+    {
+      "path": "tools/tests/test_build_dependency_graph.py",
+      "source_path": "build-dependency-graph/tests/test_build_dependency_graph.py",
+      "commit": "dbaf876479fcd4d33f258da917bc4fe211d2f8a6",
+      "sha256": "74928f2e592e346dab3b27d4706938baf464f79bc8365b33e5aa0b289f15e288",
+      "source_url": "https://github.com/Morrison-Lab/gha/blob/dbaf876479fcd4d33f258da917bc4fe211d2f8a6/build-dependency-graph/tests/test_build_dependency_graph.py",
+      "source_repo": "Morrison-Lab/gha",
+      "source_ref": "main"
+    },
+    {
       "path": "tabset-code-in-tabs.html",
       "source_path": "tabset-code-in-tabs.html",
       "commit": "784824fe983841d93a02745e8c6252d594790f00",
