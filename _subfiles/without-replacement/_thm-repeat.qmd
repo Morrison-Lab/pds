@@ -1,0 +1,43 @@
+::: {#thm-repeat}
+#### The probability of a repeat in draws with replacement is at most the number of pairs of draws divided by the number of items
+<!-- check-literal-math-letters: ignore-file -->
+<!-- N is the number of items, n is the number of draws, and Y with an index is a draw. -->
+
+Draw $n$ items from $N$ items,
+and put each one back before the next draw.
+The draws $\dsn{Y}$ are then [independent](#def-indpt),
+and each draw gives each item with [probability](#def-probability) $1 / N$.
+The probability that two or more of the draws are the same item is at most $n (n - 1) / (2 N)$:
+
+$$
+\Prf{Y_\iobs = Y_j \text{ for some } \iobs < j} \le \frac{n (n - 1)}{2 N}
+$$ {#eq-repeat}
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+Take two different draws $\iobs$ and $j$.
+They are both one given item with [probability](#def-probability) $\tfrac{1}{N} \cd \tfrac{1}{N}$,
+because they are [independent](#def-indpt).
+[Finite additivity](#cor-probability-finitely-additive) adds this probability over the $N$ items:
+
+$$
+\ba
+\Prf{Y_\iobs = Y_j}
+&= N \cd \frac{1}{N^2}
+&& \text{(finite additivity)} \\
+&= \frac{1}{N}
+&& \text{(cancel)}
+\ea
+$$ {#eq-repeat-pair}
+
+There are $\binom{n}{2} = n (n - 1) / 2$ [subsets](@mcs:def-subset) of two draws.
+The [union bound](#thm-countable-union-bound) takes a [sequence](@mcs:def-sequence) of [events](#def-event),
+so add impossible events after the events of a repeat.
+The union bound says that the probability of at least one repeat is at most the [sum](@mds:def-summation) of the probabilities in @eq-repeat-pair,
+which is $\tfrac{n (n - 1)}{2} \cd \tfrac{1}{N}$.
+
+:::
