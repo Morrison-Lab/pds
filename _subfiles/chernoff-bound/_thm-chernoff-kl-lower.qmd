@@ -59,7 +59,9 @@ $$
 \P(T = k) \ge \frac{1}{n + 1}
 $$ {#eq-chernoff-kl-lower-largest}
 
-Then:
+If $S = k$,
+then the share of successes is $a$.
+So @thm-prob-monotone gives:
 
 $$
 \ba

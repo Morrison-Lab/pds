@@ -17,7 +17,8 @@ $$ {#eq-borel-cantelli}
 ::: proof
 
 Let $m$ be a positive whole number.
-An [outcome](#def-experiment-outcome) in infinitely many of the $A_n$ is in some $A_n$ with $n \ge m$:
+An [outcome](#def-experiment-outcome) in infinitely many of the $A_n$ is in some $A_n$ with $n \ge m$,
+so @thm-prob-monotone applies:
 
 $$
 \ba

@@ -31,7 +31,8 @@ $$
 $$ {#eq-prf-cdf-uniform-quantile}
 
 For a positive number $h$,
-the [probability](#def-probability) $\Prf{X = x}$ is at most $\cdff{x} - \cdff{x - h}$.
+the [probability](#def-probability) $\Prf{X = x}$ is at most $\cdff{x} - \cdff{x - h}$,
+by @thm-prob-monotone.
 This [difference](@mds:def-signed-difference) goes to $0$ with $h$,
 because the CDF has no jumps.
 So $X$ takes each single value $x$ with probability $0$:
@@ -50,8 +51,10 @@ $$
 \ea
 $$ {#eq-prf-cdf-uniform}
 
-The [event](#def-event) $\set{\cdff{X} \le p}$ is at least as large as $\set{\cdff{X} < p}$.
-[For every](@mcs:def-universal-quantifier) $u$ in $(p, 1)$:
+The [event](#def-event) $\set{\cdff{X} \le p}$ contains the event $\set{\cdff{X} < p}$.
+[For every](@mcs:def-universal-quantifier) $u$ in $(p, 1)$,
+the event $\set{\cdff{X} < u}$ contains both.
+So @thm-prob-monotone gives:
 
 $$
 \ba

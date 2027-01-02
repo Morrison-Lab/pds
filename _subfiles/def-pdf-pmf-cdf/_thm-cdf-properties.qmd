@@ -21,20 +21,21 @@ $$ {#eq-cdf-properties}
 ::: proof
 
 *Non-decreasing.*
-For $s < t$, $\{X \le t\}$ is the [disjoint](@mcs:def-disjoint-sets) [union](@mcs:def-union) of $\{X \le s\}$ and $\{s < X \le t\}$,
-so [finite additivity](probability-basics.qmd#cor-probability-finitely-additive) gives:
+For $s < t$,
+the [event](#def-event) $\set{X \le s}$ is a [subset of](@mcs:def-subset) the event $\set{X \le t}$,
+so @thm-prob-monotone gives:
 
 $$
 \ba
 \cdff{t}
-&= \Pr(X \le s) + \Pr(s < X \le t)
-&& \text{(additivity, and the definition of the CDF)} \\
-&\ge \Pr(X \le s)
-&& \text{(probabilities are non-negative)} \\
+&= \Prf{X \le t}
+&& \text{(definition of the CDF)} \\
+&\ge \Prf{X \le s}
+&& \text{(a larger event)} \\
 &= \cdff{s}
 && \text{(definition of the CDF)}
 \ea
-$$
+$$ {#eq-prf-cdf-non-decreasing}
 
 *Limit at $-\infty$.*
 The [events](#def-event) $A_n = \{X \le -n\}$, $n = 1, 2, \ldots$, are decreasing,
