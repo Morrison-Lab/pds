@@ -1,0 +1,26 @@
+::: {#sol-two-machines}
+<!-- check-literal-math-letters: ignore-file -->
+<!-- The T with subscripts A and B are the two failure times. -->
+
+Let $T_A$ and $T_B$ be the two failure times in years.
+For $t \ge 0$,
+@exm-exp-survfn shows that a time with the [exponential distribution with rate](#def-exponential) $\rate$ is greater than $t$ with [probability](#def-probability) $\ef{-\rate t}$.
+Both machines still work after half a year [exactly when](@mcs:def-iff) both times are greater than $\tfrac{1}{2}$:
+
+$$
+\ba
+&\Prf{T_A > \tfrac{1}{2}, \ T_B > \tfrac{1}{2}} \\
+&= \Prf{T_A > \tfrac{1}{2}} \cd \Prf{T_B > \tfrac{1}{2}}
+&& \text{(independence)} \\
+&= \ef{-1 \cd \frac{1}{2}} \cd \ef{-2 \cd \frac{1}{2}}
+&& \text{(@exm-exp-survfn)} \\
+&= \ef{-\frac{3}{2}}
+&& \text{(add the exponents)} \\
+&\approx 0.223
+&& \text{(round)}
+\ea
+$$ {#eq-sol-two-machines}
+
+The probability is about $0.223$.
+
+:::

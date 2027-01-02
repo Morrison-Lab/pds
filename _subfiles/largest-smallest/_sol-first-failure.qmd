@@ -1,0 +1,28 @@
+::: {#sol-first-failure}
+<!-- check-literal-math-letters: ignore-file -->
+<!-- The T with subscripts A and B are the two failure times, and s and t are their values. -->
+
+Let $T_A$ and $T_B$ be the two failure times in years.
+@thm-indpt-density shows that the product of their [densities](#def-pdf) is a [joint density](#def-joint-pdf).
+Both densities are $0$ at negative numbers.
+Machine A fails first [exactly when](@mcs:def-iff) the value $s$ of $T_A$ is below the value $t$ of $T_B$:
+
+$$
+\ba
+&\Prf{T_A < T_B} \\
+&= \int_0^{\infty} \int_s^{\infty} \ef{-s} \cd 2 \ef{-2 t} \, \diffl t \, \diffl s
+&& \text{(joint density)} \\
+&= \int_0^{\infty} \ef{-s} \int_s^{\infty} 2 \ef{-2 t} \, \diffl t \, \diffl s
+&& \text{(constant in } t \text{)} \\
+&= \int_0^{\infty} \ef{-s} \, \ef{-2 s} \, \diffl s
+&& \text{(@exm-exp-survfn)} \\
+&= \int_0^{\infty} \ef{-3 s} \, \diffl s
+&& \text{(add the exponents)} \\
+&= \tfrac{1}{3}
+&& \text{(integrate)}
+\ea
+$$ {#eq-sol-first-failure}
+
+The [probability](#def-probability) is $\tfrac{1}{3}$.
+
+:::

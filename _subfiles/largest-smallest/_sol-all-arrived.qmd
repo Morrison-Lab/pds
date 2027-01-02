@@ -1,0 +1,23 @@
+::: {#sol-all-arrived}
+<!-- check-literal-math-letters: ignore-file -->
+<!-- The numbered T are the three arrival times. -->
+
+Let $T_1$, $T_2$, and $T_3$ be the arrival times in hours.
+All three friends have arrived by half an hour after the door opens
+[exactly when](@mcs:def-iff) each of the three times is at most $\tfrac{1}{2}$:
+
+$$
+\ba
+&\Prf{T_1 \le \tfrac{1}{2}, \ T_2 \le \tfrac{1}{2}, \ T_3 \le \tfrac{1}{2}} \\
+&= \Prf{T_1 \le \tfrac{1}{2}} \cd \Prf{T_2 \le \tfrac{1}{2}} \cd \Prf{T_3 \le \tfrac{1}{2}}
+&& \text{(independence)} \\
+&= \tfrac{1}{2} \cd \tfrac{1}{2} \cd \tfrac{1}{2}
+&& \text{(uniform distribution)} \\
+&= \tfrac{1}{8}
+&& \text{(multiply)}
+\ea
+$$ {#eq-sol-all-arrived}
+
+The [probability](#def-probability) is $\tfrac{1}{8}$.
+
+:::

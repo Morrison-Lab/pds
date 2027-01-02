@@ -1,0 +1,45 @@
+::: {#thm-first-exponential}
+#### An exponential time comes first with probability equal to its share of the two rates
+<!-- check-literal-math-letters: ignore-file -->
+<!-- The two T are exponential random variables, and s and t are their values. -->
+
+Let $T_1$ and $T_2$ be [independent](#def-indpt) [random variables](#def-random-variable)
+that have the [exponential distributions with rates](#def-exponential) $\rate_1$ and $\rate_2$.
+The [probability](#def-probability) $\Prf{T_1 < T_2}$ that $T_1$ comes first is $\rate_1$ divided by the [sum](@mds:def-summation) of the two [rates](#def-event-rate)
+[@wikipedia_exponential_distribution]:
+
+$$
+\Prf{T_1 < T_2} = \frac{\rate_1}{\rate_1 + \rate_2}
+$$ {#eq-first-exponential}
+
+:::
+
+::: proof
+
+@thm-indpt-density shows that the product of the two [densities](#def-pdf) is a [joint density](#def-joint-pdf) of $T_1$ and $T_2$.
+Both densities are $0$ at negative numbers,
+so the [integrals](@mds:def-integral) start at $0$ or above.
+$T_1$ comes first [exactly when](@mcs:def-iff) the value $s$ of $T_1$ is below the value $t$ of $T_2$:
+
+$$
+\ba
+&\Prf{T_1 < T_2} \\
+&= \int_0^{\infty} \int_s^{\infty} \rate_1 \ef{-\rate_1 s} \, \rate_2 \ef{-\rate_2 t} \, \diffl t \, \diffl s
+&& \text{(joint density)} \\
+&= \int_0^{\infty} \rate_1 \ef{-\rate_1 s} \int_s^{\infty} \rate_2 \ef{-\rate_2 t} \, \diffl t \, \diffl s
+&& \text{(constant in } t \text{)} \\
+&= \int_0^{\infty} \rate_1 \ef{-\rate_1 s} \, \ef{-\rate_2 s} \, \diffl s
+&& \text{(@exm-exp-survfn)} \\
+&= \int_0^{\infty} \rate_1 \ef{-(\rate_1 + \rate_2) s} \, \diffl s
+&& \text{(add the exponents)} \\
+&= \frac{\rate_1}{\rate_1 + \rate_2} \int_0^{\infty} (\rate_1 + \rate_2) \, \ef{-(\rate_1 + \rate_2) s} \, \diffl s
+&& \text{(multiply and divide)} \\
+&= \frac{\rate_1}{\rate_1 + \rate_2}
+&& \text{(density integrates to 1)}
+\ea
+$$ {#eq-prf-first-exponential}
+
+The last [integrand](@mds:def-integrand) is the [exponential density with rate](#def-exponential) $\rate_1 + \rate_2$,
+so its [integral](@mds:def-integral) is $1$.
+
+:::

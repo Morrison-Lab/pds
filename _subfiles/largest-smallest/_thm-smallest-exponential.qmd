@@ -1,0 +1,45 @@
+::: {#thm-smallest-exponential}
+#### The smallest of independent exponential variables is exponential
+<!-- check-literal-math-letters: ignore-file -->
+<!-- The numbered T are exponential random variables, L is the smallest of them, E is an exponential variable, and t is a number. -->
+
+Let $\dsn{T}$ be [independent](#def-indpt) [random variables](#def-random-variable),
+where $T_i$ has the [exponential distribution with rate](#def-exponential) $\rate_i$.
+Let $L$ be the [smallest](@mds:def-minimum) of them.
+Then $L$ has the [exponential distribution](#def-exponential) too,
+and its [rate](#def-event-rate) is the [sum](@mds:def-summation) of the $n$ rates
+[@wikipedia_exponential_distribution].
+For $t \ge 0$:
+
+$$
+\Prf{L > t} = \ef{-\paren{\sumin{\rate_i}} t}
+$$ {#eq-smallest-exponential}
+
+:::
+
+::: proof
+
+For $t \ge 0$:
+
+$$
+\ba
+\Prf{L > t}
+&= \prodin{\Prf{T_i > t}}
+&& \text{(@thm-survival-smallest)} \\
+&= \prodin{\ef{-\rate_i t}}
+&& \text{(@exm-exp-survfn)} \\
+&= \ef{-\sumin{\rate_i t}}
+&& \text{(add the exponents)} \\
+&= \ef{-\paren{\sumin{\rate_i}} t}
+&& \text{(factor out } t \text{)}
+\ea
+$$ {#eq-prf-smallest-exponential}
+
+Let $E$ be a variable that has the [exponential distribution with rate](#def-exponential) $\sumin{\rate_i}$.
+@exm-exp-survfn shows that $\Prf{E > t}$ has the same value as $\Prf{L > t}$.
+For $t < 0$, both $L$ and $E$ are greater than $t$ with [probability](#def-probability) $1$.
+So $L$ and $E$ have the same [survival function](#def-surv-fn).
+By @thm-survival-expressions-1 the two have the same [CDF](#def-cdf),
+and by @thm-cdf-characterizes the same [distribution](#def-distribution).
+
+:::

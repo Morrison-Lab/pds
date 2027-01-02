@@ -108,6 +108,10 @@ Some key results are listed here, organized by topic:
   the [PMF](#thm-pmf-sum) and the [density](#thm-density-sum) of a sum,
   the [convolution](#def-convolution) of two functions,
   and sums of [Gaussian](#thm-gaussian-sum) and [gamma](#thm-gamma-sum) variables
+- [The largest and the smallest of independent variables](largest-smallest.qmd): <!-- check-title-references: allow: this list names pages -->
+  the [CDF of the largest](#thm-cdf-largest), the [survival function of the smallest](#thm-survival-smallest),
+  the [smallest of several exponential times](#thm-smallest-exponential),
+  and [which of two comes first](#thm-first-exponential)
 - [Chaos and probability](chaos.qmd): <!-- check-title-references: allow: this list names pages -->
   the [doubling map](#def-doubling-map), [sensitive dependence on the start](#def-sensitive-dependence),
   and [how a rule without chance gives coin flips](#thm-doubling-coin-flips)

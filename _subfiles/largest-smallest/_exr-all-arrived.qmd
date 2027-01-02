@@ -1,0 +1,9 @@
+::: {#exr-all-arrived}
+#### Three friends who all arrive early
+
+Three friends arrive for dinner at [independent](#def-indpt) times.
+Each arrival time has the [uniform distribution](#def-uniform) between $0$ and $1$ hour after the door opens.
+
+What is the [probability](#def-probability) that all three have arrived by half an hour after the door opens?
+
+:::

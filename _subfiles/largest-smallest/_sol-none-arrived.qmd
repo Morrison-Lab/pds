@@ -1,0 +1,23 @@
+::: {#sol-none-arrived}
+<!-- check-literal-math-letters: ignore-file -->
+<!-- The numbered T are the three arrival times. -->
+
+Let $T_1$, $T_2$, and $T_3$ be the arrival times in hours.
+No friend has arrived by $0.2$ hours after the door opens
+[exactly when](@mcs:def-iff) each of the three times is greater than $0.2$:
+
+$$
+\ba
+&\Prf{T_1 > 0.2, \ T_2 > 0.2, \ T_3 > 0.2} \\
+&= \Prf{T_1 > 0.2} \cd \Prf{T_2 > 0.2} \cd \Prf{T_3 > 0.2}
+&& \text{(independence)} \\
+&= 0.8 \cd 0.8 \cd 0.8
+&& \text{(uniform distribution)} \\
+&= 0.512
+&& \text{(multiply)}
+\ea
+$$ {#eq-sol-none-arrived}
+
+The [probability](#def-probability) is $0.512$.
+
+:::

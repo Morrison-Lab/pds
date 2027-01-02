@@ -1,0 +1,86 @@
+---
+title: "The largest and the smallest of independent variables"
+format:
+  html: default
+  revealjs:
+    output-file: largest-smallest-slides.html
+  pdf:
+    output-file: largest-smallest-handout.pdf
+  docx:
+    output-file: largest-smallest.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+The [largest](@mds:def-maximum) of several [independent](#def-indpt) [random variables](#def-random-variable) is a random variable too,
+and so is the [smallest](@mds:def-minimum).
+This page finds their [distributions](#def-distribution).
+
+# The largest {#sec-largest}
+
+{{< include pds/_subfiles/largest-smallest/_exr-all-arrived.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/largest-smallest/_sol-all-arrived.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/largest-smallest/_thm-cdf-largest.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/largest-smallest/_exm-cdf-largest.qmd >}}
+
+# The smallest {#sec-smallest}
+
+{{< include pds/_subfiles/largest-smallest/_exr-none-arrived.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/largest-smallest/_sol-none-arrived.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/largest-smallest/_thm-survival-smallest.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/largest-smallest/_exm-survival-smallest.qmd >}}
+
+# Exponential times {#sec-smallest-exponential}
+
+{{< include pds/_subfiles/largest-smallest/_exr-two-machines.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/largest-smallest/_sol-two-machines.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/largest-smallest/_thm-smallest-exponential.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/largest-smallest/_exm-smallest-exponential.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/largest-smallest/_exr-first-failure.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/largest-smallest/_sol-first-failure.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/largest-smallest/_thm-first-exponential.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/largest-smallest/_exm-first-exponential.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
