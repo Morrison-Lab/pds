@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 21:43:36 (PST)
+Last modified: 2027-01-01 22:25:59 (PST)
 
 # 1 A rule without chance
 

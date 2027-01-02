@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 21:43:36 (PST)
+Last modified: 2027-01-01 22:25:59 (PST)
 
 In a fair game, your mean winnings after the next round are what you have now, no matter how the earlier rounds went. A [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of [random variables](random-variables.llms.md#def-random-variable) with this property is a [martingale](#def-martingale). Shares, forecasts, and fair bets can all be martingales.
 
@@ -795,7 +795,167 @@ In a fair game, your mean winnings after the next round are what you have now, n
 >
 > [Theorem 5](#thm-optional-stopping) does not apply, because no number $n$ is at least as large as every value of $T$. No player has enough money for this strategy: after 20 losses the next stake is $2^{20}$ dollars, more than a million.
 
-# 6 Further reading
+# 6 Reaching a high value in a fair game
+
+> **NOTE:**
+>
+> **Exercise 5 (Multiplying one’s money by ten in a fair game)**
+>
+> A player starts with 1 dollar and makes fair bets. No bet is larger than what the player has, so the player never owes money. The player quits on reaching 10 dollars or more, and after round 50 at the latest. The amount won or lost in each round is a [discrete random variable](random-variables.llms.md#def-discrete-rv), and the amounts of money after each round are a [martingale](#def-martingale) for these variables.
+>
+> Show that the [probability](probability-basics.llms.md#def-probability) of reaching 10 dollars is at most $\frac{1}{10}$.
+
+> **NOTE:**
+>
+> *Solution 5*.
+>
+> The player quits at a [stopping time](#def-stopping-time), because the rounds so far decide whether to quit now. This time is at most 50. [Theorem 5](#thm-optional-stopping) says that the player quits with a [mean](expectation.llms.md#def-expectation) of 1 dollar.
+>
+> Let $a$ be the [probability](probability-basics.llms.md#def-probability) of reaching 10 dollars. If the player reaches 10 dollars, then the amount at the end is at least 10 dollars. If not, it is at least 0 dollars:
+>
+> $$\begin{aligned}
+> 1
+> &\ge a \cdot 10 + (1 - a) \cdot 0
+> && \text{(mean amount at the end)} \\
+> &= 10 a
+> && \text{(multiply)}
+> \end{aligned}
+> \tag{37}$$
+>
+> So $a$ is at most $\frac{1}{10}$.
+
+> **NOTE:**
+>
+> **Theorem 6 (Ville’s inequality: a nonnegative martingale is at or above a level at some time with probability at most its first value over the level)**
+>
+> Let $M_{0}, M_{1}, \ldots$ be a [martingale](#def-martingale) whose values are never negative, where [for every](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) $n$ the variables $X_1, \ldots, X_n$ have a [density](random-variables.llms.md#def-density-measure) $\mathbb{f}$ as in [Theorem 1](#thm-lie-list). Let $c$ be a positive number ($c > 0$). Let $B$ be the [event](probability-basics.llms.md#def-event) that the martingale is at least $c$ at one or more times. The [probability](probability-basics.llms.md#def-probability) $\Pr(B)$ of this event is at most the first value $M_{0}$ over the level $c$ [\[8\]](#ref-wikipedia_villes_inequality):
+>
+> $$\Pr(B) \le \frac{M_{0}}{c}
+> \tag{38}$$
+
+> **NOTE:**
+>
+> *Proof*. If $M_{0} \ge c$, then $M_{0} / c$ is at least $1$, and no [probability](probability-basics.llms.md#def-probability) is larger than $1$. So let $M_{0} < c$.
+>
+> **The first** $n$ times. Let $n$ be a [positive integer](https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer). Let $T$ be the first time up to $n$ at which the [martingale](#def-martingale) is at least $c$. If there is no such time, let $T$ be $n$. The time $T$ is never $0$. [For every](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) $i$ from $1$ to $n - 1$, the first $i$ variables decide whether $T = i$:
+>
+> $${\mathbb{1}\mathopen{}\left(T = i\right)\mathclose{}}
+> = {\mathbb{1}\mathopen{}\left(M_{1} < c\right)\mathclose{}} \cdots {\mathbb{1}\mathopen{}\left(M_{i- 1} < c\right)\mathclose{}} \cdot{\mathbb{1}\mathopen{}\left(M_{i} \ge c\right)\mathclose{}}
+> \tag{39}$$
+>
+> The first $n - 1$ variables decide whether $T = n$, because $T = n$ when none of the times before $n$ is $T$. So $T$ is a [stopping time](#def-stopping-time) with $T \le n$.
+>
+> If $M_{T} \ge c$, then $c \cdot{\mathbb{1}\mathopen{}\left(M_{T} \ge c\right)\mathclose{}}$ is $c$, which is at most $M_{T}$. If not, it is $0$, which is at most $M_{T}$ too. So [Theorem: The expectation of a random variable is at most the expectation of any variable that is never smaller](expectation.llms.md#thm-expectation-monotone) says that its [mean](expectation.llms.md#def-expectation) is at most the mean of $M_{T}$:
+>
+> $$\begin{aligned}
+> c \cdot\Pr(M_{T} \ge c)
+> &= {\mathbb{E}\mathopen{}\left[c \cdot{\mathbb{1}\mathopen{}\left(M_{T} \ge c\right)\mathclose{}}\right]\mathclose{}}
+> && \text{(mean of an indicator)} \\
+> &\le {\mathbb{E}\mathopen{}\left[M_{T}\right]\mathclose{}}
+> && \text{(compare the means)} \\
+> &= M_{0}
+> && \text{(}\href{#thm-optional-stopping}{\text{Theorem~5}}\text{)}
+> \end{aligned}
+> \tag{40}$$
+>
+> **All times.** For each $i\ge 1$, let $A_i$ be the [event](probability-basics.llms.md#def-event) that $i$ is the first time with $M_{i} \ge c$. No two of these events can happen together, and [Corollary: Probability measures are finitely additive](probability-basics.llms.md#cor-probability-finitely-additive) adds the probabilities of such events. The event $B$ happens [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) one of them does. One of $A_1, \ldots, A_n$ happens exactly when $M_{T} \ge c$:
+>
+> $$\begin{aligned}
+> \sum_{i= 1}^{n} \Pr(A_i)
+> &= \Pr(M_{T} \ge c)
+> && \text{(no two happen together)} \\
+> &\le \frac{M_{0}}{c}
+> && \text{(}\href{#eq-ville-finite}{\text{Equation~40}}\text{, divided by } c \text{)}
+> \end{aligned}
+> \tag{41}$$
+>
+> The right side is the same [for every](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) $n$, so the [infinite sum](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-infinite-sum) is at most $M_{0} / c$ too:
+>
+> $$\begin{aligned}
+> \Pr(B)
+> &= \sum_{i= 1}^{\infty} \Pr(A_i)
+> && \text{(}\href{probability-basics.html#thm-kolmogorov-axioms}{\text{Theorem: Kolmogorov axioms}}\text{)} \\
+> &\le \frac{M_{0}}{c}
+> && \text{(}\href{#eq-ville-partial}{\text{Equation~41}}\text{ for every } n \text{)}
+> \end{aligned}
+> \tag{42}$$
+
+> **NOTE:**
+>
+> **Example 10 (Checking a fair coin after every flip)**
+>
+> A friend says that the flips of a coin are [independent](independence.llms.md#def-indpt), and that each flip is heads with [probability](probability-basics.llms.md#def-probability) $0.6$. In fact the flips are independent, but the coin is fair. Let $X_i$ be $1$ if flip $i$ is heads, and $0$ if it is tails.
+>
+> The friend’s claim gives a probability to the first $i$ flips, and so does a fair coin. Let $M_{i}$ be the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the first probability to the second, with $M_{0} = 1$. Heads multiplies the ratio by $0.6 / 0.5 = 1.2$, and tails multiplies it by $0.4 / 0.5 = 0.8$. The first $i$ flips decide $M_{i}$, which is a product of positive numbers and is at most $1.2^i$. Its [mean](expectation.llms.md#def-expectation) given the earlier flips is the ratio before the flip:
+>
+> $$\begin{aligned}
+> &{{\mathbb{E}\mathopen{}\left[M_{i} \mid X_1, \ldots, X_{i- 1}\right]\mathclose{}}} \\
+> &= \tfrac{1}{2} \cdot 1.2 \, M_{i- 1} + \tfrac{1}{2} \cdot 0.8 \, M_{i- 1}
+> && \text{(fair coin, independent flips)} \\
+> &= M_{i- 1}
+> && \text{(add)}
+> \end{aligned}
+> \tag{43}$$
+>
+> So the ratio is a [martingale](#def-martingale), and it is never negative.
+>
+> A person checks the ratio after every flip, and stops to agree with the friend as soon as it is at least $20$. [Theorem 6](#thm-ville) with $c = 20$ says that this mistake has probability at most $\frac{1}{20} = 0.05$, however long the person goes on. [Figure 6](#fig-ville) shows the probability that the person has made the mistake by each flip. It never goes down as the person looks again, but it stays below $0.05$.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > n_flips <- 1000
+> > heads <- 0:n_flips
+> > log_up <- log(1.2)
+> > log_down <- log(0.8)
+> > log_level <- log(20)
+> > # Probability of each count of heads, ratio below 20 so far
+> > below <- as.numeric(heads == 0)
+> > first_reach <- numeric(n_flips)
+> > for (flip in seq_len(n_flips)) {
+> >   one_less_head <- dplyr::lag(below, default = 0)
+> >   below <- (below + one_less_head) / 2
+> >   log_ratio <- heads * log_up + (flip - heads) * log_down
+> >   is_reached <- log_ratio >= log_level
+> >   first_reach[flip] <- sum(below[is_reached])
+> >   below[is_reached] <- 0
+> > }
+> > flip_numbers <- seq_len(n_flips)
+> > mistake_so_far <- cumsum(first_reach)
+> > mistakes <- tibble::tibble(
+> >   flips = flip_numbers,
+> >   mistake = mistake_so_far
+> > )
+> > upper_limit <- 0.05
+> > flips_label <- "Number of flips"
+> > mistake_label <- "Probability of a mistake so far"
+> >
+> > mistakes |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = flips,
+> >     y = mistake
+> >   ) +
+> >   ggplot2::geom_step(color = "#0072B2") +
+> >   ggplot2::geom_hline(
+> >     yintercept = upper_limit,
+> >     linetype = "dashed"
+> >   ) +
+> >   ggplot2::expand_limits(y = 0) +
+> >   ggplot2::labs(
+> >     x = flips_label,
+> >     y = mistake_label
+> >   ) +
+> >   ggplot2::theme_minimal()
+> > ```
+> >
+> > [![The probability that the ratio has reached 20, against the number of flips from 1 to 1000. It is 0 for the first 16 flips, rises quickly to 0.035 at flip 200 and more slowly to 0.045 at flip 500, and then stays near 0.046. A dashed horizontal line marks the upper limit 0.05.](martingales_files/figure-html/unnamed-chunk-6-1.png)](martingales_files/figure-html/unnamed-chunk-6-1.png "Figure 6: The probability that the ratio has been at least 20 by each flip of a fair coin. The dashes mark 0.05, the largest value that Theorem 6 allows.")
+> >
+> > Figure 6: The [probability](probability-basics.llms.md#def-probability) that the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) has been at least $20$ by each flip of a fair coin. The dashes mark $0.05$, the largest value that [Theorem 6](#thm-ville) allows.
+
+# 7 Further reading
 
 - Section 35 of Billingsley [\[3\]](#ref-billingsley1995probability) defines [martingales](#def-martingale), and proves much more about them.
 
@@ -834,5 +994,9 @@ Wiktionary contributors, “Stopping time — Wiktionary, the free dictionary.�
 \[7\]
 
 Wikipedia contributors, “Optional stopping theorem — Wikipedia, the free encyclopedia.” 2027. Available: <https://en.wikipedia.org/wiki/Optional_stopping_theorem>
+
+\[8\]
+
+Wikipedia contributors, “Ville’s inequality — Wikipedia, the free encyclopedia.” 2027. Available: <https://en.wikipedia.org/wiki/Ville%27s_inequality>
 
 Back to top

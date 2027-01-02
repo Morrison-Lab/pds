@@ -3878,7 +3878,7 @@
    "kind": "thm",
    "title": "The absolute value of an expectation is at most the expectation of the absolute value",
    "external": false,
-   "position": 13
+   "position": 14
   },
   {
    "id": "pds/expectation#thm-bernoulli-mean",
@@ -3891,6 +3891,16 @@
    "position": 6
   },
   {
+   "id": "pds/expectation#thm-both-sides-of-mean",
+   "site": "pds",
+   "page": "expectation",
+   "div": "thm-both-sides-of-mean",
+   "kind": "thm",
+   "title": "A random variable is at most its mean with a positive probability, and at least its mean with a positive probability",
+   "external": false,
+   "position": 16
+  },
+  {
    "id": "pds/expectation#thm-expectation-density",
    "site": "pds",
    "page": "expectation",
@@ -3899,6 +3909,16 @@
    "title": "The expectation is the integral of $x$ times a density",
    "external": false,
    "position": 1
+  },
+  {
+   "id": "pds/expectation#thm-expectation-monotone",
+   "site": "pds",
+   "page": "expectation",
+   "div": "thm-expectation-monotone",
+   "kind": "thm",
+   "title": "The expectation of a random variable is at most the expectation of any variable that is never smaller",
+   "external": false,
+   "position": 13
   },
   {
    "id": "pds/expectation#thm-linearity-expectation",
@@ -3921,6 +3941,16 @@
    "position": 8
   },
   {
+   "id": "pds/expectation#thm-outcome-at-most-mean",
+   "site": "pds",
+   "page": "expectation",
+   "div": "thm-outcome-at-most-mean",
+   "kind": "thm",
+   "title": "A random variable is at or below its mean for at least one outcome",
+   "external": false,
+   "position": 17
+  },
+  {
    "id": "pds/expectation#thm-sample-mean-expectation",
    "site": "pds",
    "page": "expectation",
@@ -3938,7 +3968,7 @@
    "kind": "thm",
    "title": "The mean of a nonnegative random variable is 0 exactly when the variable is 0 with probability 1",
    "external": false,
-   "position": 14
+   "position": 15
   },
   {
    "id": "pds/fubini-tonelli#cor-fubini-joint",
@@ -5179,6 +5209,16 @@
    "title": "Conditioning on more of the variables first changes nothing",
    "external": false,
    "position": 1
+  },
+  {
+   "id": "pds/martingales#thm-ville",
+   "site": "pds",
+   "page": "martingales",
+   "div": "thm-ville",
+   "kind": "thm",
+   "title": "Ville's inequality: a nonnegative martingale is at or above a level at some time with probability at most its first value over the level",
+   "external": false,
+   "position": 8
   },
   {
    "id": "pds/matrix-gaussian#def-matrix-gaussian",
@@ -12064,6 +12104,10 @@
   ],
   [
    "pds/expectation#thm-abs-expectation",
+   "pds/expectation#thm-expectation-monotone"
+  ],
+  [
+   "pds/expectation#thm-abs-expectation",
    "pds/expectation#thm-linearity-expectation"
   ],
   [
@@ -12077,6 +12121,38 @@
   [
    "pds/expectation#thm-bernoulli-mean",
    "pds/random-variables#def-bernoulli"
+  ],
+  [
+   "pds/expectation#thm-both-sides-of-mean",
+   "mds/algebra-basics#def-absolute-value"
+  ],
+  [
+   "pds/expectation#thm-both-sides-of-mean",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/expectation#thm-both-sides-of-mean",
+   "pds/expectation#thm-linearity-expectation"
+  ],
+  [
+   "pds/expectation#thm-both-sides-of-mean",
+   "pds/expectation#thm-zero-mean"
+  ],
+  [
+   "pds/expectation#thm-both-sides-of-mean",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "pds/expectation#thm-both-sides-of-mean",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/expectation#thm-both-sides-of-mean",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "pds/expectation#thm-both-sides-of-mean",
+   "pds/random-variables#def-random-variable"
   ],
   [
    "pds/expectation#thm-expectation-density",
@@ -12140,6 +12216,30 @@
   ],
   [
    "pds/expectation#thm-expectation-density",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "pds/expectation#thm-expectation-monotone",
+   "mds/measures-integrals#def-integral"
+  ],
+  [
+   "pds/expectation#thm-expectation-monotone",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/expectation#thm-expectation-monotone",
+   "pds/expectation#thm-linearity-expectation"
+  ],
+  [
+   "pds/expectation#thm-expectation-monotone",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/expectation#thm-expectation-monotone",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "pds/expectation#thm-expectation-monotone",
    "pds/random-variables#def-random-variable"
   ],
   [
@@ -12279,6 +12379,46 @@
    "pds/random-variables#def-range"
   ],
   [
+   "pds/expectation#thm-outcome-at-most-mean",
+   "mcs/sets#def-empty-set"
+  ],
+  [
+   "pds/expectation#thm-outcome-at-most-mean",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "pds/expectation#thm-outcome-at-most-mean",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/expectation#thm-outcome-at-most-mean",
+   "pds/expectation#thm-both-sides-of-mean"
+  ],
+  [
+   "pds/expectation#thm-outcome-at-most-mean",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "pds/expectation#thm-outcome-at-most-mean",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "pds/expectation#thm-outcome-at-most-mean",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/expectation#thm-outcome-at-most-mean",
+   "pds/probability-basics#def-sample-space"
+  ],
+  [
+   "pds/expectation#thm-outcome-at-most-mean",
+   "pds/probability-basics#thm-prob-monotone"
+  ],
+  [
+   "pds/expectation#thm-outcome-at-most-mean",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
    "pds/expectation#thm-sample-mean-expectation",
    "mcs/sets#def-positive-integer"
   ],
@@ -12321,6 +12461,10 @@
   [
    "pds/expectation#thm-zero-mean",
    "pds/expectation#thm-bernoulli-mean"
+  ],
+  [
+   "pds/expectation#thm-zero-mean",
+   "pds/expectation#thm-expectation-monotone"
   ],
   [
    "pds/expectation#thm-zero-mean",
@@ -16397,6 +16541,30 @@
   [
    "pds/martingales#thm-tower-list",
    "pds/random-variables#def-random-variable"
+  ],
+  [
+   "pds/martingales#thm-ville",
+   "mcs/predicates-quantifiers#def-universal-quantifier"
+  ],
+  [
+   "pds/martingales#thm-ville",
+   "pds/martingales#def-martingale"
+  ],
+  [
+   "pds/martingales#thm-ville",
+   "pds/martingales#thm-lie-list"
+  ],
+  [
+   "pds/martingales#thm-ville",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "pds/martingales#thm-ville",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/martingales#thm-ville",
+   "pds/random-variables#def-density-measure"
   ],
   [
    "pds/matrix-gaussian#def-matrix-gaussian",

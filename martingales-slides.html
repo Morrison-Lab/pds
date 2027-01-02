@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 21:43:36 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 22:25:59 (PST)</p>
 </section><section class="slide level2"><p>In a fair game, your mean winnings after the next round are what you have now, no matter how the earlier rounds went. A <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence" class="cross-site-xref">sequence</a> of <a href="random-variables.html#def-random-variable">random variables</a> with this property is a <a href="#/def-martingale">martingale</a>. Shares, forecasts, and fair bets can all be martingales.</p>
 </section><section id="sec-tower-list" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Conditioning on more and more variables</h2>
@@ -1110,8 +1110,159 @@ Figure&nbsp;5: Chance and size of the loss when the player doubles the stake aft
 \tag{36}\]</span></span></p>
 <p><a href="#/thm-optional-stopping" class="quarto-xref">Theorem&nbsp;5</a> does not apply, because no number <span class="math inline">\(n\)</span> is at least as large as every value of <span class="math inline">\(T\)</span>. No player has enough money for this strategy: after 20 losses the next stake is <span class="math inline">\(2^{20}\)</span> dollars, more than a million.</p>
 </div>
-</section><section id="further-reading" class="slide level2" data-number="6"><h2>
-<span class="header-section-number">6</span> Further reading</h2>
+</section><section id="sec-ville" class="slide level2" data-number="6"><h2>
+<span class="header-section-number">6</span> Reaching a high value in a fair game</h2>
+</section><section class="slide level2"><div id="exr-ten-times-money" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 5 (Multiplying one’s money by ten in a fair game)</strong></span> &nbsp;</p>
+<!-- no-figure: the answer is one number -->
+<p>A player starts with 1 dollar and makes fair bets. No bet is larger than what the player has, so the player never owes money. The player quits on reaching 10 dollars or more, and after round 50 at the latest. The amount won or lost in each round is a <a href="random-variables.html#def-discrete-rv">discrete random variable</a>, and the amounts of money after each round are a <a href="#/def-martingale">martingale</a> for these variables.</p>
+<p>Show that the <a href="probability-basics.html#def-probability">probability</a> of reaching 10 dollars is at most <span class="math inline">\(\frac{1}{10}\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="sol-ten-times-money" class="proof solution">
+<p><span class="proof-title"><em>Solution 5</em>. </span></p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- a is the probability of reaching 10 dollars. -->
+<p>The player quits at a <a href="#/def-stopping-time">stopping time</a>, because the rounds so far decide whether to quit now. This time is at most 50. <a href="#/thm-optional-stopping" class="quarto-xref">Theorem&nbsp;5</a> says that the player quits with a <a href="expectation.html#def-expectation">mean</a> of 1 dollar.</p>
+<p>Let <span class="math inline">\(a\)</span> be the <a href="probability-basics.html#def-probability">probability</a> of reaching 10 dollars. If the player reaches 10 dollars, then the amount at the end is at least 10 dollars. If not, it is at least 0 dollars:</p>
+<p><span id="eq-sol-ten-times-money"><span class="math display">\[
+\begin{aligned}
+1
+&amp;\ge a \cdot 10 + (1 - a) \cdot 0
+&amp;&amp; \text{(mean amount at the end)} \\
+&amp;= 10 a
+&amp;&amp; \text{(multiply)}
+\end{aligned}
+\tag{37}\]</span></span></p>
+<p>So <span class="math inline">\(a\)</span> is at most <span class="math inline">\(\frac{1}{10}\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="thm-ville" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 6 (Ville’s inequality: a nonnegative martingale is at or above a level at some time with probability at most its first value over the level)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- c is the level, n is a number of variables, T is a stopping time, and B and A with an index are events. -->
+<p>Let <span class="math inline">\(M_{0}, M_{1}, \ldots\)</span> be a <a href="#/def-martingale">martingale</a> whose values are never negative, where <a href="https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier" class="cross-site-xref">for every</a> <span class="math inline">\(n\)</span> the variables <span class="math inline">\(X_1, \ldots, X_n\)</span> have a <a href="random-variables.html#def-density-measure">density</a> <span class="math inline">\(\mathbb{f}\)</span> as in <a href="#/thm-lie-list" class="quarto-xref">Theorem&nbsp;1</a>. Let <span class="math inline">\(c\)</span> be a positive number (<span class="math inline">\(c &gt; 0\)</span>). Let <span class="math inline">\(B\)</span> be the <a href="probability-basics.html#def-event">event</a> that the martingale is at least <span class="math inline">\(c\)</span> at one or more times. The <a href="probability-basics.html#def-probability">probability</a> <span class="math inline">\(\Pr(B)\)</span> of this event is at most the first value <span class="math inline">\(M_{0}\)</span> over the level <span class="math inline">\(c\)</span> <span class="citation" data-cites="wikipedia_villes_inequality"><a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>:</p>
+<p><span id="eq-ville"><span class="math display">\[
+\Pr(B) \le \frac{M_{0}}{c}
+\tag{38}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>If <span class="math inline">\(M_{0} \ge c\)</span>, then <span class="math inline">\(M_{0} / c\)</span> is at least <span class="math inline">\(1\)</span>, and no <a href="probability-basics.html#def-probability">probability</a> is larger than <span class="math inline">\(1\)</span>. So let <span class="math inline">\(M_{0} &lt; c\)</span>.</p>
+<p><strong>The first <span class="math inline">\(n\)</span> times.</strong> Let <span class="math inline">\(n\)</span> be a <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer" class="cross-site-xref">positive integer</a>. Let <span class="math inline">\(T\)</span> be the first time up to <span class="math inline">\(n\)</span> at which the <a href="#/def-martingale">martingale</a> is at least <span class="math inline">\(c\)</span>. If there is no such time, let <span class="math inline">\(T\)</span> be <span class="math inline">\(n\)</span>. The time <span class="math inline">\(T\)</span> is never <span class="math inline">\(0\)</span>. <a href="https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier" class="cross-site-xref">For every</a> <span class="math inline">\(i\)</span> from <span class="math inline">\(1\)</span> to <span class="math inline">\(n - 1\)</span>, the first <span class="math inline">\(i\)</span> variables decide whether <span class="math inline">\(T = i\)</span>:</p>
+<p><span id="eq-ville-stopping-time"><span class="math display">\[
+{\mathbb{1}\mathopen{}\left(T = i\right)\mathclose{}}
+= {\mathbb{1}\mathopen{}\left(M_{1} &lt; c\right)\mathclose{}} \cdots {\mathbb{1}\mathopen{}\left(M_{i- 1} &lt; c\right)\mathclose{}} \cdot{\mathbb{1}\mathopen{}\left(M_{i} \ge c\right)\mathclose{}}
+\tag{39}\]</span></span></p>
+<p>The first <span class="math inline">\(n - 1\)</span> variables decide whether <span class="math inline">\(T = n\)</span>, because <span class="math inline">\(T = n\)</span> when none of the times before <span class="math inline">\(n\)</span> is <span class="math inline">\(T\)</span>. So <span class="math inline">\(T\)</span> is a <a href="#/def-stopping-time">stopping time</a> with <span class="math inline">\(T \le n\)</span>.</p>
+<p>If <span class="math inline">\(M_{T} \ge c\)</span>, then <span class="math inline">\(c \cdot{\mathbb{1}\mathopen{}\left(M_{T} \ge c\right)\mathclose{}}\)</span> is <span class="math inline">\(c\)</span>, which is at most <span class="math inline">\(M_{T}\)</span>. If not, it is <span class="math inline">\(0\)</span>, which is at most <span class="math inline">\(M_{T}\)</span> too. So <a href="expectation.html#thm-expectation-monotone">Theorem: The expectation of a random variable is at most the expectation of any variable that is never smaller</a> says that its <a href="expectation.html#def-expectation">mean</a> is at most the mean of <span class="math inline">\(M_{T}\)</span>:</p>
+<p><span id="eq-ville-finite"><span class="math display">\[
+\begin{aligned}
+c \cdot\Pr(M_{T} \ge c)
+&amp;= {\mathbb{E}\mathopen{}\left[c \cdot{\mathbb{1}\mathopen{}\left(M_{T} \ge c\right)\mathclose{}}\right]\mathclose{}}
+&amp;&amp; \text{(mean of an indicator)} \\
+&amp;\le {\mathbb{E}\mathopen{}\left[M_{T}\right]\mathclose{}}
+&amp;&amp; \text{(compare the means)} \\
+&amp;= M_{0}
+&amp;&amp; \text{(}\href{#thm-optional-stopping}{\text{Theorem~5}}\text{)}
+\end{aligned}
+\tag{40}\]</span></span></p>
+<p><strong>All times.</strong> For each <span class="math inline">\(i\ge 1\)</span>, let <span class="math inline">\(A_i\)</span> be the <a href="probability-basics.html#def-event">event</a> that <span class="math inline">\(i\)</span> is the first time with <span class="math inline">\(M_{i} \ge c\)</span>. No two of these events can happen together, and <a href="probability-basics.html#cor-probability-finitely-additive">Corollary: Probability measures are finitely additive</a> adds the probabilities of such events. The event <span class="math inline">\(B\)</span> happens <a href="https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff" class="cross-site-xref">exactly when</a> one of them does. One of <span class="math inline">\(A_1, \ldots, A_n\)</span> happens exactly when <span class="math inline">\(M_{T} \ge c\)</span>:</p>
+<p><span id="eq-ville-partial"><span class="math display">\[
+\begin{aligned}
+\sum_{i= 1}^{n} \Pr(A_i)
+&amp;= \Pr(M_{T} \ge c)
+&amp;&amp; \text{(no two happen together)} \\
+&amp;\le \frac{M_{0}}{c}
+&amp;&amp; \text{(}\href{#eq-ville-finite}{\text{Equation~40}}\text{, divided by } c \text{)}
+\end{aligned}
+\tag{41}\]</span></span></p>
+<p>The right side is the same <a href="https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier" class="cross-site-xref">for every</a> <span class="math inline">\(n\)</span>, so the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-infinite-sum" class="cross-site-xref">infinite sum</a> is at most <span class="math inline">\(M_{0} / c\)</span> too:</p>
+<p><span id="eq-ville-proof"><span class="math display">\[
+\begin{aligned}
+\Pr(B)
+&amp;= \sum_{i= 1}^{\infty} \Pr(A_i)
+&amp;&amp; \text{(}\href{probability-basics.html#thm-kolmogorov-axioms}{\text{Theorem: Kolmogorov axioms}}\text{)} \\
+&amp;\le \frac{M_{0}}{c}
+&amp;&amp; \text{(}\href{#eq-ville-partial}{\text{Equation~41}}\text{ for every } n \text{)}
+\end{aligned}
+\tag{42}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="exm-ville" class="theorem example">
+<p><span class="theorem-title"><strong>Example 10 (Checking a fair coin after every flip)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- c is the level in the theorem. -->
+<p>A friend says that the flips of a coin are <a href="independence.html#def-indpt">independent</a>, and that each flip is heads with <a href="probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.6\)</span>. In fact the flips are independent, but the coin is fair. Let <span class="math inline">\(X_i\)</span> be <span class="math inline">\(1\)</span> if flip <span class="math inline">\(i\)</span> is heads, and <span class="math inline">\(0\)</span> if it is tails.</p>
+<p>The friend’s claim gives a probability to the first <span class="math inline">\(i\)</span> flips, and so does a fair coin. Let <span class="math inline">\(M_{i}\)</span> be the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> of the first probability to the second, with <span class="math inline">\(M_{0} = 1\)</span>. Heads multiplies the ratio by <span class="math inline">\(0.6 / 0.5 = 1.2\)</span>, and tails multiplies it by <span class="math inline">\(0.4 / 0.5 = 0.8\)</span>. The first <span class="math inline">\(i\)</span> flips decide <span class="math inline">\(M_{i}\)</span>, which is a product of positive numbers and is at most <span class="math inline">\(1.2^i\)</span>. Its <a href="expectation.html#def-expectation">mean</a> given the earlier flips is the ratio before the flip:</p>
+<p><span id="eq-exm-ville-martingale"><span class="math display">\[
+\begin{aligned}
+&amp;{{\mathbb{E}\mathopen{}\left[M_{i} \mid X_1, \ldots, X_{i- 1}\right]\mathclose{}}} \\
+&amp;= \tfrac{1}{2} \cdot 1.2 \, M_{i- 1} + \tfrac{1}{2} \cdot 0.8 \, M_{i- 1}
+&amp;&amp; \text{(fair coin, independent flips)} \\
+&amp;= M_{i- 1}
+&amp;&amp; \text{(add)}
+\end{aligned}
+\tag{43}\]</span></span></p>
+<p>So the ratio is a <a href="#/def-martingale">martingale</a>, and it is never negative.</p>
+<p>A person checks the ratio after every flip, and stops to agree with the friend as soon as it is at least <span class="math inline">\(20\)</span>. <a href="#/thm-ville" class="quarto-xref">Theorem&nbsp;6</a> with <span class="math inline">\(c = 20\)</span> says that this mistake has probability at most <span class="math inline">\(\frac{1}{20} = 0.05\)</span>, however long the person goes on. <a href="#/fig-ville" class="quarto-xref">Figure&nbsp;6</a> shows the probability that the person has made the mistake by each flip. It never goes down as the person looks again, but it stays below <span class="math inline">\(0.05\)</span>.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a>n_flips <span class="ot">&lt;-</span> <span class="dv">1000</span></span>
+<span id="cb6-2"><a aria-label="2"></a>heads <span class="ot">&lt;-</span> <span class="dv">0</span><span class="sc">:</span>n_flips</span>
+<span id="cb6-3"><a aria-label="3"></a>log_up <span class="ot">&lt;-</span> <span class="fu">log</span>(<span class="fl">1.2</span>)</span>
+<span id="cb6-4"><a aria-label="4"></a>log_down <span class="ot">&lt;-</span> <span class="fu">log</span>(<span class="fl">0.8</span>)</span>
+<span id="cb6-5"><a aria-label="5"></a>log_level <span class="ot">&lt;-</span> <span class="fu">log</span>(<span class="dv">20</span>)</span>
+<span id="cb6-6"><a aria-label="6"></a><span class="co"># Probability of each count of heads, ratio below 20 so far</span></span>
+<span id="cb6-7"><a aria-label="7"></a>below <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(heads <span class="sc">==</span> <span class="dv">0</span>)</span>
+<span id="cb6-8"><a aria-label="8"></a>first_reach <span class="ot">&lt;-</span> <span class="fu">numeric</span>(n_flips)</span>
+<span id="cb6-9"><a aria-label="9"></a><span class="cf">for</span> (flip <span class="cf">in</span> <span class="fu">seq_len</span>(n_flips)) {</span>
+<span id="cb6-10"><a aria-label="10"></a>  one_less_head <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">lag</span>(below, <span class="at">default =</span> <span class="dv">0</span>)</span>
+<span id="cb6-11"><a aria-label="11"></a>  below <span class="ot">&lt;-</span> (below <span class="sc">+</span> one_less_head) <span class="sc">/</span> <span class="dv">2</span></span>
+<span id="cb6-12"><a aria-label="12"></a>  log_ratio <span class="ot">&lt;-</span> heads <span class="sc">*</span> log_up <span class="sc">+</span> (flip <span class="sc">-</span> heads) <span class="sc">*</span> log_down</span>
+<span id="cb6-13"><a aria-label="13"></a>  is_reached <span class="ot">&lt;-</span> log_ratio <span class="sc">&gt;=</span> log_level</span>
+<span id="cb6-14"><a aria-label="14"></a>  first_reach[flip] <span class="ot">&lt;-</span> <span class="fu">sum</span>(below[is_reached])</span>
+<span id="cb6-15"><a aria-label="15"></a>  below[is_reached] <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb6-16"><a aria-label="16"></a>}</span>
+<span id="cb6-17"><a aria-label="17"></a>flip_numbers <span class="ot">&lt;-</span> <span class="fu">seq_len</span>(n_flips)</span>
+<span id="cb6-18"><a aria-label="18"></a>mistake_so_far <span class="ot">&lt;-</span> <span class="fu">cumsum</span>(first_reach)</span>
+<span id="cb6-19"><a aria-label="19"></a>mistakes <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb6-20"><a aria-label="20"></a>  <span class="at">flips =</span> flip_numbers,</span>
+<span id="cb6-21"><a aria-label="21"></a>  <span class="at">mistake =</span> mistake_so_far</span>
+<span id="cb6-22"><a aria-label="22"></a>)</span>
+<span id="cb6-23"><a aria-label="23"></a>upper_limit <span class="ot">&lt;-</span> <span class="fl">0.05</span></span>
+<span id="cb6-24"><a aria-label="24"></a>flips_label <span class="ot">&lt;-</span> <span class="st">"Number of flips"</span></span>
+<span id="cb6-25"><a aria-label="25"></a>mistake_label <span class="ot">&lt;-</span> <span class="st">"Probability of a mistake so far"</span></span>
+<span id="cb6-26"><a aria-label="26"></a></span>
+<span id="cb6-27"><a aria-label="27"></a>mistakes <span class="sc">|&gt;</span></span>
+<span id="cb6-28"><a aria-label="28"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb6-29"><a aria-label="29"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb6-30"><a aria-label="30"></a>    <span class="at">x =</span> flips,</span>
+<span id="cb6-31"><a aria-label="31"></a>    <span class="at">y =</span> mistake</span>
+<span id="cb6-32"><a aria-label="32"></a>  ) <span class="sc">+</span></span>
+<span id="cb6-33"><a aria-label="33"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_step</span>(<span class="at">color =</span> <span class="st">"#0072B2"</span>) <span class="sc">+</span></span>
+<span id="cb6-34"><a aria-label="34"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(</span>
+<span id="cb6-35"><a aria-label="35"></a>    <span class="at">yintercept =</span> upper_limit,</span>
+<span id="cb6-36"><a aria-label="36"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
+<span id="cb6-37"><a aria-label="37"></a>  ) <span class="sc">+</span></span>
+<span id="cb6-38"><a aria-label="38"></a>  ggplot2<span class="sc">::</span><span class="fu">expand_limits</span>(<span class="at">y =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
+<span id="cb6-39"><a aria-label="39"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb6-40"><a aria-label="40"></a>    <span class="at">x =</span> flips_label,</span>
+<span id="cb6-41"><a aria-label="41"></a>    <span class="at">y =</span> mistake_label</span>
+<span id="cb6-42"><a aria-label="42"></a>  ) <span class="sc">+</span></span>
+<span id="cb6-43"><a aria-label="43"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-ville" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-ville-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6: The <a href="probability-basics.html#def-probability">probability</a> that the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> has been at least <span class="math inline">\(20\)</span> by each flip of a fair coin. The dashes mark <span class="math inline">\(0.05\)</span>, the largest value that <a href="#/thm-ville" class="quarto-xref">Theorem&nbsp;6</a> allows.
+</figcaption><div aria-describedby="fig-ville-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="martingales_files/figure-html/unnamed-chunk-6-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;6: The probability that the ratio has been at least 20 by each flip of a fair coin. The dashes mark 0.05, the largest value that Theorem&nbsp;6 allows."><img data-src="martingales_files/figure-html/unnamed-chunk-6-1.png" alt="The probability that the ratio has reached 20, against the number of flips from 1 to 1000. It is 0 for the first 16 flips, rises quickly to 0.035 at flip 200 and more slowly to 0.045 at flip 500, and then stays near 0.046. A dashed horizontal line marks the upper limit 0.05." width="576"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section id="further-reading" class="slide level2" data-number="7"><h2>
+<span class="header-section-number">7</span> Further reading</h2>
 </section><section class="slide level2"><ul>
 <li>Section 35 of <span class="citation" data-cites="billingsley1995probability">Billingsley <a href="#/references" role="doc-biblioref" onclick="">[3]</a></span> defines <a href="#/def-martingale">martingales</a>, and proves much more about them.</li>
 </ul></section><section id="references" class="slide level2 unnumbered"><h2>References</h2>
@@ -1148,6 +1299,11 @@ Figure&nbsp;5: Chance and size of the loss when the player doubles the stake aft
 <div id="ref-wikipedia_optional_stopping" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[7] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Optional stopping theorem — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2027. Available: <a href="https://en.wikipedia.org/wiki/Optional_stopping_theorem">https://en.wikipedia.org/wiki/Optional_stopping_theorem</a>
+</div>
+</div>
+<div id="ref-wikipedia_villes_inequality" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[8] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Ville’s inequality — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2027. Available: <a href="https://en.wikipedia.org/wiki/Ville%27s_inequality">https://en.wikipedia.org/wiki/Ville%27s_inequality</a>
 </div>
 </div>
 </div>

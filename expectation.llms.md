@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 21:43:36 (PST)
+Last modified: 2027-01-01 22:25:59 (PST)
 
 # 1 Defining expectation
 
@@ -883,11 +883,190 @@ Last modified: 2027-01-01 21:43:36 (PST)
 >
 > *Proof*. This is the solution to [Exercise 6](#exr-linearity-use), worked in [Solution 6](#sol-linearity-use). It follows from [Theorem 4](#thm-linearity-expectation), which needs no [independence](independence.llms.md#def-indpt) and applies because each $\mathbb{E}[X_i] = \mu$ is a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers).
 
-# 4 The absolute value of an expectation
+# 4 Comparing expectations
+
+## 4.1 One random variable that is never larger than another
+
+This section compares the [expectations](#def-expectation) of two [random variables](random-variables.llms.md#def-random-variable) when one is never larger than the other.
 
 > **NOTE:**
 >
-> **Exercise 7 (Absolute value of an expectation, and expectation of an absolute value)**
+> **Exercise 7 (The larger of two dice)**
+>
+> Roll two fair six-sided dice. Let $X$ be the number on the first die, and let $M$ be the larger of the two numbers. The [expectation of](#def-expectation) $X$ is $3.5$.
+>
+> Without finding the [distribution](random-variables.llms.md#def-distribution) of $M$, show that its [expectation](#def-expectation) is at least $3.5$.
+
+> **NOTE:**
+>
+> *Solution 7*.
+>
+> Start from $M$, the larger of the two numbers. It is at least $X$, so the [random variable](random-variables.llms.md#def-random-variable) $M - X$ is never negative. Its [expectation](#def-expectation) weights its values by [probabilities](probability-basics.llms.md#def-probability), and no value and no weight is negative. So ${\mathbb{E}\mathopen{}\left[M - X\right]\mathclose{}}$ is not negative either:
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[M\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}
+> &= {\mathbb{E}\mathopen{}\left[M - X\right]\mathclose{}}
+> && \text{(}\href{#thm-linearity-expectation}{\text{Theorem~4}}\text{)} \\
+> &\ge 0
+> && \text{(} M - X \text{ is never negative)}
+> \end{aligned}
+> \tag{38}$$
+>
+> So ${\mathbb{E}\mathopen{}\left[M\right]\mathclose{}}$ is at least ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = 3.5$.
+
+> **NOTE:**
+>
+> **Theorem 6 (The expectation of a random variable is at most the expectation of any variable that is never smaller)**
+>
+> Let $X$ and $Y$ be [random variables](random-variables.llms.md#def-random-variable) with defined [expectations](#def-expectation). Let $X$ be at most $Y$ with [probability](probability-basics.llms.md#def-probability) $1$. The [expectation](#def-expectation) ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$ is at most the expectation ${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$ [\[5, Theorem 16.1\]](#ref-billingsley1995probability):
+>
+> $${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} \le {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
+> \tag{39}$$
+
+> **NOTE:**
+>
+> *Proof*. Let $D = Y - X$. Its [expectation](#def-expectation) is defined, by [Theorem 4](#thm-linearity-expectation). $D$ is at least $0$ with [probability](probability-basics.llms.md#def-probability) $1$, so its [distribution](random-variables.llms.md#def-distribution) gives the negative numbers the probability $0$. They add nothing to the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) in [Equation 1](#eq-expectation):
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[D\right]\mathclose{}}
+> &= \int_{\mathbb{R}} x \, \Pr(D \in dx)
+> && \text{(}\href{#eq-expectation}{\text{Equation~1}}\text{)} \\
+> &= \int_{[0, \infty)} x \, \Pr(D \in dx)
+> && \text{(} \Pr(D < 0) = 0 \text{)} \\
+> &\ge 0
+> && \text{(} x \ge 0 \text{ on } [0, \infty) \text{)}
+> \end{aligned}
+> \tag{40}$$
+>
+> Linearity then compares the two [expectations](#def-expectation):
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}
+> &= {\mathbb{E}\mathopen{}\left[Y - X\right]\mathclose{}}
+> && \text{(}\href{#thm-linearity-expectation}{\text{Theorem~4}}\text{)} \\
+> &= {\mathbb{E}\mathopen{}\left[D\right]\mathclose{}}
+> && \text{(} D = Y - X \text{)} \\
+> &\ge 0
+> && \text{(}\href{#eq-expectation-monotone-difference}{\text{Equation~40}}\text{)}
+> \end{aligned}
+> \tag{41}$$
+
+> **NOTE:**
+>
+> **Example 15 (A parking garage that rounds up)**
+>
+> A parking garage rounds each stay up to a whole number of hours. Let $T$ be the number of hours that a car stays, and let $R$ be the number of hours that its driver pays for. Rounding up adds less than one hour, so $T \le R$ and $R \le T + 1$, as [Figure 1](#fig-expectation-monotone) shows.
+>
+> Let the mean stay be ${\mathbb{E}\mathopen{}\left[T\right]\mathclose{}} = 2.4$ hours. The paid time $R$ is never negative and is at most $T + 1$, so its [expectation](#def-expectation) is defined too. [Theorem 6](#thm-expectation-monotone) applies to $T$ and $R$, and then to $R$ and $T + 1$:
+>
+> $$\begin{aligned}
+> 2.4
+> &= {\mathbb{E}\mathopen{}\left[T\right]\mathclose{}}
+> && \text{(given)} \\
+> &\le {\mathbb{E}\mathopen{}\left[R\right]\mathclose{}}
+> && \text{(} T \le R \text{)} \\
+> &\le {\mathbb{E}\mathopen{}\left[T + 1\right]\mathclose{}}
+> && \text{(} R \le T + 1 \text{)} \\
+> &= {\mathbb{E}\mathopen{}\left[T\right]\mathclose{}} + 1
+> && \text{(}\href{#thm-linearity-expectation}{\text{Theorem~4}}\text{)} \\
+> &= 3.4
+> && \text{(} {\mathbb{E}\mathopen{}\left[T\right]\mathclose{}} = 2.4 \text{)}
+> \end{aligned}
+> \tag{42}$$
+>
+> The mean number of paid hours is in $[2.4, 3.4]$. These two numbers use only the mean of $T$, and no other fact about its [distribution](random-variables.llms.md#def-distribution).
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > whole_hours <- 1:4
+> > stairs <- tibble::tibble(
+> >   from = whole_hours - 1,
+> >   to = whole_hours,
+> >   paid = whole_hours
+> > )
+> > length_name <- "length of the stay"
+> > paid_name <- "paid time"
+> > longer_name <- "length of the stay plus one"
+> > stay_range <- c(0, 4)
+> > length_graph <- tibble::tibble(
+> >   stay = stay_range,
+> >   hours = stay_range,
+> >   quantity = length_name
+> > )
+> > longer_graph <- tibble::tibble(
+> >   stay = stay_range,
+> >   hours = stay_range + 1,
+> >   quantity = longer_name
+> > )
+> > outer_graphs <- dplyr::bind_rows(length_graph, longer_graph)
+> > quantity_colors <- c("#0072B2", "#D55E00", "#000000")
+> > stay_label <- "Length of the stay (hours)"
+> > hours_label <- "Hours"
+> >
+> > outer_graphs |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::geom_line(
+> >     ggplot2::aes(
+> >       x = stay,
+> >       y = hours,
+> >       color = quantity
+> >     )
+> >   ) +
+> >   ggplot2::geom_segment(
+> >     data = stairs,
+> >     mapping = ggplot2::aes(
+> >       x = from,
+> >       xend = to,
+> >       y = paid,
+> >       yend = paid,
+> >       color = paid_name
+> >     ),
+> >     linewidth = 1
+> >   ) +
+> >   ggplot2::geom_point(
+> >     data = stairs,
+> >     mapping = ggplot2::aes(
+> >       x = to,
+> >       y = paid,
+> >       color = paid_name
+> >     ),
+> >     size = 2
+> >   ) +
+> >   ggplot2::geom_point(
+> >     data = stairs,
+> >     mapping = ggplot2::aes(
+> >       x = from,
+> >       y = paid,
+> >       color = paid_name
+> >     ),
+> >     shape = 21,
+> >     fill = "white",
+> >     size = 2
+> >   ) +
+> >   ggplot2::scale_color_manual(
+> >     name = NULL,
+> >     values = quantity_colors
+> >   ) +
+> >   ggplot2::labs(
+> >     x = stay_label,
+> >     y = hours_label
+> >   ) +
+> >   ggplot2::theme_minimal() +
+> >   ggplot2::theme(legend.position = "bottom")
+> > ```
+> >
+> > [![Three graphs against the length of a stay from 0 to 4 hours. The paid time has flat pieces at heights 1, 2, 3 and 4. It jumps after stays of 1, 2 and 3 hours, and each piece holds its right end. It lies between the length of the stay and that length plus one.](expectation_files/figure-html/unnamed-chunk-4-1.png)](expectation_files/figure-html/unnamed-chunk-4-1.png "Figure 1: The paid time lies between the length of the stay and that length plus one hour. A filled dot marks an end that belongs to the flat piece, and an open dot marks an end that does not.")
+> >
+> > Figure 1: The paid time lies between the length of the stay and that length plus one hour. A filled dot marks an end that belongs to the flat piece, and an open dot marks an end that does not.
+
+## 4.2 The absolute value of an expectation
+
+> **NOTE:**
+>
+> **Exercise 8 (Absolute value of an expectation, and expectation of an absolute value)**
 >
 > A fair coin decides a bet: heads wins 3 dollars, and tails loses 1 dollar. Let $Z$ be the amount won, a [random variable](random-variables.llms.md#def-random-variable) that is 3 or $-1$.
 >
@@ -895,7 +1074,7 @@ Last modified: 2027-01-01 21:43:36 (PST)
 
 > **NOTE:**
 >
-> *Solution 7*.
+> *Solution 8*.
 >
 > A fair coin lands heads or tails, each with [probability](probability-basics.llms.md#def-probability) $\frac{1}{2}$. The [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of the [expectation](#def-expectation) is:
 >
@@ -908,7 +1087,7 @@ Last modified: 2027-01-01 21:43:36 (PST)
 > &= 1
 > && \text{(1 is positive)}
 > \end{aligned}
-> \tag{38}$$
+> \tag{43}$$
 >
 > The [expectation of](#def-expectation) the absolute value is:
 >
@@ -921,34 +1100,34 @@ Last modified: 2027-01-01 21:43:36 (PST)
 > &= 2
 > && \text{(add)}
 > \end{aligned}
-> \tag{39}$$
+> \tag{44}$$
 >
 > The second is larger, because the loss is subtracted from the win in ${\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}$ and added to it in ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}}$.
 
 > **NOTE:**
 >
-> **Theorem 6 (The absolute value of an expectation is at most the expectation of the absolute value)**
+> **Theorem 7 (The absolute value of an expectation is at most the expectation of the absolute value)**
 >
 > Let $Z$ be a [random variable](random-variables.llms.md#def-random-variable) whose [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) has a mean ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}}$ that is less than $\infty$. The absolute value of the [expectation of](#def-expectation) $Z$ is at most the expectation of its absolute value:
 >
 > $$\mathopen{}\left|{\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}\right|\mathclose{} \le {\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}}
-> \tag{40}$$
+> \tag{45}$$
 
 > **NOTE:**
 >
-> *Proof*. Every value of $Z$ satisfies $Z \le \mathopen{}\left|Z\right|\mathclose{}$ and $-Z \le \mathopen{}\left|Z\right|\mathclose{}$, so the [random variables](random-variables.llms.md#def-random-variable) $\mathopen{}\left|Z\right|\mathclose{} - Z$ and $\mathopen{}\left|Z\right|\mathclose{} + Z$ are never negative. A mean of values that are never negative is never negative, so [Theorem 4](#thm-linearity-expectation) gives two [inequalities](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality):
+> *Proof*. Every value of $Z$ satisfies $Z \le \mathopen{}\left|Z\right|\mathclose{}$ and $-Z \le \mathopen{}\left|Z\right|\mathclose{}$, so the [random variables](random-variables.llms.md#def-random-variable) $\mathopen{}\left|Z\right|\mathclose{} - Z$ and $\mathopen{}\left|Z\right|\mathclose{} + Z$ are never negative. A mean of values that are never negative [is never negative](#thm-expectation-monotone), so [Theorem 4](#thm-linearity-expectation) gives two [inequalities](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality):
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}} &= {\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{} - Z\right]\mathclose{}} \ge 0 \\
 > {\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}} + {\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}} &= {\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{} + Z\right]\mathclose{}} \ge 0
 > \end{aligned}
-> \tag{41}$$
+> \tag{46}$$
 >
 > The first says that ${\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}$ is at most ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}}$. The second says that $-{\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}$ is at most ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}}$. One of ${\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}$ and $-{\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}$ is $\mathopen{}\left|{\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}\right|\mathclose{}$, so $\mathopen{}\left|{\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}\right|\mathclose{}$ is at most ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}}$ too.
 
 > **NOTE:**
 >
-> **Example 15 (A 1-dollar bet on red)**
+> **Example 16 (A 1-dollar bet on red)**
 >
 > An American roulette wheel has 38 pockets, and 18 of them are red [\[10\]](#ref-wikipedia_roulette). A 1-dollar bet on red wins 1 dollar if the ball lands in a red pocket, and loses 1 dollar otherwise. Let $Z$ be the amount won. Its [expectation](#def-expectation) is:
 >
@@ -959,9 +1138,9 @@ Last modified: 2027-01-01 21:43:36 (PST)
 > &= -\tfrac{1}{19}
 > && \text{(add)}
 > \end{aligned}
-> \tag{42}$$
+> \tag{47}$$
 >
-> The bet loses about 5 cents on average, so $\mathopen{}\left|{\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}\right|\mathclose{} = \frac{1}{19}$. But every spin moves exactly 1 dollar, so ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}} = 1$. The [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of the mean is the smaller of the two, as [Theorem 6](#thm-abs-expectation) says. [Figure 1](#fig-abs-expectation) draws both.
+> The bet loses about 5 cents on average, so $\mathopen{}\left|{\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}\right|\mathclose{} = \frac{1}{19}$. But every spin moves exactly 1 dollar, so ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}} = 1$. The [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of the mean is the smaller of the two, as [Theorem 7](#thm-abs-expectation) says. [Figure 2](#fig-abs-expectation) draws both.
 >
 > Show code
 >
@@ -998,15 +1177,15 @@ Last modified: 2027-01-01 21:43:36 (PST)
 >
 > > **NOTE:**
 > >
-> > [![A V-shaped curve with its point at (0, 0), and a dashed horizontal line at height 1 between its ends at -1 and 1. Just left of 0, one dot is on the dashed line and one is near the bottom of the V.](expectation_files/figure-html/fig-abs-expectation-1.png)](expectation_files/figure-html/fig-abs-expectation-1.png "Figure 1: The V is the absolute value of the amount won, and the dashed line joins its two possible values. Above the mean amount, -1/19, the dashed line is at the mean absolute value, 1, and the V is at the absolute value of the mean, 1/19.")
+> > [![A V-shaped curve with its point at (0, 0), and a dashed horizontal line at height 1 between its ends at -1 and 1. Just left of 0, one dot is on the dashed line and one is near the bottom of the V.](expectation_files/figure-html/fig-abs-expectation-1.png)](expectation_files/figure-html/fig-abs-expectation-1.png "Figure 2: The V is the absolute value of the amount won, and the dashed line joins its two possible values. Above the mean amount, -1/19, the dashed line is at the mean absolute value, 1, and the V is at the absolute value of the mean, 1/19.")
 > >
-> > Figure 1: The V is the absolute value of the amount won, and the dashed line joins its two possible values. Above the mean amount, -1/19, the dashed line is at the mean absolute value, 1, and the V is at the absolute value of the mean, 1/19.
+> > Figure 2: The V is the absolute value of the amount won, and the dashed line joins its two possible values. Above the mean amount, -1/19, the dashed line is at the mean absolute value, 1, and the V is at the absolute value of the mean, 1/19.
 
 # 5 A mean of zero
 
 > **NOTE:**
 >
-> **Exercise 8 (A raffle with a mean prize of 0 dollars)**
+> **Exercise 9 (A raffle with a mean prize of 0 dollars)**
 >
 > Every ticket in a raffle wins a prize of 0 dollars or more. Let $X$ be the prize in dollars for a ticket [chosen at random](probability-basics.llms.md#def-random-choice), and let its [expectation](#def-expectation) be ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = 0$.
 >
@@ -1014,7 +1193,7 @@ Last modified: 2027-01-01 21:43:36 (PST)
 
 > **NOTE:**
 >
-> *Solution 8*.
+> *Solution 9*.
 >
 > Replace each prize of at least 1 cent by exactly 1 cent, and every other prize by 0 dollars. The new prize is $0.01$ dollars with [probability](probability-basics.llms.md#def-probability) $\Pr(X \ge 0.01)$, so its mean is $0.01 \cdot\Pr(X \ge 0.01)$. No prize goes up, so the new mean prize is at most the old one:
 >
@@ -1025,18 +1204,18 @@ Last modified: 2027-01-01 21:43:36 (PST)
 > &= 0
 > && \text{(given)}
 > \end{aligned}
-> \tag{43}$$
+> \tag{48}$$
 >
 > A probability is never negative, so $\Pr(X \ge 0.01) = 0$.
 
 > **NOTE:**
 >
-> **Theorem 7 (The mean of a nonnegative random variable is 0 exactly when the variable is 0 with probability 1)**
+> **Theorem 8 (The mean of a nonnegative random variable is 0 exactly when the variable is 0 with probability 1)**
 >
 > Let $X$ be a [random variable](random-variables.llms.md#def-random-variable) that is never negative and has a defined [expectation](#def-expectation). Its expectation is $0$ [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-biconditional) $X$ is $0$ with [probability](probability-basics.llms.md#def-probability) $1$ [\[5\]](#ref-billingsley1995probability):
 >
 > $$({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = 0) \iff (\Pr(X = 0) = 1)
-> \tag{44}$$
+> \tag{49}$$
 
 > **NOTE:**
 >
@@ -1049,11 +1228,11 @@ Last modified: 2027-01-01 21:43:36 (PST)
 > A_n &= {\mathopen{}\left\{X \in \left[\tfrac{1}{n}, \tfrac{1}{n - 1}\right)\right\}\mathclose{}}
 > \quad \text{for } n = 2, 3, \ldots
 > \end{aligned}
-> \tag{45}$$
+> \tag{50}$$
 >
 > Let $\mathbb{1}_{A_n}$ be the [indicator](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) of $A_n$, which is $1$ if $A_n$ happens and $0$ if it does not. Its mean [is the probability](#thm-bernoulli-mean) of $A_n$.
 >
-> If $A_n$ happens, then $X$ is at least $\frac{1}{n}$. If it does not happen, then $X$ is at least $0$. So $X - \frac{1}{n} \mathbb{1}_{A_n}$ is never negative, and neither is its mean:
+> If $A_n$ happens, then $X$ is at least $\frac{1}{n}$. If it does not happen, then $X$ is at least $0$. So $X - \frac{1}{n} \mathbb{1}_{A_n}$ is never negative, and [neither is its mean](#thm-expectation-monotone):
 >
 > $$\begin{aligned}
 > 0
@@ -1064,11 +1243,11 @@ Last modified: 2027-01-01 21:43:36 (PST)
 > &= - \tfrac{1}{n} \Pr(A_n)
 > && \text{(} {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = 0 \text{, mean of an indicator)}
 > \end{aligned}
-> \tag{46}$$
+> \tag{51}$$
 >
 > So $\Pr(A_n)$ is at most $0$. A [probability](probability-basics.llms.md#def-probability) is never negative, so every $A_n$ has probability $0$.
 >
-> The [intervals](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) in [Equation 45](#eq-zero-mean-events) do not overlap, and together they hold every positive number. So the events are [mutually exclusive](probability-basics.llms.md#def-mutually-exclusive), and one of them happens whenever $X$ is positive:
+> The [intervals](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) in [Equation 50](#eq-zero-mean-events) do not overlap, and together they hold every positive number. So the events are [mutually exclusive](probability-basics.llms.md#def-mutually-exclusive), and one of them happens whenever $X$ is positive:
 >
 > $$\begin{aligned}
 > \Pr(X > 0)
@@ -1077,23 +1256,176 @@ Last modified: 2027-01-01 21:43:36 (PST)
 > &= 0
 > && \text{(every term is } 0 \text{)}
 > \end{aligned}
-> \tag{47}$$
+> \tag{52}$$
 >
 > The first line is an [axiom of probability](probability-basics.llms.md#thm-kolmogorov-axioms). $X$ is never negative, so $X$ is $0$ whenever it is not positive, and the [complement of an event](probability-basics.llms.md#def-complement) with probability $0$ [has probability](probability-basics.llms.md#thm-total-prob-1) $1$.
 
 > **NOTE:**
 >
-> **Example 16 (A scale with a mean error of 0 that is never right)**
+> **Example 17 (A scale with a mean error of 0 that is never right)**
 >
-> A bathroom scale reads 1 kilogram too high or 1 kilogram too low, each with [probability](probability-basics.llms.md#def-probability) $\frac{1}{2}$. Let $Z$ be its error. The mean error is $\frac{1}{2} \cdot 1 + \frac{1}{2} \cdot(-1) = 0$, but the scale is never right. [Theorem 7](#thm-zero-mean) does not apply to $Z$, because $Z$ can be negative.
+> A bathroom scale reads 1 kilogram too high or 1 kilogram too low, each with [probability](probability-basics.llms.md#def-probability) $\frac{1}{2}$. Let $Z$ be its error. The mean error is $\frac{1}{2} \cdot 1 + \frac{1}{2} \cdot(-1) = 0$, but the scale is never right. [Theorem 8](#thm-zero-mean) does not apply to $Z$, because $Z$ can be negative.
 >
-> [Theorem 7](#thm-zero-mean) does apply to the [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of the error, which is never negative. For this scale ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}} = 1$. A scale with ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}} = 0$ is right with probability $1$.
+> [Theorem 8](#thm-zero-mean) does apply to the [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of the error, which is never negative. For this scale ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}} = 1$. A scale with ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}} = 0$ is right with probability $1$.
 
-# 6 Further reading
+# 6 Values at or below the mean
+
+A [random variable](random-variables.llms.md#def-random-variable) cannot always be larger than its mean. This section uses that fact to show that at least one [outcome](probability-basics.llms.md#def-experiment-outcome) gives a value at or below the mean, without finding the outcome.
+
+> **NOTE:**
+>
+> **Exercise 10 (Four prizes above their mean)**
+>
+> A raffle has four tickets, and each ticket has a prize. The mean of the four prizes is 20 dollars.
+>
+> Can all four prizes be more than 20 dollars?
+
+> **NOTE:**
+>
+> *Solution 10*. All four prizes cannot be more than 20 dollars. Four prizes with a mean of 20 dollars have a total of $4 \cdot 20 = 80$ dollars. Four prizes that are each more than 20 dollars have a total of more than 80 dollars. So at least one prize is 20 dollars or less. In the same way, at least one prize is 20 dollars or more.
+
+> **NOTE:**
+>
+> **Theorem 9 (A random variable is at most its mean with a positive probability, and at least its mean with a positive probability)**
+>
+> Let $X$ be a [random variable](random-variables.llms.md#def-random-variable) with a defined [expectation](#def-expectation) $\mu= {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$. The [probability](probability-basics.llms.md#def-probability) $\Pr(X \le \mu)$ that $X$ is at most $\mu$ is positive, and the probability $\Pr(X \ge \mu)$ that $X$ is at least $\mu$ is positive:
+>
+> $$\Pr(X \le \mu) > 0
+> \quad \text{and} \quad
+> \Pr(X \ge \mu) > 0
+> \tag{53}$$
+
+> **NOTE:**
+>
+> *Proof*. Suppose that $\Pr(X \le \mu) = 0$. Then $X$ is greater than $\mu$ with [probability](probability-basics.llms.md#def-probability) $1$, so $\mathopen{}\left|X - \mu\right|\mathclose{}$ equals $X - \mu$ with probability $1$. The two [random variables](random-variables.llms.md#def-random-variable) then have the same [distribution](random-variables.llms.md#def-distribution), and the same [expectation](#def-expectation):
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[\mathopen{}\left|X - \mu\right|\mathclose{}\right]\mathclose{}}
+> &= {\mathbb{E}\mathopen{}\left[X - \mu\right]\mathclose{}}
+> && \text{(same distribution)} \\
+> &= {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} - \mu
+> && \text{(}\href{#thm-linearity-expectation}{\text{Theorem~4}}\text{)} \\
+> &= 0
+> && \text{(} \mu= {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} \text{)}
+> \end{aligned}
+> \tag{54}$$
+>
+> The [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) is never negative, so [Theorem 8](#thm-zero-mean) says that $\mathopen{}\left|X - \mu\right|\mathclose{} = 0$ with probability $1$. Then $X = \mu$ with probability $1$, and $\Pr(X \le \mu) = 1$. This value contradicts $\Pr(X \le \mu) = 0$, so $\Pr(X \le \mu)$ is positive.
+>
+> For the other side, use the first part for the [random variable](random-variables.llms.md#def-random-variable) $-X$. Its [expectation](#def-expectation) is $-\mu$, by [Theorem 4](#thm-linearity-expectation). So $\Pr(-X \le -\mu)$ is positive. This [probability](probability-basics.llms.md#def-probability) equals $\Pr(X \ge \mu)$, because the two [events](probability-basics.llms.md#def-event) are the same.
+
+> **NOTE:**
+>
+> **Example 18 (A lottery in which almost every ticket is below the mean)**
+>
+> One ticket of 1000 wins 500 dollars, and the others win nothing. Let $X$ be the prize in dollars of a ticket [chosen at random](probability-basics.llms.md#def-random-choice). Its mean is $\frac{1}{1000} \cdot 500 + \frac{999}{1000} \cdot 0 = 0.5$ dollars.
+>
+> The prize is at most the mean with [probability](probability-basics.llms.md#def-probability) $\frac{999}{1000}$, and at least the mean with probability $\frac{1}{1000}$. Both are positive, as [Theorem 9](#thm-both-sides-of-mean) says. It does not say how large they are: here one of them is very small.
+
+> **NOTE:**
+>
+> **Theorem 10 (A random variable is at or below its mean for at least one outcome)**
+>
+> Let $X$ be a [random variable](random-variables.llms.md#def-random-variable) on the [sample space](probability-basics.llms.md#def-sample-space) $\Omega$, with a defined [expectation](#def-expectation) ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$. Let $c$ be a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) that is at least the expectation, ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} \le c$. At least one [outcome](probability-basics.llms.md#def-experiment-outcome) $\omega$ gives $X$ a value of at most $c$:
+>
+> $$X(\omega) \le c \quad \text{for at least one } \omega\in \Omega
+> \tag{55}$$
+
+> **NOTE:**
+>
+> *Proof*. If a value of $X$ is at most ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$, then it is at most $c$ too. So the [event](probability-basics.llms.md#def-event) ${\mathopen{}\left\{X \le c\right\}\mathclose{}}$ has at least the [probability](probability-basics.llms.md#def-probability) of the event ${\mathopen{}\left\{X \le {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}\right\}\mathclose{}}$:
+>
+> $$\begin{aligned}
+> \Pr(X \le c)
+> &\ge \Pr(X \le {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}})
+> && \text{(}\href{probability-basics.html#thm-prob-monotone}{\text{Theorem on another page}}\text{)} \\
+> &> 0
+> && \text{(}\href{#thm-both-sides-of-mean}{\text{Theorem~9}}\text{)}
+> \end{aligned}
+> \tag{56}$$
+>
+> The [empty set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-empty-set) has [probability](probability-basics.llms.md#def-probability) $0$, so the event ${\mathopen{}\left\{X \le c\right\}\mathclose{}}$ is not empty. It holds at least one [outcome](probability-basics.llms.md#def-experiment-outcome).
+
+> **NOTE:**
+>
+> **Example 19 (Two teams that separate at least half of the friendships)**
+>
+> Five people are $A$, $B$, $C$, $D$, and $E$. They have six friendships: $AB$, $BC$, $CD$, $DE$, $EA$, and $AC$. A friendship is inside a team when both friends are on that team. A teacher wants two teams that leave at most three of these friendships inside a team. Is that possible?
+>
+> Flip a fair coin for each person to choose a team, with [independent](independence.llms.md#def-indpt) flips. Two friends are on the same team with [probability](probability-basics.llms.md#def-probability) $\frac{1}{2}$. Let $X$ be the number of friendships inside a team, and let $X_i$ be $1$ if friendship $i$ is inside a team and $0$ if it is not. Their [expectations](#def-expectation) give the mean of $X$:
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}
+> &= {\mathbb{E}\mathopen{}\left[\sum_{i=1}^{6} X_i\right]\mathclose{}}
+> && \text{(count the friendships)} \\
+> &= \sum_{i=1}^{6} {\mathbb{E}\mathopen{}\left[X_i\right]\mathclose{}}
+> && \text{(}\href{#lem-linearity-finite-sum}{\text{Lemma~1}}\text{)} \\
+> &= \sum_{i=1}^{6} \frac{1}{2}
+> && \text{(}\href{#thm-bernoulli-mean}{\text{Theorem~2}}\text{)} \\
+> &= 3
+> && \text{(six terms)}
+> \end{aligned}
+> \tag{57}$$
+>
+> [Theorem 10](#thm-outcome-at-most-mean) with $c = 3$ says that some [outcome](probability-basics.llms.md#def-experiment-outcome) of the flips leaves at most three friendships inside a team. So the teams exist, although the calculation does not name them. The same kind of calculation shows that many other objects are possible [\[11\]](#ref-wikipedia_probabilistic_method).
+>
+> [Figure 3](#fig-outcome-at-most-mean) counts these friendships for each of the $2^5 = 32$ outcomes of the flips. The best of them leave only one friendship inside a team.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > team <- 0:1
+> > team_choices <- tidyr::expand_grid(
+> >   A = team,
+> >   B = team,
+> >   C = team,
+> >   D = team,
+> >   E = team
+> > )
+> > friend_counts <- team_choices |>
+> >   dplyr::mutate(
+> >     together = (A == B) + (B == C) + (C == D) +
+> >       (D == E) + (E == A) + (A == C)
+> >   )
+> > mean_together <- mean(friend_counts$together)
+> > pair_breaks <- 0:6
+> > pair_limits <- c(-0.5, 6.5)
+> > together_label <- "Friendships inside a team"
+> > outcomes_label <- "Number of outcomes"
+> >
+> > friend_counts |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = together) +
+> >   ggplot2::geom_bar(
+> >     fill = "#0072B2",
+> >     width = 0.7
+> >   ) +
+> >   ggplot2::geom_vline(
+> >     xintercept = mean_together,
+> >     linetype = "dashed"
+> >   ) +
+> >   ggplot2::scale_x_continuous(
+> >     breaks = pair_breaks,
+> >     limits = pair_limits
+> >   ) +
+> >   ggplot2::labs(
+> >     x = together_label,
+> >     y = outcomes_label
+> >   ) +
+> >   ggplot2::theme_minimal()
+> > ```
+> >
+> > [![Bar chart of the number of outcomes against the number of friendships inside a team. The bars are 4 outcomes at 1, 6 at 2, 12 at 3, 8 at 4, and 2 at 6. A dashed vertical line marks the mean, 3.](expectation_files/figure-html/unnamed-chunk-5-1.png)](expectation_files/figure-html/unnamed-chunk-5-1.png "Figure 3: Each of the outcomes has the same probability. The dashed vertical mark is the mean, 3. Some outcomes give a count at or below it, and some give a count at or above it.")
+> >
+> > Figure 3: Each of the [outcomes](probability-basics.llms.md#def-experiment-outcome) has the same [probability](probability-basics.llms.md#def-probability). The dashed vertical mark is the mean, $3$. Some outcomes give a count at or below it, and some give a count at or above it.
+
+# 7 Further reading
 
 > **TIP:**
 >
-> Lange’s textbook [\[11\]](#ref-lange2024applied) covers [conditioning](probability-basics.llms.md#def-conditional-prob) as a tool for computing [expectations](#def-expectation) in Section 2.3 and tail [probability](probability-basics.llms.md#def-probability) methods in Section 2.5. Evans and Rosenthal’s free textbook [\[12\]](#ref-evans2010probability) covers expectation in Chapter 3.
+> Lange’s textbook [\[12\]](#ref-lange2024applied) covers [conditioning](probability-basics.llms.md#def-conditional-prob) as a tool for computing [expectations](#def-expectation) in Section 2.3 and tail [probability](probability-basics.llms.md#def-probability) methods in Section 2.5. Evans and Rosenthal’s free textbook [\[13\]](#ref-evans2010probability) covers expectation in Chapter 3.
 
 > **TIP:**
 >
@@ -1148,9 +1480,13 @@ Wikipedia contributors, “Roulette — Wikipedia, the free encyclopedia.” 202
 
 \[11\]
 
-K. Lange, *Applied probability*, 3rd ed. in Springer texts in statistics. Springer, 2024. doi: [10.1007/978-1-0716-4172-9](https://doi.org/10.1007/978-1-0716-4172-9).
+Wikipedia contributors, “Probabilistic method — Wikipedia, the free encyclopedia.” 2027. Available: <https://en.wikipedia.org/wiki/Probabilistic_method>
 
 \[12\]
+
+K. Lange, *Applied probability*, 3rd ed. in Springer texts in statistics. Springer, 2024. doi: [10.1007/978-1-0716-4172-9](https://doi.org/10.1007/978-1-0716-4172-9).
+
+\[13\]
 
 M. J. Evans and J. S. Rosenthal, *Probability and statistics: The science of uncertainty*, 2nd ed. Freeman, 2010. Available: <https://utstat.utoronto.ca/mikevans/jeffrosenthal/>
 
