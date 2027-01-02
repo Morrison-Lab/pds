@@ -1,0 +1,90 @@
+::: {#thm-maximal-coupling}
+#### The total variation distance is the smallest probability that two linked variables differ
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p and q are any two probability mass functions, X and Y are two linked variables, i and j are values, m is the smaller of the two probabilities of a value, and d is the distance. -->
+
+Let $p$ and $q$ be [probability mass functions](#def-pmf) on $\set{1, \ldots, K}$.
+The [total variation distance](#def-tv-distance) between $p$ and $q$
+is the [smallest](@mds:def-minimum) [probability](#def-probability) that $X$ and $Y$ differ,
+over all [couplings](#def-coupling) of $p$ and $q$
+[@wikipedia_total_variation]:
+
+$$
+\tvdistf{p}{q} = \min_{\P_{X, Y} \in \couplingsetf{p}{q}} \Prf{X \ne Y}
+$$ {#eq-maximal-coupling}
+
+:::
+
+::: proof
+
+@thm-coupling-inequality shows that no [coupling](#def-coupling) has a smaller [probability](#def-probability) that $X$ and $Y$ differ than the [total variation distance](#def-tv-distance).
+So it is enough to find one coupling in which $X$ and $Y$ differ with probability $d \eqdef \tvdistf{p}{q}$.
+
+If $d = 0$,
+then $p = q$ by @thm-tv-distance-half-sum.
+Draw $X$ from $p$,
+and let $Y = X$.
+These two variables are a coupling of $p$ and $q$,
+and they differ with probability $0$.
+
+Now let $d > 0$.
+Let $m_i \eqdef \min(p_i, q_i)$ be the probability that $p$ and $q$ share at the value $i$.
+
+**The shared probability.**
+The smaller of two numbers is half of their [sum](@mds:def-summation) minus half of the [distance](@lads:def-euclidean-distance) between them.
+Half of the sum of those distances is $d$,
+by @thm-tv-distance-half-sum:
+
+$$
+\ba
+\sumto{i}{K} m_i
+&= \sumto{i}{K} \tfrac{1}{2} \paren{p_i + q_i - \abs{p_i - q_i}}
+&& \text{(smaller of two numbers)} \\
+&= \tfrac{1}{2} + \tfrac{1}{2} - \tfrac{1}{2} \sumto{i}{K} \abs{p_i - q_i}
+&& \text{(} p \text{ and } q \text{ add up to 1)} \\
+&= 1 - d
+&& \text{(half the sum is } d \text{)}
+\ea
+$$ {#eq-maximal-coupling-shared}
+
+**The coupling.**
+Keep the shared probability where $X$ and $Y$ agree,
+and spread the rest over the values that still lack probability:
+
+$$
+\Prf{X = i, \ Y = j} \eqdef
+\begin{cases}
+m_i & \text{if } i = j \\
+\dfrac{(p_i - m_i)(q_j - m_j)}{d} & \text{if } i \ne j
+\end{cases}
+$$ {#eq-maximal-coupling-joint}
+
+None of these numbers is negative.
+
+**The [distributions](#def-distribution) of $X$ and $Y$.**
+For each $i$,
+one of $p_i - m_i$ and $q_i - m_i$ is $0$,
+so the [fraction](@mds:def-fraction) in @eq-maximal-coupling-joint is $0$ at $j = i$.
+The sum below can therefore run over every $j$:
+
+$$
+\ba
+\Prf{X = i}
+&= m_i + \frac{p_i - m_i}{d} \sumto{j}{K} (q_j - m_j)
+&& \text{(add over } j \text{)} \\
+&= m_i + \frac{p_i - m_i}{d} \cd \paren{1 - (1 - d)}
+&& \text{(@eq-maximal-coupling-shared)} \\
+&= p_i
+&& \text{(cancel } d \text{)}
+\ea
+$$ {#eq-maximal-coupling-marginal}
+
+The same reasoning with $p$ and $q$ swapped shows that $Y$ has the [probability mass function](#def-pmf) $q$.
+So the numbers in @eq-maximal-coupling-joint add up to $1$,
+and they are a coupling of $p$ and $q$.
+
+**How often $X$ and $Y$ differ.**
+They agree with probability $\sumto{i}{K} m_i = 1 - d$,
+so they differ with probability $d$.
+
+:::

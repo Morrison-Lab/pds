@@ -1,0 +1,10 @@
+::: {#exr-coupling-agree}
+#### Link two different coins so that they agree as often as possible
+
+Take the fair coin and the biased coin of @exm-coupling-coins.
+You may link the two flips in any way,
+as long as each coin keeps its own [distribution](#def-distribution).
+
+What is the largest [probability](#def-probability) that the two flips agree?
+
+:::

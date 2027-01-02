@@ -1,0 +1,33 @@
+The [total variation distance](#def-tv-distance) compares two [distributions](#def-distribution) one [event](#def-event) at a time.
+[Couplings](#def-coupling) give it a second meaning:
+how often two linked variables must differ.
+
+{{< include /pds/_subfiles/wasserstein/_exr-coupling-agree.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/wasserstein/_sol-coupling-agree.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/wasserstein/_thm-coupling-inequality.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/wasserstein/_exm-coupling-inequality.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/wasserstein/_exr-coupling-switch.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/wasserstein/_sol-coupling-switch.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/wasserstein/_thm-maximal-coupling.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/wasserstein/_exm-maximal-coupling.qmd >}}

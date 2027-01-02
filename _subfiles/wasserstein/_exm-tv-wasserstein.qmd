@@ -1,0 +1,24 @@
+::: {#exm-tv-wasserstein}
+#### Two sure numbers reach either end of the range
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q and r are three point masses, and K is the largest value. -->
+<!-- no-figure: the example compares a few numbers -->
+
+Let $K = 6$.
+Let $p$, $q$, and $r$ be the [point masses](#def-point-mass) at $1$, $2$, and $6$.
+Any two of them share no value,
+so each [total variation distance](#def-tv-distance) is $1$.
+Two [point masses](#def-point-mass) have only one [coupling](#def-coupling),
+so the [Wasserstein distance](#def-wasserstein-distance) is the [distance](@lads:def-euclidean-distance) between the two numbers:
+
+- From $p$ to $q$ it is $\wassdistf{1}{p}{q} = 1$,
+  which is the smallest value that @cor-tv-wasserstein allows.
+- From $p$ to $r$ it is $\wassdistf{1}{p}{r} = 5$,
+  which is the largest.
+
+The dice of @exr-wasserstein-dice are in between:
+$\tfrac{1}{2}$ is at least $\tfrac{1}{6}$ and at most $5 \cd \tfrac{1}{6}$.
+The [total variation distance](#def-tv-distance) depends only on how often a value must change,
+and the Wasserstein distance depends also on how far it moves.
+
+:::

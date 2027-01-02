@@ -24,6 +24,10 @@ reticulate::py_require(python_packages)
 
 {{< include pds/_subfiles/wasserstein/_sec-couplings.qmd >}}
 
+# Couplings and the total variation distance {#sec-coupling-tv}
+
+{{< include pds/_subfiles/wasserstein/_sec-coupling-tv.qmd >}}
+
 # The Wasserstein distance of order 1 {#sec-wasserstein-distance}
 
 {{< include pds/_subfiles/wasserstein/_sec-wasserstein-distance.qmd >}}
@@ -31,6 +35,10 @@ reticulate::py_require(python_packages)
 # Computing the distance from the CDFs {#sec-wasserstein-distance-cdf}
 
 {{< include pds/_subfiles/wasserstein/_sec-wasserstein-distance-cdf.qmd >}}
+
+# Comparing the total variation and Wasserstein distances {#sec-tv-wasserstein}
+
+{{< include pds/_subfiles/wasserstein/_sec-tv-wasserstein.qmd >}}
 
 # References {.unnumbered}
 
