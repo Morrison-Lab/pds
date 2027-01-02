@@ -1,0 +1,107 @@
+::: {#exm-repeat}
+#### Random codes of 16 bits
+<!-- check-literal-math-letters: ignore-file -->
+<!-- N is the number of codes, and n is the number of files. -->
+
+A program gives each file a code of 16 [bits](@mcs:def-binary-digit),
+[chosen at random](#def-random-choice) from all $N = 65536$ codes of this length.
+The codes of different files are [independent](#def-indpt).
+If two files have the same code,
+the code alone cannot tell them apart.
+Finding the [probability](#def-probability) of a repeat is called the birthday problem,
+after people who have the same birthday [@wikipedia_birthday_problem].
+
+With $n = 100$ files,
+@thm-repeat says that the probability of a repeated code is at most $\tfrac{100 \cd 99}{2 \cd 65536} \approx 0.076$.
+The exact probability,
+found as in @sol-same-number,
+is about $0.073$.
+
+With $n = 300$ files the probability is already about $0.5$,
+although 300 files use less than $1$ in $200$ of the codes.
+There are $44850$ ways to choose two of the files,
+and each choice is a chance for a repeat.
+@fig-repeat shows that the [bound](@mcs:def-bound) in @thm-repeat is close to the exact probability
+while both are small.
+
+::: {#fig-repeat}
+
+```{r}
+#| fig-height: 3.5
+#| fig-width: 6
+#| fig-alt: >-
+#|   Two curves against the number of files from 1 to 300. Both start at 0.
+#|   The exact probability rises to 0.5. The bound stays above it and rises
+#|   to 0.68. Up to 100 files the two curves almost touch.
+code_count <- 2^16
+most_files <- 300
+file_counts <- seq_len(most_files)
+used_codes <- file_counts - 1
+fresh_chance <- 1 - used_codes / code_count
+no_repeat <- cumprod(fresh_chance)
+repeat_chance <- 1 - no_repeat
+upper_limit <- file_counts * used_codes / (2 * code_count)
+exact_rows <- tibble::tibble(
+  files = file_counts,
+  probability = repeat_chance,
+  curve = "exact probability"
+)
+limit_rows <- tibble::tibble(
+  files = file_counts,
+  probability = upper_limit,
+  curve = "bound"
+)
+code_rows <- dplyr::bind_rows(exact_rows, limit_rows)
+curve_colors <- c("#0072B2", "#D55E00")
+files_label <- "Number of files"
+repeat_label <- "Probability of a repeated code"
+
+code_rows |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = files,
+    y = probability,
+    color = curve,
+    linetype = curve
+  ) +
+  ggplot2::geom_line(linewidth = 1) +
+  ggplot2::scale_color_manual(
+    name = NULL,
+    values = curve_colors
+  ) +
+  ggplot2::scale_linetype_discrete(name = NULL) +
+  ggplot2::labs(
+    x = files_label,
+    y = repeat_label
+  ) +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+The [probability](#def-probability) that at least two files get the same code,
+and its [bound](@mcs:def-bound) in @thm-repeat.
+
+:::
+
+```{r}
+#| include: false
+# The numbers in the text and the alt text.
+rows <- c(100, 300)
+calculated <- c(repeat_chance[rows], upper_limit[rows])
+stated <- c(0.073, 0.5, 0.076, 0.68)
+rounding <- c(5e-4, 6e-3, 5e-4, 5e-3)
+errors <- abs(calculated - stated)
+file_choices <- choose(
+  n = 300,
+  k = 2
+)
+choice_error <- abs(file_choices - 44850)
+used_share <- 300 / code_count
+stopifnot(
+  errors < rounding,
+  choice_error < 1e-6,
+  used_share < 1 / 200
+)
+```
+
+:::

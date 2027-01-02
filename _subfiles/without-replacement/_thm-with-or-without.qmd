@@ -1,0 +1,56 @@
+::: {#thm-with-or-without}
+#### Putting the items back changes no probability by more than the probability of a repeat
+<!-- check-literal-math-letters: ignore-file -->
+<!-- N is the number of items, n is the number of draws, X and Y are the two sequences of draws, A is a set of sequences, and R is the event of a repeat. -->
+
+[Draw $n$ of $N$ items without replacement](#def-draw-without-replacement),
+and let $X$ be the [sequence](@mcs:def-finite-sequence) of draws.
+Let $Y$ be the sequence of $n$ draws that put each item back,
+as in @thm-repeat.
+Let $R$ be the [event](#def-event) that $Y$ has the same item in two or more places.
+[For every](@mcs:def-universal-quantifier) [set](@mcs:def-set) $A$ of sequences of $n$ items,
+the [probabilities](#def-probability) that $X$ and $Y$ are in $A$ differ by at most the probability of $R$:
+
+$$\abs{\Prf{X \in A} - \Prf{Y \in A}} \le \Prf{R}$$ {#eq-with-or-without} <!-- check-ball-neighborhoods: allow: the display bounds the error of an approximation, and no point has a neighborhood -->
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+Each [sequence](@mcs:def-finite-sequence) of $n$ items is the value of $Y$ with the same [probability](#def-probability), $1 / N^n$.
+So the sequences of $n$ different items are equally likely given $\neg R$,
+the [event](#def-event) of no repeat.
+This event has a positive probability,
+because $n$ is at most $N$.
+The sequences of $n$ different items are equally likely for $X$ too:
+
+$$
+\condPr{Y \in A}{\neg R} = \Prf{X \in A}
+$$ {#eq-with-or-without-given}
+
+Split the event that $Y$ is in $A$ into the part without a repeat and the part with one.
+[Finite additivity](#cor-probability-finitely-additive) adds the two parts,
+and the [law of conditional probability](#thm-law-conditional-prob) makes the first part a product:
+
+$$
+\ba
+&\Prf{Y \in A} \\
+&= \Prf{Y \in A, \ \neg R} + \Prf{Y \in A, \ R}
+&& \text{(finite additivity)} \\
+&= \Prf{X \in A} \cd \paren{1 - \Prf{R}} + \Prf{Y \in A, \ R}
+&& \text{(@eq-with-or-without-given)}
+\ea
+$$ {#eq-with-or-without-split}
+
+Subtract $\Prf{X \in A}$ from both sides:
+
+$$
+\Prf{Y \in A} - \Prf{X \in A} = \Prf{Y \in A, \ R} - \Prf{X \in A} \cd \Prf{R}
+$$ {#eq-with-or-without-proof}
+
+Both terms on the right side are between $0$ and $\Prf{R}$.
+So the left side is between $-\Prf{R}$ and $\Prf{R}$.
+
+:::

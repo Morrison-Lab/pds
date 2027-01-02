@@ -1,0 +1,11 @@
+::: {#exr-same-number}
+#### Four friends pick a number
+<!-- no-figure: the answer is one number -->
+
+Four friends each pick a whole number from 1 to 10.
+The picks are [independent](#def-indpt),
+and each number is equally likely.
+
+What is the [probability](#def-probability) that at least two of them pick the same number?
+
+:::

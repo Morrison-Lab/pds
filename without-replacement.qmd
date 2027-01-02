@@ -74,6 +74,30 @@ and the number of draws with a given property is not [binomial](#def-binomial).
 
 {{< include pds/_subfiles/without-replacement/_exm-hypergeometric-moments.qmd >}}
 
+# Comparing the two ways to draw {#sec-replacement-matters}
+
+{{< include pds/_subfiles/without-replacement/_exr-same-number.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/without-replacement/_sol-same-number.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/without-replacement/_thm-repeat.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/without-replacement/_exm-repeat.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/without-replacement/_thm-with-or-without.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/without-replacement/_exm-with-or-without.qmd >}}
+
 # References {.unnumbered}
 
 ::: {#refs}

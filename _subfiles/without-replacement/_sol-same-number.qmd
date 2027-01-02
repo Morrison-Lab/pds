@@ -1,0 +1,20 @@
+::: {#sol-same-number}
+
+There are $10^4$ equally likely [sequences](@mcs:def-finite-sequence) of four picks.
+In $10 \cd 9 \cd 8 \cd 7$ of them all four numbers are different:
+
+$$
+\ba
+&\Prf{\text{at least two are the same}} \\
+&= 1 - \frac{10 \cd 9 \cd 8 \cd 7}{10^4}
+&& \text{(all different, subtracted)} \\
+&= 1 - 0.504
+&& \text{(multiply and divide)} \\
+&= 0.496
+&& \text{(subtract)}
+\ea
+$$ {#eq-sol-same-number}
+
+Four picks from ten numbers give a repeat about half of the time.
+
+:::

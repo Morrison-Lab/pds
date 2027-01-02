@@ -1,0 +1,131 @@
+::: {#exm-with-or-without}
+#### Asking 20 people in larger and larger towns
+<!-- check-literal-math-letters: ignore-file -->
+<!-- N is the number of people, and n is the number of people asked. -->
+
+Ask $n = 20$ people in a town
+where half of the $N$ people want a new park.
+How many of the 20 are in favor depends only on the [sequence](@mcs:def-finite-sequence) of people asked.
+If nobody is asked twice,
+the count has the [hypergeometric distribution](#def-hypergeometric).
+If people can be asked twice,
+it has the [binomial distribution](#def-binomial).
+
+A [probability](#def-probability) about the count has one value for each way to ask.
+@thm-with-or-without and @thm-repeat say that the gap between the two values is at most $\tfrac{20 \cd 19}{2 N} = \tfrac{190}{N}$.
+In a town of $19000$ people this [bound](@mcs:def-bound) is $0.01$,
+so the two ways to ask give nearly the same probabilities.
+
+@fig-with-or-without compares the bound with the largest true gap.
+This gap is the [total variation distance](#def-tv-distance) between the two [distributions](#def-distribution) of the count,
+which has 21 possible values from 0 to 20.
+It is [half the sum of the absolute differences](#thm-tv-distance-half-sum) between their probabilities.
+Both axes have a logarithmic scale,
+because the gaps go from about $0.0001$ to about $0.5$.
+The true gap is much smaller than the bound.
+The bound also holds for questions about the order of the draws,
+or about who is asked,
+and the figure shows only questions about the count.
+The true gap and the bound are both about ten times smaller
+when the town is ten times larger.
+
+::: {#fig-with-or-without}
+
+```{r}
+#| fig-height: 3.5
+#| fig-width: 6
+#| fig-alt: >-
+#|   Two falling lines against the number of people, from 400 to 40000, both
+#|   axes logarithmic. The bound falls from 0.475 to 0.005. The largest
+#|   true gap falls from about 0.012 to 0.0001.
+asked <- 20
+counts <- 0:asked
+town_sizes <- c(400, 1000, 4000, 10000, 40000)
+binomial_chance <- dbinom(
+  x = counts,
+  size = asked,
+  prob = 0.5
+)
+town_count <- length(town_sizes)
+largest_gap <- numeric(town_count)
+for (town in seq_along(town_sizes)) {
+  half_town <- town_sizes[[town]] / 2
+  hypergeometric_chance <- dhyper(
+    x = counts,
+    m = half_town,
+    n = half_town,
+    k = asked
+  )
+  changes <- abs(hypergeometric_chance - binomial_chance)
+  # The best set holds every count with a larger hypergeometric probability
+  largest_gap[[town]] <- sum(changes) / 2
+}
+upper_limit <- asked * (asked - 1) / (2 * town_sizes)
+limit_rows <- tibble::tibble(
+  people = town_sizes,
+  gap = upper_limit,
+  curve = "bound"
+)
+true_rows <- tibble::tibble(
+  people = town_sizes,
+  gap = largest_gap,
+  curve = "largest true gap"
+)
+town_rows <- dplyr::bind_rows(true_rows, limit_rows)
+curve_colors <- c("#0072B2", "#D55E00")
+people_label <- "People in the town"
+gap_ticks <- c(0.0001, 0.001, 0.01, 0.1)
+gap_tick_labels <- c("0.0001", "0.001", "0.01", "0.1")
+gap_label <- "Gap between the probabilities"
+
+town_rows |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = people,
+    y = gap,
+    color = curve,
+    shape = curve
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::geom_point(size = 2.5) +
+  ggplot2::scale_x_log10() +
+  ggplot2::scale_y_log10(
+    breaks = gap_ticks,
+    labels = gap_tick_labels
+  ) +
+  ggplot2::scale_color_manual(
+    name = NULL,
+    values = curve_colors
+  ) +
+  ggplot2::scale_shape_discrete(name = NULL) +
+  ggplot2::labs(
+    x = people_label,
+    y = gap_label
+  ) +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+The largest gap between the two values of a [probability](#def-probability) about the count of people in favor,
+and its [bound](@mcs:def-bound),
+for 20 people asked.
+
+:::
+
+```{r}
+#| include: false
+# The numbers in the text and the alt text.
+ends <- c(1, 5)
+calculated <- c(upper_limit[ends], largest_gap[ends])
+stated <- c(0.475, 0.005, 0.012, 0.0001)
+rounding <- c(1e-9, 5e-4, 5e-4, 5e-5)
+errors <- abs(calculated - stated)
+tenfold <- largest_gap[[1]] / largest_gap[[3]]
+tenfold_error <- abs(tenfold - 10)
+stopifnot(
+  errors < rounding,
+  tenfold_error < 0.5
+)
+```
+
+:::
