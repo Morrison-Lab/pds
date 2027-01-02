@@ -1,0 +1,22 @@
+::: {#exm-odds-martingale}
+#### The martingale compares a coin with its mirror image
+<!-- no-figure: the example names the two factors of a ratio -->
+<!-- check-literal-math-letters: ignore-file -->
+<!-- S with an index is the number of heads minus the number of tails, and n is the number of flips. -->
+
+A coin shows heads with [probability](#def-probability) $\tfrac{1}{3}$.
+A friend says that heads and tails are the other way round,
+and that the coin shows heads with probability $\tfrac{2}{3}$.
+
+Both claims give a probability to the first $n$ flips.
+Take the [ratio](@mds:def-ratio) of the friend's probability to the true one.
+Each heads multiplies the ratio by $\tfrac{2}{3} / \tfrac{1}{3} = 2$,
+and each tails multiplies it by $\tfrac{1}{3} / \tfrac{2}{3} = \tfrac{1}{2}$.
+Let $S_n$ be the number of heads minus the number of tails.
+The ratio is then $2^{S_n}$.
+
+The [odds](#def-odds) of tails are $\tfrac{2}{3} / \tfrac{1}{3}$,
+which is $2$ as well.
+So the ratio is the [martingale](#def-martingale) of @thm-odds-martingale.
+
+:::

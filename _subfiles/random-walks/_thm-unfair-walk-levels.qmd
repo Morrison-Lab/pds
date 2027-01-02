@@ -1,0 +1,71 @@
+::: {#thm-unfair-walk-levels}
+#### With unequal chances up and down, powers of the odds of a move down give the probability of reaching a level first
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p is the probability of a move up, S with an index is the position, -a and b are the levels, T is the time, and n is a number of moves. -->
+
+Let $S_0, S_1, \ldots$ be a [simple random walk](#def-simple-random-walk) that moves up with [probability](#def-probability) $p \ne \tfrac{1}{2}$.
+Let $\odds \eqdef (1 - p) / p$ be the [odds](#def-odds) of a move down.
+Let $a$ and $b$ be [positive integers](@mcs:def-positive-integer),
+and let $T$ be the first time at which the walk is at $-a$ or at $b$.
+The probability $\Prf{S_T = b}$ that it reaches $b$ first is $1 - \odds^a$ divided by $1 - \odds^{a + b}$
+[@billingsley1995probability, {sec. 7}]:
+
+$$
+\Prf{S_T = b} = \frac{1 - \odds^a}{1 - \odds^{a + b}}
+$$ {#eq-unfair-walk-levels}
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+**Stopping at time $n$ at the latest.**
+Let $n$ be a [positive integer](@mcs:def-positive-integer),
+and let $T_n$ be the smaller of $T$ and $n$.
+For each $\iobs$, the first $\iobs$ moves decide
+whether $T_n = \iobs$,
+so $T_n$ is a [stopping time](#def-stopping-time).
+It is never larger than $n$.
+@thm-odds-martingale gives a [martingale](#def-martingale) that starts at $\odds^0 = 1$,
+so @thm-optional-stopping says that its [mean](#def-expectation) at the time $T_n$ is $1$:
+
+$$
+\E{\odds^{S_{T_n}}} = 1
+$$ {#eq-unfair-walk-levels-stopped}
+
+**Larger and larger $n$.**
+Up to the time $T$ the walk stays between $-a$ and $b$.
+So $\odds^{S_{T_n}}$ and $\odds^{S_T}$ are positive,
+and they are at most the larger of $\odds^{-a}$ and $\odds^b$.
+They are equal
+unless $T > n$,
+so their [expectations](#def-expectation) differ by at most this larger number times $\Prf{T > n}$.
+@thm-walk-leaves says that $\E{T}$ is less than infinity,
+and @thm-mean-tail-sum says that the [probabilities](#def-probability) $\Prf{T \ge \iobs}$ have the [infinite sum](@mds:def-infinite-sum) $\E{T}$.
+So $\Prf{T > n}$ [converges to](@mds:def-sequence-limit) $0$
+as $n$ grows,
+and $\odds^{S_T}$ has the expectation $1$ too.
+
+**The probability.**
+With probability $1$ the value of $S_T$ is $b$ or $-a$:
+
+$$
+\odds^b \cd \Prf{S_T = b} + \odds^{-a} \cd \paren{1 - \Prf{S_T = b}} = 1
+$$ {#eq-unfair-walk-levels-mean}
+
+Multiply by $\odds^a$:
+
+$$
+\odds^{a + b} \cd \Prf{S_T = b} + 1 - \Prf{S_T = b} = \odds^a
+$$ {#eq-unfair-walk-levels-multiplied}
+
+Put the two terms with $\Prf{S_T = b}$ together:
+$1 - \odds^{a + b}$ times this probability is $1 - \odds^a$.
+The number $\odds$ is positive,
+and it is not $1$
+because $p$ is not $\tfrac{1}{2}$.
+So $1 - \odds^{a + b}$ is not $0$,
+and dividing by it gives @eq-unfair-walk-levels.
+
+:::

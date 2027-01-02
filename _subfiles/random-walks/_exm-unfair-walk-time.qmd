@@ -1,0 +1,29 @@
+::: {#exm-unfair-walk-time}
+#### The game with the unfair coin is a little shorter
+<!-- no-figure: the example finds one number -->
+<!-- check-literal-math-letters: ignore-file -->
+<!-- T is the number of flips. -->
+
+In @exm-unfair-walk-levels the coin shows heads with [probability](#def-probability) $\tfrac{2}{3}$.
+Ann wins 3 dollars with probability $\tfrac{24}{31}$,
+and loses 2 dollars with probability $\tfrac{7}{31}$.
+A flip wins her $\tfrac{2}{3} - \tfrac{1}{3} = \tfrac{1}{3}$ dollar on average.
+The [expected](#def-expectation) number of flips $\E{T}$ is:
+
+$$
+\ba
+\E{T}
+&= \frac{3 \cd \tfrac{24}{31} - 2 \cd \tfrac{7}{31}}{1/3}
+&& \text{(@thm-unfair-walk-time)} \\
+&= 3 \cd \frac{72 - 14}{31}
+&& \text{(subtract)} \\
+&= \frac{174}{31}
+&& \text{(multiply)}
+\ea
+$$ {#eq-exm-unfair-walk-time}
+
+It is about $5.6$ flips.
+With a fair coin it is $6$ flips,
+as in @exm-fair-walk-time.
+
+:::

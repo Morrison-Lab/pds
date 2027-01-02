@@ -1,0 +1,65 @@
+::: {#thm-unfair-walk-reaches}
+#### If a move down is more likely, the probability of ever reaching a level is the odds of a move up raised to the level
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p is the probability of a move up, S with an index is the position, a and b are levels, c is the level in Ville's inequality, T is a time, n is a number of moves, and B is an event. -->
+
+Let $S_0, S_1, \ldots$ be a [simple random walk](#def-simple-random-walk) that moves up with [probability](#def-probability) $p < \tfrac{1}{2}$.
+Let $b$ be a [positive integer](@mcs:def-positive-integer),
+and let $B$ be the [event](#def-event) that the walk is at $b$ at one or more times.
+The probability $\Pr(B)$ is the [odds](#def-odds) $p / (1 - p)$ of a move up to the [power](@mds:def-power) $b$
+[@billingsley1995probability, {sec. 7}]:
+
+$$
+\Pr(B) = \paren{\frac{p}{1 - p}}^b
+$$ {#eq-unfair-walk-reaches}
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+Let $\odds \eqdef (1 - p) / p$ be the [odds](#def-odds) of a move down.
+It is more than $1$,
+because $p < \tfrac{1}{2}$.
+@thm-odds-martingale says that the [powers](@mds:def-power) $\odds^{S_0}, \odds^{S_1}, \ldots$ are a [martingale](#def-martingale),
+and they are positive.
+
+**At most.**
+The walk moves one unit at a time,
+so it is at $b$ at some time
+[exactly when](@mcs:def-iff) $\odds^{S_n}$ is at least $\odds^b$ for some $n$.
+The first power is $\odds^0 = 1$.
+@thm-ville with the level $c = \odds^b$ says:
+
+$$
+\Pr(B) \le \frac{1}{\odds^b}
+$$ {#eq-unfair-walk-reaches-most}
+
+**At least.**
+Let $a$ be a [positive integer](@mcs:def-positive-integer),
+and let $T$ be the first time at which the walk is at $-a$ or at $b$.
+If $S_T = b$,
+then $B$ happens,
+and @thm-prob-monotone compares the two [probabilities](#def-probability):
+
+$$
+\ba
+\Pr(B)
+&\ge \Prf{S_T = b}
+&& \text{(larger event)} \\
+&= \frac{1 - \odds^a}{1 - \odds^{a + b}}
+&& \text{(@thm-unfair-walk-levels)} \\
+&= \frac{1 - \odds^{-a}}{\odds^b - \odds^{-a}}
+&& \text{(divide both parts by } -\odds^a \text{)}
+\ea
+$$ {#eq-unfair-walk-reaches-least}
+
+As $a$ grows,
+$\odds^{-a}$ [converges to](@mds:def-sequence-limit) $0$,
+and the last [ratio](@mds:def-ratio) converges to $1 / \odds^b$.
+So $\Pr(B)$ is at least $1 / \odds^b$ too.
+It is therefore equal to $1 / \odds^b$,
+which is $\paren{p / (1 - p)}^b$.
+
+:::

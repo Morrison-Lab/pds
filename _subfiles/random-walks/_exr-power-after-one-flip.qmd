@@ -1,0 +1,14 @@
+::: {#exr-power-after-one-flip}
+#### The mean of a power of the winnings after one flip
+<!-- no-figure: the answer is one number -->
+<!-- check-literal-math-letters: ignore-file -->
+<!-- S with an index is what Ann has won. -->
+
+Ann wins one dollar from Bob for heads,
+and she loses one dollar for tails.
+The coin shows heads with [probability](#def-probability) $\tfrac{2}{3}$.
+Let $S_1$ be what Ann has won after one flip.
+
+What is the [expectation of](#def-expectation) $\paren{\tfrac{1}{2}}^{S_1}$?
+
+:::

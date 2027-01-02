@@ -1,0 +1,41 @@
+::: {#thm-fair-walk-reaches}
+#### With equal chances up and down, a simple random walk reaches every level with probability 1
+<!-- check-literal-math-letters: ignore-file -->
+<!-- S with an index is the position, a and b are levels, and B is an event. -->
+
+Let $S_0, S_1, \ldots$ be a [simple random walk](#def-simple-random-walk) that moves up with [probability](#def-probability) $\tfrac{1}{2}$.
+Let $b$ be a [positive integer](@mcs:def-positive-integer),
+and let $B$ be the [event](#def-event) that the walk is at $b$ at one or more times.
+The probability $\Pr(B)$ is $1$
+[@wikipedia_random_walk]:
+
+$$
+\Pr(B) = 1
+$$ {#eq-fair-walk-reaches}
+
+:::
+
+::: proof
+
+Let $a$ be a [positive integer](@mcs:def-positive-integer).
+If the walk reaches $b$ before $-a$,
+then $B$ happens.
+@thm-prob-monotone compares the [probabilities](#def-probability) of the two [events](#def-event):
+
+$$
+\ba
+\Pr(B)
+&\ge \frac{a}{a + b}
+&& \text{(@thm-fair-walk-levels)} \\
+&= 1 - \frac{b}{a + b}
+&& \text{(subtract from } 1 \text{)}
+\ea
+$$ {#eq-fair-walk-reaches-proof}
+
+The number $a$ can be as large as we like,
+and $b / (a + b)$ [converges to](@mds:def-sequence-limit) $0$
+as $a$ grows.
+So $\Pr(B)$ is at least $1$,
+and no probability is more than $1$.
+
+:::
