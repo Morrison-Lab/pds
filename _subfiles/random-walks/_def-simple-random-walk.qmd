@@ -1,0 +1,20 @@
+::: {#def-simple-random-walk}
+#### Simple random walk
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p is the probability of a move up. -->
+
+Let $p \in (0, 1)$.
+A [random walk](#def-random-walk) is a **simple random walk**
+if each move $\Rvar_\iobs$ goes up by $1$ with [probability](#def-probability) $p$,
+and down by $1$ otherwise
+[@wikipedia_random_walk;
+@billingsley1995probability, {sec. 7}]:
+
+$$
+\ba
+\Prf{\Rvar_\iobs = 1} &\eqdef p \\
+\Prf{\Rvar_\iobs = -1} &\eqdef 1 - p
+\ea
+$$ {#eq-def-simple-random-walk}
+
+:::

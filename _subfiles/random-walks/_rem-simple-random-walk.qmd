@@ -1,0 +1,10 @@
+::: {#rem-simple-random-walk}
+#### Some texts keep the name for equal chances
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p is the probability of a move up. -->
+
+Some texts call a [random walk](#def-random-walk) simple only if $p = \tfrac{1}{2}$
+[@wikipedia_random_walk].
+Here the name covers every $p$ in $(0, 1)$.
+
+:::

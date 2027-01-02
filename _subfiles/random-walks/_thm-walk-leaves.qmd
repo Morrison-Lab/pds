@@ -1,0 +1,74 @@
+::: {#thm-walk-leaves}
+#### The expected time for a simple random walk to reach one of two levels is less than infinity
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p is the probability of a move up, S with an index is the position, -a and b are the levels, T is the time, m is the distance between the levels, and j and k count stretches of moves. -->
+
+Let $S_0, S_1, \ldots$ be a [simple random walk](#def-simple-random-walk) that moves up with [probability](#def-probability) $p$.
+Let $a$ and $b$ be [positive integers](@mcs:def-positive-integer).
+Let $T$ be the first time at which the walk is at $-a$ or at $b$,
+or $\infty$ if it never is.
+Then $T$ is less than infinity with probability $1$,
+and its [expectation](#def-expectation) $\E{T}$ is at most the number $(a + b) / p^{a + b}$:
+
+$$
+\ba
+\E{T} &\le \frac{a + b}{p^{a + b}} \\
+&< \infty
+\ea
+$$ {#eq-walk-leaves}
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+Let $m \eqdef a + b$.
+Cut the moves into stretches of $m$ moves each.
+All the moves of one stretch go up with [probability](#def-probability) $p^m$,
+because the moves are [independent](#def-indpt).
+
+Suppose that the walk is between the two levels when a stretch starts.
+Its position is then more than $-a$.
+If the whole stretch goes up,
+the walk moves up by $a + b$,
+so it is at $b$ at some time in the stretch.
+
+If $T > k m$,
+the walk is between the levels at the start of each of the first $k$ stretches,
+and it does not reach $b$ in them.
+So none of these stretches goes up as a whole.
+The stretches have no moves in common,
+so they are [independent](#def-indpt) too:
+
+$$
+\Prf{T > k m} \le (1 - p^m)^k
+$$ {#eq-walk-leaves-blocks}
+
+The right side [converges to](@mds:def-sequence-limit) $0$ as $k$ grows,
+and $\Prf{T = \infty}$ is never more than the left side.
+So $T$ is less than infinity with probability $1$.
+
+@thm-mean-tail-sum therefore applies to $T$.
+It says that $\E{T}$ is the [infinite sum](@mds:def-infinite-sum) of the probabilities $\Prf{T \ge \iobs}$.
+Take the terms in groups of $m$.
+In the group for $k$,
+each $\iobs$ is more than $k m$,
+so each of its $m$ terms is at most $\Prf{T > k m}$:
+
+$$
+\ba
+\E{T}
+&\le \sumover{k = 0}^{\infty} m \cd \Prf{T > k m}
+&& \text{(groups of } m \text{ terms)} \\
+&\le m \sumover{k = 0}^{\infty} (1 - p^m)^k
+&& \text{(@eq-walk-leaves-blocks)} \\
+&= \frac{m}{p^m}
+&& \text{(geometric series)}
+\ea
+$$ {#eq-walk-leaves-proof}
+
+The last equality is the value of a [geometric series](@mds:thm-geometric-series).
+So the [expectation](#def-expectation) $\E{T}$ is less than infinity.
+
+:::

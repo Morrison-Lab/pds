@@ -1,0 +1,42 @@
+::: {#thm-fair-walk-levels}
+#### With equal chances up and down, the probability of reaching a level first is the distance to the other level divided by the distance between the two
+<!-- check-literal-math-letters: ignore-file -->
+<!-- S with an index is the position, -a and b are the levels, and T is the time. -->
+
+Let $S_0, S_1, \ldots$ be a [simple random walk](#def-simple-random-walk) that moves up with [probability](#def-probability) $\tfrac{1}{2}$.
+Let $a$ and $b$ be [positive integers](@mcs:def-positive-integer),
+and let $T$ be the first time at which the walk is at $-a$ or at $b$.
+The [probability](#def-probability) $\Prf{S_T = b}$ that it reaches $b$ first is $a$ divided by $a + b$
+[@wikipedia_random_walk;
+@billingsley1995probability, {sec. 7}]:
+
+$$
+\Prf{S_T = b} = \frac{a}{a + b}
+$$ {#eq-fair-walk-levels}
+
+The probability $\Prf{S_T = -a}$ that it reaches $-a$ first is $b$ divided by $a + b$.
+
+:::
+
+::: proof
+
+For each $\iobs$, the first $\iobs$ moves decide whether $T = \iobs$,
+so $T$ is a [stopping time](#def-stopping-time).
+@thm-walk-leaves says that its [expectation](#def-expectation) is less than infinity.
+A move is $1$ or $-1$ with equal [probabilities](#def-probability),
+so its expectation is $0$.
+@thm-wald says that the [expectation of](#def-expectation) $S_T$ is $\E{T}$ times this number,
+which is $0$ too.
+
+With probability $1$ the value of $S_T$ is $b$ or $-a$:
+
+$$
+b \cd \Prf{S_T = b} - a \cd \paren{1 - \Prf{S_T = b}} = 0
+$$ {#eq-fair-walk-levels-proof}
+
+Put the two terms with $\Prf{S_T = b}$ together:
+$a + b$ times this probability is $a$,
+which is @eq-fair-walk-levels.
+The other probability is $1 - \tfrac{a}{a + b} = \tfrac{b}{a + b}$.
+
+:::

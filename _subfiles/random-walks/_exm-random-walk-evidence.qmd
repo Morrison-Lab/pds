@@ -1,0 +1,112 @@
+::: {#exm-random-walk-evidence}
+#### The evidence for one coin over another is a random walk
+<!-- check-literal-math-letters: ignore-file -->
+<!-- S with an index is the position, and n is the number of flips. -->
+
+In @exm-ville two claims give a [probability](#def-probability) to the same coin flips.
+Each flip multiplies the [ratio](@mds:def-ratio) of the two probabilities by $1.2$ for heads and by $0.8$ for tails.
+Take the [natural logarithm](@mds:def-natural-log) of the ratio after $n$ flips,
+and let it be $S_n$.
+Each flip then adds the [logarithm](@mds:def-natural-log) $\log(1.2) \approx 0.182$ or $\log(0.8) \approx -0.223$.
+The flips are [independent](#def-indpt) and have the same [distribution](#def-distribution).
+The ratio starts at $1$,
+and so its logarithm starts at $0$.
+Therefore $S_0, S_1, S_2, \ldots$ is a [random walk](#def-random-walk).
+
+@fig-random-walk-evidence shows four such walks with a fair coin,
+and four with a coin that shows heads with probability $0.6$.
+
+::: {#fig-random-walk-evidence}
+
+```{r}
+#| fig-height: 3.5
+#| fig-width: 6.5
+#| fig-alt: >-
+#|   Two panels with four jagged lines each, against the number of flips from
+#|   0 to 1000. All lines start at 0. With the fair coin they drift down. With
+#|   the coin that shows heads with probability 0.6 they drift up.
+# Almost any seed shows the same pattern: this one makes the picture repeatable
+set.seed(901)
+flip_count <- 1000
+walk_count <- 4
+coins <- c(0.5, 0.6)
+walk_numbers <- seq_len(walk_count)
+flip_numbers <- seq_len(flip_count)
+flip_grid <- tidyr::expand_grid(
+  heads_probability = coins,
+  walk = walk_numbers,
+  flip = flip_numbers
+)
+draw_count <- nrow(flip_grid)
+walks <-
+  flip_grid |>
+  dplyr::mutate(
+    is_head = runif(draw_count) < heads_probability,
+    move = dplyr::if_else(is_head, log(1.2), log(0.8))
+  ) |>
+  dplyr::mutate(
+    .by = c(heads_probability, walk),
+    position = cumsum(move)
+  )
+starts <-
+  walks |>
+  dplyr::distinct(heads_probability, walk) |>
+  dplyr::mutate(
+    flip = 0,
+    position = 0
+  )
+all_positions <-
+  walks |>
+  dplyr::bind_rows(starts) |>
+  dplyr::mutate(
+    panel = paste("Probability of heads", heads_probability),
+    walk = factor(walk)
+  )
+flip_label <- "Number of flips"
+position_label <- "Logarithm of the ratio"
+
+all_positions |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = flip,
+    y = position,
+    group = walk
+  ) +
+  ggplot2::geom_hline(
+    yintercept = 0,
+    linetype = "dashed"
+  ) +
+  ggplot2::geom_line(color = "#0072B2") +
+  ggplot2::facet_wrap(ggplot2::vars(panel)) +
+  ggplot2::labs(
+    x = flip_label,
+    y = position_label
+  ) +
+  ggplot2::theme_minimal()
+```
+
+Simulated [random walks](#def-random-walk) of the [logarithm](@mds:def-natural-log) of the [ratio](@mds:def-ratio),
+four for each coin.
+
+:::
+
+```{r}
+#| include: false
+# The direction of each group in the alt text.
+last_means <-
+  all_positions |>
+  dplyr::filter(flip == flip_count) |>
+  dplyr::summarize(
+    .by = heads_probability,
+    lowest = min(position),
+    highest = max(position)
+  )
+fair_end <- dplyr::filter(last_means, heads_probability == 0.5)
+unfair_end <- dplyr::filter(last_means, heads_probability == 0.6)
+stopifnot(
+  fair_end$highest < 0,
+  unfair_end$lowest > 0
+)
+```
+
+:::

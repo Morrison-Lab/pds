@@ -1,0 +1,31 @@
+::: {#sol-all-the-money}
+<!-- check-literal-math-letters: ignore-file -->
+<!-- h is a probability as a function of the money m that Ann has. -->
+
+Let $h(m)$ be the [probability](#def-probability) that Ann gets all the money when she has $m$ dollars now.
+With no money she has lost,
+so $h(0) = 0$.
+With 5 dollars she has won,
+so $h(5) = 1$.
+
+For $m$ from $1$ to $4$,
+the next flip gives her $m + 1$ or $m - 1$ dollars with probability $\tfrac{1}{2}$ each:
+
+$$
+h(m) = \tfrac{1}{2} \, h(m + 1) + \tfrac{1}{2} \, h(m - 1)
+$$ {#eq-sol-all-the-money-flip}
+
+Multiply by $2$,
+and subtract $h(m) + h(m - 1)$ from both sides:
+
+$$
+h(m) - h(m - 1) = h(m + 1) - h(m)
+$$ {#eq-sol-all-the-money-equal}
+
+So each dollar adds the same number to $h$.
+Five dollars add $1$,
+so one dollar adds $\tfrac{1}{5}$.
+Ann has two dollars,
+and her probability is $h(2) = \tfrac{2}{5}$.
+
+:::

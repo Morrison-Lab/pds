@@ -74,6 +74,7 @@ website:
           - conditional-expectation.qmd
           - fubini-tonelli.qmd
           - martingales.qmd
+          - random-walks.qmd
       - text: "Entropy and Divergence"
         menu:
           - entropy.qmd
@@ -155,6 +156,7 @@ website:
           - conditional-expectation.qmd
           - fubini-tonelli.qmd
           - martingales.qmd
+          - random-walks.qmd
       - section: "Entropy and Divergence"
         contents:
           - entropy.qmd

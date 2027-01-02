@@ -1,0 +1,92 @@
+::: {#exm-fair-walk-time}
+#### A game of 2 dollars against 3 dollars takes 6 flips on average
+<!-- check-literal-math-letters: ignore-file -->
+<!-- T is the number of flips. -->
+
+In @exr-all-the-money the levels are 2 and 3 dollars away.
+@thm-fair-walk-time gives the [expected](#def-expectation) number of flips $\E{T}$:
+
+$$
+\ba
+\E{T}
+&= 2 \cd 3
+&& \text{(@thm-fair-walk-time)} \\
+&= 6
+&& \text{(multiply)}
+\ea
+$$ {#eq-exm-fair-walk-time}
+
+@fig-fair-walk-time shows the [probability](#def-probability) that the game needs at least a given number of flips.
+@thm-mean-tail-sum says that the heights of all the bars add up to $6$,
+with the small bars after $25$ flips that the figure leaves out.
+Half of the games need at least $5$ flips,
+and about $5$ in $100$ need more than $15$.
+
+A game can have a long expected time
+even though most games are short.
+With 1 dollar against $99$,
+half of the games end at the first flip,
+but the expected number of flips is $99$.
+
+::: {#fig-fair-walk-time}
+
+```{r}
+#| fig-height: 3.3
+#| fig-width: 6
+#| fig-alt: >-
+#|   Bars for the probability that at least a given number of flips is needed,
+#|   for 1 to 25 flips. The first two bars have height 1, the third 0.75, the
+#|   fifth about 0.5, and the bars after 20 are close to 0.
+most_flips <- 400
+positions <- -2:3
+is_inside <- positions > -2 & positions < 3
+inside <- as.numeric(positions == 0)
+at_least <- numeric(most_flips)
+for (flip in seq_len(most_flips)) {
+  at_least[flip] <- sum(inside)
+  from_below <- dplyr::lag(inside, default = 0)
+  from_above <- dplyr::lead(inside, default = 0)
+  inside <- is_inside * (from_below + from_above) / 2
+}
+flip_numbers <- seq_len(most_flips)
+game_lengths <- tibble::tibble(
+  flips = flip_numbers,
+  probability = at_least
+)
+flips_label <- "Number of flips"
+tail_label <- "Probability of at least this many"
+
+game_lengths |>
+  dplyr::filter(flips <= 25) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = flips,
+    y = probability
+  ) +
+  ggplot2::geom_col(fill = "#0072B2") +
+  ggplot2::labs(
+    x = flips_label,
+    y = tail_label
+  ) +
+  ggplot2::theme_minimal()
+```
+
+The [probability](#def-probability) that the game of Ann and Bob needs at least a given number of flips.
+
+:::
+
+```{r}
+#| include: false
+# The numbers in the text and the alt text.
+expected_flips <- sum(at_least)
+calculated <- c(expected_flips, at_least[c(1, 2, 3, 5, 16)])
+stated <- c(6, 1, 1, 0.75, 0.5, 0.05)
+rounding <- c(1e-6, 1e-9, 1e-9, 1e-9, 1e-9, 5e-3)
+errors <- abs(calculated - stated)
+stopifnot(
+  errors < rounding,
+  at_least[21] < 0.02
+)
+```
+
+:::

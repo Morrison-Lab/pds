@@ -1,0 +1,82 @@
+---
+title: "Random walks"
+format:
+  html: default
+  revealjs:
+    output-file: random-walks-slides.html
+  pdf:
+    output-file: random-walks-handout.pdf
+  docx:
+    output-file: random-walks.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+A player wins or loses one dollar at a time,
+and the winnings move up and down by chance.
+When data arrive one at a time,
+the evidence for one [probability](#def-probability) model over another moves in the same way.
+Who wins in the end is a question about which of two levels comes first.
+
+# Adding up random moves {#sec-random-walk}
+
+{{< include pds/_subfiles/random-walks/_def-random-walk.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/random-walks/_exm-random-walk-evidence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/random-walks/_def-simple-random-walk.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/random-walks/_exm-simple-random-walk.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/random-walks/_rem-simple-random-walk.qmd >}}
+
+# Reaching one of two levels {#sec-fair-walk}
+
+{{< include pds/_subfiles/random-walks/_exr-all-the-money.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/random-walks/_sol-all-the-money.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/random-walks/_thm-walk-leaves.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/random-walks/_exm-walk-leaves.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/random-walks/_thm-fair-walk-levels.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/random-walks/_exm-fair-walk-levels.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/random-walks/_thm-fair-walk-time.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/random-walks/_exm-fair-walk-time.qmd >}}
+
+# Further reading
+
+- Section 7 of @billingsley1995probability finds the [probability](#def-probability) that a gambler loses all the money,
+  which it calls the problem of the gambler's ruin.
+  It also covers a coin that is not fair.
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
