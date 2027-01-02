@@ -3,8 +3,10 @@
 
 An [association](#def-association) compares different car models, or different people, as they are.
 It does not say what would happen to one of them if we changed it [@hernan2020causal, Section 1.5].
-In @exm-association-weight-mpg, the heavy car models also have larger engines,
-so the figure alone does not say what the mileage of one car would be if we made it heavier.
+In @exm-association-weight-mpg, the heavy car models also have larger engines:
+their [mean](@lads:def-mean) engine size is `r round(mean(auto$displacement[is_heavy]))` cubic inches,
+against `r round(mean(auto$displacement[!is_heavy]))` for the others.
+So the figure alone does not say what the mileage of one car would be if we made it heavier.
 Asked about one person, that is the question of the
 [individual causal effect](https://morrison-lab.github.io/win/chapters/01-introduction.html#def-individual-causal-effect).
 
