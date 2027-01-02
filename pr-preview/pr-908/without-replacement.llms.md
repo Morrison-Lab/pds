@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-02 02:38:11 (PST)
+Last modified: 2027-01-02 03:00:41 (PST)
 
 Most samples are drawn without replacement [\[1\]](#ref-wikipedia_simple_random_sample): nobody is asked twice, and no file is checked twice. The draws are then not [independent](independence.llms.md#def-indpt), and the number of draws with a given property is not [binomial](distributions.llms.md#def-binomial).
 
@@ -436,7 +436,7 @@ Most samples are drawn without replacement [\[1\]](#ref-wikipedia_simple_random_
 > \end{aligned}
 > \tag{17}$$
 >
-> There are $\binom{n}{2} = n (n - 1) / 2$ [subsets](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-subset) of two draws. The [union bound](almost-sure-convergence.llms.md#thm-countable-union-bound) takes a [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of [events](probability-basics.llms.md#def-event), so add impossible events after the events of a repeat. The union bound says that the probability of at least one repeat is at most the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the probabilities in [Equation 17](#eq-repeat-pair), which is $\tfrac{n (n - 1)}{2} \cdot\tfrac{1}{N}$.
+> There are $\binom{n}{2} = n (n - 1) / 2$ [subsets](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-subset) of two draws. Each of them gives the [event](probability-basics.llms.md#def-event) that its two draws are the same item. Impossible events after them make an infinite [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence), and they add nothing to the probabilities. The [union bound](almost-sure-convergence.llms.md#thm-countable-union-bound) says that the probability of at least one repeat is at most the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the probabilities in [Equation 17](#eq-repeat-pair), which is $\tfrac{n (n - 1)}{2} \cdot\tfrac{1}{N}$.
 
 > **NOTE:**
 >
@@ -543,7 +543,7 @@ Most samples are drawn without replacement [\[1\]](#ref-wikipedia_simple_random_
 >
 > A [probability](probability-basics.llms.md#def-probability) about the count has one value for each way to ask. [Theorem 6](#thm-with-or-without) and [Theorem 5](#thm-repeat) say that the gap between the two values is at most $\tfrac{20 \cdot 19}{2 N} = \tfrac{190}{N}$. In a town of $19000$ people this [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) is $0.01$, so the two ways to ask give nearly the same probabilities.
 >
-> [Figure 5](#fig-with-or-without) compares the bound with the largest true gap. This gap is the [total variation distance](divergences.llms.md#def-tv-distance) between the two [distributions](random-variables.llms.md#def-distribution) of the count, with the 21 counts numbered from 1 to 21. It is [half the sum of the absolute differences](divergences.llms.md#thm-tv-distance-half-sum) between their probabilities. Both axes have a logarithmic scale, because the gaps go from about $0.0001$ to about $0.5$. The true gap is much smaller than the bound, because the bound also holds for questions about the order of the draws, or about who is asked. Both are about ten times smaller when the town is ten times larger.
+> [Figure 5](#fig-with-or-without) compares the bound with the largest true gap. This gap is the [total variation distance](divergences.llms.md#def-tv-distance) between the two [distributions](random-variables.llms.md#def-distribution) of the count, which has 21 possible values from 0 to 20. It is [half the sum of the absolute differences](divergences.llms.md#thm-tv-distance-half-sum) between their probabilities. Both axes have a logarithmic scale, because the gaps go from about $0.0001$ to about $0.5$. The true gap is much smaller than the bound. The bound also holds for questions about the order of the draws, or about who is asked, and the figure shows only questions about the count. The true gap and the bound are both about ten times smaller when the town is ten times larger.
 >
 > > **NOTE:**
 > >
