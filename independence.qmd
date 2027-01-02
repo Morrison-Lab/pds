@@ -46,6 +46,18 @@ reticulate::py_require(python_packages)
 
 {{< include pds/_subfiles/_exm-indpt-pmf-fails.qmd >}}
 
+# Associated random variables {#sec-association}
+
+{{< include pds/_subfiles/_def-association.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_exm-association-weight-mpg.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_rem-association-causation.qmd >}}
+
 # Functions and groups of independent random variables {#sec-indpt-functions-groups}
 
 {{< include pds/_subfiles/_exr-indpt-functions.qmd >}}
