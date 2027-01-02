@@ -1,0 +1,27 @@
+::: {#sol-second-ball}
+
+The first ball is red with [probability](#def-probability) $\tfrac{3}{5}$,
+and then 2 of the other 4 balls are red.
+It is blue with probability $\tfrac{2}{5}$,
+and then 3 of the other 4 balls are red.
+Each case ends with a red second ball.
+The [law of conditional probability](#thm-law-conditional-prob) says that its probability is a product:
+the probability of the first color
+times the probability that the second ball is then red.
+@thm-total-prob adds the two products:
+
+$$
+\ba
+&\Prf{\text{the second ball is red}} \\
+&= \tfrac{3}{5} \cd \tfrac{2}{4} + \tfrac{2}{5} \cd \tfrac{3}{4}
+&& \text{(red first, blue first)} \\
+&= \tfrac{6}{20} + \tfrac{6}{20}
+&& \text{(multiply)} \\
+&= \tfrac{3}{5}
+&& \text{(add)}
+\ea
+$$ {#eq-sol-second-ball}
+
+The second ball is red with the same probability as the first one.
+
+:::

@@ -1,0 +1,12 @@
+::: {#exm-each-draw}
+#### The last card of a deck
+<!-- no-figure: the example finds two numbers -->
+<!-- check-literal-math-letters: ignore-file -->
+<!-- N is the number of cards, and M is the number of aces. -->
+
+Turn over all 52 cards of a shuffled deck,
+which has 4 aces.
+@thm-each-draw with $N = 52$ and $M = 4$ says that the last card is an ace with [probability](#def-probability) $\tfrac{4}{52} = \tfrac{1}{13}$,
+just like the first card.
+
+:::

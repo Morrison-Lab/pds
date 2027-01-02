@@ -1,0 +1,38 @@
+::: {#thm-two-draws}
+#### Any two draws without replacement are both marked with the same probability
+<!-- check-literal-math-letters: ignore-file -->
+<!-- N is the number of items, M is the number of marked items, n is the number of draws, j is a place, and X with an index is the indicator of a marked draw. -->
+
+Let $M$ of $N$ items be marked,
+and [draw $n \ge 2$ items without replacement](#def-draw-without-replacement).
+Let $X_\iobs$ be $1$
+if item $\iobs$ in the order is marked,
+and $0$
+if it is not.
+For two different places $\iobs$ and $j$ from $1$ to $n$,
+the [probability](#def-probability) $\Prf{X_\iobs = 1, \ X_j = 1}$ that both items are marked does not depend on the places:
+
+$$
+\Prf{X_\iobs = 1, \ X_j = 1} = \frac{M (M - 1)}{N (N - 1)}
+$$ {#eq-two-draws}
+
+:::
+
+::: proof
+
+Count the [sequences](@mcs:def-finite-sequence) with marked items at the places $\iobs$ and $j$.
+There are $M$ items for place $\iobs$,
+and then $M - 1$ for place $j$.
+The other $n - 2$ places take different items from the $N - 2$ that are left:
+
+$$
+\ba
+&\Prf{X_\iobs = 1, \ X_j = 1} \\
+&= \frac{M (M - 1) \cd (N - 2) \cdots (N - n + 1)}{N (N - 1) (N - 2) \cdots (N - n + 1)}
+&& \text{(equally likely sequences)} \\
+&= \frac{M (M - 1)}{N (N - 1)}
+&& \text{(cancel)}
+\ea
+$$ {#eq-two-draws-proof}
+
+:::

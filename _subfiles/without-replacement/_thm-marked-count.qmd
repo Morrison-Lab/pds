@@ -1,0 +1,33 @@
+::: {#thm-marked-count}
+#### The number of marked items among draws without replacement has a hypergeometric distribution
+<!-- check-literal-math-letters: ignore-file -->
+<!-- N is the number of items, M is the number of marked items, n is the number of draws, H is the count, and h is a value of it. -->
+
+Let $M$ of $N$ items be marked,
+and [draw $n$ items without replacement](#def-draw-without-replacement).
+Let $H$ be the number of marked items among the $n$.
+It has the [hypergeometric distribution](#def-hypergeometric) for $n$ draws from these items
+[@wikipedia_hypergeometric]:
+
+$$
+\Prf{H = h} = \frac{\binom{M}{h} \binom{N - M}{n - h}}{\binom{N}{n}},
+\quad h \in \set{0, 1, \ldots, n}
+$$ {#eq-marked-count}
+
+:::
+
+::: proof
+
+A [set](@mcs:def-set) of $n$ items can come in $n!$ orders,
+and each order is one of the equally likely [sequences](@mcs:def-finite-sequence).
+So each of the $\binom{N}{n}$ [subsets](@mcs:def-subset) with $n$ items has the same [probability](#def-probability)
+[@wikipedia_simple_random_sample].
+
+Count the subsets with exactly $h$ marked items.
+There are $\binom{M}{h}$ ways to choose the marked items.
+For each of them,
+there are $\binom{N - M}{n - h}$ ways to choose the other $n - h$ items from the $N - M$ that are not marked.
+The [product principle](@mcs:thm-product-principle) multiplies the two numbers.
+[Divide](@mds:def-quotient) the product by $\binom{N}{n}$ to get @eq-marked-count.
+
+:::

@@ -1,0 +1,80 @@
+---
+title: "Drawing without replacement"
+format:
+  html: default
+  revealjs:
+    output-file: without-replacement-slides.html
+  pdf:
+    output-file: without-replacement-handout.pdf
+  docx:
+    output-file: without-replacement.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+Most samples are drawn without replacement [@wikipedia_simple_random_sample]:
+nobody is asked twice,
+and no file is checked twice.
+The draws are then not [independent](#def-indpt),
+and the number of draws with a given property is not [binomial](#def-binomial).
+
+# Draws that are not independent {#sec-draws-without-replacement}
+
+{{< include pds/_subfiles/without-replacement/_exr-second-ball.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/without-replacement/_sol-second-ball.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/without-replacement/_def-draw-without-replacement.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/without-replacement/_exm-draw-without-replacement.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/without-replacement/_thm-each-draw.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/without-replacement/_exm-each-draw.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/without-replacement/_thm-two-draws.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/without-replacement/_exm-two-draws.qmd >}}
+
+# Counting the marked items {#sec-hypergeometric}
+
+{{< include pds/_subfiles/without-replacement/_def-hypergeometric.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/without-replacement/_exm-hypergeometric.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/without-replacement/_thm-marked-count.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/without-replacement/_exm-marked-count.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/without-replacement/_thm-hypergeometric-moments.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/without-replacement/_exm-hypergeometric-moments.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

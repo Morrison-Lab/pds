@@ -1,0 +1,24 @@
+::: {#exm-marked-count}
+#### Two aces in a hand of five cards
+<!-- no-figure: the example finds one number -->
+<!-- check-literal-math-letters: ignore-file -->
+<!-- N is the number of cards, M is the number of aces, n is the number of cards in the hand, h is a count, and H is the number of aces in the hand. -->
+
+Deal a hand of $n = 5$ cards from $N = 52$ cards with $M = 4$ aces.
+@thm-marked-count gives the [probability](#def-probability) of exactly two aces:
+
+$$
+\ba
+\Prf{H = 2}
+&= \frac{\binom{4}{2} \binom{48}{3}}{\binom{52}{5}}
+&& \text{(@thm-marked-count)} \\
+&= \frac{6 \cd 17296}{2598960}
+&& \text{(count the subsets)} \\
+&\approx 0.040
+&& \text{(multiply, then divide)}
+\ea
+$$ {#eq-exm-marked-count}
+
+About one hand in $25$ has exactly two aces.
+
+:::

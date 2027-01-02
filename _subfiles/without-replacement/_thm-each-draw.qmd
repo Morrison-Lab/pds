@@ -1,0 +1,41 @@
+::: {#thm-each-draw}
+#### Each draw without replacement is marked with the same probability, whatever its place in the order
+<!-- check-literal-math-letters: ignore-file -->
+<!-- N is the number of items, M is the number of marked items, n is the number of draws, and X with an index is the indicator of a marked draw. -->
+
+Let $M$ of $N$ items be marked,
+and [draw $n$ items without replacement](#def-draw-without-replacement).
+Let $X_\iobs$ be $1$
+if item $\iobs$ in the order is marked,
+and $0$
+if it is not.
+The [probability](#def-probability) $\Prf{X_\iobs = 1}$ is the share of marked items, $M / N$,
+for each $\iobs$ from $1$ to $n$:
+
+$$
+\Prf{X_\iobs = 1} = \frac{M}{N}
+$$ {#eq-each-draw}
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+Count the [sequences](@mcs:def-finite-sequence) with a marked item at place $\iobs$.
+There are $M$ items for this place.
+The other $n - 1$ places take different items from the $N - 1$ that are left,
+in $(N - 1) \cdots (N - n + 1)$ ways.
+[Divide](@mds:def-quotient) by the number of all sequences:
+
+$$
+\ba
+\Prf{X_\iobs = 1}
+&= \frac{M \cd (N - 1) \cdots (N - n + 1)}{N (N - 1) \cdots (N - n + 1)}
+&& \text{(equally likely sequences)} \\
+&= \frac{M}{N}
+&& \text{(cancel)}
+\ea
+$$ {#eq-each-draw-proof}
+
+:::

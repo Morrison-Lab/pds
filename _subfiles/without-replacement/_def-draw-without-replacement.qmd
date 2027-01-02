@@ -1,0 +1,22 @@
+::: {#def-draw-without-replacement}
+#### Drawing without replacement
+<!-- check-literal-math-letters: ignore-file -->
+<!-- N is the number of items, n is the number of draws, and c with an index is one of the items. -->
+
+Let there be $N$ items,
+and let $n$ be a [positive integer](@mcs:def-positive-integer) that is not larger than $N$.
+To **draw $n$ items without replacement** is to take $n$ items in order,
+where no item is taken twice [@wikipedia_sampling]
+and all [sequences](@mcs:def-finite-sequence) of $n$ different items are equally likely.
+For any $n$ different items $\dsn{c}$:
+
+$$
+\Prf{\text{the sequence is } (\dsn{c})} \eqdef \frac{1}{N (N - 1) \cdots (N - n + 1)}
+$$ {#eq-def-draw-without-replacement}
+
+There are $N$ items for the first draw,
+$N - 1$ for the second,
+and $N - n + 1$ for the last.
+The [denominator](@mds:def-denominator) is the number of these sequences.
+
+:::
