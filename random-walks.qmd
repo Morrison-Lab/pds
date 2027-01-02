@@ -104,7 +104,8 @@ Who wins in the end is a question about which of two levels comes first.
 
 # Reaching one level {#sec-one-level}
 
-A game can also go on until one given level is reached,
+A game can also go on
+until one given level is reached,
 with no level on the other side.
 
 {{< include pds/_subfiles/random-walks/_thm-fair-walk-reaches.qmd >}}

@@ -1,16 +1,16 @@
 ::: {#thm-odds-martingale}
 #### The odds of a move down, raised to the position of a simple random walk, are a martingale
 <!-- check-literal-math-letters: ignore-file -->
-<!-- p is the probability of a move up, r is the odds of a move down, and S with an index is the position. -->
+<!-- p is the probability of a move up, and S with an index is the position. -->
 
 Let $S_0, S_1, \ldots$ be a [simple random walk](#def-simple-random-walk) that moves up with [probability](#def-probability) $p$.
-Let $r \eqdef (1 - p) / p$ be the [odds](#def-odds) of a move down.
-The [powers](@mds:def-power) $r^{S_0}, r^{S_1}, \ldots$ are a [martingale](#def-martingale) for the moves $\Rvar_1, \Rvar_2, \ldots$ of the walk:
+Let $\odds \eqdef (1 - p) / p$ be the [odds](#def-odds) of a move down.
+The [powers](@mds:def-power) $\odds^{S_0}, \odds^{S_1}, \ldots$ are a [martingale](#def-martingale) for the moves $\Rvar_1, \Rvar_2, \ldots$ of the walk:
 given the earlier moves,
-the [mean](#def-expectation) of $r^{S_\iobs}$ is $r^{S_{\iobs - 1}}$:
+the [mean](#def-expectation) of $\odds^{S_\iobs}$ is $\odds^{S_{\iobs - 1}}$:
 
 $$
-\condE{r^{S_\iobs}}{\Rvar_1, \ldots, \Rvar_{\iobs - 1}} = r^{S_{\iobs - 1}}
+\condE{\odds^{S_\iobs}}{\Rvar_1, \ldots, \Rvar_{\iobs - 1}} = \odds^{S_{\iobs - 1}}
 $$ {#eq-odds-martingale}
 
 :::
@@ -18,23 +18,23 @@ $$ {#eq-odds-martingale}
 ::: proof
 
 Given the first $\iobs$ moves,
-the [power](@mds:def-power) $r^{S_\iobs}$ is known.
+the [power](@mds:def-power) $\odds^{S_\iobs}$ is known.
 It is positive,
-and it is at most the larger of $r^\iobs$ and $r^{-\iobs}$,
+and it is at most the larger of $\odds^\iobs$ and $\odds^{-\iobs}$,
 so its [mean](#def-expectation) is less than infinity.
 
-Move $\iobs$ multiplies $r^{S_{\iobs - 1}}$ by $r$ with [probability](#def-probability) $p$,
-and by $1 / r$ with probability $1 - p$.
+Move $\iobs$ multiplies $\odds^{S_{\iobs - 1}}$ by $\odds$ with [probability](#def-probability) $p$,
+and by $1 / \odds$ with probability $1 - p$.
 It is [independent](#def-indpt) of the earlier moves:
 
 $$
 \ba
-&\condE{r^{S_\iobs}}{\Rvar_1, \ldots, \Rvar_{\iobs - 1}} \\
-&= r^{S_{\iobs - 1}} \cd \paren{p \cd r + (1 - p) \cd \frac{1}{r}}
+&\condE{\odds^{S_\iobs}}{\Rvar_1, \ldots, \Rvar_{\iobs - 1}} \\
+&= \odds^{S_{\iobs - 1}} \cd \paren{p \cd \odds + (1 - p) \cd \frac{1}{\odds}}
 && \text{(two outcomes)} \\
-&= r^{S_{\iobs - 1}} \cd \paren{(1 - p) + p}
-&& \text{(put in } r \text{)} \\
-&= r^{S_{\iobs - 1}}
+&= \odds^{S_{\iobs - 1}} \cd \paren{(1 - p) + p}
+&& \text{(put in } \odds \text{)} \\
+&= \odds^{S_{\iobs - 1}}
 && \text{(add)}
 \ea
 $$ {#eq-odds-martingale-proof}

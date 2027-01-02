@@ -6,7 +6,8 @@
 In @exm-odds-martingale a coin shows heads with [probability](#def-probability) $\tfrac{1}{3}$,
 and a friend says that it is $\tfrac{2}{3}$.
 The [ratio](@mds:def-ratio) for the friend's claim is $2^{S_n}$ after $n$ flips.
-It is at least $8$ [exactly when](@mcs:def-iff) $S_n$ is at least $3$.
+It is at least $8$
+[exactly when](@mcs:def-iff) $S_n$ is at least $3$.
 @thm-unfair-walk-reaches gives the probability that this ever happens:
 
 $$

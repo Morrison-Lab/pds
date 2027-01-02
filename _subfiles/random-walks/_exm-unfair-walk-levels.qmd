@@ -1,12 +1,14 @@
 ::: {#exm-unfair-walk-levels}
 #### A small disadvantage decides a long game
 <!-- check-literal-math-letters: ignore-file -->
-<!-- a and b are the distances of the levels, and r is the odds of a loss. -->
+<!-- a and b are the distances of the levels. -->
 
 **Ann and Bob.**
-Ann has 2 dollars and Bob has 3 dollars, as in @exr-all-the-money,
+Ann has 2 dollars
+and Bob has 3 dollars,
+as in @exr-all-the-money,
 but now the coin shows heads with [probability](#def-probability) $\tfrac{2}{3}$.
-The [odds](#def-odds) of a loss are $r = \tfrac{1}{2}$.
+The [odds](#def-odds) of a loss are $\odds = \tfrac{1}{2}$.
 @thm-unfair-walk-levels gives her the probability of getting all the money:
 
 $$
@@ -22,18 +24,19 @@ With a fair coin it is $\tfrac{2}{5}$.
 **A casino.**
 A bet of one dollar on red at an American roulette wheel wins with probability $\tfrac{18}{38}$
 [@billingsley1995probability, {sec. 7}],
-so $r = \tfrac{20}{18}$.
+so $\odds = \tfrac{20}{18}$.
 A player starts with some money,
-and stops when it is doubled or gone.
+and stops
+when it is doubled or gone.
 Both levels are then equally far away.
 With $a = b$, @eq-unfair-walk-levels is:
 
 $$
 \ba
-\frac{1 - r^a}{1 - r^{2 a}}
-&= \frac{1 - r^a}{(1 - r^a) (1 + r^a)}
+\frac{1 - \odds^a}{1 - \odds^{2 a}}
+&= \frac{1 - \odds^a}{(1 - \odds^a) (1 + \odds^a)}
 && \text{(factor)} \\
-&= \frac{1}{1 + r^a}
+&= \frac{1}{1 + \odds^a}
 && \text{(cancel)}
 \ea
 $$ {#eq-exm-unfair-walk-levels-double}

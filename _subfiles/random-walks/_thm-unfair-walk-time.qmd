@@ -18,7 +18,8 @@ $$ {#eq-unfair-walk-time}
 
 A move is $1$ with [probability](#def-probability) $p$ and $-1$ with probability $1 - p$,
 so its [expectation](#def-expectation) is $p - (1 - p) = 2 p - 1$.
-For each $\iobs$, the first $\iobs$ moves decide whether $T = \iobs$,
+For each $\iobs$, the first $\iobs$ moves decide
+whether $T = \iobs$,
 so $T$ is a [stopping time](#def-stopping-time).
 @thm-walk-leaves says that $\E{T}$ is less than infinity.
 So @thm-wald applies:

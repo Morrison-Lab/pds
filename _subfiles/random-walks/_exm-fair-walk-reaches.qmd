@@ -3,15 +3,19 @@
 <!-- check-literal-math-letters: ignore-file -->
 <!-- b is the level. -->
 
-Ann has 2 dollars and plays against a bank that never runs out of money.
+Ann has 2 dollars
+and plays against a bank
+that never runs out of money.
 Each flip of a fair coin moves one dollar between them.
-Ann stops only when she has no money left.
+Ann stops only
+when she has no money left.
 
 What the bank has won is a [simple random walk](#def-simple-random-walk) that moves up with [probability](#def-probability) $\tfrac{1}{2}$.
 @thm-fair-walk-reaches with $b = 2$ says that the bank wins her 2 dollars with probability $1$.
 Each flip is fair.
 But the bank can lose any amount and play on,
-and Ann cannot play on once she has lost 2 dollars.
+and Ann cannot play on
+once she has lost 2 dollars.
 
 @fig-fair-walk-reaches shows the probability that Ann still has money after each number of flips.
 It goes to $0$ slowly:

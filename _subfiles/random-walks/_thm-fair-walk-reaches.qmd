@@ -33,7 +33,8 @@ $$
 $$ {#eq-fair-walk-reaches-proof}
 
 The number $a$ can be as large as we like,
-and $b / (a + b)$ [converges to](@mds:def-sequence-limit) $0$ as $a$ grows.
+and $b / (a + b)$ [converges to](@mds:def-sequence-limit) $0$
+as $a$ grows.
 So $\Pr(B)$ is at least $1$,
 and no probability is more than $1$.
 
