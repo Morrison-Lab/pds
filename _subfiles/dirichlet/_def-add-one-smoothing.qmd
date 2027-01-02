@@ -1,0 +1,19 @@
+::: {#def-add-one-smoothing}
+#### Add-one smoothing, Laplace smoothing
+<!-- check-literal-math-letters: ignore-file -->
+<!-- K is the number of symbols in the alphabet, k is one of them, n is the number of symbols in the text, c with an index is a count, and p with an index is a forecast. -->
+
+Let a text have $n$ symbols from an [alphabet](@mcs:def-alphabet) of $K$ symbols,
+and let $c_k$ be the number of times that the symbol $k$ is in it.
+**Add-one smoothing**,
+also called **Laplace smoothing**,
+is the forecast $\Est{p}_k$ that adds one to the count of every symbol
+[@jurafsky2026speech, {sec. 3.6.1};
+@wikipedia_additive_smoothing].
+It gives the next symbol these [probabilities](#def-probability):
+
+$$
+\Est{p}_k \eqdef \frac{c_k + 1}{n + K}, \quad k = 1, \ldots, K
+$$ {#eq-def-add-one-smoothing}
+
+:::

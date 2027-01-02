@@ -1,0 +1,18 @@
+::: {#exm-flat-letters}
+#### Forecasting four letters one at a time
+<!-- no-figure: the example multiplies four numbers -->
+
+The machine in @exm-random-symbol-sequence has three letters with flat [probabilities](#def-probability),
+and it prints a, b, a, a.
+@cor-add-one-smoothing forecasts each letter from the ones before it:
+
+- the first a has the probability $\frac{0 + 1}{0 + 3} = \frac{1}{3}$
+- the b has the probability $\frac{0 + 1}{1 + 3} = \frac{1}{4}$
+- the second a has the probability $\frac{1 + 1}{2 + 3} = \frac{2}{5}$
+- the third a has the probability $\frac{2 + 1}{3 + 3} = \frac{1}{2}$
+
+@thm-chain-rule-events says that the probability of the four letters is the product of these [conditional probabilities](#def-conditional-prob).
+The product is $\frac{1}{3} \cd \frac{1}{4} \cd \frac{2}{5} \cd \frac{1}{2} = \frac{1}{60}$,
+as in @exm-random-symbol-sequence.
+
+:::

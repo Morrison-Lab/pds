@@ -1,0 +1,57 @@
+::: {#thm-random-symbol-sequence}
+#### Gamma functions of the counts give the probability of a sequence of symbols with random probabilities
+<!-- check-literal-math-letters: ignore-file -->
+<!-- K is the number of symbols, k is one of them, Q with an index is a random probability, q with an index is its value, X with an index is a symbol in the sequence, x with an index is its value, n is the length, and c with an index is a count, and A and D_K are regions. -->
+
+Let $Q_1, \ldots, Q_K$ have the [Dirichlet distribution](#def-dirichlet-dist) with shapes $\shape_1, \ldots, \shape_K$.
+Let $\shape_0$ be the [sum](@mds:def-summation) of the shapes,
+let $\pdf$ be the [joint density of](#def-joint-pdf) $Q_1, \ldots, Q_{K - 1}$,
+and let the region $D_K$ and the number $q_K = 1 - q_1 - \cdots - q_{K - 1}$ be as in @def-dirichlet-dist.
+Let each of the [random variables](#def-random-variable) $X_1, X_2, \ldots$ be one of the symbols $1, \ldots, K$.
+Let them be [conditionally independent given](#def-cind-continuous) $Q_1, \ldots, Q_{K - 1}$,
+and let each be the symbol $k$ with [probability](#def-probability) $q_k$
+if $Q_k = q_k$.
+In symbols, let $\dsn{x}$ be any [finite sequence](@mcs:def-finite-sequence) of symbols,
+and let $c_k$ be the number of times that it has the symbol $k$.
+For each region $A \subseteq D_K$ over which $\pdf$ has an [integral](@mds:def-integral),
+assume that:
+
+$$
+\ba
+&\Pr(\dsvn{X}{x}, (Q_1, \ldots, Q_{K - 1}) \in A) \\
+&= \int_A \pdf(q_1, \ldots, q_{K - 1}) \, \prodto{k}{K} q_k^{c_k} \, \diffl q_1 \cdots \diffl q_{K - 1}
+\ea
+$$ {#eq-random-symbol-joint}
+
+Then values of the [gamma function](@mds:def-gamma-function) $\gammafn$ give the probability $\Pr(\dsvn{X}{x})$ of these symbols:
+
+$$
+\Pr(\dsvn{X}{x}) = \frac{\gammafn(\shape_0)}{\gammafn(\shape_0 + n)} \prodto{k}{K} \frac{\gammafn(\shape_k + c_k)}{\gammafn(\shape_k)}
+$$ {#eq-random-symbol-sequence}
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+The values of $Q_1, \ldots, Q_{K - 1}$ are in $D_K$ with [probability](#def-probability) $1$.
+So put $A = D_K$ in @eq-random-symbol-joint.
+The [density](#def-joint-pdf) in @eq-def-dirichlet-dist has the factor $q_k^{\shape_k - 1}$ for each symbol,
+and the $n$ symbols add $c_k$ to its [exponent](@mds:def-power-exponent):
+
+$$
+\ba
+&\Pr(\dsvn{X}{x}) \\
+&= \frac{\gammafn(\shape_0)}{\gammafn(\shape_1) \cdots \gammafn(\shape_K)} \int_{D_K} \prodto{k}{K} q_k^{\shape_k + c_k - 1} \, \diffl q_1 \cdots \diffl q_{K - 1}
+&& \text{(} A = D_K \text{)} \\
+&= \frac{\gammafn(\shape_0)}{\gammafn(\shape_1) \cdots \gammafn(\shape_K)} \cd \frac{\gammafn(\shape_1 + c_1) \cdots \gammafn(\shape_K + c_K)}{\gammafn(\shape_0 + n)}
+&& \text{(@eq-dirichlet-integral)}
+\ea
+$$ {#eq-random-symbol-sequence-proof}
+
+The last equality uses @thm-dirichlet-integral with the shapes $\shape_k + c_k$.
+The counts $c_1, \ldots, c_K$ add up to $n$,
+so the [sum](@mds:def-summation) of these shapes is $\shape_0 + n$.
+
+:::

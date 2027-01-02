@@ -1,0 +1,16 @@
+::: {#exr-two-random-symbols}
+#### Predicting the second letter of an unknown machine
+<!-- no-figure: the answer is one number -->
+<!-- check-literal-math-letters: ignore-file -->
+<!-- Q with an index is a random probability. -->
+
+A machine prints the letters a, b, and c with the [probabilities](#def-probability) $Q_1$, $Q_2$, and $Q_3$.
+They have the [Dirichlet distribution](#def-dirichlet-dist) with all three shapes equal to $1$.
+The machine prints two letters.
+If $Q_1 = q$,
+then each letter is an a with probability $q$,
+and both are an a with probability $q^2$.
+
+Find the [conditional probability](#def-conditional-prob) that the second letter is an a, given that the first is an a.
+
+:::

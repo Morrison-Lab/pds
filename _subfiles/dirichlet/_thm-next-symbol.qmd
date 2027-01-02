@@ -1,0 +1,53 @@
+::: {#thm-next-symbol}
+#### Each copy of a symbol adds one to its shape in the forecast of the next symbol
+<!-- check-literal-math-letters: ignore-file -->
+<!-- K is the number of symbols, k is one of them, X with an index is a symbol in the sequence, x with an index is its value, n is the length, and c with an index is a count. -->
+
+Let $X_1, X_2, \ldots$ be symbols as in @thm-random-symbol-sequence,
+with shapes $\shape_1, \ldots, \shape_K$ and their [sum](@mds:def-summation) $\shape_0$.
+Let the first $n$ symbols be $\dsn{x}$,
+and let $c_k$ be the number of times that $k$ is among them.
+The [conditional probability](#def-conditional-prob) $\condPr{X_{n + 1} = k}{\dsvn{X}{x}}$ that the next symbol is $k$ is $\shape_k + c_k$ divided by $\shape_0 + n$
+[@wikipedia_categorical_distribution]:
+
+$$
+\condPr{X_{n + 1} = k}{\dsvn{X}{x}} = \frac{\shape_k + c_k}{\shape_0 + n}
+$$ {#eq-next-symbol}
+
+Before the first symbol, $n$ and $c_k$ are $0$.
+The left side is then $\Pr(X_1 = k)$.
+
+:::
+
+::: proof
+
+The first $n$ symbols followed by the symbol $k$ are a [finite sequence](@mcs:def-finite-sequence) of $n + 1$ symbols.
+In it the count of $k$ is $c_k + 1$,
+and the other counts are as before.
+@thm-random-symbol-sequence gives its [probability](#def-probability),
+and the probability of the first $n$ symbols alone.
+The second number is positive,
+because every value of the [gamma function](@mds:def-gamma-function) $\gammafn$ at a positive number is positive.
+In the [ratio](@mds:def-ratio) of the two numbers,
+only the factors with $n$ and the factors of the symbol $k$ remain:
+
+$$
+\ba
+&\condPr{X_{n + 1} = k}{\dsvn{X}{x}} \\
+&= \frac{\Pr(\dsvn{X}{x}, X_{n + 1} = k)}{\Pr(\dsvn{X}{x})}
+&& \text{(definition)} \\
+&= \frac{\gammafn(\shape_0 + n)}{\gammafn(\shape_0 + n + 1)} \cd \frac{\gammafn(\shape_k + c_k + 1)}{\gammafn(\shape_k + c_k)}
+&& \text{(@eq-random-symbol-sequence, twice)} \\
+&= \frac{\shape_k + c_k}{\shape_0 + n}
+&& \text{(recurrence)}
+\ea
+$$ {#eq-next-symbol-proof}
+
+The last equality uses the [recurrence of the gamma function](@mds:thm-gamma-recurrence) twice:
+$\gammafn(s + 1) = s \, \gammafn(s)$,
+once with $s = \shape_0 + n$ and once with $s = \shape_k + c_k$.
+If $n = 0$,
+the same equations hold,
+because @eq-random-symbol-sequence then has the value $1$.
+
+:::
