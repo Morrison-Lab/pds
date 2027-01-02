@@ -6,13 +6,13 @@
 Let $U_1, U_2, \ldots$ be [IID](#def-iid) [random variables](#def-random-variable)
 with the [uniform distribution](#def-uniform) $\text{Uniform}(0, 1)$.
 Let $\Rvar_n$ be the [smallest](@mds:def-minimum) of $\dsn{U}$.
-The smallest is greater than $\rvar$ [exactly when](@mcs:def-iff) all $n$ of them are.
-So for $\rvar \in \sb{0, 1}$:
+For $\rvar \in \sb{0, 1}$,
+@thm-survival-smallest gives the second equality:
 
 $$
 \ba
 \Prf{\Rvar_n \le \rvar}
-&= 1 - \Prf{U_1 > \rvar, \ldots, U_n > \rvar}
+&= 1 - \Prf{\Rvar_n > \rvar}
 && \text{(complement rule)} \\
 &= 1 - \prodin{\Prf{U_i > \rvar}}
 && \text{(independence)} \\

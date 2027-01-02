@@ -4,13 +4,12 @@
 <!-- M is the maximum, U and the numbered U are uniform variables, p is a level, and t is a number. -->
 
 Let $U_1, \ldots, U_{10}$ be the ten variables.
-For $t$ in $\sb{0, 1}$, the [CDF](#def-cdf) of $M$ is:
+For $t$ in $\sb{0, 1}$,
+@thm-cdf-largest gives the [CDF](#def-cdf) of $M$:
 
 $$
 \ba
 \Prf{M \le t}
-&= \Prf{U_1 \le t, \ldots, U_{10} \le t}
-&& \text{(the largest is at most } t \text{)} \\
 &= \prodto{i}{10} \Prf{U_i \le t}
 && \text{(independence)} \\
 &= t^{10}
