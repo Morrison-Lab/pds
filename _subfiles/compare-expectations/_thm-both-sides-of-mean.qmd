@@ -1,0 +1,51 @@
+::: {#thm-both-sides-of-mean}
+#### A random variable is at most its mean with a positive probability, and at least its mean with a positive probability
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is any random variable. -->
+
+Let $X$ be a [random variable](#def-random-variable) with a defined [expectation](#def-expectation) $\mean = \E{X}$.
+The [probability](#def-probability) $\Pr(X \le \mean)$ that $X$ is at most $\mean$ is positive,
+and the probability $\Pr(X \ge \mean)$ that $X$ is at least $\mean$ is positive:
+
+$$
+\Pr(X \le \mean) > 0
+\quad \text{and} \quad
+\Pr(X \ge \mean) > 0
+$$ {#eq-both-sides-of-mean}
+
+:::
+
+::: proof
+
+Suppose that $\Pr(X \le \mean) = 0$.
+Then $X$ is greater than $\mean$ with [probability](#def-probability) $1$,
+so $\abs{X - \mean}$ equals $X - \mean$ with probability $1$.
+The two [random variables](#def-random-variable) then have the same [distribution](#def-distribution),
+and the same [expectation](#def-expectation):
+
+$$
+\ba
+\E{\abs{X - \mean}}
+&= \E{X - \mean}
+&& \text{(same distribution)} \\
+&= \E{X} - \mean
+&& \text{(@thm-linearity-expectation)} \\
+&= 0
+&& \text{(} \mean = \E{X} \text{)}
+\ea
+$$ {#eq-both-sides-of-mean-proof}
+
+The [absolute value](@mds:def-absolute-value) is never negative,
+so @thm-zero-mean says that $\abs{X - \mean} = 0$ with probability $1$.
+Then $X = \mean$ with probability $1$,
+and $\Pr(X \le \mean) = 1$.
+This value contradicts $\Pr(X \le \mean) = 0$,
+so $\Pr(X \le \mean)$ is positive.
+
+For the other side, use the first part for the [random variable](#def-random-variable) $-X$.
+Its [expectation](#def-expectation) is $-\mean$, by @thm-linearity-expectation.
+So $\Pr(-X \le -\mean)$ is positive.
+This [probability](#def-probability) equals $\Pr(X \ge \mean)$,
+because the two [events](#def-event) are the same.
+
+:::

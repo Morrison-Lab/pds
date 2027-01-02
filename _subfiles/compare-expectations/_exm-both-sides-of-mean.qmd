@@ -1,0 +1,19 @@
+::: {#exm-both-sides-of-mean}
+#### A lottery in which almost every ticket is below the mean
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is the prize of a ticket. -->
+<!-- no-figure: the example has two values and one mean -->
+
+One ticket of 1000 wins 500 dollars,
+and the others win nothing.
+Let $X$ be the prize in dollars of a ticket [chosen at random](#def-random-choice).
+Its mean is $\frac{1}{1000} \cd 500 + \frac{999}{1000} \cd 0 = 0.5$ dollars.
+
+The prize is at most the mean with [probability](#def-probability) $\frac{999}{1000}$,
+and at least the mean with probability $\frac{1}{1000}$.
+Both are positive,
+as @thm-both-sides-of-mean says.
+It does not say how large they are:
+here one of them is very small.
+
+:::

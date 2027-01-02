@@ -1,0 +1,24 @@
+::: {#sol-expectation-monotone}
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is the first die, and M is the larger of two dice. -->
+
+Start from $M$, the larger of the two numbers.
+It is at least $X$,
+so the [random variable](#def-random-variable) $M - X$ is never negative.
+Its [expectation](#def-expectation) weights its values by [probabilities](#def-probability),
+and no value and no weight is negative.
+So $\E{M - X}$ is not negative either:
+
+$$
+\ba
+\E{M} - \E{X}
+&= \E{M - X}
+&& \text{(@thm-linearity-expectation)} \\
+&\ge 0
+&& \text{(} M - X \text{ is never negative)}
+\ea
+$$ {#eq-sol-expectation-monotone}
+
+So $\E{M}$ is at least $\E{X} = 3.5$.
+
+:::

@@ -1,0 +1,37 @@
+::: {#thm-outcome-at-most-mean}
+#### A random variable is at or below its mean for at least one outcome
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is any random variable, and c is a number. -->
+
+Let $X$ be a [random variable](#def-random-variable) on the [sample space](#def-sample-space) $\samplespace$,
+with a defined [expectation](#def-expectation) $\E{X}$.
+Let $c$ be a [real number](@mcs:def-real-numbers) that is at least the expectation, $\E{X} \le c$.
+At least one [outcome](#def-experiment-outcome) $\outcome$ gives $X$ a value of at most $c$:
+
+$$
+X(\outcome) \le c \quad \text{for at least one } \outcome \in \samplespace
+$$ {#eq-outcome-at-most-mean}
+
+:::
+
+::: proof
+
+If a value of $X$ is at most $\E{X}$,
+then it is at most $c$ too.
+So the [event](#def-event) $\set{X \le c}$ has at least the [probability](#def-probability) of the event $\set{X \le \E{X}}$:
+
+$$
+\ba
+\Pr(X \le c)
+&\ge \Pr(X \le \E{X})
+&& \text{(@thm-prob-monotone)} \\
+&> 0
+&& \text{(@thm-both-sides-of-mean)}
+\ea
+$$ {#eq-outcome-at-most-mean-proof}
+
+The [empty set](@mcs:def-empty-set) has [probability](#def-probability) $0$,
+so the event $\set{X \le c}$ is not empty.
+It holds at least one [outcome](#def-experiment-outcome).
+
+:::

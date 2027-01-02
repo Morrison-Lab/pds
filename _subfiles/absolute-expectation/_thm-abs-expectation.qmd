@@ -17,7 +17,7 @@ $$ {#eq-abs-expectation}
 
 Every value of $Z$ satisfies $Z \le \abs{Z}$ and $-Z \le \abs{Z}$,
 so the [random variables](#def-random-variable) $\abs{Z} - Z$ and $\abs{Z} + Z$ are never negative.
-A mean of values that are never negative is never negative,
+A mean of values that are never negative [is never negative](#thm-expectation-monotone),
 so @thm-linearity-expectation gives two [inequalities](@mcs:def-inequality):
 
 $$

@@ -1,0 +1,9 @@
+::: {#sol-both-sides-of-mean}
+
+All four prizes cannot be more than 20 dollars.
+Four prizes with a mean of 20 dollars have a total of $4 \cd 20 = 80$ dollars.
+Four prizes that are each more than 20 dollars have a total of more than 80 dollars.
+So at least one prize is 20 dollars or less.
+In the same way, at least one prize is 20 dollars or more.
+
+:::
