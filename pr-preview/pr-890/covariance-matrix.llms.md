@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 20:47:22 (PST)
+Last modified: 2027-01-01 21:09:44 (PST)
 
 # 1 Covariances of a random vector
 
@@ -508,13 +508,160 @@ Last modified: 2027-01-01 20:47:22 (PST)
 >
 > When $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ has a single entry ($p = 1$), its [variance matrix](#def-cov-vec-x) is the $1 \times 1$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) holding ${\operatorname{Var}\mathopen{}\left(X_1\right)\mathclose{}}$, so its [concentration matrix](#def-precision-matrix) is the $1 \times 1$ matrix holding the [precision](variance-covariance.llms.md#def-precision) $\kappa(X_1)$ [\[2\]](#ref-wikipedia_precision_statistics). This one-variable case is why the precision and the concentration matrix are written with one letter in its Greek and Latin forms, $\kappa$ and $\mathbf{K}$. Authors do not usually call the [scalar](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-scalar) precision a “concentration”, but some call a parameter that plays the role of a precision a concentration parameter: the concentration parameter of the von Mises [distribution](random-variables.llms.md#def-distribution) “is analogous to the inverse [variance](variance-covariance.llms.md#def-variance) (precision) for the Gaussian” [\[3, Sec. 2.3.8\]](#ref-bishop2006prml), page 108.
 
-# 5 Bounds on the correlation
+# 5 The Cauchy-Schwarz inequality
 
 > **NOTE:**
 >
-> **Theorem 5 (Correlation lies between** $-1$ and $1$)
+> **Exercise 1 (Ruling out a mean of a product)**
 >
-> Let $X$ and $Y$ be two [random variables](random-variables.llms.md#def-random-variable) whose [variances](variance-covariance.llms.md#def-variance) are positive [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers). Then their [correlation](covariance.llms.md#def-correlation) ${\operatorname{Cor}\mathopen{}\left(X,Y\right)\mathclose{}}$ lies in $[-1, 1]$ [\[4\]](#ref-CaseBerg01):
+> Let $X$ and $Y$ be the errors of two instruments for the same quantity, with ${\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}} = 4$ and ${\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}} = 9$. A report says that ${\mathbb{E}\mathopen{}\left[XY\right]\mathclose{}} = 7$.
+>
+> A [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) such as $\mathopen{}\left(\frac{X}{2} - \frac{Y}{3}\right)\mathclose{}^2$ is never negative.
+>
+> Use its [expectation](expectation.llms.md#def-expectation) to show that the report is wrong.
+
+> **NOTE:**
+>
+> *Solution 1*.
+>
+> The [random variable](random-variables.llms.md#def-random-variable) $\mathopen{}\left(\frac{X}{2} - \frac{Y}{3}\right)\mathclose{}^2$ is never negative, so its [expectation](expectation.llms.md#def-expectation) is not negative either:
+>
+> $$\begin{aligned}
+> 0
+> &\le {\mathbb{E}\mathopen{}\left[\mathopen{}\left(\frac{X}{2} - \frac{Y}{3}\right)\mathclose{}^2\right]\mathclose{}}
+> && \text{(a square is not negative)} \\
+> &= {\mathbb{E}\mathopen{}\left[\frac{X^2}{4} - \frac{XY}{3} + \frac{Y^2}{9}\right]\mathclose{}}
+> && \text{(expand the square)} \\
+> &= \frac{{\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}}}{4} - \frac{{\mathbb{E}\mathopen{}\left[XY\right]\mathclose{}}}{3} + \frac{{\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}}}{9}
+> && \text{(linearity of expectation)} \\
+> &= 2 - \frac{{\mathbb{E}\mathopen{}\left[XY\right]\mathclose{}}}{3}
+> && \text{(substitute } 4 \text{ and } 9 \text{)}
+> \end{aligned}
+> \tag{17}$$
+>
+> So ${\mathbb{E}\mathopen{}\left[XY\right]\mathclose{}}$ is at most $6$. The reported value $7$ is too large.
+
+> **NOTE:**
+>
+> **Theorem 5 (Cauchy-Schwarz inequality for random variables: the mean of an absolute product is at most the product of the root mean squares)**
+>
+> Let $X$ and $Y$ be [random variables](random-variables.llms.md#def-random-variable) whose [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) have [expectations](expectation.llms.md#def-expectation) ${\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}}$ and ${\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}}$ that are less than $\infty$. The [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) $\mathopen{}\left|XY\right|\mathclose{}$ of their product has a mean ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|XY\right|\mathclose{}\right]\mathclose{}}$ that is at most the product of the [square roots](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of ${\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}}$ and ${\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}}$ [\[1, Equation 21.16\]](#ref-billingsley1995probability) [\[4\]](#ref-wikipedia_cauchy_schwarz):
+>
+> $${\mathbb{E}\mathopen{}\left[\mathopen{}\left|XY\right|\mathclose{}\right]\mathclose{}} \le \sqrt{{\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}}} \cdot\sqrt{{\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}}}
+> \tag{18}$$
+
+> **NOTE:**
+>
+> *Proof*. Let $s \stackrel{\text{def}}{=}\sqrt{{\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}}}$ and $t \stackrel{\text{def}}{=}\sqrt{{\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}}}$.
+>
+> *One of them is 0.* If $s = 0$, then $X^2$ is $0$ with [probability](probability-basics.llms.md#def-probability) $1$, by [Theorem: The mean of a nonnegative random variable is 0 exactly when the variable is 0 with probability 1](expectation.llms.md#thm-zero-mean). So $\mathopen{}\left|XY\right|\mathclose{}$ is $0$ with probability $1$ too, and its mean is $0$ by [Theorem: The mean of a nonnegative random variable is 0 exactly when the variable is 0 with probability 1](expectation.llms.md#thm-zero-mean) again. Both sides of [Equation 18](#eq-cauchy-schwarz-expectation) are then $0$. The case $t = 0$ is the same with $X$ and $Y$ exchanged.
+>
+> *Both are positive.* The [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of $\frac{\mathopen{}\left|X\right|\mathclose{}}{s} - \frac{\mathopen{}\left|Y\right|\mathclose{}}{t}$ is never negative. [Expand](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-expand-product) it:
+>
+> $$\begin{aligned}
+> 0
+> &\le \mathopen{}\left(\frac{\mathopen{}\left|X\right|\mathclose{}}{s} - \frac{\mathopen{}\left|Y\right|\mathclose{}}{t}\right)\mathclose{}^2
+> && \text{(a square is not negative)} \\
+> &= \frac{X^2}{s^2} - \frac{2 \mathopen{}\left|XY\right|\mathclose{}}{s t} + \frac{Y^2}{t^2}
+> && \text{(expand the square)}
+> \end{aligned}
+> \tag{19}$$
+>
+> Move the middle [term](https://morrison-lab.github.io/mds/algebra-sums.html#def-term) to the other side and multiply by $\frac{1}{2}$:
+>
+> $$\frac{\mathopen{}\left|XY\right|\mathclose{}}{s t} \le \frac{1}{2} \mathopen{}\left(\frac{X^2}{s^2} + \frac{Y^2}{t^2}\right)\mathclose{}
+> \tag{20}$$
+>
+> The right side has an [expectation](expectation.llms.md#def-expectation) less than $\infty$. The left side is never negative and never larger than the right side. So its expectation is less than $\infty$ too. That expectation is at most the [expectation of](expectation.llms.md#def-expectation) the right side:
+>
+> $$\begin{aligned}
+> \frac{{\mathbb{E}\mathopen{}\left[\mathopen{}\left|XY\right|\mathclose{}\right]\mathclose{}}}{s t}
+> &\le \frac{1}{2} \mathopen{}\left(\frac{{\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}}}{s^2} + \frac{{\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}}}{t^2}\right)\mathclose{}
+> && \text{(linearity of expectation)} \\
+> &= \frac{1}{2} (1 + 1)
+> && \text{(definitions of } s \text{ and } t \text{)} \\
+> &= 1
+> && \text{(add)}
+> \end{aligned}
+> \tag{21}$$
+>
+> Multiply both sides by $s t$.
+
+> **NOTE:**
+>
+> **Example 6 (The mean product of two binary variables is below the Cauchy-Schwarz limit)**
+>
+> In [Example: Covariance of a binary exposure and outcome](covariance.llms.md#exm-alt-cov), the [random variables](random-variables.llms.md#def-random-variable) $X$ and $Y$ take the values $0$ and $1$. Their [expectations](expectation.llms.md#def-expectation) are $0.5$ and $0.7$, and the mean of their product is $0.4$.
+>
+> A number that is $0$ or $1$ is its own [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square), so ${\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}} = 0.5$ and ${\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}} = 0.7$. The product $XY$ is never negative, so ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|XY\right|\mathclose{}\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[XY\right]\mathclose{}}$. [Theorem 5](#thm-cauchy-schwarz-expectation) allows a mean product up to:
+>
+> $$\begin{aligned}
+> \sqrt{{\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}}} \cdot\sqrt{{\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}}}
+> &= \sqrt{0.5} \cdot\sqrt{0.7}
+> && \text{(substitute)} \\
+> &\approx 0.592
+> && \text{(multiply)}
+> \end{aligned}
+> \tag{22}$$
+>
+> The mean product $0.4$ is below $0.592$.
+
+> **NOTE:**
+>
+> *Remark 2* (The inequality for vectors). The [Cauchy-Schwarz inequality for vectors](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#thm-cauchy-schwarz) has a similar form. It [bounds](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) the [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of a [dot product](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product). [Theorem 5](#thm-cauchy-schwarz-expectation) bounds the [expectation of](expectation.llms.md#def-expectation) the absolute value of a product.
+
+> **NOTE:**
+>
+> **Theorem 6 (A covariance is at most the product of the standard deviations in absolute value)**
+>
+> Let $X$ and $Y$ be [random variables](random-variables.llms.md#def-random-variable) whose [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) have [expectations](expectation.llms.md#def-expectation) ${\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}}$ and ${\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}}$ that are less than $\infty$. Then their [covariance](covariance.llms.md#def-cov) ${\operatorname{Cov}\mathopen{}\left(X,Y\right)\mathclose{}}$ is a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers), and its [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) is at most the product of their [standard deviations](variance-covariance.llms.md#def-sd) ${\operatorname{SD}\mathopen{}\left(X\right)\mathclose{}}$ and ${\operatorname{SD}\mathopen{}\left(Y\right)\mathclose{}}$ [\[4\]](#ref-wikipedia_cauchy_schwarz):
+>
+> $$\mathopen{}\left|{\operatorname{Cov}\mathopen{}\left(X,Y\right)\mathclose{}}\right|\mathclose{} \le {\operatorname{SD}\mathopen{}\left(X\right)\mathclose{}} \cdot{\operatorname{SD}\mathopen{}\left(Y\right)\mathclose{}}
+> \tag{23}$$
+
+> **NOTE:**
+>
+> *Proof*. *Both [expectations](expectation.llms.md#def-expectation) are [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers).* Apply [Theorem 5](#thm-cauchy-schwarz-expectation) to $X$ and the constant $1$. It gives ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|X\right|\mathclose{}\right]\mathclose{}} \le \sqrt{{\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}}}$, which is less than $\infty$. So ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$ is a real number, and ${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$ is one for the same reason.
+>
+> *The [covariance](covariance.llms.md#def-cov) has the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound).* Let $U \stackrel{\text{def}}{=}{\mathopen{}\left(X - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}\right)\mathclose{}}$ and $V \stackrel{\text{def}}{=}{\mathopen{}\left(Y - {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}\right)\mathclose{}}$ be the two [deviations](variance-covariance.llms.md#def-deviation). By the [definition](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition) of the [standard deviation](variance-covariance.llms.md#def-sd), $\sqrt{{\mathbb{E}\mathopen{}\left[U^2\right]\mathclose{}}}$ is ${\operatorname{SD}\mathopen{}\left(X\right)\mathclose{}}$ and $\sqrt{{\mathbb{E}\mathopen{}\left[V^2\right]\mathclose{}}}$ is ${\operatorname{SD}\mathopen{}\left(Y\right)\mathclose{}}$. The [simplified expression for variance](variance-covariance.llms.md#thm-variance) makes ${\mathbb{E}\mathopen{}\left[U^2\right]\mathclose{}}$ equal to ${\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}} - {\mathopen{}\left({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}\right)\mathclose{}}^{2}$, which is less than $\infty$. The same is true of ${\mathbb{E}\mathopen{}\left[V^2\right]\mathclose{}}$, so [Theorem 5](#thm-cauchy-schwarz-expectation) applies to $U$ and $V$. It shows that ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|U V\right|\mathclose{}\right]\mathclose{}}$ is less than $\infty$, so the [expectation of](expectation.llms.md#def-expectation) $U V$ is a real number. It is the covariance, and [Theorem: The absolute value of an expectation is at most the expectation of the absolute value](expectation.llms.md#thm-abs-expectation) gives the first [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality):
+>
+> $$\begin{aligned}
+> \mathopen{}\left|{\operatorname{Cov}\mathopen{}\left(X,Y\right)\mathclose{}}\right|\mathclose{}
+> &= \mathopen{}\left|{\mathbb{E}\mathopen{}\left[U V\right]\mathclose{}}\right|\mathclose{}
+> && \text{(definition of covariance)} \\
+> &\le {\mathbb{E}\mathopen{}\left[\mathopen{}\left|U V\right|\mathclose{}\right]\mathclose{}}
+> && \text{(absolute value of an expectation)} \\
+> &\le \sqrt{{\mathbb{E}\mathopen{}\left[U^2\right]\mathclose{}}} \cdot\sqrt{{\mathbb{E}\mathopen{}\left[V^2\right]\mathclose{}}}
+> && \text{(Cauchy-Schwarz inequality)} \\
+> &= {\operatorname{SD}\mathopen{}\left(X\right)\mathclose{}} \cdot{\operatorname{SD}\mathopen{}\left(Y\right)\mathclose{}}
+> && \text{(definition of standard deviation)}
+> \end{aligned}
+> \tag{24}$$
+
+> **NOTE:**
+>
+> **Example 7 (The covariance of two binary variables is inside its bound)**
+>
+> The two variables in [Example: Covariance of a binary exposure and outcome](covariance.llms.md#exm-alt-cov) have the [covariance](covariance.llms.md#def-cov) $0.05$. As [Example: Correlation of a binary exposure and outcome](covariance.llms.md#exm-correlation) says, their [variances](variance-covariance.llms.md#def-variance) are $0.25$ and $0.21$. [Theorem 6](#thm-covariance-bound) allows a covariance with an [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) up to:
+>
+> $$\begin{aligned}
+> {\operatorname{SD}\mathopen{}\left(X\right)\mathclose{}} \cdot{\operatorname{SD}\mathopen{}\left(Y\right)\mathclose{}}
+> &= \sqrt{0.25} \cdot\sqrt{0.21}
+> && \text{(square roots of the variances)} \\
+> &\approx 0.229
+> && \text{(multiply)}
+> \end{aligned}
+> \tag{25}$$
+>
+> The covariance $0.05$ is inside this [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound).
+
+# 6 Bounds on the correlation
+
+> **NOTE:**
+>
+> **Theorem 7 (Correlation lies between** $-1$ and $1$)
+>
+> Let $X$ and $Y$ be two [random variables](random-variables.llms.md#def-random-variable) whose [variances](variance-covariance.llms.md#def-variance) are positive [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers). Then their [correlation](covariance.llms.md#def-correlation) ${\operatorname{Cor}\mathopen{}\left(X,Y\right)\mathclose{}}$ lies in $[-1, 1]$ [\[5\]](#ref-CaseBerg01):
 >
 > $$-1 \le {\operatorname{Cor}\mathopen{}\left(X,Y\right)\mathclose{}} \le 1$$
 
@@ -533,13 +680,13 @@ Last modified: 2027-01-01 20:47:22 (PST)
 > &= 2 \pm 2 {\operatorname{Cor}\mathopen{}\left(X,Y\right)\mathclose{}}
 > && \text{(definition of correlation)}
 > \end{aligned}
-> \tag{17}$$
+> \tag{26}$$
 >
 > With the $+$ sign, $0 \le 2 + 2 {\operatorname{Cor}\mathopen{}\left(X,Y\right)\mathclose{}}$ gives ${\operatorname{Cor}\mathopen{}\left(X,Y\right)\mathclose{}} \ge -1$. With the $-$ sign, $0 \le 2 - 2 {\operatorname{Cor}\mathopen{}\left(X,Y\right)\mathclose{}}$ gives ${\operatorname{Cor}\mathopen{}\left(X,Y\right)\mathclose{}} \le 1$.
 
 > **NOTE:**
 >
-> **Example 6 (Correlation of horsepower and fuel economy)** The Auto data record the horsepower and fuel economy (miles per gallon) of 392 car models sold between 1970 and 1982. They come from the StatLib library at Carnegie Mellon University and ship with the book *An Introduction to Statistical Learning*, in the Python package [`ISLP`](https://islp.readthedocs.io/) (`ISLP.load_data("Auto")`) and the R package [`ISLR2`](https://cran.r-project.org/package=ISLR2) (`ISLR2::Auto`). This site has a copy at [`data/auto.csv`](data/auto.csv), and both code tabs below read that file.
+> **Example 8 (Correlation of horsepower and fuel economy)** The Auto data record the horsepower and fuel economy (miles per gallon) of 392 car models sold between 1970 and 1982. They come from the StatLib library at Carnegie Mellon University and ship with the book *An Introduction to Statistical Learning*, in the Python package [`ISLP`](https://islp.readthedocs.io/) (`ISLP.load_data("Auto")`) and the R package [`ISLR2`](https://cran.r-project.org/package=ISLR2) (`ISLR2::Auto`). This site has a copy at [`data/auto.csv`](data/auto.csv), and both code tabs below read that file.
 >
 > Choose one car at random, each with the same [probability](probability-basics.llms.md#def-probability), and let $X$ be its horsepower and $Y$ its miles per gallon. Then each [expectation](expectation.llms.md#def-expectation) in the [definitions](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition) of the [variance](variance-covariance.llms.md#def-variance) and the [covariance](covariance.llms.md#def-cov) is an average over the cars in the data, and [Definition: Correlation](covariance.llms.md#def-correlation) gives their [correlation](covariance.llms.md#def-correlation). The code below computes each part of the definition directly.
 >
@@ -609,7 +756,217 @@ Last modified: 2027-01-01 20:47:22 (PST)
 > >
 > > Figure 2: Miles per gallon against horsepower for the cars in the Auto data. Cars with more horsepower tend to have lower fuel economy.
 >
-> The [covariance](covariance.llms.md#def-cov) is -233.3, in units of horsepower times miles per gallon. It is negative, so cars with more horsepower than average tend to have lower fuel economy than average. Dividing by the two [standard deviations](variance-covariance.llms.md#def-sd), 38.4 horsepower and 7.8 miles per gallon, removes the units and gives a [correlation](covariance.llms.md#def-correlation) of -0.78, which lies between $-1$ and $1$ as [Theorem 5](#thm-cor-bounds) requires. The same value comes from R’s built-in `cor(x, y)`, because the correlation computed from the data divides the covariance and both standard deviations by the same count, which cancels.
+> The [covariance](covariance.llms.md#def-cov) is -233.3, in units of horsepower times miles per gallon. It is negative, so cars with more horsepower than average tend to have lower fuel economy than average. Dividing by the two [standard deviations](variance-covariance.llms.md#def-sd), 38.4 horsepower and 7.8 miles per gallon, removes the units and gives a [correlation](covariance.llms.md#def-correlation) of -0.78, which lies between $-1$ and $1$ as [Theorem 7](#thm-cor-bounds) requires. The same value comes from R’s built-in `cor(x, y)`, because the correlation computed from the data divides the covariance and both standard deviations by the same count, which cancels.
+
+> **NOTE:**
+>
+> **Exercise 2 (Finding the correlation of one temperature in two units)**
+>
+> Let $X$ be the temperature in Celsius at noon on a [random](probability-basics.llms.md#def-random-choice) day, with [variance](variance-covariance.llms.md#def-variance) ${\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} = 25$. The same temperature in Fahrenheit is $Y = 32 + 1.8 X$.
+>
+> Compute the [correlation](covariance.llms.md#def-correlation) ${\operatorname{Cor}\mathopen{}\left(X,Y\right)\mathclose{}}$.
+
+> **NOTE:**
+>
+> *Solution 2*.
+>
+> The [deviation](variance-covariance.llms.md#def-deviation) of $Y$ from its [expectation](expectation.llms.md#def-expectation) is $1.8$ times the deviation of $X$, because ${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = 32 + 1.8 {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$. So ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = 1.8^2 \cdot 25$ and ${\operatorname{Cov}\mathopen{}\left(X,Y\right)\mathclose{}} = 1.8 \cdot 25$:
+>
+> $$\begin{aligned}
+> {\operatorname{Cor}\mathopen{}\left(X,Y\right)\mathclose{}}
+> &= \frac{{\operatorname{Cov}\mathopen{}\left(X,Y\right)\mathclose{}}}{{\operatorname{SD}\mathopen{}\left(X\right)\mathclose{}} \, {\operatorname{SD}\mathopen{}\left(Y\right)\mathclose{}}}
+> && \text{(definition of correlation)} \\
+> &= \frac{1.8 \cdot 25}{5 \cdot(1.8 \cdot 5)}
+> && \text{(substitute)} \\
+> &= 1
+> && \text{(divide)}
+> \end{aligned}
+> \tag{27}$$
+
+> **NOTE:**
+>
+> **Theorem 8 (A correlation is 1 or -1 exactly when one variable is an affine function of the other with probability 1)**
+>
+> Let $X$ and $Y$ be [random variables](random-variables.llms.md#def-random-variable) whose [variances](variance-covariance.llms.md#def-variance) are positive [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers). Their [correlation](covariance.llms.md#def-correlation) ${\operatorname{Cor}\mathopen{}\left(X,Y\right)\mathclose{}}$ is one or minus one [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-biconditional) one variable is an [affine function](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-affine-function) of the other whose [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) is not zero, outside an [event](probability-basics.llms.md#def-event) of [probability](probability-basics.llms.md#def-probability) zero [\[5\]](#ref-CaseBerg01):
+>
+> $$\begin{aligned}
+> &\mathopen{}\left(\mathopen{}\left|{\operatorname{Cor}\mathopen{}\left(X,Y\right)\mathclose{}}\right|\mathclose{} = 1\right)\mathclose{} \\
+> &\iff \mathopen{}\left(\exists\, a \in \mathbb{R},\, b \ne 0 : \Pr(Y = a + b X) = 1\right)\mathclose{}
+> \end{aligned}
+> \tag{28}$$
+>
+> The correlation is then $1$ for a positive slope $b$, and $-1$ for a negative slope $b$.
+
+> **NOTE:**
+>
+> *Proof*. *A [correlation](covariance.llms.md#def-correlation) of 1 or -1 gives an [affine function](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-affine-function).* Let $s \stackrel{\text{def}}{=}{\operatorname{Cor}\mathopen{}\left(X,Y\right)\mathclose{}}$ be $1$ or $-1$. Its [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) is then $1$. Compute a [variance](variance-covariance.llms.md#def-variance) with [Corollary 1](#cor-var-lincom2):
+>
+> $$\begin{aligned}
+> &{\operatorname{Var}\mathopen{}\left(\frac{X}{{\operatorname{SD}\mathopen{}\left(X\right)\mathclose{}}} - s \cdot\frac{Y}{{\operatorname{SD}\mathopen{}\left(Y\right)\mathclose{}}}\right)\mathclose{}} \\
+> &= \frac{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}}{{\operatorname{SD}\mathopen{}\left(X\right)\mathclose{}}^2} + s^2 \cdot\frac{{\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}}{{\operatorname{SD}\mathopen{}\left(Y\right)\mathclose{}}^2} - 2 s \cdot\frac{{\operatorname{Cov}\mathopen{}\left(X,Y\right)\mathclose{}}}{{\operatorname{SD}\mathopen{}\left(X\right)\mathclose{}} \, {\operatorname{SD}\mathopen{}\left(Y\right)\mathclose{}}}
+> && \text{(sum)} \\
+> &= 1 + s^2 - 2 s \cdot\frac{{\operatorname{Cov}\mathopen{}\left(X,Y\right)\mathclose{}}}{{\operatorname{SD}\mathopen{}\left(X\right)\mathclose{}} \, {\operatorname{SD}\mathopen{}\left(Y\right)\mathclose{}}}
+> && \text{(standard deviations)} \\
+> &= 1 + s^2 - 2 s \cdot s
+> && \text{(definition of } s \text{)} \\
+> &= 0
+> && \text{(} s^2 = 1 \text{)}
+> \end{aligned}
+> \tag{29}$$
+>
+> The square of this combination has a mean less than $\infty$. It is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of multiples of $X^2$, $XY$, and $Y^2$, and [Theorem 5](#thm-cauchy-schwarz-expectation) covers $XY$. A variable with variance $0$ [equals its expectation with probability 1](variance-covariance.llms.md#thm-variance-zero). Let $c$ be that [expectation](expectation.llms.md#def-expectation). So with probability $1$:
+>
+> $$\frac{X}{{\operatorname{SD}\mathopen{}\left(X\right)\mathclose{}}} - s \cdot\frac{Y}{{\operatorname{SD}\mathopen{}\left(Y\right)\mathclose{}}} = c
+> \tag{30}$$
+>
+> Multiply by $s \cdot{\operatorname{SD}\mathopen{}\left(Y\right)\mathclose{}}$, replace $s^2$ by $1$, and leave $Y$ alone on the left side:
+>
+> $$Y = - s c \cdot{\operatorname{SD}\mathopen{}\left(Y\right)\mathclose{}} + s \cdot\frac{{\operatorname{SD}\mathopen{}\left(Y\right)\mathclose{}}}{{\operatorname{SD}\mathopen{}\left(X\right)\mathclose{}}} \cdot X
+> \tag{31}$$
+>
+> The [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) $b = s \cdot{\operatorname{SD}\mathopen{}\left(Y\right)\mathclose{}} / {\operatorname{SD}\mathopen{}\left(X\right)\mathclose{}}$ is not $0$.
+>
+> *An affine function gives a correlation of 1 or -1.* Let $Y = a + b X$ with probability $1$, where $b \ne 0$. Two variables that are equal with probability $1$ have the same expectation, so ${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$ is $a + b {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$. With probability $1$, the [deviation](variance-covariance.llms.md#def-deviation) of $Y$ from its expectation is then $b$ times the deviation of $X$:
+>
+> $$Y - {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = b \mathopen{}\left(X - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}\right)\mathclose{}
+> \tag{32}$$
+>
+> So ${\operatorname{Cov}\mathopen{}\left(X,Y\right)\mathclose{}} = b {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}$ and ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = b^2 {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}$:
+>
+> $$\begin{aligned}
+> {\operatorname{Cor}\mathopen{}\left(X,Y\right)\mathclose{}}
+> &= \frac{{\operatorname{Cov}\mathopen{}\left(X,Y\right)\mathclose{}}}{{\operatorname{SD}\mathopen{}\left(X\right)\mathclose{}} \, {\operatorname{SD}\mathopen{}\left(Y\right)\mathclose{}}}
+> && \text{(definition of correlation)} \\
+> &= \frac{b {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}}{{\operatorname{SD}\mathopen{}\left(X\right)\mathclose{}} \cdot\mathopen{}\left|b\right|\mathclose{} {\operatorname{SD}\mathopen{}\left(X\right)\mathclose{}}}
+> && \text{(substitute)} \\
+> &= \frac{b}{\mathopen{}\left|b\right|\mathclose{}}
+> && \text{(cancel } {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} = {\operatorname{SD}\mathopen{}\left(X\right)\mathclose{}}^2 \text{)}
+> \end{aligned}
+> \tag{33}$$
+>
+> The last value is $1$ for a positive $b$ and $-1$ for a negative $b$.
+
+> **NOTE:**
+>
+> **Example 9 (A variable that determines another can have a correlation with it below 1)**
+>
+> Let $X$ be $0$, $1$, or $2$, each with [probability](probability-basics.llms.md#def-probability) $\frac{1}{3}$. [Figure 3](#fig-correlation-linear) compares two variables $Y$ that $X$ determines.
+>
+> - If $Y = 1 + 2 X$, then the [correlation](covariance.llms.md#def-correlation) is $1$, by [Theorem 8](#thm-correlation-linear) with $b = 2$.
+> - If $Y = X^2$, then the three [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) are not on one [straight line](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-affine-function). Each point has probability $\frac{1}{3}$, so $Y$ is on no such [line](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-affine-function) with probability $1$. The correlation is then neither $1$ nor $-1$, by [Theorem 8](#thm-correlation-linear).
+>
+> To find the correlation of $X$ and $X^2$, compute the [covariance](covariance.llms.md#def-cov) and the two [variances](variance-covariance.llms.md#def-variance). Each [expectation](expectation.llms.md#def-expectation) is the mean of three values:
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} &= 1 \\
+> {\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}} &= 5/3 \\
+> {\mathbb{E}\mathopen{}\left[X^3\right]\mathclose{}} &= 3 \\
+> {\mathbb{E}\mathopen{}\left[X^4\right]\mathclose{}} &= 17/3
+> \end{aligned}
+> \tag{34}$$
+>
+> The [covariance](covariance.llms.md#thm-alt-cov) is the [mean](expectation.llms.md#def-expectation) of $X \cdot X^2 = X^3$ minus the product of the two expectations:
+>
+> $$\begin{aligned}
+> {\operatorname{Cov}\mathopen{}\left(X, X^2\right)\mathclose{}}
+> &= 3 - 1 \cdot\frac{5}{3}
+> && \text{(alternative formula for covariance)} \\
+> &= \frac{4}{3}
+> && \text{(subtract)}
+> \end{aligned}
+> \tag{35}$$
+>
+> Each [variance](variance-covariance.llms.md#thm-variance) is the mean of the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) minus the square of the mean:
+>
+> $$\begin{aligned}
+> {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}
+> &= \frac{5}{3} - 1^2
+> && \text{(simplified expression for variance)} \\
+> &= \frac{2}{3}
+> && \text{(subtract)}
+> \end{aligned}
+> \tag{36}$$
+>
+> $$\begin{aligned}
+> {\operatorname{Var}\mathopen{}\left(X^2\right)\mathclose{}}
+> &= \frac{17}{3} - \mathopen{}\left(\frac{5}{3}\right)\mathclose{}^2
+> && \text{(simplified expression for variance)} \\
+> &= \frac{26}{9}
+> && \text{(subtract)}
+> \end{aligned}
+> \tag{37}$$
+>
+> Put them into the [definition](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition) of the [correlation](covariance.llms.md#def-correlation):
+>
+> $$\begin{aligned}
+> {\operatorname{Cor}\mathopen{}\left(X, X^2\right)\mathclose{}}
+> &= \frac{4/3}{\sqrt{2/3} \cdot\sqrt{26/9}}
+> && \text{(definition of correlation)} \\
+> &\approx 0.961
+> && \text{(evaluate)}
+> \end{aligned}
+> \tag{38}$$
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > panel_names <- c(
+> >   "Y = 1 + 2X, correlation 1",
+> >   "Y = X squared, correlation 0.961"
+> > )
+> > x_label <- "Value of X (x)"
+> > y_label <- "Value of Y (y)"
+> > linear_points <- tibble::tibble(
+> >   x = 0:2,
+> >   y = 1 + 2 * x,
+> >   panel = panel_names[[1]]
+> > )
+> > square_points <- tibble::tibble(
+> >   x = 0:2,
+> >   y = x^2,
+> >   panel = panel_names[[2]]
+> > )
+> > correlation_points <- dplyr::bind_rows(linear_points, square_points)
+> > # The slope is Cov(X, Y) / Var(X), and the line passes through the two means.
+> > correlation_lines <- correlation_points |>
+> >   dplyr::summarize(
+> >     slope = cov(x, y) / var(x),
+> >     intercept = mean(y) - slope * mean(x),
+> >     .by = panel
+> >   )
+> >
+> > correlation_points |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::geom_abline(
+> >     data = correlation_lines,
+> >     mapping = ggplot2::aes(
+> >       slope = slope,
+> >       intercept = intercept
+> >     ),
+> >     linetype = "dashed"
+> >   ) +
+> >   ggplot2::geom_point(
+> >     mapping = ggplot2::aes(
+> >       x = x,
+> >       y = y
+> >     ),
+> >     size = 3
+> >   ) +
+> >   ggplot2::facet_wrap(ggplot2::vars(panel)) +
+> >   ggplot2::labs(
+> >     x = x_label,
+> >     y = y_label
+> >   ) +
+> >   ggplot2::theme_minimal()
+> > ```
+> >
+> > [![Two panels, each with three points at x equal to 0, 1 and 2, and a straight line with slope 2. In the left panel, y is 1 plus 2x, and all three points are on the line. In the right panel, y is x squared, and the points at 0 and 2 are above the line while the point at 1 is below.](covariance-matrix_files/figure-html/unnamed-chunk-4-1.png)](covariance-matrix_files/figure-html/unnamed-chunk-4-1.png "Figure 3: Two variables that X determines. Each dashed line goes through the point ({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}, {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}) with slope {\operatorname{Cov}\mathopen{}\left(X,Y\right)\mathclose{}} / {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}.")
+> >
+> > Figure 3: Two variables that $X$ determines. Each dashed [line](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-affine-function) goes through the [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) $({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}, {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}})$ with [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) ${\operatorname{Cov}\mathopen{}\left(X,Y\right)\mathclose{}} / {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}$.
+>
+> The value of $X$ gives the exact value of $X^2$. Their correlation is still below $1$. So a correlation below $1$ does not show that $X$ leaves $Y$ uncertain.
 
 # Definitions on this page
 
@@ -631,6 +988,10 @@ Wikipedia contributors, “Precision (statistics) — Wikipedia, the free encycl
 C. M. Bishop, *Pattern recognition and machine learning*. in Information science and statistics. New York: Springer, 2006.
 
 \[4\]
+
+Wikipedia contributors, “Cauchy–Schwarz inequality — Wikipedia, the free encyclopedia.” 2027. Available: <https://en.wikipedia.org/wiki/Cauchy%E2%80%93Schwarz_inequality>
+
+\[5\]
 
 G. Casella and R. Berger, *Statistical inference*, 2nd ed. Cengage Learning, 2002. Available: <https://www.cengage.com/c/statistical-inference-2e-casella-berger/9780534243128/>
 

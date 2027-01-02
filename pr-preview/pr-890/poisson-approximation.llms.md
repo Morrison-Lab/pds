@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 20:47:22 (PST)
+Last modified: 2027-01-01 21:09:44 (PST)
 
 Each of many [independent](independence.llms.md#def-indpt) [events](probability-basics.llms.md#def-event) is rare, and we count the ones that happen. The count is close to a variable with a [Poisson distribution](distributions.llms.md#def-poisson), and the error has a simple [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound).
 

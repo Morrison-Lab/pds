@@ -1541,6 +1541,16 @@
    "url": "https://morrison-lab.github.io/mds/algebra-exponentials.html#def-real-power"
   },
   {
+   "id": "mds/algebra-polynomials#def-affine-function",
+   "site": "mds",
+   "page": "algebra-polynomials",
+   "div": "def-affine-function",
+   "kind": "def",
+   "title": "Affine function of one variable",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-polynomials.html#def-affine-function"
+  },
+  {
    "id": "mds/algebra-polynomials#def-completing-the-square",
    "site": "mds",
    "page": "algebra-polynomials",
@@ -2831,6 +2841,16 @@
    "position": 8
   },
   {
+   "id": "pds/covariance-matrix#thm-cauchy-schwarz-expectation",
+   "site": "pds",
+   "page": "covariance-matrix",
+   "div": "thm-cauchy-schwarz-expectation",
+   "kind": "thm",
+   "title": "Cauchy-Schwarz inequality for random variables: the mean of an absolute product is at most the product of the root mean squares",
+   "external": false,
+   "position": 9
+  },
+  {
    "id": "pds/covariance-matrix#thm-cor-bounds",
    "site": "pds",
    "page": "covariance-matrix",
@@ -2838,7 +2858,27 @@
    "kind": "thm",
    "title": "Correlation lies between $-1$ and $1$",
    "external": false,
-   "position": 9
+   "position": 11
+  },
+  {
+   "id": "pds/covariance-matrix#thm-correlation-linear",
+   "site": "pds",
+   "page": "covariance-matrix",
+   "div": "thm-correlation-linear",
+   "kind": "thm",
+   "title": "A correlation is 1 or -1 exactly when one variable is an affine function of the other with probability 1",
+   "external": false,
+   "position": 12
+  },
+  {
+   "id": "pds/covariance-matrix#thm-covariance-bound",
+   "site": "pds",
+   "page": "covariance-matrix",
+   "div": "thm-covariance-bound",
+   "kind": "thm",
+   "title": "A covariance is at most the product of the standard deviations in absolute value",
+   "external": false,
+   "position": 10
   },
   {
    "id": "pds/covariance-matrix#thm-var-lincom",
@@ -8737,6 +8777,42 @@
    "pds/random-variables#def-random-variable"
   ],
   [
+   "pds/covariance-matrix#thm-cauchy-schwarz-expectation",
+   "mds/algebra-basics#def-absolute-value"
+  ],
+  [
+   "pds/covariance-matrix#thm-cauchy-schwarz-expectation",
+   "mds/algebra-basics#def-square"
+  ],
+  [
+   "pds/covariance-matrix#thm-cauchy-schwarz-expectation",
+   "mds/algebra-basics#def-square-root"
+  ],
+  [
+   "pds/covariance-matrix#thm-cauchy-schwarz-expectation",
+   "mds/algebra-polynomials#def-expand-product"
+  ],
+  [
+   "pds/covariance-matrix#thm-cauchy-schwarz-expectation",
+   "mds/algebra-sums#def-term"
+  ],
+  [
+   "pds/covariance-matrix#thm-cauchy-schwarz-expectation",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/covariance-matrix#thm-cauchy-schwarz-expectation",
+   "pds/expectation#thm-zero-mean"
+  ],
+  [
+   "pds/covariance-matrix#thm-cauchy-schwarz-expectation",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/covariance-matrix#thm-cauchy-schwarz-expectation",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
    "pds/covariance-matrix#thm-cor-bounds",
    "mcs/sets#def-real-numbers"
   ],
@@ -8767,6 +8843,126 @@
   [
    "pds/covariance-matrix#thm-cor-bounds",
    "pds/variance-covariance#def-variance"
+  ],
+  [
+   "pds/covariance-matrix#thm-correlation-linear",
+   "mcs/propositional-logic#def-biconditional"
+  ],
+  [
+   "pds/covariance-matrix#thm-correlation-linear",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "pds/covariance-matrix#thm-correlation-linear",
+   "mds/algebra-basics#def-square"
+  ],
+  [
+   "pds/covariance-matrix#thm-correlation-linear",
+   "mds/algebra-polynomials#def-affine-function"
+  ],
+  [
+   "pds/covariance-matrix#thm-correlation-linear",
+   "mds/algebra-polynomials#def-slope"
+  ],
+  [
+   "pds/covariance-matrix#thm-correlation-linear",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "pds/covariance-matrix#thm-correlation-linear",
+   "pds/covariance#def-correlation"
+  ],
+  [
+   "pds/covariance-matrix#thm-correlation-linear",
+   "pds/covariance-matrix#cor-var-lincom2"
+  ],
+  [
+   "pds/covariance-matrix#thm-correlation-linear",
+   "pds/covariance-matrix#thm-cauchy-schwarz-expectation"
+  ],
+  [
+   "pds/covariance-matrix#thm-correlation-linear",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/covariance-matrix#thm-correlation-linear",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "pds/covariance-matrix#thm-correlation-linear",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/covariance-matrix#thm-correlation-linear",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "pds/covariance-matrix#thm-correlation-linear",
+   "pds/variance-covariance#def-deviation"
+  ],
+  [
+   "pds/covariance-matrix#thm-correlation-linear",
+   "pds/variance-covariance#def-variance"
+  ],
+  [
+   "pds/covariance-matrix#thm-correlation-linear",
+   "pds/variance-covariance#thm-variance-zero"
+  ],
+  [
+   "pds/covariance-matrix#thm-covariance-bound",
+   "mcs/direct-proof#def-definition"
+  ],
+  [
+   "pds/covariance-matrix#thm-covariance-bound",
+   "mcs/divisibility#def-inequality"
+  ],
+  [
+   "pds/covariance-matrix#thm-covariance-bound",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "pds/covariance-matrix#thm-covariance-bound",
+   "mcs/subsets#def-bound"
+  ],
+  [
+   "pds/covariance-matrix#thm-covariance-bound",
+   "mds/algebra-basics#def-absolute-value"
+  ],
+  [
+   "pds/covariance-matrix#thm-covariance-bound",
+   "mds/algebra-basics#def-square"
+  ],
+  [
+   "pds/covariance-matrix#thm-covariance-bound",
+   "pds/covariance#def-cov"
+  ],
+  [
+   "pds/covariance-matrix#thm-covariance-bound",
+   "pds/covariance-matrix#thm-cauchy-schwarz-expectation"
+  ],
+  [
+   "pds/covariance-matrix#thm-covariance-bound",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/covariance-matrix#thm-covariance-bound",
+   "pds/expectation#thm-abs-expectation"
+  ],
+  [
+   "pds/covariance-matrix#thm-covariance-bound",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "pds/covariance-matrix#thm-covariance-bound",
+   "pds/variance-covariance#def-deviation"
+  ],
+  [
+   "pds/covariance-matrix#thm-covariance-bound",
+   "pds/variance-covariance#def-sd"
+  ],
+  [
+   "pds/covariance-matrix#thm-covariance-bound",
+   "pds/variance-covariance#thm-variance"
   ],
   [
    "pds/covariance-matrix#thm-var-lincom",

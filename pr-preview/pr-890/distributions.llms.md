@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 20:47:22 (PST)
+Last modified: 2027-01-01 21:09:44 (PST)
 
 > **NOTE:**
 >
@@ -874,7 +874,7 @@ Last modified: 2027-01-01 20:47:22 (PST)
 >
 > *Proof*. Write $U = Y - \mu$. By [Equation 24](#eq-laplace-pdf), $U$ has [density](random-variables.llms.md#def-pdf) $\frac{1}{2b}\text{e}^{-\mathopen{}\left|u\right|\mathclose{}/b}$, which is symmetric about $0$.
 >
-> For the [mean](expectation.llms.md#def-expectation), the [integrand](https://morrison-lab.github.io/mds/calculus-integration.html#def-integrand) $u \cdot \frac{1}{2b}\text{e}^{-\mathopen{}\left|u\right|\mathclose{}/b}$ is an [odd function](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-odd-function), so the two [improper integrals](https://morrison-lab.github.io/mds/calculus-improper-integrals.html#def-improper-integral-real-line) on either side of $0$ are opposite numbers. Both exist, because the integrand decays exponentially. So their [sum](https://morrison-lab.github.io/mds/calculus-improper-integrals.html#def-improper-integral-real-line), ${\mathbb{E}\mathopen{}\left[U\right]\mathclose{}}$, is $0$. Then
+> For the [mean](expectation.llms.md#def-expectation), the [integrand](https://morrison-lab.github.io/mds/calculus-integration.html#def-integrand) $u \cdot \frac{1}{2b}\text{e}^{-\mathopen{}\left|u\right|\mathclose{}/b}$ is an [odd function](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-odd-function), so the two [improper integrals](https://morrison-lab.github.io/mds/calculus-improper-integrals.html#def-improper-integral-real-line) on either side of $0$ are opposite numbers. Both exist, because the integrand decays exponentially. So ${\mathbb{E}\mathopen{}\left[U\right]\mathclose{}}$, the [sum](https://morrison-lab.github.io/mds/calculus-improper-integrals.html#def-improper-integral-real-line) of the two, is $0$. Then
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} &= \mu+ {\mathbb{E}\mathopen{}\left[U\right]\mathclose{}} \\

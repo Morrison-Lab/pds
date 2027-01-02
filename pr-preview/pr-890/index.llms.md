@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 20:47:22 (PST)
+Last modified: 2027-01-01 21:09:44 (PST)
 
 # Welcome
 
@@ -33,7 +33,7 @@ These notes collect the probability that data science courses assume. Some key r
 - [Couplings and the Wasserstein distance](wasserstein-distance.llms.md): [couplings](wasserstein-distance.llms.md#def-coupling), [how often two linked variables must differ](wasserstein-distance.llms.md#thm-maximal-coupling), and the [Wasserstein distance](wasserstein-distance.llms.md#def-wasserstein-distance)
 - [Deviations and variance](variance-covariance.llms.md): [deviations](variance-covariance.llms.md#def-deviation), [variance](variance-covariance.llms.md#def-variance), and [conditional variance](variance-covariance.llms.md#def-cond-variance)
 - [Covariance and correlation](covariance.llms.md): [covariance](covariance.llms.md#def-cov), [correlation](covariance.llms.md#def-correlation), and [conditional covariance](covariance.llms.md#def-cond-cov)
-- [Covariance matrices](covariance-matrix.llms.md): the [covariance matrix](covariance-matrix.llms.md#def-cov-vec-x) of a [random vector](random-vectors.llms.md#def-random-vector) and its [inverse](covariance-matrix.llms.md#def-precision-matrix)
+- [Covariance matrices](covariance-matrix.llms.md): the [covariance matrix](covariance-matrix.llms.md#def-cov-vec-x) of a [random vector](random-vectors.llms.md#def-random-vector) and its [inverse](covariance-matrix.llms.md#def-precision-matrix), and the [Cauchy-Schwarz inequality](covariance-matrix.llms.md#thm-cauchy-schwarz-expectation)
 - [Moments](moments.llms.md): [moments](moments.llms.md#def-moment) and [moment generating functions](moments.llms.md#def-mgf)
 - [Loss and risk](loss-risk.llms.md): [loss functions](loss-risk.llms.md#def-loss-function), [risk](loss-risk.llms.md#def-risk), the [best predictor](loss-risk.llms.md#thm-best-predictor), and [irreducible risk](loss-risk.llms.md#def-irreducible-risk)
 - [Additive noise](noise-models.llms.md): the [additive noise decomposition](noise-models.llms.md#def-additive-noise-decomposition), the [distribution of the noise](noise-models.llms.md#thm-noise-distribution-shift), and the [second moment of noise plus a random variable](noise-models.llms.md#thm-second-moment-noise-sum)
