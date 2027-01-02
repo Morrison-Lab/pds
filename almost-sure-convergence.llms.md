@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 17:21:42 (PST)
+Last modified: 2027-01-01 18:05:48 (PST)
 
 The [weak law](limit-theorems.llms.md#thm-wlln) is about one large number of draws at a time: the [sample mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) is close to the [population mean](expectation.llms.md#def-expectation) with high [probability](probability-basics.llms.md#def-probability). This page asks about one whole [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of draws: does the sample mean settle at the population mean and stay there?
 
@@ -594,14 +594,16 @@ The [weak law](limit-theorems.llms.md#thm-wlln) is about one large number of dra
 >
 > **Example 8 (The smallest of many uniform variables converges to zero almost surely)**
 >
-> Let $U_1, U_2, \ldots$ be [independent](independence.llms.md#def-indpt) variables with the [uniform distribution](random-variables.llms.md#def-uniform) on $\mathopen{}\left[0, 1\right]\mathclose{}$, and let $X_n$ be the smallest of the first $n$ of them. Let $\varepsilon\in (0, 1)$:
+> Let $U_1, U_2, \ldots$ be [independent](independence.llms.md#def-indpt) variables with the [uniform distribution](random-variables.llms.md#def-uniform) on $\mathopen{}\left[0, 1\right]\mathclose{}$, and let $X_n$ be the smallest of the first $n$ of them. Let $\varepsilon\in (0, 1)$. [Theorem: The survival function of the smallest of independent variables is the product of their survival functions](largest-smallest.llms.md#thm-survival-smallest) gives the second equality:
 >
 > $$\begin{aligned}
 > {\Pr\mathopen{}\left(\mathopen{}\left|X_n - 0\right|\mathclose{} \ge \varepsilon\right)\mathclose{}}
-> &= {\Pr\mathopen{}\left(U_i \ge \varepsilon\text{ for } i = 1, \ldots, n\right)\mathclose{}}
-> && \text{(smallest value)} \\
+> &= {\Pr\mathopen{}\left(X_n > \varepsilon\right)\mathclose{}}
+> && \text{(}X_n \text{ is continuous and positive)} \\
+> &= \prod_{i=1}^n{{\Pr\mathopen{}\left(U_i > \varepsilon\right)\mathclose{}}}
+> && \text{(independence)} \\
 > &= \mathopen{}\left(1 - \varepsilon\right)\mathclose{}^n
-> && \text{(independent, uniform)}
+> && \text{(uniform distribution)}
 > \end{aligned}
 > \tag{22}$$
 >

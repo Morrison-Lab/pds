@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 17:21:42 (PST)
+Last modified: 2027-01-01 18:05:48 (PST)
 
 The [largest](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) of several [independent](independence.llms.md#def-indpt) [random variables](random-variables.llms.md#def-random-variable) is a random variable too, and so is the [smallest](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum). This page finds their [distributions](random-variables.llms.md#def-distribution).
 
@@ -76,7 +76,12 @@ The [largest](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum
 >
 > At $t = \tfrac{1}{2}$ the value is $\tfrac{1}{8}$, as in [Solution 1](#sol-all-arrived). At $t = \tfrac{3}{4}$ the value is about $0.422$. So the last friend arrives in the final quarter of the hour with [probability](probability-basics.llms.md#def-probability) about $0.578$.
 >
-> The CDF of $M$ is $0$ for $t < 0$ and $1$ for $t > 1$, so it is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous). Its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is $3 t^2$ for $t \in (0, 1)$ and $0$ for $t \notin \mathopen{}\left[0, 1\right]\mathclose{}$. The derivative jumps only at $t = 1$. So [Theorem: A piecewise-smooth CDF has its derivative as a density](cumulative-distributions.llms.md#thm-cdf-derivative-density) gives $M$ the [density](random-variables.llms.md#def-pdf) $3 t^2$ on $\mathopen{}\left[0, 1\right]\mathclose{}$ and $0$ elsewhere. This density is largest at $t = 1$. [Figure 1](#fig-cdf-largest) compares it with simulated dinners. The bin width is 0.05 hours because wider bins flatten the steep rise before 1 hour.
+> The CDF of $M$ is $0$ for $t < 0$ and $1$ for $t > 1$, so it is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous). Its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is:
+>
+> - $3 t^2$ for $t \in (0, 1)$
+> - $0$ for $t \notin \mathopen{}\left[0, 1\right]\mathclose{}$
+>
+> The derivative jumps only at $t = 1$. So [Theorem: A piecewise-smooth CDF has its derivative as a density](cumulative-distributions.llms.md#thm-cdf-derivative-density) gives $M$ the [density](random-variables.llms.md#def-pdf) $3 t^2$ on $\mathopen{}\left[0, 1\right]\mathclose{}$ and $0$ elsewhere. This density is largest at $t = 1$. [Figure 1](#fig-cdf-largest) compares it with simulated dinners. The bin width is 0.05 hours because wider bins flatten the steep rise before 1 hour.
 >
 > > **NOTE:**
 > >

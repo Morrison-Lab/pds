@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 17:21:42 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 18:05:48 (PST)</p>
 </section><section id="sec-convergence-in-distribution" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Convergence in distribution</h2>
 
@@ -1745,11 +1745,11 @@ Figure&nbsp;8: CDFs of the share of eight-cylinder cars in n draws, with the sha
 <p><span class="theorem-title"><strong>Example 10 (The smallest of many uniform random numbers converges in probability to 0)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file -->
 <!-- n and i count the uniform random numbers, and U is one of them. -->
-<p>Let <span class="math inline">\(U_1, U_2, \ldots\)</span> be <a href="independence.html#def-iid">IID</a> <a href="random-variables.html#def-random-variable">random variables</a> with the <a href="random-variables.html#def-uniform">uniform distribution</a> <span class="math inline">\(\text{Uniform}(0, 1)\)</span>. Let <span class="math inline">\(X_n\)</span> be the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum" class="cross-site-xref">smallest</a> of <span class="math inline">\(U_1, \ldots, U_n\)</span>. The smallest is greater than <span class="math inline">\(x\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff" class="cross-site-xref">exactly when</a> all <span class="math inline">\(n\)</span> of them are. So for <span class="math inline">\(x\in \mathopen{}\left[0, 1\right]\mathclose{}\)</span>:</p>
+<p>Let <span class="math inline">\(U_1, U_2, \ldots\)</span> be <a href="independence.html#def-iid">IID</a> <a href="random-variables.html#def-random-variable">random variables</a> with the <a href="random-variables.html#def-uniform">uniform distribution</a> <span class="math inline">\(\text{Uniform}(0, 1)\)</span>. Let <span class="math inline">\(X_n\)</span> be the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum" class="cross-site-xref">smallest</a> of <span class="math inline">\(U_1, \ldots, U_n\)</span>. For <span class="math inline">\(x\in \mathopen{}\left[0, 1\right]\mathclose{}\)</span>, <a href="largest-smallest.html#thm-survival-smallest">Theorem: The survival function of the smallest of independent variables is the product of their survival functions</a> gives the second equality:</p>
 <p><span id="eq-in-distribution-in-probability-minimum"><span class="math display">\[
 \begin{aligned}
 {\Pr\mathopen{}\left(X_n \le x\right)\mathclose{}}
-&amp;= 1 - {\Pr\mathopen{}\left(U_1 &gt; x, \ldots, U_n &gt; x\right)\mathclose{}}
+&amp;= 1 - {\Pr\mathopen{}\left(X_n &gt; x\right)\mathclose{}}
 &amp;&amp; \text{(complement rule)} \\
 &amp;= 1 - \prod_{i=1}^n{{\Pr\mathopen{}\left(U_i &gt; x\right)\mathclose{}}}
 &amp;&amp; \text{(independence)} \\

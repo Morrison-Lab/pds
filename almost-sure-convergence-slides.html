@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 17:21:42 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 18:05:48 (PST)</p>
 </section><section class="slide level2"><p>The <a href="limit-theorems.html#thm-wlln">weak law</a> is about one large number of draws at a time: the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean" class="cross-site-xref">sample mean</a> is close to the <a href="expectation.html#def-expectation">population mean</a> with high <a href="probability-basics.html#def-probability">probability</a>. This page asks about one whole <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence" class="cross-site-xref">sequence</a> of draws: does the sample mean settle at the population mean and stay there?</p>
 </section><section id="sec-almost-sure-convergence" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Converging with probability one</h2>
@@ -950,14 +950,16 @@ Figure&nbsp;6: The first <span class="math inline">\(31\)</span> <a href="https:
 <p><span class="theorem-title"><strong>Example 8 (The smallest of many uniform variables converges to zero almost surely)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file -->
 <!-- The U_i are uniform variables, i numbers them, n counts them, and X with an index is the smallest of the first n. -->
-<p>Let <span class="math inline">\(U_1, U_2, \ldots\)</span> be <a href="independence.html#def-indpt">independent</a> variables with the <a href="random-variables.html#def-uniform">uniform distribution</a> on <span class="math inline">\(\mathopen{}\left[0, 1\right]\mathclose{}\)</span>, and let <span class="math inline">\(X_n\)</span> be the smallest of the first <span class="math inline">\(n\)</span> of them. Let <span class="math inline">\(\varepsilon\in (0, 1)\)</span>:</p>
+<p>Let <span class="math inline">\(U_1, U_2, \ldots\)</span> be <a href="independence.html#def-indpt">independent</a> variables with the <a href="random-variables.html#def-uniform">uniform distribution</a> on <span class="math inline">\(\mathopen{}\left[0, 1\right]\mathclose{}\)</span>, and let <span class="math inline">\(X_n\)</span> be the smallest of the first <span class="math inline">\(n\)</span> of them. Let <span class="math inline">\(\varepsilon\in (0, 1)\)</span>. <a href="largest-smallest.html#thm-survival-smallest">Theorem: The survival function of the smallest of independent variables is the product of their survival functions</a> gives the second equality:</p>
 <p><span id="eq-exm-almost-sure-summable"><span class="math display">\[
 \begin{aligned}
 {\Pr\mathopen{}\left(\mathopen{}\left|X_n - 0\right|\mathclose{} \ge \varepsilon\right)\mathclose{}}
-&amp;= {\Pr\mathopen{}\left(U_i \ge \varepsilon\text{ for } i = 1, \ldots, n\right)\mathclose{}}
-&amp;&amp; \text{(smallest value)} \\
+&amp;= {\Pr\mathopen{}\left(X_n &gt; \varepsilon\right)\mathclose{}}
+&amp;&amp; \text{(}X_n \text{ is continuous and positive)} \\
+&amp;= \prod_{i=1}^n{{\Pr\mathopen{}\left(U_i &gt; \varepsilon\right)\mathclose{}}}
+&amp;&amp; \text{(independence)} \\
 &amp;= \mathopen{}\left(1 - \varepsilon\right)\mathclose{}^n
-&amp;&amp; \text{(independent, uniform)}
+&amp;&amp; \text{(uniform distribution)}
 \end{aligned}
 \tag{22}\]</span></span></p>
 <p>For <span class="math inline">\(\varepsilon\ge 1\)</span>, this <a href="probability-basics.html#def-probability">probability</a> is <span class="math inline">\(0\)</span>. The <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-power" class="cross-site-xref">powers</a> of <span class="math inline">\(1 - \varepsilon\)</span> add up to a <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">real number</a>, by <a href="geometric-distribution.html#lem-geometric-partial-sum">the sum of geometric probabilities</a> with success probability <span class="math inline">\(\varepsilon\)</span>:</p>

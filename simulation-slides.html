@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 17:21:42 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 18:05:48 (PST)</p>
 </section><section class="slide level2"><p>A computer draws numbers that behave like <a href="random-variables.html#def-uniform">uniform</a> numbers between 0 and 1. This page turns such numbers into draws from any other <a href="random-variables.html#def-distribution">distribution</a>. It also shows how draws from one distribution can estimate an <a href="expectation.html#def-expectation">expectation</a> under another.</p>
 </section><section id="sec-simulate-quantile" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Turning a uniform number into any distribution</h2>
@@ -577,12 +577,10 @@ Figure&nbsp;2: Histogram of <span class="math inline">\(-{\operatorname{log}\mat
 <p><span class="proof-title"><em>Solution 1</em> (Simulating the largest of ten uniform numbers with one uniform number). </span></p>
 <!-- check-literal-math-letters: ignore-file -->
 <!-- M is the maximum, U and the numbered U are uniform variables, p is a level, and t is a number. -->
-<p>Let <span class="math inline">\(U_1, \ldots, U_{10}\)</span> be the ten variables. For <span class="math inline">\(t\)</span> in <span class="math inline">\(\mathopen{}\left[0, 1\right]\mathclose{}\)</span>, the <a href="cumulative-distributions.html#def-cdf">CDF</a> of <span class="math inline">\(M\)</span> is:</p>
+<p>Let <span class="math inline">\(U_1, \ldots, U_{10}\)</span> be the ten variables. For <span class="math inline">\(t\)</span> in <span class="math inline">\(\mathopen{}\left[0, 1\right]\mathclose{}\)</span>, <a href="largest-smallest.html#thm-cdf-largest">Theorem: The CDF of the largest of independent variables is the product of their CDFs</a> gives the <a href="cumulative-distributions.html#def-cdf">CDF</a> of <span class="math inline">\(M\)</span>:</p>
 <p><span id="eq-sol-simulate-max"><span class="math display">\[
 \begin{aligned}
 {\Pr\mathopen{}\left(M \le t\right)\mathclose{}}
-&amp;= {\Pr\mathopen{}\left(U_1 \le t, \ldots, U_{10} \le t\right)\mathclose{}}
-&amp;&amp; \text{(the largest is at most } t \text{)} \\
 &amp;= \prod_{i=1}^{10} {\Pr\mathopen{}\left(U_i \le t\right)\mathclose{}}
 &amp;&amp; \text{(independence)} \\
 &amp;= t^{10}

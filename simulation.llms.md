@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 17:21:42 (PST)
+Last modified: 2027-01-01 18:05:48 (PST)
 
 A computer draws numbers that behave like [uniform](random-variables.llms.md#def-uniform) numbers between 0 and 1. This page turns such numbers into draws from any other [distribution](random-variables.llms.md#def-distribution). It also shows how draws from one distribution can estimate an [expectation](expectation.llms.md#def-expectation) under another.
 
@@ -223,12 +223,10 @@ A computer draws numbers that behave like [uniform](random-variables.llms.md#def
 >
 > *Solution 1* (Simulating the largest of ten uniform numbers with one uniform number).
 >
-> Let $U_1, \ldots, U_{10}$ be the ten variables. For $t$ in $\mathopen{}\left[0, 1\right]\mathclose{}$, the [CDF](cumulative-distributions.llms.md#def-cdf) of $M$ is:
+> Let $U_1, \ldots, U_{10}$ be the ten variables. For $t$ in $\mathopen{}\left[0, 1\right]\mathclose{}$, [Theorem: The CDF of the largest of independent variables is the product of their CDFs](largest-smallest.llms.md#thm-cdf-largest) gives the [CDF](cumulative-distributions.llms.md#def-cdf) of $M$:
 >
 > $$\begin{aligned}
 > {\Pr\mathopen{}\left(M \le t\right)\mathclose{}}
-> &= {\Pr\mathopen{}\left(U_1 \le t, \ldots, U_{10} \le t\right)\mathclose{}}
-> && \text{(the largest is at most } t \text{)} \\
 > &= \prod_{i=1}^{10} {\Pr\mathopen{}\left(U_i \le t\right)\mathclose{}}
 > && \text{(independence)} \\
 > &= t^{10}

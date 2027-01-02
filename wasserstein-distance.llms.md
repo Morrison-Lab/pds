@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 17:21:42 (PST)
+Last modified: 2027-01-01 18:05:48 (PST)
 
 # 1 Couplings
 
@@ -35,7 +35,7 @@ The [total variation distance](divergences.llms.md#def-tv-distance) and the [KL 
 >
 > Count heads as 1 and tails as 0. Let $p$ be the [distribution](random-variables.llms.md#def-distribution) of one flip of a fair coin, and let $q$ be the distribution of one flip of a coin that lands heads with [probability](probability-basics.llms.md#def-probability) $\tfrac{9}{10}$. [Figure 1](#fig-coupling-coins) shows two [couplings](#def-coupling) of $p$ and $q$:
 >
-> - **[Independent](independence.llms.md#def-indpt):** each [joint probability](joint-conditional.llms.md#def-joint-pmf) is a [product](https://morrison-lab.github.io/mds/#def-product) of the two coins’ probabilities.
+> - **[Independent](independence.llms.md#def-indpt):** each [joint probability](joint-conditional.llms.md#def-joint-pmf) is the first coin’s probability times the second coin’s.
 > - **Most overlap:** $X$ and $Y$ agree as often as the two coins allow.
 >
 > In both, each [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) [sums](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) to $\tfrac{1}{2}$, as $p$ requires, and the [columns](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) sum to $\tfrac{1}{10}$ and $\tfrac{9}{10}$, as $q$ requires.

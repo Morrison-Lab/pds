@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 17:21:42 (PST)
+Last modified: 2027-01-01 18:05:48 (PST)
 
 # 1 Convergence in distribution
 
@@ -1366,11 +1366,11 @@ Last modified: 2027-01-01 17:21:42 (PST)
 >
 > **Example 10 (The smallest of many uniform random numbers converges in probability to 0)**
 >
-> Let $U_1, U_2, \ldots$ be [IID](independence.llms.md#def-iid) [random variables](random-variables.llms.md#def-random-variable) with the [uniform distribution](random-variables.llms.md#def-uniform) $\text{Uniform}(0, 1)$. Let $X_n$ be the [smallest](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum) of $U_1, \ldots, U_n$. The smallest is greater than $x$ [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) all $n$ of them are. So for $x\in \mathopen{}\left[0, 1\right]\mathclose{}$:
+> Let $U_1, U_2, \ldots$ be [IID](independence.llms.md#def-iid) [random variables](random-variables.llms.md#def-random-variable) with the [uniform distribution](random-variables.llms.md#def-uniform) $\text{Uniform}(0, 1)$. Let $X_n$ be the [smallest](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum) of $U_1, \ldots, U_n$. For $x\in \mathopen{}\left[0, 1\right]\mathclose{}$, [Theorem: The survival function of the smallest of independent variables is the product of their survival functions](largest-smallest.llms.md#thm-survival-smallest) gives the second equality:
 >
 > $$\begin{aligned}
 > {\Pr\mathopen{}\left(X_n \le x\right)\mathclose{}}
-> &= 1 - {\Pr\mathopen{}\left(U_1 > x, \ldots, U_n > x\right)\mathclose{}}
+> &= 1 - {\Pr\mathopen{}\left(X_n > x\right)\mathclose{}}
 > && \text{(complement rule)} \\
 > &= 1 - \prod_{i=1}^n{{\Pr\mathopen{}\left(U_i > x\right)\mathclose{}}}
 > && \text{(independence)} \\

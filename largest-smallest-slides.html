@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 17:21:42 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 18:05:48 (PST)</p>
 </section><section class="slide level2"><p>The <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum" class="cross-site-xref">largest</a> of several <a href="independence.html#def-indpt">independent</a> <a href="random-variables.html#def-random-variable">random variables</a> is a random variable too, and so is the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum" class="cross-site-xref">smallest</a>. This page finds their <a href="random-variables.html#def-distribution">distributions</a>.</p>
 </section><section id="sec-largest" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> The largest</h2>
@@ -424,7 +424,16 @@
 \end{aligned}
 \tag{4}\]</span></span></p>
 <p>At <span class="math inline">\(t = \tfrac{1}{2}\)</span> the value is <span class="math inline">\(\tfrac{1}{8}\)</span>, as in <a href="#/sol-all-arrived" class="quarto-xref">Solution&nbsp;1</a>. At <span class="math inline">\(t = \tfrac{3}{4}\)</span> the value is about <span class="math inline">\(0.422\)</span>. So the last friend arrives in the final quarter of the hour with <a href="probability-basics.html#def-probability">probability</a> about <span class="math inline">\(0.578\)</span>.</p>
-<p>The CDF of <span class="math inline">\(M\)</span> is <span class="math inline">\(0\)</span> for <span class="math inline">\(t &lt; 0\)</span> and <span class="math inline">\(1\)</span> for <span class="math inline">\(t &gt; 1\)</span>, so it is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous" class="cross-site-xref">continuous</a>. Its <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> is <span class="math inline">\(3 t^2\)</span> for <span class="math inline">\(t \in (0, 1)\)</span> and <span class="math inline">\(0\)</span> for <span class="math inline">\(t \notin \mathopen{}\left[0, 1\right]\mathclose{}\)</span>. The derivative jumps only at <span class="math inline">\(t = 1\)</span>. So <a href="cumulative-distributions.html#thm-cdf-derivative-density">Theorem: A piecewise-smooth CDF has its derivative as a density</a> gives <span class="math inline">\(M\)</span> the <a href="random-variables.html#def-pdf">density</a> <span class="math inline">\(3 t^2\)</span> on <span class="math inline">\(\mathopen{}\left[0, 1\right]\mathclose{}\)</span> and <span class="math inline">\(0\)</span> elsewhere. This density is largest at <span class="math inline">\(t = 1\)</span>. <a href="#/fig-cdf-largest" class="quarto-xref">Figure&nbsp;1</a> compares it with simulated dinners. The bin width is 0.05 hours because wider bins flatten the steep rise before 1 hour.</p>
+<p>The CDF of <span class="math inline">\(M\)</span> is <span class="math inline">\(0\)</span> for <span class="math inline">\(t &lt; 0\)</span> and <span class="math inline">\(1\)</span> for <span class="math inline">\(t &gt; 1\)</span>, so it is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous" class="cross-site-xref">continuous</a>. Its <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> is:</p>
+<ul>
+<li>
+<span class="math inline">\(3 t^2\)</span> for <span class="math inline">\(t \in (0, 1)\)</span>
+</li>
+<li>
+<span class="math inline">\(0\)</span> for <span class="math inline">\(t \notin \mathopen{}\left[0, 1\right]\mathclose{}\)</span>
+</li>
+</ul>
+<p>The derivative jumps only at <span class="math inline">\(t = 1\)</span>. So <a href="cumulative-distributions.html#thm-cdf-derivative-density">Theorem: A piecewise-smooth CDF has its derivative as a density</a> gives <span class="math inline">\(M\)</span> the <a href="random-variables.html#def-pdf">density</a> <span class="math inline">\(3 t^2\)</span> on <span class="math inline">\(\mathopen{}\left[0, 1\right]\mathclose{}\)</span> and <span class="math inline">\(0\)</span> elsewhere. This density is largest at <span class="math inline">\(t = 1\)</span>. <a href="#/fig-cdf-largest" class="quarto-xref">Figure&nbsp;1</a> compares it with simulated dinners. The bin width is 0.05 hours because wider bins flatten the steep rise before 1 hour.</p>
 <details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
 <span id="cb1-2"><a aria-label="2"></a>n_dinners <span class="ot">&lt;-</span> <span class="dv">10000</span></span>
 <span id="cb1-3"><a aria-label="3"></a></span>
