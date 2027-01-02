@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 21:14:29 (PST)
+Last modified: 2027-01-01 21:43:36 (PST)
 
 # 1 Cumulative distribution functions
 
@@ -806,7 +806,7 @@ Last modified: 2027-01-01 21:14:29 (PST)
 > \end{aligned}
 > \tag{23}$$
 >
-> The last equality is [Theorem 1](#thm-cdf-properties).
+> The first equality replaces the upper end of the [improper integral](https://morrison-lab.github.io/mds/calculus-improper-integrals.html#def-improper-integral-real-line) with a [limit at infinity](https://morrison-lab.github.io/mds/calculus-improper-integrals.html#def-limit-at-infinity). The last equality is [Theorem 1](#thm-cdf-properties).
 
 > **NOTE:**
 >

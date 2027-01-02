@@ -1891,16 +1891,6 @@
    "url": "https://morrison-lab.github.io/mds/calculus-ftc.html#thm-ftc-part2"
   },
   {
-   "id": "mds/calculus-ftc#thm-integral-odd-function",
-   "site": "mds",
-   "page": "calculus-ftc",
-   "div": "thm-integral-odd-function",
-   "kind": "thm",
-   "title": "The integral of an odd function over a symmetric interval is zero",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/calculus-ftc.html#thm-integral-odd-function"
-  },
-  {
    "id": "mds/calculus-improper-integrals#def-gamma-function",
    "site": "mds",
    "page": "calculus-improper-integrals",
@@ -1909,6 +1899,36 @@
    "title": "Gamma function",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/calculus-improper-integrals.html#def-gamma-function"
+  },
+  {
+   "id": "mds/calculus-improper-integrals#def-improper-integral-real-line",
+   "site": "mds",
+   "page": "calculus-improper-integrals",
+   "div": "def-improper-integral-real-line",
+   "kind": "def",
+   "title": "Integral over the real line",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/calculus-improper-integrals.html#def-improper-integral-real-line"
+  },
+  {
+   "id": "mds/calculus-improper-integrals#def-limit-at-infinity",
+   "site": "mds",
+   "page": "calculus-improper-integrals",
+   "div": "def-limit-at-infinity",
+   "kind": "def",
+   "title": "Limit of a function at infinity",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/calculus-improper-integrals.html#def-limit-at-infinity"
+  },
+  {
+   "id": "mds/calculus-improper-integrals#thm-improper-by-parts",
+   "site": "mds",
+   "page": "calculus-improper-integrals",
+   "div": "thm-improper-by-parts",
+   "kind": "thm",
+   "title": "Integration by parts holds up to infinity when its two pieces have limits",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/calculus-improper-integrals.html#thm-improper-by-parts"
   },
   {
    "id": "mds/calculus-integration#def-antiderivative",
@@ -2341,6 +2361,16 @@
    "position": 7
   },
   {
+   "id": "pds/beta-distribution#cor-rule-of-succession-uniform",
+   "site": "pds",
+   "page": "beta-distribution",
+   "div": "cor-rule-of-succession-uniform",
+   "kind": "cor",
+   "title": "A uniform probability of heads adds one to the count of heads and one to the count of tails",
+   "external": false,
+   "position": 8
+  },
+  {
    "id": "pds/beta-distribution#def-beta-dist",
    "site": "pds",
    "page": "beta-distribution",
@@ -2399,6 +2429,26 @@
    "title": "The variance of a beta distribution depends on its mean and the sum of its shapes",
    "external": false,
    "position": 5
+  },
+  {
+   "id": "pds/beta-distribution#thm-random-coin-sequence",
+   "site": "pds",
+   "page": "beta-distribution",
+   "div": "thm-random-coin-sequence",
+   "kind": "thm",
+   "title": "The probability of a sequence of tosses is a ratio of two values of the beta function",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "pds/beta-distribution#thm-rule-of-succession",
+   "site": "pds",
+   "page": "beta-distribution",
+   "div": "thm-rule-of-succession",
+   "kind": "thm",
+   "title": "Rule of succession: each head adds one to the first shape, and each toss adds one to the sum of the shapes",
+   "external": false,
+   "position": 7
   },
   {
    "id": "pds/categorical-multinomial#def-categorical-dist",
@@ -7269,6 +7319,26 @@
    "pds/random-variables#def-random-variable"
   ],
   [
+   "pds/beta-distribution#cor-rule-of-succession-uniform",
+   "pds/beta-distribution#def-beta-dist"
+  ],
+  [
+   "pds/beta-distribution#cor-rule-of-succession-uniform",
+   "pds/beta-distribution#thm-random-coin-sequence"
+  ],
+  [
+   "pds/beta-distribution#cor-rule-of-succession-uniform",
+   "pds/probability-basics#def-conditional-prob"
+  ],
+  [
+   "pds/beta-distribution#cor-rule-of-succession-uniform",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/beta-distribution#cor-rule-of-succession-uniform",
+   "pds/random-variables#def-uniform"
+  ],
+  [
    "pds/beta-distribution#def-beta-dist",
    "mcs/expressions-algorithms#def-denotes"
   ],
@@ -7443,6 +7513,82 @@
   [
    "pds/beta-distribution#thm-beta-variance",
    "pds/variance-covariance#thm-variance"
+  ],
+  [
+   "pds/beta-distribution#thm-random-coin-sequence",
+   "mcs/functions#def-finite-sequence"
+  ],
+  [
+   "pds/beta-distribution#thm-random-coin-sequence",
+   "mcs/predicates-quantifiers#def-universal-quantifier"
+  ],
+  [
+   "pds/beta-distribution#thm-random-coin-sequence",
+   "mcs/subsets#def-interval"
+  ],
+  [
+   "pds/beta-distribution#thm-random-coin-sequence",
+   "mds/algebra-sums#def-ratio"
+  ],
+  [
+   "pds/beta-distribution#thm-random-coin-sequence",
+   "pds/beta-distribution#def-beta-dist"
+  ],
+  [
+   "pds/beta-distribution#thm-random-coin-sequence",
+   "pds/beta-distribution#def-beta-function"
+  ],
+  [
+   "pds/beta-distribution#thm-random-coin-sequence",
+   "pds/independence#def-cind-continuous"
+  ],
+  [
+   "pds/beta-distribution#thm-random-coin-sequence",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/beta-distribution#thm-random-coin-sequence",
+   "pds/random-variables#def-pdf"
+  ],
+  [
+   "pds/beta-distribution#thm-rule-of-succession",
+   "mcs/direct-proof#def-definition"
+  ],
+  [
+   "pds/beta-distribution#thm-rule-of-succession",
+   "mcs/functions#def-finite-sequence"
+  ],
+  [
+   "pds/beta-distribution#thm-rule-of-succession",
+   "mds/algebra-sums#def-ratio"
+  ],
+  [
+   "pds/beta-distribution#thm-rule-of-succession",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "pds/beta-distribution#thm-rule-of-succession",
+   "pds/beta-distribution#def-beta-dist"
+  ],
+  [
+   "pds/beta-distribution#thm-rule-of-succession",
+   "pds/beta-distribution#def-beta-function"
+  ],
+  [
+   "pds/beta-distribution#thm-rule-of-succession",
+   "pds/beta-distribution#lem-beta-function-step"
+  ],
+  [
+   "pds/beta-distribution#thm-rule-of-succession",
+   "pds/beta-distribution#thm-random-coin-sequence"
+  ],
+  [
+   "pds/beta-distribution#thm-rule-of-succession",
+   "pds/probability-basics#def-conditional-prob"
+  ],
+  [
+   "pds/beta-distribution#thm-rule-of-succession",
+   "pds/probability-basics#def-probability"
   ],
   [
    "pds/categorical-multinomial#def-categorical-dist",
@@ -9758,6 +9904,14 @@
   ],
   [
    "pds/cumulative-distributions#thm-density-sums-to-one",
+   "mds/calculus-improper-integrals#def-improper-integral-real-line"
+  ],
+  [
+   "pds/cumulative-distributions#thm-density-sums-to-one",
+   "mds/calculus-improper-integrals#def-limit-at-infinity"
+  ],
+  [
+   "pds/cumulative-distributions#thm-density-sums-to-one",
    "mds/measures-integrals#def-integral"
   ],
   [
@@ -10690,15 +10844,15 @@
   ],
   [
    "pds/distributions#thm-laplace-moments",
-   "mds/calculus-ftc#thm-integral-odd-function"
+   "mds/calculus-improper-integrals#def-improper-integral-real-line"
+  ],
+  [
+   "pds/distributions#thm-laplace-moments",
+   "mds/calculus-improper-integrals#thm-improper-by-parts"
   ],
   [
    "pds/distributions#thm-laplace-moments",
    "mds/calculus-integration#def-integrand"
-  ],
-  [
-   "pds/distributions#thm-laplace-moments",
-   "mds/calculus-integration#def-riemann-integral"
   ],
   [
    "pds/distributions#thm-laplace-moments",

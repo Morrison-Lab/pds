@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 21:14:29 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 21:43:36 (PST)</p>
 </section><section class="slide level2"><p><span id="sec-distributions"></span></p>
 <aside class="notes proof remark"><p><span class="proof-title"><em>Remark</em>. </span>Some <a href="random-variables.html#def-distribution">distributions</a> are typically used for <a href="loss-risk.html#def-outcome">outcome</a> models (<a href="#/tbl-outcome-distns" class="quarto-xref">Table&nbsp;1</a>); other distributions are typically used for test statistics (<a href="#/tbl-test-stat-distns" class="quarto-xref">Table&nbsp;2</a>).</p>
 <style type="text/css">
@@ -1335,7 +1335,7 @@ Z &amp;\sim \operatorname{Pois}(\mu_X + \mu_Y) &amp;&amp; (\text{sum of independ
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Write <span class="math inline">\(U = Y - \mu\)</span>. By <a href="#/eq-laplace-pdf" class="quarto-xref">Equation&nbsp;24</a>, <span class="math inline">\(U\)</span> has <a href="random-variables.html#def-pdf">density</a> <span class="math inline">\(\frac{1}{2b}\text{e}^{-\mathopen{}\left|u\right|\mathclose{}/b}\)</span>, which is symmetric about <span class="math inline">\(0\)</span>.</p>
-<p>For the <a href="./expectation.html#def-expectation">mean</a>, the <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-integrand">integrand</a> <span class="math inline">\(u \cdot \frac{1}{2b}\text{e}^{-\mathopen{}\left|u\right|\mathclose{}/b}\)</span> is an <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-odd-function">odd function</a>, so its <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral">integral</a> over <span class="math inline">\(\mathbb{R}\)</span> is <span class="math inline">\(0\)</span>, by the improper-integral form of <a href="https://morrison-lab.github.io/mds/calculus-ftc.html#thm-integral-odd-function">the theorem on integrals of odd functions over symmetric intervals</a>. The improper-integral form applies because the integrand decays exponentially. Therefore <span class="math inline">\({\mathbb{E}\mathopen{}\left[U\right]\mathclose{}} = 0\)</span>, and</p>
+<p>For the <a href="./expectation.html#def-expectation">mean</a>, the <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-integrand">integrand</a> <span class="math inline">\(u \cdot \frac{1}{2b}\text{e}^{-\mathopen{}\left|u\right|\mathclose{}/b}\)</span> is an <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-odd-function">odd function</a>, so the two <a href="https://morrison-lab.github.io/mds/calculus-improper-integrals.html#def-improper-integral-real-line" class="cross-site-xref">improper integrals</a> on either side of <span class="math inline">\(0\)</span> are opposite numbers. Both exist, because the integrand decays exponentially. So <span class="math inline">\({\mathbb{E}\mathopen{}\left[U\right]\mathclose{}}\)</span>, the <a href="https://morrison-lab.github.io/mds/calculus-improper-integrals.html#def-improper-integral-real-line" class="cross-site-xref">sum</a> of the two, is <span class="math inline">\(0\)</span>. Then</p>
 <p><span id="eqn-22685b4b" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} &amp;= \mu+ {\mathbb{E}\mathopen{}\left[U\right]\mathclose{}} \\
@@ -1349,7 +1349,7 @@ Z &amp;\sim \operatorname{Pois}(\mu_X + \mu_Y) &amp;&amp; (\text{sum of independ
 &amp;= {\mathbb{E}\mathopen{}\left[U^2\right]\mathclose{}}
 \end{aligned}
 \]</span></span></p>
-<p>because <span class="math inline">\({\mathbb{E}\mathopen{}\left[U\right]\mathclose{}} = 0\)</span>. The integrand <span class="math inline">\(u^2 \cdot \frac{1}{2b}\text{e}^{-\mathopen{}\left|u\right|\mathclose{}/b}\)</span> is an <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-even-function">even function</a>, so its integral over <span class="math inline">\(\mathbb{R}\)</span> is twice its integral over the positive numbers. Integrate by parts twice, with boundary terms equal to <span class="math inline">\(0\)</span>:</p>
+<p>because <span class="math inline">\({\mathbb{E}\mathopen{}\left[U\right]\mathclose{}} = 0\)</span>. The integrand <span class="math inline">\(u^2 \cdot \frac{1}{2b}\text{e}^{-\mathopen{}\left|u\right|\mathclose{}/b}\)</span> is an <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-even-function">even function</a>, so its integral over <span class="math inline">\(\mathbb{R}\)</span> is twice its integral over the positive numbers. <a href="https://morrison-lab.github.io/mds/calculus-improper-integrals.html#thm-improper-by-parts" class="cross-site-xref">Integrate by parts</a> twice, with boundary terms equal to <span class="math inline">\(0\)</span>:</p>
 <p><span id="eq-laplace-variance-proof"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[U^2\right]\mathclose{}}

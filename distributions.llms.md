@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 21:14:29 (PST)
+Last modified: 2027-01-01 21:43:36 (PST)
 
 > **NOTE:**
 >
@@ -874,7 +874,7 @@ Last modified: 2027-01-01 21:14:29 (PST)
 >
 > *Proof*. Write $U = Y - \mu$. By [Equation 24](#eq-laplace-pdf), $U$ has [density](random-variables.llms.md#def-pdf) $\frac{1}{2b}\text{e}^{-\mathopen{}\left|u\right|\mathclose{}/b}$, which is symmetric about $0$.
 >
-> For the [mean](expectation.llms.md#def-expectation), the [integrand](https://morrison-lab.github.io/mds/calculus-integration.html#def-integrand) $u \cdot \frac{1}{2b}\text{e}^{-\mathopen{}\left|u\right|\mathclose{}/b}$ is an [odd function](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-odd-function), so its [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) over $\mathbb{R}$ is $0$, by the improper-integral form of [the theorem on integrals of odd functions over symmetric intervals](https://morrison-lab.github.io/mds/calculus-ftc.html#thm-integral-odd-function). The improper-integral form applies because the integrand decays exponentially. Therefore ${\mathbb{E}\mathopen{}\left[U\right]\mathclose{}} = 0$, and
+> For the [mean](expectation.llms.md#def-expectation), the [integrand](https://morrison-lab.github.io/mds/calculus-integration.html#def-integrand) $u \cdot \frac{1}{2b}\text{e}^{-\mathopen{}\left|u\right|\mathclose{}/b}$ is an [odd function](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-odd-function), so the two [improper integrals](https://morrison-lab.github.io/mds/calculus-improper-integrals.html#def-improper-integral-real-line) on either side of $0$ are opposite numbers. Both exist, because the integrand decays exponentially. So ${\mathbb{E}\mathopen{}\left[U\right]\mathclose{}}$, the [sum](https://morrison-lab.github.io/mds/calculus-improper-integrals.html#def-improper-integral-real-line) of the two, is $0$. Then
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} &= \mu+ {\mathbb{E}\mathopen{}\left[U\right]\mathclose{}} \\
@@ -888,7 +888,7 @@ Last modified: 2027-01-01 21:14:29 (PST)
 > &= {\mathbb{E}\mathopen{}\left[U^2\right]\mathclose{}}
 > \end{aligned}$$
 >
-> because ${\mathbb{E}\mathopen{}\left[U\right]\mathclose{}} = 0$. The integrand $u^2 \cdot \frac{1}{2b}\text{e}^{-\mathopen{}\left|u\right|\mathclose{}/b}$ is an [even function](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-even-function), so its integral over $\mathbb{R}$ is twice its integral over the positive numbers. Integrate by parts twice, with boundary terms equal to $0$:
+> because ${\mathbb{E}\mathopen{}\left[U\right]\mathclose{}} = 0$. The integrand $u^2 \cdot \frac{1}{2b}\text{e}^{-\mathopen{}\left|u\right|\mathclose{}/b}$ is an [even function](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-even-function), so its integral over $\mathbb{R}$ is twice its integral over the positive numbers. [Integrate by parts](https://morrison-lab.github.io/mds/calculus-improper-integrals.html#thm-improper-by-parts) twice, with boundary terms equal to $0$:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[U^2\right]\mathclose{}}

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 21:14:29 (PST)
+Last modified: 2027-01-01 21:43:36 (PST)
 
 # 1 The beta function
 
@@ -679,6 +679,235 @@ Last modified: 2027-01-01 21:14:29 (PST)
 > >
 > > Figure 4: The [CDF](cumulative-distributions.llms.md#def-cdf) of the share of men in agriculture for the provinces, and the CDF of the beta model.
 
+# 4 Tosses of a coin with a random probability of heads
+
+A coin has an unknown [probability](probability-basics.llms.md#def-probability) of heads. This section models that probability as a [random variable](random-variables.llms.md#def-random-variable) with a [beta distribution](#def-beta-dist). It then finds the probability that the next toss is heads, given the tosses so far.
+
+> **NOTE:**
+>
+> **Exercise 2 (Predicting the second toss of an unknown coin)**
+>
+> Let $Q$ have the [uniform distribution](random-variables.llms.md#def-uniform) on $[0, 1]$. A coin lands heads with [probability](probability-basics.llms.md#def-probability) $Q$. It is tossed twice. If $Q = q$, then each toss is heads with probability $q$, and both are heads with probability $q^2$.
+>
+> Find the [conditional probability](probability-basics.llms.md#def-conditional-prob) that the second toss is heads, given that the first is heads.
+
+> **NOTE:**
+>
+> *Solution 2*.
+>
+> Let $H_1$ and $H_2$ be the [events](probability-basics.llms.md#def-event) that the first toss and the second toss are heads. The [density of](random-variables.llms.md#def-pdf) $Q$ is $1$ on $[0, 1]$. Multiply the [probability](probability-basics.llms.md#def-probability) of each event for $Q = q$ by this [density](random-variables.llms.md#def-pdf), and [integrate](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) over $q$:
+>
+> $$\begin{aligned}
+> \Pr(H_1)
+> &= \int_0^1 q \cdot 1 \, dq
+> && \text{(one head)} \\
+> &= \frac{1}{2}
+> && \text{(integrate)}
+> \end{aligned}
+> \tag{24}$$
+>
+> $$\begin{aligned}
+> \Pr(H_1 \cap H_2)
+> &= \int_0^1 q^2 \cdot 1 \, dq
+> && \text{(two heads)} \\
+> &= \frac{1}{3}
+> && \text{(integrate)}
+> \end{aligned}
+> \tag{25}$$
+>
+> The [conditional probability](probability-basics.llms.md#def-conditional-prob) is their [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio):
+>
+> $$\begin{aligned}
+> {{\Pr\mathopen{}\left(H_2 \mid H_1\right)\mathclose{}}}
+> &= \frac{1/3}{1/2}
+> && \text{(definition of conditional probability)} \\
+> &= \frac{2}{3}
+> && \text{(divide)}
+> \end{aligned}
+> \tag{26}$$
+>
+> The second toss alone is heads with the same probability as the first, $\frac{1}{2}$. The [conditional probability](probability-basics.llms.md#def-conditional-prob) $\frac{2}{3}$ is larger, so the two tosses are not [independent](independence.llms.md#def-indpt). A first toss of heads moves [probability](probability-basics.llms.md#def-probability) toward large values of $Q$.
+
+> **NOTE:**
+>
+> **Theorem 4 (The probability of a sequence of tosses is a ratio of two values of the beta function)**
+>
+> Let $Q \sim {\operatorname{Beta}\mathopen{}\left(\alpha, \beta\right)\mathclose{}}$ have a [beta distribution](#def-beta-dist) with [density](random-variables.llms.md#def-pdf) $\mathbb{f}$. Let $X_1, X_2, \ldots$ be tosses of a coin, with $X_i = 1$ for heads and $X_i = 0$ for tails. Let the tosses be [conditionally independent given](independence.llms.md#def-cind-continuous) $Q$, and let each be heads with [probability](probability-basics.llms.md#def-probability) $q$ if $Q = q$. In symbols, [for every](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) [finite sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) $x_1, \ldots, x_n$ with $k$ heads and $n - k$ tails, and for every [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) $A \subseteq (0, 1)$, assume that:
+>
+> $$\Pr(X_1=x_1, \ldots, X_n = x_n, Q \in A) = \int_A q^k (1 - q)^{n - k} \, \mathbb{f}(q) \, dq
+> \tag{27}$$
+>
+> Then the probability $\Pr(X_1=x_1, \ldots, X_n = x_n)$ of the [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) is a [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of two values of the [beta function](#def-beta-function) $B$:
+>
+> $$\Pr(X_1=x_1, \ldots, X_n = x_n) = \frac{B(\alpha+ k, \beta+ n - k)}{B(\alpha, \beta)}
+> \tag{28}$$
+
+> **NOTE:**
+>
+> *Proof*. The value of $Q$ is in $(0, 1)$ with [probability](probability-basics.llms.md#def-probability) $1$. So put $A = (0, 1)$ in [Equation 27](#eq-random-coin-joint):
+>
+> $$\begin{aligned}
+> &\Pr(X_1=x_1, \ldots, X_n = x_n) \\
+> &= \int_0^1 q^k (1 - q)^{n - k} \, \mathbb{f}(q) \, dq
+> && \text{(} A = (0, 1) \text{)} \\
+> &= \frac{1}{B(\alpha, \beta)} \int_0^1 q^{\alpha+ k - 1} (1 - q)^{\beta+ n - k - 1} \, dq
+> && \text{(}\href{#eq-def-beta-dist}{\text{Equation~13}}\text{)} \\
+> &= \frac{B(\alpha+ k, \beta+ n - k)}{B(\alpha, \beta)}
+> && \text{(}\href{#eq-def-beta-function}{\text{Equation~1}}\text{)}
+> \end{aligned}
+> \tag{29}$$
+
+> **NOTE:**
+>
+> **Example 8 (Four tosses of a coin with a uniform probability of heads)**
+>
+> Let the [probability](probability-basics.llms.md#def-probability) of heads have the [uniform distribution](random-variables.llms.md#def-uniform) on $[0, 1]$, which is ${\operatorname{Beta}\mathopen{}\left(1, 1\right)\mathclose{}}$. Toss the coin four times. The tosses $1, 1, 0, 1$ have $k = 3$ heads among $n = 4$ tosses. [Theorem 4](#thm-random-coin-sequence) gives their probability, and [Theorem 1](#thm-beta-function-gamma) gives the values of the [beta function](#def-beta-function) $B$. The [gamma function](https://morrison-lab.github.io/mds/calculus-improper-integrals.html#def-gamma-function) at a [positive integer](https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer) is a [factorial](https://morrison-lab.github.io/mds/calculus-improper-integrals.html#exm-gamma-factorial):
+>
+> $$\begin{aligned}
+> &\Pr(X_1 = 1, X_2 = 1, X_3 = 0, X_4 = 1) \\
+> &= \frac{B(4, 2)}{B(1, 1)}
+> && \text{(} k = 3,\, n = 4 \text{)} \\
+> &= B(4, 2)
+> && \text{(} B(1, 1) = 1 \text{)} \\
+> &= \frac{\Gamma(4) \, \Gamma(2)}{\Gamma(6)}
+> && \text{(gamma functions)} \\
+> &= \frac{3! \cdot 1!}{5!}
+> && \text{(factorials)} \\
+> &= \frac{6 \cdot 1}{120}
+> && \text{(multiply out)} \\
+> &= \frac{1}{20}
+> && \text{(divide)}
+> \end{aligned}
+> \tag{30}$$
+>
+> Every other order of three heads and one tail has the same probability. A fair coin gives each [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) of four tosses the probability $\frac{1}{16}$ instead.
+
+> **NOTE:**
+>
+> **Theorem 5 (Rule of succession: each head adds one to the first shape, and each toss adds one to the sum of the shapes)**
+>
+> Let $X_1, X_2, \ldots$ be tosses of a coin as in [Theorem 4](#thm-random-coin-sequence), with a [probability](probability-basics.llms.md#def-probability) of heads $Q$ that has the [beta distribution](#def-beta-dist) ${\operatorname{Beta}\mathopen{}\left(\alpha, \beta\right)\mathclose{}}$. Let the first $n$ tosses be $x_1, \ldots, x_n$, with $k$ heads. The [conditional probability](probability-basics.llms.md#def-conditional-prob) that the next toss is heads is $\alpha+ k$ divided by $\alpha+ \beta+ n$:
+>
+> $${{\Pr\mathopen{}\left(X_{n + 1} = 1 \mid X_1=x_1, \ldots, X_n = x_n\right)\mathclose{}}} = \frac{\alpha+ k}{\alpha+ \beta+ n}
+> \tag{31}$$
+>
+> Before the first toss, $n$ and $k$ are $0$. The left side is then $\Pr(X_1 = 1)$.
+
+> **NOTE:**
+>
+> *Proof*. The first $n$ tosses followed by heads are a [finite sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) of $n + 1$ tosses with $k + 1$ heads and $n - k$ tails. [Theorem 4](#thm-random-coin-sequence) gives its [probability](probability-basics.llms.md#def-probability), and the probability of the first $n$ tosses alone. The second number is positive, because every value of the [beta function](#def-beta-function) $B$ is positive. So the [definition](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition) of [conditional probability](probability-basics.llms.md#def-conditional-prob) gives a [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of two such values:
+>
+> $$\begin{aligned}
+> &{{\Pr\mathopen{}\left(X_{n + 1} = 1 \mid X_1=x_1, \ldots, X_n = x_n\right)\mathclose{}}} \\
+> &= \frac{\Pr(X_1=x_1, \ldots, X_n = x_n, X_{n + 1} = 1)}{\Pr(X_1=x_1, \ldots, X_n = x_n)}
+> && \text{(definition)} \\
+> &= \frac{B(\alpha+ k + 1, \beta+ n - k) / B(\alpha, \beta)}{B(\alpha+ k, \beta+ n - k) / B(\alpha, \beta)}
+> && \text{(}\href{#eq-random-coin-sequence}{\text{Equation~28}}\text{, twice)} \\
+> &= \frac{B(\alpha+ k + 1, \beta+ n - k)}{B(\alpha+ k, \beta+ n - k)}
+> && \text{(cancel } B(\alpha, \beta) \text{)} \\
+> &= \frac{\alpha+ k}{\alpha+ \beta+ n}
+> && \text{(}\href{#lem-beta-function-step}{\text{Lemma~1}}\text{)}
+> \end{aligned}
+> \tag{32}$$
+>
+> The last equality uses [Lemma 1](#lem-beta-function-step) with $\alpha+ k$ and $\beta+ n - k$ in place of $\alpha$ and $\beta$. Their [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is $\alpha+ \beta+ n$. If $n = 0$, the same equations hold, with $1 = B(\alpha, \beta) / B(\alpha, \beta)$ in place of the probability of the first $n$ tosses.
+
+> **NOTE:**
+>
+> **Example 9 (Two shapes of 5 keep the next probability closer to one half than two shapes of 1)**
+>
+> Let the [probability](probability-basics.llms.md#def-probability) of heads $Q$ have the [beta distribution](#def-beta-dist) ${\operatorname{Beta}\mathopen{}\left(5, 5\right)\mathclose{}}$. Its [density](random-variables.llms.md#def-pdf) is highest at $\frac{1}{2}$. The probability that $Q$ is in $[0.3, 0.7]$ is about 0.80. With both shapes equal to $1$, that probability is $0.4$. Four tosses give $1, 1, 0, 1$. The [rule of succession](#thm-rule-of-succession) then gives the fifth toss:
+>
+> $$\begin{aligned}
+> &{{\Pr\mathopen{}\left(X_5 = 1 \mid X_1 = 1, X_2 = 1, X_3 = 0, X_4 = 1\right)\mathclose{}}} \\
+> &= \frac{5 + 3}{5 + 5 + 4}
+> && \text{(} k = 3,\, n = 4 \text{)} \\
+> &= \frac{4}{7}
+> && \text{(divide)} \\
+> &\approx 0.571
+> \end{aligned}
+> \tag{33}$$
+>
+> With both shapes equal to $1$, the same tosses give $\frac{1 + 3}{1 + 1 + 4} = \frac{2}{3}$. The share of heads among the four tosses is $\frac{3}{4}$.
+
+> **NOTE:**
+>
+> **Corollary 1 (A uniform probability of heads adds one to the count of heads and one to the count of tails)**
+>
+> Let $X_1, X_2, \ldots$ be tosses of a coin as in [Theorem 4](#thm-random-coin-sequence), with a [probability](probability-basics.llms.md#def-probability) of heads $Q$ that has the [uniform distribution](random-variables.llms.md#def-uniform) on $[0, 1]$. Let the first $n$ tosses be $x_1, \ldots, x_n$, with $k$ heads. The [conditional probability](probability-basics.llms.md#def-conditional-prob) that the next toss is heads is $k + 1$ divided by $n + 2$ [\[6\]](#ref-wikipedia_rule_of_succession):
+>
+> $${{\Pr\mathopen{}\left(X_{n + 1} = 1 \mid X_1=x_1, \ldots, X_n = x_n\right)\mathclose{}}} = \frac{k + 1}{n + 2}
+> \tag{34}$$
+
+> **NOTE:**
+>
+> *Proof*. The [uniform distribution](random-variables.llms.md#def-uniform) on $[0, 1]$ is the [beta distribution](#def-beta-dist) ${\operatorname{Beta}\mathopen{}\left(1, 1\right)\mathclose{}}$, as [Example 4](#exm-beta-dist) shows. Put $\alpha= 1$ and $\beta= 1$ in [Equation 31](#eq-rule-of-succession).
+
+> **NOTE:**
+>
+> **Example 10 (Forecasting four tosses without a probability of 0)**
+>
+> Let the [probability](probability-basics.llms.md#def-probability) of heads have the [uniform distribution](random-variables.llms.md#def-uniform) on $[0, 1]$. [Corollary 1](#cor-rule-of-succession-uniform) then gives heads the probability $\frac{k + 1}{n + 2}$ and tails the probability $\frac{n - k + 1}{n + 2}$. The numbers $k + 1$ and $n - k + 1$ are at least $1$, so neither side of the coin ever has the probability $0$.
+>
+> For the tosses $1, 1, 0, 1$, the probability of heads before each toss is $\frac{1}{2}$, $\frac{2}{3}$, $\frac{3}{4}$, and $\frac{3}{5}$. The third toss is tails, which had probability $1 - \frac{3}{4} = \frac{1}{4}$. The product of the probabilities of the four tosses is $\frac{1}{2} \cdot\frac{2}{3} \cdot\frac{1}{4} \cdot\frac{3}{5} = \frac{1}{20}$, as in [Example 8](#exm-random-coin-sequence).
+>
+> [Figure 5](#fig-rule-of-succession) compares this rule with the share $k / n$ of heads so far. After two heads, the share is $1$. A forecast of $1$ gives the tails that came next the probability $0$. The [surprisal](cross-entropy.llms.md#def-surprisal-under) of that toss under this forecast is $\infty$. Under the rule, the surprisal of the same toss is $-\log \frac{1}{4} = \log 4$.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > tosses <- c(1, 1, 0, 1)
+> > seen <- 0:4
+> > running_heads <- cumsum(tosses)
+> > heads <- c(0, running_heads)
+> > tosses_seen <- seq_along(tosses)
+> > rule_name <- "rule of succession"
+> > share_name <- "share of heads so far"
+> > rule_forecasts <- tibble::tibble(
+> >   seen = seen,
+> >   forecast = (heads + 1) / (seen + 2),
+> >   method = rule_name
+> > )
+> > share_forecasts <- tibble::tibble(
+> >   seen = tosses_seen,
+> >   forecast = running_heads / tosses_seen,
+> >   method = share_name
+> > )
+> > forecasts <- dplyr::bind_rows(rule_forecasts, share_forecasts)
+> > method_colors <- c("#0072B2", "#D55E00")
+> > seen_label <- "Number of tosses seen (n)"
+> > forecast_label <- "Probability that the next toss is heads"
+> >
+> > forecasts |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = seen,
+> >     y = forecast,
+> >     color = method,
+> >     shape = method
+> >   ) +
+> >   ggplot2::geom_line() +
+> >   ggplot2::geom_point(size = 3) +
+> >   ggplot2::expand_limits(y = 0) +
+> >   ggplot2::scale_color_manual(
+> >     name = NULL,
+> >     values = method_colors
+> >   ) +
+> >   ggplot2::scale_shape_discrete(name = NULL) +
+> >   ggplot2::labs(
+> >     x = seen_label,
+> >     y = forecast_label
+> >   ) +
+> >   ggplot2::theme_minimal() +
+> >   ggplot2::theme(legend.position = "bottom")
+> > ```
+> >
+> > [![Two lines with points against the number of tosses seen, from 0 to 4. The rule of succession goes 0.5, 0.67, 0.75, 0.6, 0.67. The share of heads starts at 1 toss, and goes 1, 1, 0.67, 0.75. It is farther from one half than the rule each time.](beta-distribution_files/figure-html/unnamed-chunk-5-1.png)](beta-distribution_files/figure-html/unnamed-chunk-5-1.png "Figure 5: Two forecasts of the next toss, as the tosses 1, 1, 0, 1 are seen. The share of heads has no value before the first toss.")
+> >
+> > Figure 5: Two forecasts of the next toss, as the tosses $1, 1, 0, 1$ are seen. The share of heads has no value before the first toss.
+
 # Definitions on this page
 
 - [Definition 1 (Beta function)](#def-beta-function)
@@ -705,5 +934,9 @@ Wiktionary contributors, “Beta distribution — Wiktionary, the free dictionar
 \[5\]
 
 G. Casella and R. Berger, *Statistical inference*, 2nd ed. Cengage Learning, 2002. Available: <https://www.cengage.com/c/statistical-inference-2e-casella-berger/9780534243128/>
+
+\[6\]
+
+Wikipedia contributors, “Rule of succession — Wikipedia, the free encyclopedia.” 2027. Available: <https://en.wikipedia.org/wiki/Rule_of_succession>
 
 Back to top

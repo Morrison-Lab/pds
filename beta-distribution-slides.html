@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 21:14:29 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 21:43:36 (PST)</p>
 </section><section id="sec-beta-function" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> The beta function</h2>
 
@@ -1037,6 +1037,228 @@ Figure&nbsp;4: The <a href="cumulative-distributions.html#def-cdf">CDF</a> of th
 </figure>
 </div>
 </div>
+</section><section id="sec-rule-of-succession" class="slide level2" data-number="4"><h2>
+<span class="header-section-number">4</span> Tosses of a coin with a random probability of heads</h2>
+</section><section class="slide level2"><p>A coin has an unknown <a href="probability-basics.html#def-probability">probability</a> of heads. This section models that probability as a <a href="random-variables.html#def-random-variable">random variable</a> with a <a href="#/def-beta-dist">beta distribution</a>. It then finds the probability that the next toss is heads, given the tosses so far.</p>
+<div id="exr-random-coin-two-tosses" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 2 (Predicting the second toss of an unknown coin)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- Q is the random probability of heads, and q is a value of it. -->
+<!-- no-figure: the answer is one number -->
+<p>Let <span class="math inline">\(Q\)</span> have the <a href="random-variables.html#def-uniform">uniform distribution</a> on <span class="math inline">\([0, 1]\)</span>. A coin lands heads with <a href="probability-basics.html#def-probability">probability</a> <span class="math inline">\(Q\)</span>. It is tossed twice. If <span class="math inline">\(Q = q\)</span>, then each toss is heads with probability <span class="math inline">\(q\)</span>, and both are heads with probability <span class="math inline">\(q^2\)</span>.</p>
+<p>Find the <a href="probability-basics.html#def-conditional-prob">conditional probability</a> that the second toss is heads, given that the first is heads.</p>
+</div>
+</section><section class="slide level2"><div id="sol-random-coin-two-tosses" class="proof solution">
+<p><span class="proof-title"><em>Solution 2</em>. </span></p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- Q is the random probability of heads, q is a value of it, and H with an index is the event that a toss is heads. -->
+<p>Let <span class="math inline">\(H_1\)</span> and <span class="math inline">\(H_2\)</span> be the <a href="probability-basics.html#def-event">events</a> that the first toss and the second toss are heads. The <a href="random-variables.html#def-pdf">density of</a> <span class="math inline">\(Q\)</span> is <span class="math inline">\(1\)</span> on <span class="math inline">\([0, 1]\)</span>. Multiply the <a href="probability-basics.html#def-probability">probability</a> of each event for <span class="math inline">\(Q = q\)</span> by this <a href="random-variables.html#def-pdf">density</a>, and <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral" class="cross-site-xref">integrate</a> over <span class="math inline">\(q\)</span>:</p>
+<p><span id="eq-sol-random-coin-first"><span class="math display">\[
+\begin{aligned}
+\Pr(H_1)
+&amp;= \int_0^1 q \cdot 1 \, dq
+&amp;&amp; \text{(one head)} \\
+&amp;= \frac{1}{2}
+&amp;&amp; \text{(integrate)}
+\end{aligned}
+\tag{24}\]</span></span></p>
+<p><span id="eq-sol-random-coin-both"><span class="math display">\[
+\begin{aligned}
+\Pr(H_1 \cap H_2)
+&amp;= \int_0^1 q^2 \cdot 1 \, dq
+&amp;&amp; \text{(two heads)} \\
+&amp;= \frac{1}{3}
+&amp;&amp; \text{(integrate)}
+\end{aligned}
+\tag{25}\]</span></span></p>
+<p>The <a href="probability-basics.html#def-conditional-prob">conditional probability</a> is their <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a>:</p>
+<p><span id="eq-sol-random-coin-second"><span class="math display">\[
+\begin{aligned}
+{{\Pr\mathopen{}\left(H_2 \mid H_1\right)\mathclose{}}}
+&amp;= \frac{1/3}{1/2}
+&amp;&amp; \text{(definition of conditional probability)} \\
+&amp;= \frac{2}{3}
+&amp;&amp; \text{(divide)}
+\end{aligned}
+\tag{26}\]</span></span></p>
+<p>The second toss alone is heads with the same probability as the first, <span class="math inline">\(\frac{1}{2}\)</span>. The <a href="probability-basics.html#def-conditional-prob">conditional probability</a> <span class="math inline">\(\frac{2}{3}\)</span> is larger, so the two tosses are not <a href="independence.html#def-indpt">independent</a>. A first toss of heads moves <a href="probability-basics.html#def-probability">probability</a> toward large values of <span class="math inline">\(Q\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="thm-random-coin-sequence" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 4 (The probability of a sequence of tosses is a ratio of two values of the beta function)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- Q is the random probability of heads, q is a value of it, X with an index is a toss, x with an index is its value, A is a set of values of Q, B is the beta function, n is the number of tosses, and k is the number of heads. -->
+<p>Let <span class="math inline">\(Q \sim {\operatorname{Beta}\mathopen{}\left(\alpha, \beta\right)\mathclose{}}\)</span> have a <a href="#/def-beta-dist">beta distribution</a> with <a href="random-variables.html#def-pdf">density</a> <span class="math inline">\(\mathbb{f}\)</span>. Let <span class="math inline">\(X_1, X_2, \ldots\)</span> be tosses of a coin, with <span class="math inline">\(X_i = 1\)</span> for heads and <span class="math inline">\(X_i = 0\)</span> for tails. Let the tosses be <a href="independence.html#def-cind-continuous">conditionally independent given</a> <span class="math inline">\(Q\)</span>, and let each be heads with <a href="probability-basics.html#def-probability">probability</a> <span class="math inline">\(q\)</span> if <span class="math inline">\(Q = q\)</span>. In symbols, <a href="https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier" class="cross-site-xref">for every</a> <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence" class="cross-site-xref">finite sequence</a> <span class="math inline">\(x_1, \ldots, x_n\)</span> with <span class="math inline">\(k\)</span> heads and <span class="math inline">\(n - k\)</span> tails, and for every <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval" class="cross-site-xref">interval</a> <span class="math inline">\(A \subseteq (0, 1)\)</span>, assume that:</p>
+<p><span id="eq-random-coin-joint"><span class="math display">\[
+\Pr(X_1=x_1, \ldots, X_n = x_n, Q \in A) = \int_A q^k (1 - q)^{n - k} \, \mathbb{f}(q) \, dq
+\tag{27}\]</span></span></p>
+<p>Then the probability <span class="math inline">\(\Pr(X_1=x_1, \ldots, X_n = x_n)\)</span> of the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence" class="cross-site-xref">sequence</a> is a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> of two values of the <a href="#/def-beta-function">beta function</a> <span class="math inline">\(B\)</span>:</p>
+<p><span id="eq-random-coin-sequence"><span class="math display">\[
+\Pr(X_1=x_1, \ldots, X_n = x_n) = \frac{B(\alpha+ k, \beta+ n - k)}{B(\alpha, \beta)}
+\tag{28}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>The value of <span class="math inline">\(Q\)</span> is in <span class="math inline">\((0, 1)\)</span> with <a href="probability-basics.html#def-probability">probability</a> <span class="math inline">\(1\)</span>. So put <span class="math inline">\(A = (0, 1)\)</span> in <a href="#/eq-random-coin-joint" class="quarto-xref">Equation&nbsp;27</a>:</p>
+<p><span id="eq-random-coin-sequence-proof"><span class="math display">\[
+\begin{aligned}
+&amp;\Pr(X_1=x_1, \ldots, X_n = x_n) \\
+&amp;= \int_0^1 q^k (1 - q)^{n - k} \, \mathbb{f}(q) \, dq
+&amp;&amp; \text{(} A = (0, 1) \text{)} \\
+&amp;= \frac{1}{B(\alpha, \beta)} \int_0^1 q^{\alpha+ k - 1} (1 - q)^{\beta+ n - k - 1} \, dq
+&amp;&amp; \text{(}\href{#eq-def-beta-dist}{\text{Equation~13}}\text{)} \\
+&amp;= \frac{B(\alpha+ k, \beta+ n - k)}{B(\alpha, \beta)}
+&amp;&amp; \text{(}\href{#eq-def-beta-function}{\text{Equation~1}}\text{)}
+\end{aligned}
+\tag{29}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="exm-random-coin-sequence" class="theorem example">
+<p><span class="theorem-title"><strong>Example 8 (Four tosses of a coin with a uniform probability of heads)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- B is the beta function, and n and k are the numbers of tosses and heads. -->
+<!-- no-figure: the answer is one number -->
+<p>Let the <a href="probability-basics.html#def-probability">probability</a> of heads have the <a href="random-variables.html#def-uniform">uniform distribution</a> on <span class="math inline">\([0, 1]\)</span>, which is <span class="math inline">\({\operatorname{Beta}\mathopen{}\left(1, 1\right)\mathclose{}}\)</span>. Toss the coin four times. The tosses <span class="math inline">\(1, 1, 0, 1\)</span> have <span class="math inline">\(k = 3\)</span> heads among <span class="math inline">\(n = 4\)</span> tosses. <a href="#/thm-random-coin-sequence" class="quarto-xref">Theorem&nbsp;4</a> gives their probability, and <a href="#/thm-beta-function-gamma" class="quarto-xref">Theorem&nbsp;1</a> gives the values of the <a href="#/def-beta-function">beta function</a> <span class="math inline">\(B\)</span>. The <a href="https://morrison-lab.github.io/mds/calculus-improper-integrals.html#def-gamma-function" class="cross-site-xref">gamma function</a> at a <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer" class="cross-site-xref">positive integer</a> is a <a href="https://morrison-lab.github.io/mds/calculus-improper-integrals.html#exm-gamma-factorial" class="cross-site-xref">factorial</a>:</p>
+<p><span id="eq-exm-random-coin-sequence"><span class="math display">\[
+\begin{aligned}
+&amp;\Pr(X_1 = 1, X_2 = 1, X_3 = 0, X_4 = 1) \\
+&amp;= \frac{B(4, 2)}{B(1, 1)}
+&amp;&amp; \text{(} k = 3,\, n = 4 \text{)} \\
+&amp;= B(4, 2)
+&amp;&amp; \text{(} B(1, 1) = 1 \text{)} \\
+&amp;= \frac{\Gamma(4) \, \Gamma(2)}{\Gamma(6)}
+&amp;&amp; \text{(gamma functions)} \\
+&amp;= \frac{3! \cdot 1!}{5!}
+&amp;&amp; \text{(factorials)} \\
+&amp;= \frac{6 \cdot 1}{120}
+&amp;&amp; \text{(multiply out)} \\
+&amp;= \frac{1}{20}
+&amp;&amp; \text{(divide)}
+\end{aligned}
+\tag{30}\]</span></span></p>
+<p>Every other order of three heads and one tail has the same probability. A fair coin gives each <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence" class="cross-site-xref">sequence</a> of four tosses the probability <span class="math inline">\(\frac{1}{16}\)</span> instead.</p>
+</div>
+</section><section class="slide level2"><div id="thm-rule-of-succession" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 5 (Rule of succession: each head adds one to the first shape, and each toss adds one to the sum of the shapes)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- Q is the random probability of heads, q is a value of it, X with an index is a toss, x with an index is its value, B is the beta function, n is the number of tosses, and k is the number of heads. -->
+<p>Let <span class="math inline">\(X_1, X_2, \ldots\)</span> be tosses of a coin as in <a href="#/thm-random-coin-sequence" class="quarto-xref">Theorem&nbsp;4</a>, with a <a href="probability-basics.html#def-probability">probability</a> of heads <span class="math inline">\(Q\)</span> that has the <a href="#/def-beta-dist">beta distribution</a> <span class="math inline">\({\operatorname{Beta}\mathopen{}\left(\alpha, \beta\right)\mathclose{}}\)</span>. Let the first <span class="math inline">\(n\)</span> tosses be <span class="math inline">\(x_1, \ldots, x_n\)</span>, with <span class="math inline">\(k\)</span> heads. The <a href="probability-basics.html#def-conditional-prob">conditional probability</a> that the next toss is heads is <span class="math inline">\(\alpha+ k\)</span> divided by <span class="math inline">\(\alpha+ \beta+ n\)</span>:</p>
+<p><span id="eq-rule-of-succession"><span class="math display">\[
+{{\Pr\mathopen{}\left(X_{n + 1} = 1 \mid X_1=x_1, \ldots, X_n = x_n\right)\mathclose{}}} = \frac{\alpha+ k}{\alpha+ \beta+ n}
+\tag{31}\]</span></span></p>
+<p>Before the first toss, <span class="math inline">\(n\)</span> and <span class="math inline">\(k\)</span> are <span class="math inline">\(0\)</span>. The left side is then <span class="math inline">\(\Pr(X_1 = 1)\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>The first <span class="math inline">\(n\)</span> tosses followed by heads are a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence" class="cross-site-xref">finite sequence</a> of <span class="math inline">\(n + 1\)</span> tosses with <span class="math inline">\(k + 1\)</span> heads and <span class="math inline">\(n - k\)</span> tails. <a href="#/thm-random-coin-sequence" class="quarto-xref">Theorem&nbsp;4</a> gives its <a href="probability-basics.html#def-probability">probability</a>, and the probability of the first <span class="math inline">\(n\)</span> tosses alone. The second number is positive, because every value of the <a href="#/def-beta-function">beta function</a> <span class="math inline">\(B\)</span> is positive. So the <a href="https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition" class="cross-site-xref">definition</a> of <a href="probability-basics.html#def-conditional-prob">conditional probability</a> gives a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> of two such values:</p>
+<p><span id="eq-rule-of-succession-proof"><span class="math display">\[
+\begin{aligned}
+&amp;{{\Pr\mathopen{}\left(X_{n + 1} = 1 \mid X_1=x_1, \ldots, X_n = x_n\right)\mathclose{}}} \\
+&amp;= \frac{\Pr(X_1=x_1, \ldots, X_n = x_n, X_{n + 1} = 1)}{\Pr(X_1=x_1, \ldots, X_n = x_n)}
+&amp;&amp; \text{(definition)} \\
+&amp;= \frac{B(\alpha+ k + 1, \beta+ n - k) / B(\alpha, \beta)}{B(\alpha+ k, \beta+ n - k) / B(\alpha, \beta)}
+&amp;&amp; \text{(}\href{#eq-random-coin-sequence}{\text{Equation~28}}\text{, twice)} \\
+&amp;= \frac{B(\alpha+ k + 1, \beta+ n - k)}{B(\alpha+ k, \beta+ n - k)}
+&amp;&amp; \text{(cancel } B(\alpha, \beta) \text{)} \\
+&amp;= \frac{\alpha+ k}{\alpha+ \beta+ n}
+&amp;&amp; \text{(}\href{#lem-beta-function-step}{\text{Lemma~1}}\text{)}
+\end{aligned}
+\tag{32}\]</span></span></p>
+<p>The last equality uses <a href="#/lem-beta-function-step" class="quarto-xref">Lemma&nbsp;1</a> with <span class="math inline">\(\alpha+ k\)</span> and <span class="math inline">\(\beta+ n - k\)</span> in place of <span class="math inline">\(\alpha\)</span> and <span class="math inline">\(\beta\)</span>. Their <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> is <span class="math inline">\(\alpha+ \beta+ n\)</span>. If <span class="math inline">\(n = 0\)</span>, the same equations hold, with <span class="math inline">\(1 = B(\alpha, \beta) / B(\alpha, \beta)\)</span> in place of the probability of the first <span class="math inline">\(n\)</span> tosses.</p>
+</div>
+</section><section class="slide level2"><div id="exm-rule-of-succession-shapes" class="theorem example">
+<p><span class="theorem-title"><strong>Example 9 (Two shapes of 5 keep the next probability closer to one half than two shapes of 1)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- Q is the random probability of heads, and X with an index is a toss. -->
+<!-- no-figure: the example compares three numbers -->
+<p>Let the <a href="probability-basics.html#def-probability">probability</a> of heads <span class="math inline">\(Q\)</span> have the <a href="#/def-beta-dist">beta distribution</a> <span class="math inline">\({\operatorname{Beta}\mathopen{}\left(5, 5\right)\mathclose{}}\)</span>. Its <a href="random-variables.html#def-pdf">density</a> is highest at <span class="math inline">\(\frac{1}{2}\)</span>. The probability that <span class="math inline">\(Q\)</span> is in <span class="math inline">\([0.3, 0.7]\)</span> is about 0.80. With both shapes equal to <span class="math inline">\(1\)</span>, that probability is <span class="math inline">\(0.4\)</span>. Four tosses give <span class="math inline">\(1, 1, 0, 1\)</span>. The <a href="#/thm-rule-of-succession">rule of succession</a> then gives the fifth toss:</p>
+<p><span id="eq-exm-rule-of-succession-shapes"><span class="math display">\[
+\begin{aligned}
+&amp;{{\Pr\mathopen{}\left(X_5 = 1 \mid X_1 = 1, X_2 = 1, X_3 = 0, X_4 = 1\right)\mathclose{}}} \\
+&amp;= \frac{5 + 3}{5 + 5 + 4}
+&amp;&amp; \text{(} k = 3,\, n = 4 \text{)} \\
+&amp;= \frac{4}{7}
+&amp;&amp; \text{(divide)} \\
+&amp;\approx 0.571
+\end{aligned}
+\tag{33}\]</span></span></p>
+<p>With both shapes equal to <span class="math inline">\(1\)</span>, the same tosses give <span class="math inline">\(\frac{1 + 3}{1 + 1 + 4} = \frac{2}{3}\)</span>. The share of heads among the four tosses is <span class="math inline">\(\frac{3}{4}\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="cor-rule-of-succession-uniform" class="theorem corollary">
+<p><span class="theorem-title"><strong>Corollary 1 (A uniform probability of heads adds one to the count of heads and one to the count of tails)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X with an index is a toss, x with an index is its value, n is the number of tosses, and k is the number of heads. -->
+<p>Let <span class="math inline">\(X_1, X_2, \ldots\)</span> be tosses of a coin as in <a href="#/thm-random-coin-sequence" class="quarto-xref">Theorem&nbsp;4</a>, with a <a href="probability-basics.html#def-probability">probability</a> of heads <span class="math inline">\(Q\)</span> that has the <a href="random-variables.html#def-uniform">uniform distribution</a> on <span class="math inline">\([0, 1]\)</span>. Let the first <span class="math inline">\(n\)</span> tosses be <span class="math inline">\(x_1, \ldots, x_n\)</span>, with <span class="math inline">\(k\)</span> heads. The <a href="probability-basics.html#def-conditional-prob">conditional probability</a> that the next toss is heads is <span class="math inline">\(k + 1\)</span> divided by <span class="math inline">\(n + 2\)</span> <span class="citation" data-cites="wikipedia_rule_of_succession"><a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>:</p>
+<p><span id="eq-rule-of-succession-uniform"><span class="math display">\[
+{{\Pr\mathopen{}\left(X_{n + 1} = 1 \mid X_1=x_1, \ldots, X_n = x_n\right)\mathclose{}}} = \frac{k + 1}{n + 2}
+\tag{34}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>The <a href="random-variables.html#def-uniform">uniform distribution</a> on <span class="math inline">\([0, 1]\)</span> is the <a href="#/def-beta-dist">beta distribution</a> <span class="math inline">\({\operatorname{Beta}\mathopen{}\left(1, 1\right)\mathclose{}}\)</span>, as <a href="#/exm-beta-dist" class="quarto-xref">Example&nbsp;4</a> shows. Put <span class="math inline">\(\alpha= 1\)</span> and <span class="math inline">\(\beta= 1\)</span> in <a href="#/eq-rule-of-succession" class="quarto-xref">Equation&nbsp;31</a>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-rule-of-succession" class="theorem example">
+<p><span class="theorem-title"><strong>Example 10 (Forecasting four tosses without a probability of 0)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n and k are the numbers of tosses and heads. -->
+<p>Let the <a href="probability-basics.html#def-probability">probability</a> of heads have the <a href="random-variables.html#def-uniform">uniform distribution</a> on <span class="math inline">\([0, 1]\)</span>. <a href="#/cor-rule-of-succession-uniform" class="quarto-xref">Corollary&nbsp;1</a> then gives heads the probability <span class="math inline">\(\frac{k + 1}{n + 2}\)</span> and tails the probability <span class="math inline">\(\frac{n - k + 1}{n + 2}\)</span>. The numbers <span class="math inline">\(k + 1\)</span> and <span class="math inline">\(n - k + 1\)</span> are at least <span class="math inline">\(1\)</span>, so neither side of the coin ever has the probability <span class="math inline">\(0\)</span>.</p>
+<p>For the tosses <span class="math inline">\(1, 1, 0, 1\)</span>, the probability of heads before each toss is <span class="math inline">\(\frac{1}{2}\)</span>, <span class="math inline">\(\frac{2}{3}\)</span>, <span class="math inline">\(\frac{3}{4}\)</span>, and <span class="math inline">\(\frac{3}{5}\)</span>. The third toss is tails, which had probability <span class="math inline">\(1 - \frac{3}{4} = \frac{1}{4}\)</span>. The product of the probabilities of the four tosses is <span class="math inline">\(\frac{1}{2} \cdot\frac{2}{3} \cdot\frac{1}{4} \cdot\frac{3}{5} = \frac{1}{20}\)</span>, as in <a href="#/exm-random-coin-sequence" class="quarto-xref">Example&nbsp;8</a>.</p>
+<p><a href="#/fig-rule-of-succession" class="quarto-xref">Figure&nbsp;5</a> compares this rule with the share <span class="math inline">\(k / n\)</span> of heads so far. After two heads, the share is <span class="math inline">\(1\)</span>. A forecast of <span class="math inline">\(1\)</span> gives the tails that came next the probability <span class="math inline">\(0\)</span>. The <a href="cross-entropy.html#def-surprisal-under">surprisal</a> of that toss under this forecast is <span class="math inline">\(\infty\)</span>. Under the rule, the surprisal of the same toss is <span class="math inline">\(-\log \frac{1}{4} = \log 4\)</span>.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a>tosses <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>)</span>
+<span id="cb9-2"><a aria-label="2"></a>seen <span class="ot">&lt;-</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">4</span></span>
+<span id="cb9-3"><a aria-label="3"></a>running_heads <span class="ot">&lt;-</span> <span class="fu">cumsum</span>(tosses)</span>
+<span id="cb9-4"><a aria-label="4"></a>heads <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, running_heads)</span>
+<span id="cb9-5"><a aria-label="5"></a>tosses_seen <span class="ot">&lt;-</span> <span class="fu">seq_along</span>(tosses)</span>
+<span id="cb9-6"><a aria-label="6"></a>rule_name <span class="ot">&lt;-</span> <span class="st">"rule of succession"</span></span>
+<span id="cb9-7"><a aria-label="7"></a>share_name <span class="ot">&lt;-</span> <span class="st">"share of heads so far"</span></span>
+<span id="cb9-8"><a aria-label="8"></a>rule_forecasts <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb9-9"><a aria-label="9"></a>  <span class="at">seen =</span> seen,</span>
+<span id="cb9-10"><a aria-label="10"></a>  <span class="at">forecast =</span> (heads <span class="sc">+</span> <span class="dv">1</span>) <span class="sc">/</span> (seen <span class="sc">+</span> <span class="dv">2</span>),</span>
+<span id="cb9-11"><a aria-label="11"></a>  <span class="at">method =</span> rule_name</span>
+<span id="cb9-12"><a aria-label="12"></a>)</span>
+<span id="cb9-13"><a aria-label="13"></a>share_forecasts <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb9-14"><a aria-label="14"></a>  <span class="at">seen =</span> tosses_seen,</span>
+<span id="cb9-15"><a aria-label="15"></a>  <span class="at">forecast =</span> running_heads <span class="sc">/</span> tosses_seen,</span>
+<span id="cb9-16"><a aria-label="16"></a>  <span class="at">method =</span> share_name</span>
+<span id="cb9-17"><a aria-label="17"></a>)</span>
+<span id="cb9-18"><a aria-label="18"></a>forecasts <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(rule_forecasts, share_forecasts)</span>
+<span id="cb9-19"><a aria-label="19"></a>method_colors <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>)</span>
+<span id="cb9-20"><a aria-label="20"></a>seen_label <span class="ot">&lt;-</span> <span class="st">"Number of tosses seen (n)"</span></span>
+<span id="cb9-21"><a aria-label="21"></a>forecast_label <span class="ot">&lt;-</span> <span class="st">"Probability that the next toss is heads"</span></span>
+<span id="cb9-22"><a aria-label="22"></a></span>
+<span id="cb9-23"><a aria-label="23"></a>forecasts <span class="sc">|&gt;</span></span>
+<span id="cb9-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb9-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb9-26"><a aria-label="26"></a>    <span class="at">x =</span> seen,</span>
+<span id="cb9-27"><a aria-label="27"></a>    <span class="at">y =</span> forecast,</span>
+<span id="cb9-28"><a aria-label="28"></a>    <span class="at">color =</span> method,</span>
+<span id="cb9-29"><a aria-label="29"></a>    <span class="at">shape =</span> method</span>
+<span id="cb9-30"><a aria-label="30"></a>  ) <span class="sc">+</span></span>
+<span id="cb9-31"><a aria-label="31"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb9-32"><a aria-label="32"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb9-33"><a aria-label="33"></a>  ggplot2<span class="sc">::</span><span class="fu">expand_limits</span>(<span class="at">y =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
+<span id="cb9-34"><a aria-label="34"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_color_manual</span>(</span>
+<span id="cb9-35"><a aria-label="35"></a>    <span class="at">name =</span> <span class="cn">NULL</span>,</span>
+<span id="cb9-36"><a aria-label="36"></a>    <span class="at">values =</span> method_colors</span>
+<span id="cb9-37"><a aria-label="37"></a>  ) <span class="sc">+</span></span>
+<span id="cb9-38"><a aria-label="38"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_shape_discrete</span>(<span class="at">name =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb9-39"><a aria-label="39"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb9-40"><a aria-label="40"></a>    <span class="at">x =</span> seen_label,</span>
+<span id="cb9-41"><a aria-label="41"></a>    <span class="at">y =</span> forecast_label</span>
+<span id="cb9-42"><a aria-label="42"></a>  ) <span class="sc">+</span></span>
+<span id="cb9-43"><a aria-label="43"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb9-44"><a aria-label="44"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-rule-of-succession" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-rule-of-succession-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: Two forecasts of the next toss, as the tosses <span class="math inline">\(1, 1, 0, 1\)</span> are seen. The share of heads has no value before the first toss.
+</figcaption><div aria-describedby="fig-rule-of-succession-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="beta-distribution_files/figure-html/unnamed-chunk-5-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;5: Two forecasts of the next toss, as the tosses 1, 1, 0, 1 are seen. The share of heads has no value before the first toss."><img data-src="beta-distribution_files/figure-html/unnamed-chunk-5-1.png" alt="Two lines with points against the number of tosses seen, from 0 to 4. The rule of succession goes 0.5, 0.67, 0.75, 0.6, 0.67. The share of heads starts at 1 toss, and goes 1, 1, 0.67, 0.75. It is farther from one half than the rule each time." width="576"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
 </section><section id="references" class="slide level2 unnumbered"><h2>References</h2>
 </section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
 <div id="ref-wikipedia_beta_function" class="csl-entry" role="listitem">
@@ -1062,6 +1284,11 @@ Figure&nbsp;4: The <a href="cumulative-distributions.html#def-cdf">CDF</a> of th
 <div id="ref-CaseBerg01" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[5] </div>
 <div class="csl-right-inline">G. Casella and R. Berger, <em>Statistical inference</em>, 2nd ed. Cengage Learning, 2002. Available: <a href="https://www.cengage.com/c/statistical-inference-2e-casella-berger/9780534243128/">https://www.cengage.com/c/statistical-inference-2e-casella-berger/9780534243128/</a>
+</div>
+</div>
+<div id="ref-wikipedia_rule_of_succession" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[6] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Rule of succession — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2027. Available: <a href="https://en.wikipedia.org/wiki/Rule_of_succession">https://en.wikipedia.org/wiki/Rule_of_succession</a>
 </div>
 </div>
 </div>
