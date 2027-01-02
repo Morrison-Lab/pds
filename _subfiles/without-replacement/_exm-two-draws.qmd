@@ -1,0 +1,16 @@
+::: {#exm-two-draws}
+#### The first card and the last card
+<!-- no-figure: the example compares two numbers -->
+
+Turn over all 52 cards of a shuffled deck,
+which has 4 aces.
+@thm-two-draws says that the first card and the last card are both aces with the [probability](#def-probability) $\tfrac{4 \cd 3}{52 \cd 51} = \tfrac{1}{221}$.
+
+Each of them alone is an ace with the probability $\tfrac{1}{13}$.
+If the two draws were [independent](#def-indpt),
+both cards would be aces with the probability $\tfrac{1}{13} \cd \tfrac{1}{13} = \tfrac{1}{169}$.
+This product is larger than the true probability,
+so the draws are not independent.
+An ace at the start leaves fewer aces for the end.
+
+:::

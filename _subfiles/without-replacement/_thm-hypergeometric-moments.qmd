@@ -1,0 +1,84 @@
+::: {#thm-hypergeometric-moments}
+#### Draws without replacement have the mean of a binomial count, and a variance that is never larger
+<!-- check-literal-math-letters: ignore-file -->
+<!-- N is the number of items, M is the number of marked items, n is the number of draws, and H is the count. -->
+
+Let $H$ have the [hypergeometric distribution](#def-hypergeometric) for $n$ draws from $N \ge 2$ items,
+$M$ of them marked.
+Let $\prob \eqdef M / N$ be the share of marked items.
+The [mean](#def-expectation) of $H$ is $n$ times $\prob$.
+Its [variance](#def-variance) is the variance $n \prob (1 - \prob)$ of the [binomial distribution](#def-binomial) times the factor $(N - n) / (N - 1)$
+[@wikipedia_hypergeometric]:
+
+$$
+\ba
+\E{H} &= n \prob \\
+\Varf{H} &= n \prob (1 - \prob) \cd \frac{N - n}{N - 1}
+\ea
+$$ {#eq-hypergeometric-moments}
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+The [mean](#def-expectation) and the [variance](#def-variance) depend only on the [distribution](#def-distribution).
+@thm-marked-count says that $H$ can be the number of marked items among $n$ draws without replacement.
+Then $H = X_1 + \cdots + X_n$,
+where $X_\iobs$ is $1$
+if draw $\iobs$ is marked
+and $0$
+if it is not.
+
+**The mean.**
+@thm-each-draw says that $X_\iobs$ has the [Bernoulli distribution](#def-bernoulli) $\Ber(\prob)$.
+Its mean is $\prob$,
+and @lem-linearity-finite-sum adds the $n$ [means](#def-expectation):
+
+$$
+\E{H} = n \prob
+$$ {#eq-hypergeometric-mean-proof}
+
+**Two draws.**
+Let $\iobs \ne j$.
+The product $X_\iobs X_j$ is $1$
+when both draws are marked,
+and $0$ otherwise.
+Its [mean](#def-expectation) is the [probability](#def-probability) that both draws are marked,
+which @thm-two-draws gives.
+@thm-alt-cov subtracts the product $\prob^2$ of the two means:
+
+$$
+\ba
+\Covf{X_\iobs, X_j}
+&= \Prf{X_\iobs = 1, \ X_j = 1} - \prob^2
+&& \text{(covariance formula)} \\
+&= \prob \cd \frac{M - 1}{N - 1} - \prob^2
+&& \text{(@thm-two-draws)} \\
+&= \prob \cd \frac{N (M - 1) - M (N - 1)}{N (N - 1)}
+&& \text{(} \prob = M / N \text{)} \\
+&= -\frac{\prob (1 - \prob)}{N - 1}
+&& \text{(} M - N = -N (1 - \prob) \text{)}
+\ea
+$$ {#eq-hypergeometric-covariance}
+
+**The variance.**
+@thm-var-lincom, with every [constant](@mcs:def-constant) equal to $1$, adds the [covariances](#def-cov) of all $n^2$ [ordered pairs](@mcs:def-ordered-pair) of draws.
+In $n$ of them a draw is paired with itself,
+and the covariance is the [Bernoulli variance](#exm-variance-bernoulli) $\prob (1 - \prob)$.
+The other $n (n - 1)$ have the covariance in @eq-hypergeometric-covariance:
+
+$$
+\ba
+\Varf{H}
+&= n \prob (1 - \prob) - n (n - 1) \cd \frac{\prob (1 - \prob)}{N - 1}
+&& \text{(all pairs)} \\
+&= n \prob (1 - \prob) \cd \paren{1 - \frac{n - 1}{N - 1}}
+&& \text{(factor out)} \\
+&= n \prob (1 - \prob) \cd \frac{N - n}{N - 1}
+&& \text{(subtract)}
+\ea
+$$ {#eq-hypergeometric-variance-proof}
+
+:::

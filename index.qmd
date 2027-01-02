@@ -153,6 +153,9 @@ Some key results are listed here, organized by topic:
 - [Counting rare events](poisson-approximation.qmd): <!-- check-title-references: allow: this list names pages -->
   [Le Cam's theorem](#thm-poisson-approximation) on the number of independent rare events,
   and the [Poisson limit of the binomial distribution](#thm-binomial-poisson-limit)
+- [Drawing without replacement](without-replacement.qmd): <!-- check-title-references: allow: this list names pages -->
+  the [hypergeometric distribution](#def-hypergeometric) of the [number of marked items](#thm-marked-count),
+  with its [mean and variance](#thm-hypergeometric-moments)
 - [Markov chains in the long run](markov-long-run.qmd): <!-- check-title-references: allow: this list names pages -->
   the [approach to the stationary distribution](#cor-markov-limit),
   and the [share of time at each value](#cor-markov-share)

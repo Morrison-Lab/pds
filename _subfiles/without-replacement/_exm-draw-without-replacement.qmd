@@ -1,0 +1,67 @@
+::: {#exm-draw-without-replacement}
+#### Two cards from four
+
+Four cards have the numbers 1 to 4.
+[Draw two of them without replacement](#def-draw-without-replacement).
+@fig-draw-without-replacement shows the $4 \cd 3 = 12$ [sequences](@mcs:def-finite-sequence) of two different cards,
+so each one has the [probability](#def-probability) $\tfrac{1}{12}$.
+
+If the first card goes back before the second draw,
+the same card can come twice.
+Then there are $4^2 = 16$ sequences,
+and each one has the probability $\tfrac{1}{16}$.
+
+::: {#fig-draw-without-replacement}
+
+```{r}
+#| fig-height: 3.5
+#| fig-width: 4
+#| fig-alt: >-
+#|   A grid of 16 squares, the first card across and the second card up. The 12
+#|   squares with two different cards are blue and say 1/12. The four squares
+#|   on the diagonal are gray and say 0.
+card_numbers <- 1:4
+card_pairs <- expand.grid(
+  first = card_numbers,
+  second = card_numbers
+)
+pair_squares <- card_pairs |>
+  dplyr::mutate(
+    possible = first != second,
+    chance = dplyr::if_else(
+      condition = possible,
+      true = "1/12",
+      false = "0"
+    )
+  )
+square_colors <- c("gray80", "#56B4E9")
+first_label <- "First card"
+second_label <- "Second card"
+
+pair_squares |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = first,
+    y = second,
+    fill = possible,
+    label = chance
+  ) +
+  ggplot2::geom_tile(color = "white") +
+  ggplot2::geom_text() +
+  ggplot2::scale_fill_manual(
+    values = square_colors,
+    guide = "none"
+  ) +
+  ggplot2::coord_equal() +
+  ggplot2::labs(
+    x = first_label,
+    y = second_label
+  ) +
+  ggplot2::theme_minimal()
+```
+
+The [probability](#def-probability) of each ordered choice of two cards from four, without replacement.
+
+:::
+
+:::

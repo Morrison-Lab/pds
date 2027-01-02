@@ -1,0 +1,111 @@
+::: {#exm-hypergeometric-moments}
+#### Asking half of a small town
+<!-- check-literal-math-letters: ignore-file -->
+<!-- N is the number of people, M is the number in favor, and n is the number of people asked. -->
+
+A town has $N = 40$ people,
+and $M = 20$ of them want a new park.
+Ask $n = 20$ people,
+each [chosen at random](#def-random-choice).
+The share of people in favor is $\prob = \tfrac{1}{2}$.
+
+If the same person can be asked twice,
+the number of people in favor is [binomial](#def-binomial).
+@thm-binomial-moments gives the [mean](#def-expectation) $20 \cd \tfrac{1}{2} = 10$
+and the [variance](#def-variance) $20 \cd \tfrac{1}{2} \cd \tfrac{1}{2} = 5$.
+
+If nobody can be asked twice,
+@thm-hypergeometric-moments gives the same mean.
+The variance is $5 \cd \tfrac{40 - 20}{40 - 1} \approx 2.6$,
+about half as large.
+@fig-hypergeometric-moments shows both [distributions](#def-distribution).
+
+If all $40$ people are asked,
+the factor is $\tfrac{40 - 40}{40 - 1} = 0$:
+the count is $20$ for certain.
+
+::: {#fig-hypergeometric-moments}
+
+```{r}
+#| fig-height: 3.5
+#| fig-width: 6.5
+#| fig-alt: >-
+#|   Two sets of points joined by lines, for 0 to 20 people in favor. Both are
+#|   highest at 10. Without replacement the peak is 0.25, and with replacement
+#|   it is 0.18, with more probability far from 10.
+town_size <- 40
+in_favor <- 20
+asked <- 20
+counts <- 0:asked
+without_chance <- dhyper(
+  x = counts,
+  m = in_favor,
+  n = town_size - in_favor,
+  k = asked
+)
+with_chance <- dbinom(
+  x = counts,
+  size = asked,
+  prob = in_favor / town_size
+)
+without_rows <- tibble::tibble(
+  count = counts,
+  probability = without_chance,
+  method = "without replacement"
+)
+with_rows <- tibble::tibble(
+  count = counts,
+  probability = with_chance,
+  method = "with replacement"
+)
+poll_rows <- dplyr::bind_rows(without_rows, with_rows)
+method_colors <- c("#D55E00", "#0072B2")
+count_label <- "People in favor among the 20"
+chance_label <- "Probability"
+
+poll_rows |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = count,
+    y = probability,
+    color = method,
+    shape = method
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::geom_point(size = 2.2) +
+  ggplot2::scale_color_manual(
+    name = NULL,
+    values = method_colors
+  ) +
+  ggplot2::scale_shape_discrete(name = NULL) +
+  ggplot2::labs(
+    x = count_label,
+    y = chance_label
+  ) +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+The number of people in favor among 20 draws from a town of 40, with and without replacement.
+
+:::
+
+```{r}
+#| include: false
+# The numbers in the text and the alt text.
+without_variance <- sum((counts - 10)^2 * without_chance)
+with_variance <- sum((counts - 10)^2 * with_chance)
+peak_row <- counts == 10
+calculated <- c(
+  without_variance,
+  with_variance,
+  without_chance[peak_row],
+  with_chance[peak_row]
+)
+stated <- c(2.6, 5, 0.25, 0.18)
+rounding <- c(0.05, 1e-9, 5e-3, 5e-3)
+errors <- abs(calculated - stated)
+stopifnot(errors < rounding)
+```
+
+:::

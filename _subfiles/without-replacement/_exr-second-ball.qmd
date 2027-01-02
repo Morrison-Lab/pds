@@ -1,0 +1,12 @@
+::: {#exr-second-ball}
+#### The color of the second ball
+<!-- no-figure: the answer is one number -->
+
+A bag has 3 red balls and 2 blue balls.
+You take one ball [at random](#def-random-choice)
+and keep it out of the bag.
+You then take a second ball at random from the other four.
+
+What is the [probability](#def-probability) that the second ball is red?
+
+:::

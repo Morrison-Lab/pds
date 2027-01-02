@@ -1,0 +1,82 @@
+::: {#exm-hypergeometric}
+#### Checking 10 of 50 files
+<!-- check-literal-math-letters: ignore-file -->
+<!-- N is the number of files, M is the number of damaged files, n is the number of checks, and H is the count. -->
+
+A disk has $N = 50$ files,
+and $M = 5$ of them are damaged.
+Check $n = 10$ files,
+and let the number $H$ of damaged files among them have the [hypergeometric distribution](#def-hypergeometric).
+The [probability](#def-probability) that the check finds no damaged file is:
+
+$$
+\ba
+\Prf{H = 0}
+&= \frac{\binom{5}{0} \binom{45}{10}}{\binom{50}{10}} \\
+&\approx 0.31
+\ea
+$$ {#eq-exm-hypergeometric}
+
+@fig-hypergeometric shows the other probabilities.
+One damaged file is the most likely count.
+The axis names every count from 0 to 5,
+because the last bar is too short to see.
+
+::: {#fig-hypergeometric}
+
+```{r}
+#| fig-height: 3
+#| fig-width: 5
+#| fig-alt: >-
+#|   Six bars for 0 to 5 damaged files. The probabilities are 0.31, 0.43, 0.21,
+#|   0.04, and two numbers close to 0.
+file_count <- 50
+damaged_count <- 5
+check_count <- 10
+found <- 0:5
+found_chance <- dhyper(
+  x = found,
+  m = damaged_count,
+  n = file_count - damaged_count,
+  k = check_count
+)
+found_files <- tibble::tibble(
+  damaged = found,
+  probability = found_chance
+)
+damaged_label <- "Damaged files among the 10"
+chance_label <- "Probability"
+
+found_files |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = damaged,
+    y = probability
+  ) +
+  ggplot2::geom_col(fill = "#0072B2") +
+  ggplot2::scale_x_continuous(breaks = found) +
+  ggplot2::labs(
+    x = damaged_label,
+    y = chance_label
+  ) +
+  ggplot2::theme_minimal()
+```
+
+The [hypergeometric distribution](#def-hypergeometric) for 10 draws from 50 items, 5 of them marked.
+
+:::
+
+```{r}
+#| include: false
+# The numbers in the text and the alt text.
+first_four <- found_chance[1:4]
+stated <- c(0.31, 0.43, 0.21, 0.04)
+errors <- abs(first_four - stated)
+last_two <- found_chance[5:6]
+stopifnot(
+  errors < 5e-3,
+  last_two < 0.005
+)
+```
+
+:::

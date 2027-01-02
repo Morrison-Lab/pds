@@ -1,0 +1,24 @@
+::: {#def-hypergeometric}
+#### Hypergeometric distribution
+<!-- check-literal-math-letters: ignore-file -->
+<!-- N is the number of items, M is the number of marked items, n is the number of draws, H is the count, and h is a value of it. -->
+
+Let $M$ of $N$ items be marked,
+and let $n$ be a [positive integer](@mcs:def-positive-integer) that is at most $N$.
+A [discrete random variable](#def-discrete-rv) $H$ has the **hypergeometric [distribution](#def-distribution)**
+for $n$ draws from these items
+if its [probability mass function](#def-pmf) is
+[@wikipedia_hypergeometric; @wiktionary_hypergeometric]:
+
+$$
+\Prf{H = h} \eqdef \frac{\binom{M}{h} \binom{N - M}{n - h}}{\binom{N}{n}},
+\quad h \in \set{0, 1, \ldots, n}
+$$ {#eq-def-hypergeometric}
+
+The [binomial coefficient](@mcs:def-binomial-coefficient) $\binom{M}{h}$ is $0$
+if $h > M$.
+In the same way,
+$\binom{N - M}{n - h}$ is $0$
+if $n - h > N - M$.
+
+:::
