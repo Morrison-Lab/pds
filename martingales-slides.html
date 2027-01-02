@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 23:10:01 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 23:45:20 (PST)</p>
 </section><section class="slide level2"><p>In a fair game, your mean winnings after the next round are what you have now, no matter how the earlier rounds went. A <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence" class="cross-site-xref">sequence</a> of <a href="random-variables.html#def-random-variable">random variables</a> with this property is a <a href="#/def-martingale">martingale</a>. Shares, forecasts, and fair bets can all be martingales.</p>
 </section><section id="sec-tower-list" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Conditioning on more and more variables</h2>
@@ -894,9 +894,12 @@ Figure&nbsp;3: Forecasts of the number of heads in three flips of a fair coin, a
 \end{aligned}
 \tag{26}\]</span></span></p>
 </div>
-</section><section id="sec-optional-stopping" class="slide level2" data-number="5"><h2>
-<span class="header-section-number">5</span> Quitting a fair game</h2>
-</section><section class="slide level2"><div id="exr-doubling-stake" class="theorem exercise">
+</section><section id="sec-random-stopping" class="slide level2" data-number="5"><h2>
+<span class="header-section-number">5</span> Stopping at a random time</h2>
+</section><section class="slide level2"><p>A gambler quits at some time, and a person who watches data stops when the data are clear enough. In both cases the numbers seen so far decide when to stop.</p>
+<h3 data-number="5.1" id="sec-optional-stopping">
+<span class="header-section-number">5.1</span> Quitting a fair game</h3>
+<div id="exr-doubling-stake" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 4 (Double the stake after each loss)</strong></span> A player bets on flips of a fair coin and can play at most 4 rounds. The first stake is 1 dollar. After a loss the player doubles the stake, and after the first win the player quits.</p>
 <p>What are the player’s <a href="expectation.html#def-expectation">mean</a> winnings in dollars?</p>
 </div>
@@ -1110,9 +1113,9 @@ Figure&nbsp;5: Chance and size of the loss when the player doubles the stake aft
 \tag{36}\]</span></span></p>
 <p><a href="#/thm-optional-stopping" class="quarto-xref">Theorem&nbsp;5</a> does not apply, because no number <span class="math inline">\(n\)</span> is at least as large as every value of <span class="math inline">\(T\)</span>. No player has enough money for this strategy: after 20 losses the next stake is <span class="math inline">\(2^{20}\)</span> dollars, more than a million. <a href="fubini-tonelli.html#exm-doubling-sum">Example: The two sides can differ when the expected absolute values have an infinite sum</a> adds up the same player’s winnings round by round.</p>
 </div>
-</section><section id="sec-ville" class="slide level2" data-number="6"><h2>
-<span class="header-section-number">6</span> Reaching a high value in a fair game</h2>
-</section><section class="slide level2"><div id="exr-ten-times-money" class="theorem exercise">
+<h3 data-number="5.2" id="sec-ville">
+<span class="header-section-number">5.2</span> Reaching a high value in a fair game</h3>
+<div id="exr-ten-times-money" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 5 (Multiplying one’s money by ten in a fair game)</strong></span> &nbsp;</p>
 <!-- no-figure: the answer is one number -->
 <p>A player starts with 1 dollar and makes fair bets. No bet is larger than what the player has, so the player never owes money. The player quits on reaching 10 dollars or more, and after round 50 at the latest. The amount won or lost in each round is a <a href="random-variables.html#def-discrete-rv">discrete random variable</a>, and the amounts of money after each round are a <a href="#/def-martingale">martingale</a> for these variables.</p>
@@ -1261,8 +1264,250 @@ Figure&nbsp;6: The <a href="probability-basics.html#def-probability">probability
 </figure>
 </div>
 </div>
-</section><section id="further-reading" class="slide level2" data-number="7"><h2>
-<span class="header-section-number">7</span> Further reading</h2>
+<h3 data-number="5.3" id="sec-wald">
+<span class="header-section-number">5.3</span> A sum with a random number of terms</h3>
+<div id="exr-rolls-until-six" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 6 (The total of all rolls up to the first six)</strong></span> &nbsp;</p>
+<!-- no-figure: the answer is one number -->
+<p>Roll a fair die until it shows a six. The rolls are <a href="independence.html#def-indpt">independent</a>. The total counts all the numbers rolled, the six included, and it has a defined <a href="expectation.html#def-expectation">expectation</a>.</p>
+<p>What is the <a href="expectation.html#def-expectation">expectation of</a> the total?</p>
+</div>
+</section><section class="slide level2"><div id="sol-rolls-until-six" class="proof solution">
+<p><span class="proof-title"><em>Solution 6</em>. </span></p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- a is the expected total. -->
+<p>Let <span class="math inline">\(a\)</span> be the <a href="expectation.html#def-expectation">expectation of</a> the total. The first roll adds <span class="math inline">\(3.5\)</span> on average. With <a href="probability-basics.html#def-probability">probability</a> <span class="math inline">\(\tfrac{5}{6}\)</span> it is not a six. The rolling then starts again, and the later rolls have the same <a href="expectation.html#def-expectation">expected</a> total <span class="math inline">\(a\)</span>. So they add <span class="math inline">\(\tfrac{5}{6} \cdot a\)</span> on average:</p>
+<p><span id="eq-sol-rolls-until-six-first"><span class="math display">\[
+a = 3.5 + \frac{5}{6} \cdot a
+\tag{44}\]</span></span></p>
+<p>Subtract <span class="math inline">\(\tfrac{5}{6} \cdot a\)</span> from both sides, and multiply by <span class="math inline">\(6\)</span>:</p>
+<p><span id="eq-sol-rolls-until-six"><span class="math display">\[
+\begin{aligned}
+a
+&amp;= 6 \cdot 3.5
+&amp;&amp; \text{(multiply by } 6 \text{)} \\
+&amp;= 21
+&amp;&amp; \text{(multiply)}
+\end{aligned}
+\tag{45}\]</span></span></p>
+<p>The expected total is <span class="math inline">\(21\)</span>. The number of rolls is a total in which every roll counts as <span class="math inline">\(1\)</span>. With <span class="math inline">\(1\)</span> in place of <span class="math inline">\(3.5\)</span> above, the expected number of rolls is <span class="math inline">\(6 \cdot 1 = 6\)</span>. The expected total is the expected number of rolls times the expectation of one roll.</p>
+</div>
+</section><section class="slide level2"><div id="thm-wald" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 7 (Wald’s identity: the expectation of a randomly stopped sum is the expected number of terms times the expectation of one term)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- T is the stopping time, S with an index is a sum, and n is a number of variables. -->
+<p>Let <span class="math inline">\(X_1, X_2, \ldots\)</span> be a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence" class="cross-site-xref">sequence</a> of <a href="random-variables.html#def-random-variable">random variables</a>, where the first <span class="math inline">\(n\)</span> of them are <a href="independence.html#def-iid">independent and identically distributed</a> <a href="https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier" class="cross-site-xref">for every</a> <span class="math inline">\(n\)</span>. They are all <a href="random-variables.html#def-discrete-rv">discrete</a>, or they all have a <a href="random-variables.html#def-pdf">density</a> <span class="math inline">\(\mathbb{f}\)</span>. Their <a href="expectation.html#def-expectation">expectation</a> is <span class="math inline">\(\mu\)</span>. Let <span class="math inline">\(T\)</span> be a <a href="#/def-stopping-time">stopping time</a> for them with an expectation <span class="math inline">\({\mathbb{E}\mathopen{}\left[T\right]\mathclose{}}\)</span> less than infinity. Let <span class="math inline">\(S_T \stackrel{\text{def}}{=}X_1 + \cdots + X_T\)</span> be the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of the variables up to the time <span class="math inline">\(T\)</span>, which is <span class="math inline">\(0\)</span> when <span class="math inline">\(T = 0\)</span>. Its <a href="expectation.html#def-expectation">expectation</a> <span class="math inline">\({\mathbb{E}\mathopen{}\left[S_T\right]\mathclose{}}\)</span> is <span class="math inline">\({\mathbb{E}\mathopen{}\left[T\right]\mathclose{}}\)</span> times <span class="math inline">\(\mu\)</span> <span class="citation" data-cites="wikipedia_walds_equation"><a href="#/references" role="doc-biblioref" onclick="">[9]</a></span>:</p>
+<p><span id="eq-wald"><span class="math display">\[
+{\mathbb{E}\mathopen{}\left[S_T\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[T\right]\mathclose{}} \cdot\mu
+\tag{46}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>The <a href="expectation.html#def-expectation">expectation</a> <span class="math inline">\({\mathbb{E}\mathopen{}\left[T\right]\mathclose{}}\)</span> is less than infinity, so <span class="math inline">\(T\)</span> is less than infinity with <a href="probability-basics.html#def-probability">probability</a> <span class="math inline">\(1\)</span>. The other <a href="probability-basics.html#def-experiment-outcome">outcomes</a> have probability <span class="math inline">\(0\)</span> and add nothing to any expectation below. The <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-infinite-sum" class="cross-site-xref">sum</a> <span class="math inline">\(S_T\)</span> has the term <span class="math inline">\(X_i\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff" class="cross-site-xref">exactly when</a> <span class="math inline">\(T \ge i\)</span>:</p>
+<p><span id="eq-wald-sum"><span class="math display">\[
+S_T = \sum_{i= 1}^{\infty} {\mathbb{1}\mathopen{}\left(T \ge i\right)\mathclose{}} \cdot X_i
+\tag{47}\]</span></span></p>
+<p><strong>The <a href="expectation.html#def-expectation">expectation of</a> one term.</strong> Let <span class="math inline">\(g\)</span> be a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> for which <span class="math inline">\(g(X_1)\)</span> has a defined <a href="expectation.html#def-expectation">expectation</a>. The first <span class="math inline">\(i- 1\)</span> variables decide whether <span class="math inline">\(T \ge i\)</span>:</p>
+<p><span id="eq-wald-played"><span class="math display">\[
+{\mathbb{1}\mathopen{}\left(T \ge i\right)\mathclose{}} = 1 - {\mathbb{1}\mathopen{}\left(T = 0\right)\mathclose{}} - \cdots - {\mathbb{1}\mathopen{}\left(T = i- 1\right)\mathclose{}}
+\tag{48}\]</span></span></p>
+<p>Let <span class="math inline">\(i\ge 2\)</span>. The variable <span class="math inline">\(X_i\)</span> is <a href="independence.html#def-indpt">independent</a> of the variables before it, so its <a href="joint-conditional.html#def-cond-density">conditional density</a> or <a href="joint-conditional.html#def-cond-pmf">conditional PMF</a> given them is its own <a href="random-variables.html#def-pdf">density</a> or <a href="random-variables.html#def-pmf">PMF</a>. The <a href="conditional-expectation.html#def-cond-expectation-general">conditional expectation</a> of <span class="math inline">\(g(X_i)\)</span> is therefore its own expectation. <a href="conditional-expectation.html#thm-cond-pull-out">Theorem: A function of <span class="math inline">\(X\)</span> factors out of a conditional expectation given <span class="math inline">\(X\)</span></a> takes the known factor <span class="math inline">\({\mathbb{1}\mathopen{}\left(T \ge i\right)\mathclose{}}\)</span> out:</p>
+<p><span id="eq-wald-conditional"><span class="math display">\[
+\begin{aligned}
+&amp;{{\mathbb{E}\mathopen{}\left[{\mathbb{1}\mathopen{}\left(T \ge i\right)\mathclose{}} \cdot g(X_i) \mid X_1, \ldots, X_{i- 1}\right]\mathclose{}}}
+\\&amp;= {\mathbb{1}\mathopen{}\left(T \ge i\right)\mathclose{}} \cdot{{\mathbb{E}\mathopen{}\left[g(X_i) \mid X_1, \ldots, X_{i- 1}\right]\mathclose{}}}
+&amp;&amp; \text{(factor out)}
+\\&amp;= {\mathbb{1}\mathopen{}\left(T \ge i\right)\mathclose{}} \cdot{\mathbb{E}\mathopen{}\left[g(X_1)\right]\mathclose{}}
+&amp;&amp; \text{(independent, same distribution)}
+\end{aligned}
+\tag{49}\]</span></span></p>
+<p>The <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value" class="cross-site-xref">absolute value</a> of <span class="math inline">\({\mathbb{1}\mathopen{}\left(T \ge i\right)\mathclose{}} \cdot g(X_i)\)</span> is at most <span class="math inline">\(\mathopen{}\left|g(X_i)\right|\mathclose{}\)</span>, so its expectation is less than infinity. <a href="#/thm-lie-list" class="quarto-xref">Theorem&nbsp;1</a> then says that the conditional expectation in <a href="#/eq-wald-conditional" class="quarto-xref">Equation&nbsp;49</a> has the same expectation as <span class="math inline">\({\mathbb{1}\mathopen{}\left(T \ge i\right)\mathclose{}} \cdot g(X_i)\)</span>:</p>
+<p><span id="eq-wald-term"><span class="math display">\[
+{\mathbb{E}\mathopen{}\left[{\mathbb{1}\mathopen{}\left(T \ge i\right)\mathclose{}} \cdot g(X_i)\right]\mathclose{}} = {\Pr\mathopen{}\left(T \ge i\right)\mathclose{}} \cdot{\mathbb{E}\mathopen{}\left[g(X_1)\right]\mathclose{}}
+\tag{50}\]</span></span></p>
+<p>For <span class="math inline">\(i= 1\)</span>, nothing has been seen and <span class="math inline">\({\mathbb{1}\mathopen{}\left(T \ge 1\right)\mathclose{}}\)</span> is a number, so <a href="#/eq-wald-term" class="quarto-xref">Equation&nbsp;50</a> holds too.</p>
+<p><strong>The sum of the terms.</strong> Use <a href="#/eq-wald-term" class="quarto-xref">Equation&nbsp;50</a> with the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value" class="cross-site-xref">absolute value</a> for <span class="math inline">\(g\)</span>. <a href="fubini-tonelli.html#thm-mean-tail-sum">Theorem: The expectation of a count is the sum of the probabilities that it is at least 1, at least 2, and so on</a> adds up the <a href="probability-basics.html#def-probability">probabilities</a>:</p>
+<p><span id="eq-wald-absolute"><span class="math display">\[
+\begin{aligned}
+&amp;\sum_{i= 1}^{\infty} {\mathbb{E}\mathopen{}\left[\mathopen{}\left|{\mathbb{1}\mathopen{}\left(T \ge i\right)\mathclose{}} \cdot X_i\right|\mathclose{}\right]\mathclose{}} \\
+&amp;= \sum_{i= 1}^{\infty} {\Pr\mathopen{}\left(T \ge i\right)\mathclose{}} \cdot{\mathbb{E}\mathopen{}\left[\mathopen{}\left|X_1\right|\mathclose{}\right]\mathclose{}}
+&amp;&amp; \text{(}\href{#eq-wald-term}{\text{Equation~50}}\text{)} \\
+&amp;= {\mathbb{E}\mathopen{}\left[T\right]\mathclose{}} \cdot{\mathbb{E}\mathopen{}\left[\mathopen{}\left|X_1\right|\mathclose{}\right]\mathclose{}}
+&amp;&amp; \text{(add the probabilities)} \\
+&amp;&lt; \infty
+&amp;&amp; \text{(both are less than infinity)}
+\end{aligned}
+\tag{51}\]</span></span></p>
+<p>So <a href="fubini-tonelli.html#thm-expectation-infinite-sum">Theorem: The expectation of an infinite sum is the sum of the expectations when the expected absolute values have a finite sum</a> exchanges the expectation and the sum in <a href="#/eq-wald-sum" class="quarto-xref">Equation&nbsp;47</a>. Use <a href="#/eq-wald-term" class="quarto-xref">Equation&nbsp;50</a> again, now with <span class="math inline">\(g(X_i) = X_i\)</span>:</p>
+<p><span id="eq-wald-proof"><span class="math display">\[
+\begin{aligned}
+{\mathbb{E}\mathopen{}\left[S_T\right]\mathclose{}}
+&amp;= \sum_{i= 1}^{\infty} {\mathbb{E}\mathopen{}\left[{\mathbb{1}\mathopen{}\left(T \ge i\right)\mathclose{}} \cdot X_i\right]\mathclose{}}
+&amp;&amp; \text{(exchange)} \\
+&amp;= \sum_{i= 1}^{\infty} {\Pr\mathopen{}\left(T \ge i\right)\mathclose{}} \cdot\mu
+&amp;&amp; \text{(}\href{#eq-wald-term}{\text{Equation~50}}\text{)} \\
+&amp;= {\mathbb{E}\mathopen{}\left[T\right]\mathclose{}} \cdot\mu
+&amp;&amp; \text{(add the probabilities)}
+\end{aligned}
+\tag{52}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="exm-wald" class="theorem example">
+<p><span class="theorem-title"><strong>Example 11 (The roll of the first six is a stopping time, and the roll before it is not)</strong></span> &nbsp;</p>
+<!-- no-figure: the example compares four numbers -->
+<!-- check-literal-math-letters: ignore-file -->
+<!-- T is the roll of the first six, and S with an index is a total. -->
+<p>In <a href="#/exr-rolls-until-six" class="quarto-xref">Exercise&nbsp;6</a>, let <span class="math inline">\(T\)</span> be the number of the roll that shows the first six. The rolls up to now decide whether to stop now, so <span class="math inline">\(T\)</span> is a <a href="#/def-stopping-time">stopping time</a>. <a href="#/sol-rolls-until-six" class="quarto-xref">Solution&nbsp;6</a> found that <span class="math inline">\({\mathbb{E}\mathopen{}\left[T\right]\mathclose{}} = 6\)</span>. <a href="#/thm-wald" class="quarto-xref">Theorem&nbsp;7</a> gives the <a href="expectation.html#def-expectation">expectation of</a> the total <span class="math inline">\(S_T\)</span> again:</p>
+<p><span id="eq-exm-wald"><span class="math display">\[
+\begin{aligned}
+{\mathbb{E}\mathopen{}\left[S_T\right]\mathclose{}}
+&amp;= {\mathbb{E}\mathopen{}\left[T\right]\mathclose{}} \cdot 3.5
+&amp;&amp; \text{(}\href{#thm-wald}{\text{Theorem~7}}\text{)} \\
+&amp;= 21
+&amp;&amp; \text{(multiply)}
+\end{aligned}
+\tag{53}\]</span></span></p>
+<p>Now leave the six out, and add only the <span class="math inline">\(T - 1\)</span> rolls before it. Their total is <span class="math inline">\(S_T - 6\)</span>, with the <a href="expectation.html#def-expectation">expectation</a> <span class="math inline">\(21 - 6 = 15\)</span>. The <a href="expectation.html#def-expectation">expected</a> number of these rolls is <span class="math inline">\(6 - 1 = 5\)</span>, and <span class="math inline">\(5 \cdot 3.5\)</span> is <span class="math inline">\(17.5\)</span>, not <span class="math inline">\(15\)</span>. <a href="#/thm-wald" class="quarto-xref">Theorem&nbsp;7</a> does not apply, because <span class="math inline">\(T - 1\)</span> is not a stopping time: only the next roll shows that it is time to stop. None of the rolls before the first six is a six, so each of them has the expectation <span class="math inline">\(3\)</span> and not <span class="math inline">\(3.5\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="rem-wald-martingale" class="proof remark">
+<p><span class="proof-title"><em>Remark 2</em> (Wald’s identity extends optional stopping for sums of independent variables with one distribution). </span></p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- S with an index is a sum, and n is a number of variables. -->
+<p>Let <span class="math inline">\(S_n\)</span> be the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of the first <span class="math inline">\(n\)</span> variables in <a href="#/thm-wald" class="quarto-xref">Theorem&nbsp;7</a>, with <span class="math inline">\(S_0 = 0\)</span>. Each variable is <a href="independence.html#def-indpt">independent</a> of the ones before it. Given those earlier variables, the variable minus <span class="math inline">\(\mu\)</span> therefore still has the <a href="expectation.html#def-expectation">expectation</a> <span class="math inline">\(0\)</span>. So the sums <span class="math inline">\(S_n - n \cdot\mu\)</span> are a <a href="#/def-martingale">martingale</a> that starts at <span class="math inline">\(0\)</span>.</p>
+<p><a href="#/thm-optional-stopping" class="quarto-xref">Theorem&nbsp;5</a> says that this martingale has the expectation <span class="math inline">\(0\)</span> at each <a href="#/def-stopping-time">stopping time</a> that is never larger than some number. <a href="#/thm-wald" class="quarto-xref">Theorem&nbsp;7</a> says the same about this martingale for each stopping time whose expectation is less than infinity. Other martingales can have another expectation at such a time. In <a href="#/exm-unbounded-stopping" class="quarto-xref">Example&nbsp;9</a> the stakes double without end, and the expectation goes from <span class="math inline">\(0\)</span> to <span class="math inline">\(1\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="thm-time-to-level" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 8 (The expected number of terms until a sum reaches a level is close to the level over the expectation of one term when no term is large compared with the level)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- a is the level, b is an upper limit for a term, T is the time when the sum reaches the level, S with an index is a sum, and n is a number of terms. -->
+<p>Let <span class="math inline">\(X_1, X_2, \ldots\)</span> be <a href="random-variables.html#def-random-variable">random variables</a> as in <a href="#/thm-wald" class="quarto-xref">Theorem&nbsp;7</a>. Let each variable have a positive <a href="expectation.html#def-expectation">expectation</a> <span class="math inline">\(\mu\)</span>, and let <span class="math inline">\(b\)</span> be a number that none of their values exceeds. Let <span class="math inline">\(S_n \stackrel{\text{def}}{=}X_1 + \cdots + X_n\)</span> be the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of the first <span class="math inline">\(n\)</span> variables. Let <span class="math inline">\(a\)</span> be a positive number. Let <span class="math inline">\(T\)</span> be the number of variables in the first sum that is at least <span class="math inline">\(a\)</span>, or <span class="math inline">\(\infty\)</span> if no sum is that large. Then <span class="math inline">\(T\)</span> is less than infinity with <a href="probability-basics.html#def-probability">probability</a> <span class="math inline">\(1\)</span>. Its <a href="expectation.html#def-expectation">expectation</a> <span class="math inline">\({\mathbb{E}\mathopen{}\left[T\right]\mathclose{}}\)</span> is at least <span class="math inline">\(a / \mu\)</span> and at most <span class="math inline">\((a + b) / \mu\)</span>:</p>
+<p><span id="eq-time-to-level"><span class="math display">\[
+{\mathbb{E}\mathopen{}\left[T\right]\mathclose{}} \in \mathopen{}\left[\frac{a}{\mu},\; \frac{a + b}{\mu}\right]\mathclose{}
+\tag{54}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span><strong>Stopping at time <span class="math inline">\(n\)</span> at the latest.</strong> Let <span class="math inline">\(n\)</span> be a <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer" class="cross-site-xref">positive integer</a>, and let <span class="math inline">\(T_n\)</span> be the smaller of <span class="math inline">\(T\)</span> and <span class="math inline">\(n\)</span>. The variables up to a time decide whether <span class="math inline">\(T_n\)</span> is that time, so <span class="math inline">\(T_n\)</span> is a <a href="#/def-stopping-time">stopping time</a>. Its values are at most <span class="math inline">\(n\)</span>, so <a href="#/thm-wald" class="quarto-xref">Theorem&nbsp;7</a> applies to it.</p>
+<p>The <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> <span class="math inline">\(S_{T_n}\)</span> is at most <span class="math inline">\(a + b\)</span>:</p>
+<ul>
+<li>If <span class="math inline">\(T \le n\)</span>, the sum was less than <span class="math inline">\(a\)</span> before the last variable was added, and this variable is at most <span class="math inline">\(b\)</span>.</li>
+<li>If <span class="math inline">\(T &gt; n\)</span>, the sum is still less than <span class="math inline">\(a\)</span>, and <span class="math inline">\(b\)</span> is positive because <span class="math inline">\(\mu\)</span> is.</li>
+</ul>
+<p><a href="expectation.html#thm-expectation-monotone">Theorem: The expectation of a random variable is at most the expectation of any variable that is never smaller</a> says that the <a href="expectation.html#def-expectation">expectation of</a> <span class="math inline">\(S_{T_n}\)</span> is at most <span class="math inline">\(a + b\)</span> too:</p>
+<p><span id="eq-time-to-level-stopped"><span class="math display">\[
+\begin{aligned}
+{\mathbb{E}\mathopen{}\left[T_n\right]\mathclose{}} \cdot\mu
+&amp;= {\mathbb{E}\mathopen{}\left[S_{T_n}\right]\mathclose{}}
+&amp;&amp; \text{(}\href{#thm-wald}{\text{Theorem~7}}\text{)} \\
+&amp;\le a + b
+&amp;&amp; \text{(} S_{T_n} \text{ is at most } a + b \text{)}
+\end{aligned}
+\tag{55}\]</span></span></p>
+<p><strong>The larger end.</strong> For <span class="math inline">\(i\)</span> from <span class="math inline">\(1\)</span> to <span class="math inline">\(n\)</span>, <span class="math inline">\(T_n \ge i\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff" class="cross-site-xref">exactly when</a> <span class="math inline">\(T \ge i\)</span>. <span class="math inline">\(T_n\)</span> is never more than <span class="math inline">\(n\)</span>, so the <a href="probability-basics.html#def-probability">probabilities</a> that it is at least <span class="math inline">\(n + 1\)</span>, <span class="math inline">\(n + 2\)</span>, and so on are <span class="math inline">\(0\)</span>. <a href="fubini-tonelli.html#thm-mean-tail-sum">Theorem: The expectation of a count is the sum of the probabilities that it is at least 1, at least 2, and so on</a> adds up the others:</p>
+<p><span id="eq-time-to-level-partial"><span class="math display">\[
+\begin{aligned}
+\sum_{i= 1}^{n} {\Pr\mathopen{}\left(T \ge i\right)\mathclose{}}
+&amp;= {\mathbb{E}\mathopen{}\left[T_n\right]\mathclose{}}
+&amp;&amp; \text{(add the probabilities)} \\
+&amp;\le \frac{a + b}{\mu}
+&amp;&amp; \text{(}\href{#eq-time-to-level-stopped}{\text{Equation~55}}\text{)}
+\end{aligned}
+\tag{56}\]</span></span></p>
+<p>Each of the <span class="math inline">\(n\)</span> probabilities is at least <span class="math inline">\({\Pr\mathopen{}\left(T = \infty\right)\mathclose{}}\)</span>:</p>
+<p><span id="eq-time-to-level-never"><span class="math display">\[
+n \cdot{\Pr\mathopen{}\left(T = \infty\right)\mathclose{}} \le \frac{a + b}{\mu}
+\tag{57}\]</span></span></p>
+<p>The right side is the same <a href="https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier" class="cross-site-xref">for every</a> <span class="math inline">\(n\)</span>, so <span class="math inline">\({\Pr\mathopen{}\left(T = \infty\right)\mathclose{}}\)</span> is <span class="math inline">\(0\)</span>. The <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-infinite-sum" class="cross-site-xref">infinite sum</a> of the probabilities <span class="math inline">\({\Pr\mathopen{}\left(T \ge i\right)\mathclose{}}\)</span> is at most <span class="math inline">\((a + b) / \mu\)</span> as well. <a href="fubini-tonelli.html#thm-mean-tail-sum">Theorem: The expectation of a count is the sum of the probabilities that it is at least 1, at least 2, and so on</a> says that this infinite sum is <span class="math inline">\({\mathbb{E}\mathopen{}\left[T\right]\mathclose{}}\)</span>.</p>
+<p><strong>The smaller end.</strong> The first <span class="math inline">\(i\)</span> variables decide whether <span class="math inline">\(T = i\)</span>, so <span class="math inline">\(T\)</span> is a <a href="#/def-stopping-time">stopping time</a>. <span class="math inline">\({\mathbb{E}\mathopen{}\left[T\right]\mathclose{}}\)</span> is less than infinity, so <a href="#/thm-wald" class="quarto-xref">Theorem&nbsp;7</a> applies to <span class="math inline">\(T\)</span> itself. The sum <span class="math inline">\(S_T\)</span> is at least <span class="math inline">\(a\)</span> with probability <span class="math inline">\(1\)</span>, and <a href="expectation.html#thm-expectation-monotone">Theorem: The expectation of a random variable is at most the expectation of any variable that is never smaller</a> says that its <a href="expectation.html#def-expectation">expectation</a> is too:</p>
+<p><span id="eq-time-to-level-lower"><span class="math display">\[
+\begin{aligned}
+{\mathbb{E}\mathopen{}\left[T\right]\mathclose{}} \cdot\mu
+&amp;= {\mathbb{E}\mathopen{}\left[S_T\right]\mathclose{}}
+&amp;&amp; \text{(}\href{#thm-wald}{\text{Theorem~7}}\text{)} \\
+&amp;\ge a
+&amp;&amp; \text{(} S_T \text{ is at least } a \text{)}
+\end{aligned}
+\tag{58}\]</span></span></p>
+<p>So <span class="math inline">\({\mathbb{E}\mathopen{}\left[T\right]\mathclose{}}\)</span> is at least <span class="math inline">\(a / \mu\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-time-to-level" class="theorem example">
+<p><span class="theorem-title"><strong>Example 12 (The expected number of flips until the data favor the true coin by a factor of 20)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- a is the level, b is the largest term, and T is the number of flips. -->
+<p>In <a href="#/exm-ville" class="quarto-xref">Example&nbsp;10</a> a friend said that a coin shows heads with <a href="probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.6\)</span>. Now let the friend be right. The flips are <a href="independence.html#def-indpt">independent</a>. A person again compares the friend’s claim with a fair coin after every flip, and stops when the friend’s claim gives the flips a probability at least <span class="math inline">\(20\)</span> times as large. Let <span class="math inline">\(T\)</span> be the number of flips at which the person stops.</p>
+<p>Each flip multiplies this <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> by <span class="math inline">\(1.2\)</span> for heads and by <span class="math inline">\(0.8\)</span> for tails. So it adds <span class="math inline">\(\log(1.2) \approx 0.182\)</span> or <span class="math inline">\(\log(0.8) \approx -0.223\)</span> to the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">natural logarithm</a> of the ratio. The <a href="expectation.html#def-expectation">expectation of</a> the number added is positive:</p>
+<p><span id="eq-exm-time-to-level-drift"><span class="math display">\[
+\begin{aligned}
+\mu
+&amp;= 0.6 \cdot\log(1.2) + 0.4 \cdot\log(0.8)
+&amp;&amp; \text{(two outcomes)} \\
+&amp;\approx 0.0201
+&amp;&amp; \text{(calculate)}
+\end{aligned}
+\tag{59}\]</span></span></p>
+<p>The level is <span class="math inline">\(a = \log(20) \approx 3.00\)</span>, and the largest number added is <span class="math inline">\(b = \log(1.2)\)</span>. <a href="#/thm-time-to-level" class="quarto-xref">Theorem&nbsp;8</a> gives an <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval" class="cross-site-xref">interval</a> for the <a href="expectation.html#def-expectation">expected</a> number of flips <span class="math inline">\({\mathbb{E}\mathopen{}\left[T\right]\mathclose{}}\)</span>:</p>
+<p><span id="eq-exm-time-to-level"><span class="math display">\[
+{\mathbb{E}\mathopen{}\left[T\right]\mathclose{}} \in \mathopen{}\left[\frac{\log(20)}{\mu},\; \frac{\log(20) + \log(1.2)}{\mu}\right]\mathclose{}
+\tag{60}\]</span></span></p>
+<p>Its two ends are about <span class="math inline">\(148.8\)</span> and <span class="math inline">\(157.8\)</span>, which are close together.</p>
+<p><a href="#/fig-time-to-level" class="quarto-xref">Figure&nbsp;7</a> shows the probability that the person needs at least a given number of flips. <a href="fubini-tonelli.html#thm-mean-tail-sum">Theorem: The expectation of a count is the sum of the probabilities that it is at least 1, at least 2, and so on</a> says that all these probabilities add up to <span class="math inline">\({\mathbb{E}\mathopen{}\left[T\right]\mathclose{}}\)</span>, which is about <span class="math inline">\(152.9\)</span>. The person often stops much earlier, and sometimes much later: the probability of more than <span class="math inline">\(300\)</span> flips is about <span class="math inline">\(0.10\)</span>.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>most_flips <span class="ot">&lt;-</span> <span class="dv">3000</span></span>
+<span id="cb7-2"><a aria-label="2"></a>heads <span class="ot">&lt;-</span> <span class="dv">0</span><span class="sc">:</span>most_flips</span>
+<span id="cb7-3"><a aria-label="3"></a>log_up <span class="ot">&lt;-</span> <span class="fu">log</span>(<span class="fl">1.2</span>)</span>
+<span id="cb7-4"><a aria-label="4"></a>log_down <span class="ot">&lt;-</span> <span class="fu">log</span>(<span class="fl">0.8</span>)</span>
+<span id="cb7-5"><a aria-label="5"></a>log_level <span class="ot">&lt;-</span> <span class="fu">log</span>(<span class="dv">20</span>)</span>
+<span id="cb7-6"><a aria-label="6"></a><span class="co"># Probability of each count of heads, ratio below 20 so far</span></span>
+<span id="cb7-7"><a aria-label="7"></a>below <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(heads <span class="sc">==</span> <span class="dv">0</span>)</span>
+<span id="cb7-8"><a aria-label="8"></a>still_below <span class="ot">&lt;-</span> <span class="fu">numeric</span>(most_flips)</span>
+<span id="cb7-9"><a aria-label="9"></a><span class="cf">for</span> (flip <span class="cf">in</span> <span class="fu">seq_len</span>(most_flips)) {</span>
+<span id="cb7-10"><a aria-label="10"></a>  still_below[flip] <span class="ot">&lt;-</span> <span class="fu">sum</span>(below)</span>
+<span id="cb7-11"><a aria-label="11"></a>  one_less_head <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">lag</span>(below, <span class="at">default =</span> <span class="dv">0</span>)</span>
+<span id="cb7-12"><a aria-label="12"></a>  below <span class="ot">&lt;-</span> <span class="fl">0.4</span> <span class="sc">*</span> below <span class="sc">+</span> <span class="fl">0.6</span> <span class="sc">*</span> one_less_head</span>
+<span id="cb7-13"><a aria-label="13"></a>  log_ratio <span class="ot">&lt;-</span> heads <span class="sc">*</span> log_up <span class="sc">+</span> (flip <span class="sc">-</span> heads) <span class="sc">*</span> log_down</span>
+<span id="cb7-14"><a aria-label="14"></a>  is_reached <span class="ot">&lt;-</span> log_ratio <span class="sc">&gt;=</span> log_level</span>
+<span id="cb7-15"><a aria-label="15"></a>  below[is_reached] <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb7-16"><a aria-label="16"></a>}</span>
+<span id="cb7-17"><a aria-label="17"></a>flip_numbers <span class="ot">&lt;-</span> <span class="fu">seq_len</span>(most_flips)</span>
+<span id="cb7-18"><a aria-label="18"></a>flips_needed <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb7-19"><a aria-label="19"></a>  <span class="at">flips =</span> flip_numbers,</span>
+<span id="cb7-20"><a aria-label="20"></a>  <span class="at">at_least =</span> still_below</span>
+<span id="cb7-21"><a aria-label="21"></a>)</span>
+<span id="cb7-22"><a aria-label="22"></a>expected_flips <span class="ot">&lt;-</span> <span class="fu">sum</span>(still_below)</span>
+<span id="cb7-23"><a aria-label="23"></a>flips_label <span class="ot">&lt;-</span> <span class="st">"Number of flips"</span></span>
+<span id="cb7-24"><a aria-label="24"></a>tail_label <span class="ot">&lt;-</span> <span class="st">"Probability of needing at least this many"</span></span>
+<span id="cb7-25"><a aria-label="25"></a></span>
+<span id="cb7-26"><a aria-label="26"></a>flips_needed <span class="sc">|&gt;</span></span>
+<span id="cb7-27"><a aria-label="27"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(flips <span class="sc">&lt;=</span> <span class="dv">600</span>) <span class="sc">|&gt;</span></span>
+<span id="cb7-28"><a aria-label="28"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb7-29"><a aria-label="29"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb7-30"><a aria-label="30"></a>    <span class="at">x =</span> flips,</span>
+<span id="cb7-31"><a aria-label="31"></a>    <span class="at">y =</span> at_least</span>
+<span id="cb7-32"><a aria-label="32"></a>  ) <span class="sc">+</span></span>
+<span id="cb7-33"><a aria-label="33"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_step</span>(<span class="at">color =</span> <span class="st">"#0072B2"</span>) <span class="sc">+</span></span>
+<span id="cb7-34"><a aria-label="34"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_vline</span>(</span>
+<span id="cb7-35"><a aria-label="35"></a>    <span class="at">xintercept =</span> expected_flips,</span>
+<span id="cb7-36"><a aria-label="36"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
+<span id="cb7-37"><a aria-label="37"></a>  ) <span class="sc">+</span></span>
+<span id="cb7-38"><a aria-label="38"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb7-39"><a aria-label="39"></a>    <span class="at">x =</span> flips_label,</span>
+<span id="cb7-40"><a aria-label="40"></a>    <span class="at">y =</span> tail_label</span>
+<span id="cb7-41"><a aria-label="41"></a>  ) <span class="sc">+</span></span>
+<span id="cb7-42"><a aria-label="42"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-time-to-level" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-time-to-level-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7: The <a href="probability-basics.html#def-probability">probability</a> that at least a given number of flips is needed. The dashes mark the <a href="expectation.html#def-expectation">expected</a> number of flips.
+</figcaption><div aria-describedby="fig-time-to-level-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="martingales_files/figure-html/unnamed-chunk-8-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figure&nbsp;7: The probability that at least a given number of flips is needed. The dashes mark the expected number of flips."><img data-src="martingales_files/figure-html/unnamed-chunk-8-1.png" alt="A falling curve of the probability that at least a given number of flips is needed, for 1 to 600 flips. It stays at 1 for the first 17 flips, falls to about one half near flip 117, and is close to 0 at flip 600. A dashed vertical line marks the expected number of flips, about 153." width="576"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section id="further-reading" class="slide level2" data-number="6"><h2>
+<span class="header-section-number">6</span> Further reading</h2>
 </section><section class="slide level2"><ul>
 <li>Section 35 of <span class="citation" data-cites="billingsley1995probability">Billingsley <a href="#/references" role="doc-biblioref" onclick="">[3]</a></span> defines <a href="#/def-martingale">martingales</a>, and proves much more about them.</li>
 </ul></section><section id="references" class="slide level2 unnumbered"><h2>References</h2>
@@ -1304,6 +1549,11 @@ Figure&nbsp;6: The <a href="probability-basics.html#def-probability">probability
 <div id="ref-wikipedia_villes_inequality" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[8] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Ville’s inequality — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2027. Available: <a href="https://en.wikipedia.org/wiki/Ville%27s_inequality">https://en.wikipedia.org/wiki/Ville%27s_inequality</a>
+</div>
+</div>
+<div id="ref-wikipedia_walds_equation" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[9] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Wald’s equation — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2027. Available: <a href="https://en.wikipedia.org/wiki/Wald%27s_equation">https://en.wikipedia.org/wiki/Wald%27s_equation</a>
 </div>
 </div>
 </div>

@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 23:10:01 (PST)
+Last modified: 2027-01-01 23:45:20 (PST)
 
 In a fair game, your mean winnings after the next round are what you have now, no matter how the earlier rounds went. A [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of [random variables](random-variables.llms.md#def-random-variable) with this property is a [martingale](#def-martingale). Shares, forecasts, and fair bets can all be martingales.
 
@@ -569,7 +569,11 @@ In a fair game, your mean winnings after the next round are what you have now, n
 > \end{aligned}
 > \tag{26}$$
 
-# 5 Quitting a fair game
+# 5 Stopping at a random time
+
+A gambler quits at some time, and a person who watches data stops when the data are clear enough. In both cases the numbers seen so far decide when to stop.
+
+## 5.1 Quitting a fair game
 
 > **NOTE:**
 >
@@ -795,7 +799,7 @@ In a fair game, your mean winnings after the next round are what you have now, n
 >
 > [Theorem 5](#thm-optional-stopping) does not apply, because no number $n$ is at least as large as every value of $T$. No player has enough money for this strategy: after 20 losses the next stake is $2^{20}$ dollars, more than a million. [Example: The two sides can differ when the expected absolute values have an infinite sum](fubini-tonelli.llms.md#exm-doubling-sum) adds up the same player’s winnings round by round.
 
-# 6 Reaching a high value in a fair game
+## 5.2 Reaching a high value in a fair game
 
 > **NOTE:**
 >
@@ -955,7 +959,268 @@ In a fair game, your mean winnings after the next round are what you have now, n
 > >
 > > Figure 6: The [probability](probability-basics.llms.md#def-probability) that the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) has been at least $20$ by each flip of a fair coin. The dashes mark $0.05$, the largest value that [Theorem 6](#thm-ville) allows.
 
-# 7 Further reading
+## 5.3 A sum with a random number of terms
+
+> **NOTE:**
+>
+> **Exercise 6 (The total of all rolls up to the first six)**
+>
+> Roll a fair die until it shows a six. The rolls are [independent](independence.llms.md#def-indpt). The total counts all the numbers rolled, the six included, and it has a defined [expectation](expectation.llms.md#def-expectation).
+>
+> What is the [expectation of](expectation.llms.md#def-expectation) the total?
+
+> **NOTE:**
+>
+> *Solution 6*.
+>
+> Let $a$ be the [expectation of](expectation.llms.md#def-expectation) the total. The first roll adds $3.5$ on average. With [probability](probability-basics.llms.md#def-probability) $\tfrac{5}{6}$ it is not a six. The rolling then starts again, and the later rolls have the same [expected](expectation.llms.md#def-expectation) total $a$. So they add $\tfrac{5}{6} \cdot a$ on average:
+>
+> $$a = 3.5 + \frac{5}{6} \cdot a
+> \tag{44}$$
+>
+> Subtract $\tfrac{5}{6} \cdot a$ from both sides, and multiply by $6$:
+>
+> $$\begin{aligned}
+> a
+> &= 6 \cdot 3.5
+> && \text{(multiply by } 6 \text{)} \\
+> &= 21
+> && \text{(multiply)}
+> \end{aligned}
+> \tag{45}$$
+>
+> The expected total is $21$. The number of rolls is a total in which every roll counts as $1$. With $1$ in place of $3.5$ above, the expected number of rolls is $6 \cdot 1 = 6$. The expected total is the expected number of rolls times the expectation of one roll.
+
+> **NOTE:**
+>
+> **Theorem 7 (Wald’s identity: the expectation of a randomly stopped sum is the expected number of terms times the expectation of one term)**
+>
+> Let $X_1, X_2, \ldots$ be a [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of [random variables](random-variables.llms.md#def-random-variable), where the first $n$ of them are [independent and identically distributed](independence.llms.md#def-iid) [for every](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) $n$. They are all [discrete](random-variables.llms.md#def-discrete-rv), or they all have a [density](random-variables.llms.md#def-pdf) $\mathbb{f}$. Their [expectation](expectation.llms.md#def-expectation) is $\mu$. Let $T$ be a [stopping time](#def-stopping-time) for them with an expectation ${\mathbb{E}\mathopen{}\left[T\right]\mathclose{}}$ less than infinity. Let $S_T \stackrel{\text{def}}{=}X_1 + \cdots + X_T$ be the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the variables up to the time $T$, which is $0$ when $T = 0$. Its [expectation](expectation.llms.md#def-expectation) ${\mathbb{E}\mathopen{}\left[S_T\right]\mathclose{}}$ is ${\mathbb{E}\mathopen{}\left[T\right]\mathclose{}}$ times $\mu$ [\[9\]](#ref-wikipedia_walds_equation):
+>
+> $${\mathbb{E}\mathopen{}\left[S_T\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[T\right]\mathclose{}} \cdot\mu
+> \tag{46}$$
+
+> **NOTE:**
+>
+> *Proof*. The [expectation](expectation.llms.md#def-expectation) ${\mathbb{E}\mathopen{}\left[T\right]\mathclose{}}$ is less than infinity, so $T$ is less than infinity with [probability](probability-basics.llms.md#def-probability) $1$. The other [outcomes](probability-basics.llms.md#def-experiment-outcome) have probability $0$ and add nothing to any expectation below. The [sum](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-infinite-sum) $S_T$ has the term $X_i$ [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) $T \ge i$:
+>
+> $$S_T = \sum_{i= 1}^{\infty} {\mathbb{1}\mathopen{}\left(T \ge i\right)\mathclose{}} \cdot X_i
+> \tag{47}$$
+>
+> **The [expectation of](expectation.llms.md#def-expectation) one term.** Let $g$ be a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) for which $g(X_1)$ has a defined [expectation](expectation.llms.md#def-expectation). The first $i- 1$ variables decide whether $T \ge i$:
+>
+> $${\mathbb{1}\mathopen{}\left(T \ge i\right)\mathclose{}} = 1 - {\mathbb{1}\mathopen{}\left(T = 0\right)\mathclose{}} - \cdots - {\mathbb{1}\mathopen{}\left(T = i- 1\right)\mathclose{}}
+> \tag{48}$$
+>
+> Let $i\ge 2$. The variable $X_i$ is [independent](independence.llms.md#def-indpt) of the variables before it, so its [conditional density](joint-conditional.llms.md#def-cond-density) or [conditional PMF](joint-conditional.llms.md#def-cond-pmf) given them is its own [density](random-variables.llms.md#def-pdf) or [PMF](random-variables.llms.md#def-pmf). The [conditional expectation](conditional-expectation.llms.md#def-cond-expectation-general) of $g(X_i)$ is therefore its own expectation. [Theorem: A function of](conditional-expectation.llms.md#thm-cond-pull-out) $X$ factors out of a conditional expectation given $X$ takes the known factor ${\mathbb{1}\mathopen{}\left(T \ge i\right)\mathclose{}}$ out:
+>
+> $$\begin{aligned}
+> &{{\mathbb{E}\mathopen{}\left[{\mathbb{1}\mathopen{}\left(T \ge i\right)\mathclose{}} \cdot g(X_i) \mid X_1, \ldots, X_{i- 1}\right]\mathclose{}}}
+> \\&= {\mathbb{1}\mathopen{}\left(T \ge i\right)\mathclose{}} \cdot{{\mathbb{E}\mathopen{}\left[g(X_i) \mid X_1, \ldots, X_{i- 1}\right]\mathclose{}}}
+> && \text{(factor out)}
+> \\&= {\mathbb{1}\mathopen{}\left(T \ge i\right)\mathclose{}} \cdot{\mathbb{E}\mathopen{}\left[g(X_1)\right]\mathclose{}}
+> && \text{(independent, same distribution)}
+> \end{aligned}
+> \tag{49}$$
+>
+> The [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of ${\mathbb{1}\mathopen{}\left(T \ge i\right)\mathclose{}} \cdot g(X_i)$ is at most $\mathopen{}\left|g(X_i)\right|\mathclose{}$, so its expectation is less than infinity. [Theorem 1](#thm-lie-list) then says that the conditional expectation in [Equation 49](#eq-wald-conditional) has the same expectation as ${\mathbb{1}\mathopen{}\left(T \ge i\right)\mathclose{}} \cdot g(X_i)$:
+>
+> $${\mathbb{E}\mathopen{}\left[{\mathbb{1}\mathopen{}\left(T \ge i\right)\mathclose{}} \cdot g(X_i)\right]\mathclose{}} = {\Pr\mathopen{}\left(T \ge i\right)\mathclose{}} \cdot{\mathbb{E}\mathopen{}\left[g(X_1)\right]\mathclose{}}
+> \tag{50}$$
+>
+> For $i= 1$, nothing has been seen and ${\mathbb{1}\mathopen{}\left(T \ge 1\right)\mathclose{}}$ is a number, so [Equation 50](#eq-wald-term) holds too.
+>
+> **The sum of the terms.** Use [Equation 50](#eq-wald-term) with the [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) for $g$. [Theorem: The expectation of a count is the sum of the probabilities that it is at least 1, at least 2, and so on](fubini-tonelli.llms.md#thm-mean-tail-sum) adds up the [probabilities](probability-basics.llms.md#def-probability):
+>
+> $$\begin{aligned}
+> &\sum_{i= 1}^{\infty} {\mathbb{E}\mathopen{}\left[\mathopen{}\left|{\mathbb{1}\mathopen{}\left(T \ge i\right)\mathclose{}} \cdot X_i\right|\mathclose{}\right]\mathclose{}} \\
+> &= \sum_{i= 1}^{\infty} {\Pr\mathopen{}\left(T \ge i\right)\mathclose{}} \cdot{\mathbb{E}\mathopen{}\left[\mathopen{}\left|X_1\right|\mathclose{}\right]\mathclose{}}
+> && \text{(}\href{#eq-wald-term}{\text{Equation~50}}\text{)} \\
+> &= {\mathbb{E}\mathopen{}\left[T\right]\mathclose{}} \cdot{\mathbb{E}\mathopen{}\left[\mathopen{}\left|X_1\right|\mathclose{}\right]\mathclose{}}
+> && \text{(add the probabilities)} \\
+> &< \infty
+> && \text{(both are less than infinity)}
+> \end{aligned}
+> \tag{51}$$
+>
+> So [Theorem: The expectation of an infinite sum is the sum of the expectations when the expected absolute values have a finite sum](fubini-tonelli.llms.md#thm-expectation-infinite-sum) exchanges the expectation and the sum in [Equation 47](#eq-wald-sum). Use [Equation 50](#eq-wald-term) again, now with $g(X_i) = X_i$:
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[S_T\right]\mathclose{}}
+> &= \sum_{i= 1}^{\infty} {\mathbb{E}\mathopen{}\left[{\mathbb{1}\mathopen{}\left(T \ge i\right)\mathclose{}} \cdot X_i\right]\mathclose{}}
+> && \text{(exchange)} \\
+> &= \sum_{i= 1}^{\infty} {\Pr\mathopen{}\left(T \ge i\right)\mathclose{}} \cdot\mu
+> && \text{(}\href{#eq-wald-term}{\text{Equation~50}}\text{)} \\
+> &= {\mathbb{E}\mathopen{}\left[T\right]\mathclose{}} \cdot\mu
+> && \text{(add the probabilities)}
+> \end{aligned}
+> \tag{52}$$
+
+> **NOTE:**
+>
+> **Example 11 (The roll of the first six is a stopping time, and the roll before it is not)**
+>
+> In [Exercise 6](#exr-rolls-until-six), let $T$ be the number of the roll that shows the first six. The rolls up to now decide whether to stop now, so $T$ is a [stopping time](#def-stopping-time). [Solution 6](#sol-rolls-until-six) found that ${\mathbb{E}\mathopen{}\left[T\right]\mathclose{}} = 6$. [Theorem 7](#thm-wald) gives the [expectation of](expectation.llms.md#def-expectation) the total $S_T$ again:
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[S_T\right]\mathclose{}}
+> &= {\mathbb{E}\mathopen{}\left[T\right]\mathclose{}} \cdot 3.5
+> && \text{(}\href{#thm-wald}{\text{Theorem~7}}\text{)} \\
+> &= 21
+> && \text{(multiply)}
+> \end{aligned}
+> \tag{53}$$
+>
+> Now leave the six out, and add only the $T - 1$ rolls before it. Their total is $S_T - 6$, with the [expectation](expectation.llms.md#def-expectation) $21 - 6 = 15$. The [expected](expectation.llms.md#def-expectation) number of these rolls is $6 - 1 = 5$, and $5 \cdot 3.5$ is $17.5$, not $15$. [Theorem 7](#thm-wald) does not apply, because $T - 1$ is not a stopping time: only the next roll shows that it is time to stop. None of the rolls before the first six is a six, so each of them has the expectation $3$ and not $3.5$.
+
+> **NOTE:**
+>
+> *Remark 2* (Wald’s identity extends optional stopping for sums of independent variables with one distribution).
+>
+> Let $S_n$ be the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the first $n$ variables in [Theorem 7](#thm-wald), with $S_0 = 0$. Each variable is [independent](independence.llms.md#def-indpt) of the ones before it. Given those earlier variables, the variable minus $\mu$ therefore still has the [expectation](expectation.llms.md#def-expectation) $0$. So the sums $S_n - n \cdot\mu$ are a [martingale](#def-martingale) that starts at $0$.
+>
+> [Theorem 5](#thm-optional-stopping) says that this martingale has the expectation $0$ at each [stopping time](#def-stopping-time) that is never larger than some number. [Theorem 7](#thm-wald) says the same about this martingale for each stopping time whose expectation is less than infinity. Other martingales can have another expectation at such a time. In [Example 9](#exm-unbounded-stopping) the stakes double without end, and the expectation goes from $0$ to $1$.
+
+> **NOTE:**
+>
+> **Theorem 8 (The expected number of terms until a sum reaches a level is close to the level over the expectation of one term when no term is large compared with the level)**
+>
+> Let $X_1, X_2, \ldots$ be [random variables](random-variables.llms.md#def-random-variable) as in [Theorem 7](#thm-wald). Let each variable have a positive [expectation](expectation.llms.md#def-expectation) $\mu$, and let $b$ be a number that none of their values exceeds. Let $S_n \stackrel{\text{def}}{=}X_1 + \cdots + X_n$ be the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the first $n$ variables. Let $a$ be a positive number. Let $T$ be the number of variables in the first sum that is at least $a$, or $\infty$ if no sum is that large. Then $T$ is less than infinity with [probability](probability-basics.llms.md#def-probability) $1$. Its [expectation](expectation.llms.md#def-expectation) ${\mathbb{E}\mathopen{}\left[T\right]\mathclose{}}$ is at least $a / \mu$ and at most $(a + b) / \mu$:
+>
+> $${\mathbb{E}\mathopen{}\left[T\right]\mathclose{}} \in \mathopen{}\left[\frac{a}{\mu},\; \frac{a + b}{\mu}\right]\mathclose{}
+> \tag{54}$$
+
+> **NOTE:**
+>
+> *Proof*. **Stopping at time** $n$ at the latest. Let $n$ be a [positive integer](https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer), and let $T_n$ be the smaller of $T$ and $n$. The variables up to a time decide whether $T_n$ is that time, so $T_n$ is a [stopping time](#def-stopping-time). Its values are at most $n$, so [Theorem 7](#thm-wald) applies to it.
+>
+> The [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) $S_{T_n}$ is at most $a + b$:
+>
+> - If $T \le n$, the sum was less than $a$ before the last variable was added, and this variable is at most $b$.
+> - If $T > n$, the sum is still less than $a$, and $b$ is positive because $\mu$ is.
+>
+> [Theorem: The expectation of a random variable is at most the expectation of any variable that is never smaller](expectation.llms.md#thm-expectation-monotone) says that the [expectation of](expectation.llms.md#def-expectation) $S_{T_n}$ is at most $a + b$ too:
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[T_n\right]\mathclose{}} \cdot\mu
+> &= {\mathbb{E}\mathopen{}\left[S_{T_n}\right]\mathclose{}}
+> && \text{(}\href{#thm-wald}{\text{Theorem~7}}\text{)} \\
+> &\le a + b
+> && \text{(} S_{T_n} \text{ is at most } a + b \text{)}
+> \end{aligned}
+> \tag{55}$$
+>
+> **The larger end.** For $i$ from $1$ to $n$, $T_n \ge i$ [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) $T \ge i$. $T_n$ is never more than $n$, so the [probabilities](probability-basics.llms.md#def-probability) that it is at least $n + 1$, $n + 2$, and so on are $0$. [Theorem: The expectation of a count is the sum of the probabilities that it is at least 1, at least 2, and so on](fubini-tonelli.llms.md#thm-mean-tail-sum) adds up the others:
+>
+> $$\begin{aligned}
+> \sum_{i= 1}^{n} {\Pr\mathopen{}\left(T \ge i\right)\mathclose{}}
+> &= {\mathbb{E}\mathopen{}\left[T_n\right]\mathclose{}}
+> && \text{(add the probabilities)} \\
+> &\le \frac{a + b}{\mu}
+> && \text{(}\href{#eq-time-to-level-stopped}{\text{Equation~55}}\text{)}
+> \end{aligned}
+> \tag{56}$$
+>
+> Each of the $n$ probabilities is at least ${\Pr\mathopen{}\left(T = \infty\right)\mathclose{}}$:
+>
+> $$n \cdot{\Pr\mathopen{}\left(T = \infty\right)\mathclose{}} \le \frac{a + b}{\mu}
+> \tag{57}$$
+>
+> The right side is the same [for every](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) $n$, so ${\Pr\mathopen{}\left(T = \infty\right)\mathclose{}}$ is $0$. The [infinite sum](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-infinite-sum) of the probabilities ${\Pr\mathopen{}\left(T \ge i\right)\mathclose{}}$ is at most $(a + b) / \mu$ as well. [Theorem: The expectation of a count is the sum of the probabilities that it is at least 1, at least 2, and so on](fubini-tonelli.llms.md#thm-mean-tail-sum) says that this infinite sum is ${\mathbb{E}\mathopen{}\left[T\right]\mathclose{}}$.
+>
+> **The smaller end.** The first $i$ variables decide whether $T = i$, so $T$ is a [stopping time](#def-stopping-time). ${\mathbb{E}\mathopen{}\left[T\right]\mathclose{}}$ is less than infinity, so [Theorem 7](#thm-wald) applies to $T$ itself. The sum $S_T$ is at least $a$ with probability $1$, and [Theorem: The expectation of a random variable is at most the expectation of any variable that is never smaller](expectation.llms.md#thm-expectation-monotone) says that its [expectation](expectation.llms.md#def-expectation) is too:
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[T\right]\mathclose{}} \cdot\mu
+> &= {\mathbb{E}\mathopen{}\left[S_T\right]\mathclose{}}
+> && \text{(}\href{#thm-wald}{\text{Theorem~7}}\text{)} \\
+> &\ge a
+> && \text{(} S_T \text{ is at least } a \text{)}
+> \end{aligned}
+> \tag{58}$$
+>
+> So ${\mathbb{E}\mathopen{}\left[T\right]\mathclose{}}$ is at least $a / \mu$.
+
+> **NOTE:**
+>
+> **Example 12 (The expected number of flips until the data favor the true coin by a factor of 20)**
+>
+> In [Example 10](#exm-ville) a friend said that a coin shows heads with [probability](probability-basics.llms.md#def-probability) $0.6$. Now let the friend be right. The flips are [independent](independence.llms.md#def-indpt). A person again compares the friend’s claim with a fair coin after every flip, and stops when the friend’s claim gives the flips a probability at least $20$ times as large. Let $T$ be the number of flips at which the person stops.
+>
+> Each flip multiplies this [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) by $1.2$ for heads and by $0.8$ for tails. So it adds $\log(1.2) \approx 0.182$ or $\log(0.8) \approx -0.223$ to the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the ratio. The [expectation of](expectation.llms.md#def-expectation) the number added is positive:
+>
+> $$\begin{aligned}
+> \mu
+> &= 0.6 \cdot\log(1.2) + 0.4 \cdot\log(0.8)
+> && \text{(two outcomes)} \\
+> &\approx 0.0201
+> && \text{(calculate)}
+> \end{aligned}
+> \tag{59}$$
+>
+> The level is $a = \log(20) \approx 3.00$, and the largest number added is $b = \log(1.2)$. [Theorem 8](#thm-time-to-level) gives an [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) for the [expected](expectation.llms.md#def-expectation) number of flips ${\mathbb{E}\mathopen{}\left[T\right]\mathclose{}}$:
+>
+> $${\mathbb{E}\mathopen{}\left[T\right]\mathclose{}} \in \mathopen{}\left[\frac{\log(20)}{\mu},\; \frac{\log(20) + \log(1.2)}{\mu}\right]\mathclose{}
+> \tag{60}$$
+>
+> Its two ends are about $148.8$ and $157.8$, which are close together.
+>
+> [Figure 7](#fig-time-to-level) shows the probability that the person needs at least a given number of flips. [Theorem: The expectation of a count is the sum of the probabilities that it is at least 1, at least 2, and so on](fubini-tonelli.llms.md#thm-mean-tail-sum) says that all these probabilities add up to ${\mathbb{E}\mathopen{}\left[T\right]\mathclose{}}$, which is about $152.9$. The person often stops much earlier, and sometimes much later: the probability of more than $300$ flips is about $0.10$.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > most_flips <- 3000
+> > heads <- 0:most_flips
+> > log_up <- log(1.2)
+> > log_down <- log(0.8)
+> > log_level <- log(20)
+> > # Probability of each count of heads, ratio below 20 so far
+> > below <- as.numeric(heads == 0)
+> > still_below <- numeric(most_flips)
+> > for (flip in seq_len(most_flips)) {
+> >   still_below[flip] <- sum(below)
+> >   one_less_head <- dplyr::lag(below, default = 0)
+> >   below <- 0.4 * below + 0.6 * one_less_head
+> >   log_ratio <- heads * log_up + (flip - heads) * log_down
+> >   is_reached <- log_ratio >= log_level
+> >   below[is_reached] <- 0
+> > }
+> > flip_numbers <- seq_len(most_flips)
+> > flips_needed <- tibble::tibble(
+> >   flips = flip_numbers,
+> >   at_least = still_below
+> > )
+> > expected_flips <- sum(still_below)
+> > flips_label <- "Number of flips"
+> > tail_label <- "Probability of needing at least this many"
+> >
+> > flips_needed |>
+> >   dplyr::filter(flips <= 600) |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = flips,
+> >     y = at_least
+> >   ) +
+> >   ggplot2::geom_step(color = "#0072B2") +
+> >   ggplot2::geom_vline(
+> >     xintercept = expected_flips,
+> >     linetype = "dashed"
+> >   ) +
+> >   ggplot2::labs(
+> >     x = flips_label,
+> >     y = tail_label
+> >   ) +
+> >   ggplot2::theme_minimal()
+> > ```
+> >
+> > [![A falling curve of the probability that at least a given number of flips is needed, for 1 to 600 flips. It stays at 1 for the first 17 flips, falls to about one half near flip 117, and is close to 0 at flip 600. A dashed vertical line marks the expected number of flips, about 153.](martingales_files/figure-html/unnamed-chunk-8-1.png)](martingales_files/figure-html/unnamed-chunk-8-1.png "Figure 7: The probability that at least a given number of flips is needed. The dashes mark the expected number of flips.")
+> >
+> > Figure 7: The [probability](probability-basics.llms.md#def-probability) that at least a given number of flips is needed. The dashes mark the [expected](expectation.llms.md#def-expectation) number of flips.
+
+# 6 Further reading
 
 - Section 35 of Billingsley [\[3\]](#ref-billingsley1995probability) defines [martingales](#def-martingale), and proves much more about them.
 
@@ -998,5 +1263,9 @@ Wikipedia contributors, “Optional stopping theorem — Wikipedia, the free enc
 \[8\]
 
 Wikipedia contributors, “Ville’s inequality — Wikipedia, the free encyclopedia.” 2027. Available: <https://en.wikipedia.org/wiki/Ville%27s_inequality>
+
+\[9\]
+
+Wikipedia contributors, “Wald’s equation — Wikipedia, the free encyclopedia.” 2027. Available: <https://en.wikipedia.org/wiki/Wald%27s_equation>
 
 Back to top

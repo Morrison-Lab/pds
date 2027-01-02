@@ -5231,6 +5231,16 @@
    "position": 7
   },
   {
+   "id": "pds/martingales#thm-time-to-level",
+   "site": "pds",
+   "page": "martingales",
+   "div": "thm-time-to-level",
+   "kind": "thm",
+   "title": "The expected number of terms until a sum reaches a level is close to the level over the expectation of one term when no term is large compared with the level",
+   "external": false,
+   "position": 10
+  },
+  {
    "id": "pds/martingales#thm-tower-list",
    "site": "pds",
    "page": "martingales",
@@ -5249,6 +5259,16 @@
    "title": "Ville's inequality: a nonnegative martingale is at or above a level at some time with probability at most its first value over the level",
    "external": false,
    "position": 8
+  },
+  {
+   "id": "pds/martingales#thm-wald",
+   "site": "pds",
+   "page": "martingales",
+   "div": "thm-wald",
+   "kind": "thm",
+   "title": "Wald's identity: the expectation of a randomly stopped sum is the expected number of terms times the expectation of one term",
+   "external": false,
+   "position": 9
   },
   {
    "id": "pds/matrix-gaussian#def-matrix-gaussian",
@@ -16565,6 +16585,26 @@
    "pds/random-variables#def-random-variable"
   ],
   [
+   "pds/martingales#thm-time-to-level",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "pds/martingales#thm-time-to-level",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/martingales#thm-time-to-level",
+   "pds/martingales#thm-wald"
+  ],
+  [
+   "pds/martingales#thm-time-to-level",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/martingales#thm-time-to-level",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
    "pds/martingales#thm-tower-list",
    "mcs/sets#def-positive-integer"
   ],
@@ -16643,6 +16683,42 @@
   [
    "pds/martingales#thm-ville",
    "pds/random-variables#def-density-measure"
+  ],
+  [
+   "pds/martingales#thm-wald",
+   "mcs/functions#def-sequence"
+  ],
+  [
+   "pds/martingales#thm-wald",
+   "mcs/predicates-quantifiers#def-universal-quantifier"
+  ],
+  [
+   "pds/martingales#thm-wald",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "pds/martingales#thm-wald",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/martingales#thm-wald",
+   "pds/independence#def-iid"
+  ],
+  [
+   "pds/martingales#thm-wald",
+   "pds/martingales#def-stopping-time"
+  ],
+  [
+   "pds/martingales#thm-wald",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "pds/martingales#thm-wald",
+   "pds/random-variables#def-pdf"
+  ],
+  [
+   "pds/martingales#thm-wald",
+   "pds/random-variables#def-random-variable"
   ],
   [
    "pds/matrix-gaussian#def-matrix-gaussian",
