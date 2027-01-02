@@ -17,6 +17,7 @@ A text has more than two symbols,
 and one unknown probability for each of them.
 These probabilities add up to $1$,
 and one [joint density](#def-joint-pdf) describes them together.
+The same [density](#def-joint-pdf) gives a forecast of the next symbol that is never $0$.
 
 # An integral over numbers that add up to 1 {#sec-dirichlet-integral}
 
@@ -81,6 +82,50 @@ and one [joint density](#def-joint-pdf) describes them together.
 {{< slidebreak >}}
 
 {{< include pds/_subfiles/dirichlet/_exm-dirichlet-mean.qmd >}}
+
+# Symbols with random probabilities {#sec-random-symbols}
+
+The [rule of succession](#thm-rule-of-succession) forecasts the next toss of a coin with an unknown [probability](#def-probability) of heads.
+This section forecasts the next symbol of a text in the same way.
+With two symbols, the two forecasts are the same.
+
+{{< include pds/_subfiles/dirichlet/_exr-two-random-symbols.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/dirichlet/_sol-two-random-symbols.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/dirichlet/_thm-random-symbol-sequence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/dirichlet/_exm-random-symbol-sequence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/dirichlet/_thm-next-symbol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/dirichlet/_exm-next-symbol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/dirichlet/_def-add-one-smoothing.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/dirichlet/_exm-add-one-smoothing.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/dirichlet/_cor-add-one-smoothing.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/dirichlet/_exm-flat-letters.qmd >}}
 
 # References {.unnumbered}
 

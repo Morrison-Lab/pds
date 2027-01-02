@@ -1,0 +1,111 @@
+::: {#exm-add-one-smoothing}
+#### The next letter after "information theory"
+<!-- check-literal-math-letters: ignore-file -->
+<!-- K is the number of symbols, and n is the number of symbols seen. -->
+
+Take the words "information theory" as a text.
+It has $n = 18$ symbols from an [alphabet](@mcs:def-alphabet) of $K = 27$:
+the $26$ letters and the blank.
+The letter o is there three times,
+and $15$ of the $27$ symbols are not in the text.
+[Add-one smoothing](#def-add-one-smoothing) gives these forecasts of the next symbol:
+
+- the letter o has the [probability](#def-probability) $\frac{3 + 1}{18 + 27} = \frac{4}{45}$
+- the letter s, which is not in the text, has the probability $\frac{0 + 1}{18 + 27} = \frac{1}{45}$
+- the $15$ symbols that are not in the text have the probability $\frac{15}{45} = \frac{1}{3}$ together
+
+The counts add up to $18$,
+so the $27$ forecasts add up to $\frac{18 + 27}{18 + 27} = 1$.
+
+@fig-add-one-smoothing compares these forecasts with the share of each symbol in the text.
+The share of the letter s is $0$.
+If the next symbol is an s,
+its [surprisal under](#def-surprisal-under) the forecast $0$ is $\infty$.
+Under add-one smoothing it is $\log 45$.
+
+::: {#fig-add-one-smoothing}
+
+```{r}
+#| fig-height: 3.8
+#| fig-width: 6.5
+#| fig-alt: >-
+#|   Two points for each of 27 symbols. The share in the text is highest for o,
+#|   at 0.17, and is 0 for 15 symbols. With add-one smoothing, o has 0.09, and
+#|   the symbols that are not in the text have 0.02. Smoothing lowers the
+#|   forecast of each symbol in the text, and raises it for the others.
+text_symbols <- strsplit("information theory", split = "")[[1]]
+alphabet <- c(" ", letters)
+symbol_names <- c("_", letters)
+symbol_factor <- factor(text_symbols, levels = alphabet)
+symbol_table <- table(symbol_factor)
+symbol_counts <- as.vector(symbol_table)
+text_length <- length(text_symbols)
+alphabet_size <- length(alphabet)
+share_name <- "share in the text"
+smooth_name <- "add-one smoothing"
+symbol_order <- factor(symbol_names, levels = symbol_names)
+shares <- tibble::tibble(
+  symbol = symbol_order,
+  forecast = symbol_counts / text_length,
+  method = share_name
+)
+smoothed <- tibble::tibble(
+  symbol = symbol_order,
+  forecast = (symbol_counts + 1) / (text_length + alphabet_size),
+  method = smooth_name
+)
+symbol_forecasts <- dplyr::bind_rows(shares, smoothed)
+method_colors <- c("#0072B2", "#D55E00")
+symbol_label <- "Next symbol"
+forecast_label <- "Probability"
+
+symbol_forecasts |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = symbol,
+    y = forecast,
+    color = method,
+    shape = method
+  ) +
+  ggplot2::geom_point(size = 2.5) +
+  ggplot2::scale_color_manual(
+    name = NULL,
+    values = method_colors
+  ) +
+  ggplot2::scale_shape_discrete(name = NULL) +
+  ggplot2::labs(
+    x = symbol_label,
+    y = forecast_label
+  ) +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+Two forecasts of the symbol after "information theory".
+The mark _ stands for the blank.
+
+:::
+
+```{r}
+#| include: false
+# The numbers in the text and the alt text.
+count_o <- symbol_counts[symbol_names == "o"]
+count_s <- symbol_counts[symbol_names == "s"]
+unseen <- sum(symbol_counts == 0)
+seen <- symbol_counts > 0
+lowered <- smoothed$forecast < shares$forecast
+share_values <- shares$forecast
+largest_share <- max(share_values)
+stopifnot(
+  text_length == 18,
+  alphabet_size == 27,
+  count_o == 3,
+  count_s == 0,
+  unseen == 15,
+  lowered[seen],
+  !lowered[!seen],
+  largest_share == count_o / text_length
+)
+```
+
+:::

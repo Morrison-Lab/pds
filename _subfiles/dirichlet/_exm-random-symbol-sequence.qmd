@@ -1,0 +1,28 @@
+::: {#exm-random-symbol-sequence}
+#### Four letters from a machine with flat probabilities
+<!-- no-figure: the answer is one number -->
+
+A machine prints the letters a, b, and c.
+Their [probabilities](#def-probability) have the [Dirichlet distribution](#def-dirichlet-dist) with all three shapes equal to $1$.
+The four letters a, b, a, a have three a's, one b, and no c.
+@thm-random-symbol-sequence gives their probability.
+The values of the [gamma function](@mds:def-gamma-function) $\gammafn$ in it are [factorials](@mds:exm-gamma-factorial):
+
+$$
+\ba
+&\frac{\gammafn(3)}{\gammafn(3 + 4)} \cd \gammafn(1 + 3) \cd \gammafn(1 + 1) \cd \gammafn(1 + 0) \\
+&= \frac{2!}{6!} \cd 3! \cd 1! \cd 0!
+&& \text{(factorials)} \\
+&= \frac{2}{720} \cd 6
+&& \text{(multiply out)} \\
+&= \frac{1}{60}
+&& \text{(divide)}
+\ea
+$$ {#eq-exm-random-symbol-sequence}
+
+Only the counts matter,
+so the letters a, a, a, b have the same probability.
+With three equal and known probabilities,
+each [sequence](@mcs:def-finite-sequence) of four letters has the probability $\frac{1}{81}$ instead.
+
+:::

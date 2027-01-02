@@ -1,0 +1,24 @@
+::: {#cor-add-one-smoothing}
+#### Shapes of 1 give add-one smoothing
+<!-- check-literal-math-letters: ignore-file -->
+<!-- K is the number of symbols, k is one of them, X with an index is a symbol in the sequence, x with an index is its value, n is the length, and c with an index is a count. -->
+
+Let $X_1, X_2, \ldots$ be symbols as in @thm-random-symbol-sequence,
+with all $K$ shapes equal to $1$.
+Let the first $n$ symbols be $\dsn{x}$,
+and let $c_k$ be the number of times that $k$ is among them.
+The [conditional probability](#def-conditional-prob) $\condPr{X_{n + 1} = k}{\dsvn{X}{x}}$ that the next symbol is $k$ is the forecast of [add-one smoothing](#def-add-one-smoothing),
+which is $c_k + 1$ divided by $n + K$:
+
+$$
+\condPr{X_{n + 1} = k}{\dsvn{X}{x}} = \frac{c_k + 1}{n + K}
+$$ {#eq-add-one-smoothing}
+
+:::
+
+::: proof
+
+The [sum](@mds:def-summation) of $K$ shapes of $1$ is $K$.
+Put $\shape_k = 1$ and $\shape_0 = K$ in @eq-next-symbol.
+
+:::

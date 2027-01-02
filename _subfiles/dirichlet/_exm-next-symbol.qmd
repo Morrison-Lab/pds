@@ -1,0 +1,28 @@
+::: {#exm-next-symbol}
+#### A letter that is seen three times gains on a letter with a larger shape
+<!-- no-figure: the example compares a few numbers -->
+
+The [probabilities](#def-probability) of the letters a, b, and c have the [Dirichlet distribution](#def-dirichlet-dist) with shapes $2$, $3$, and $5$,
+as in @exm-dirichlet-dist.
+@thm-next-symbol also covers the first letter:
+
+- an a has the probability $\frac{2}{10}$
+- a b has the probability $\frac{3}{10}$
+- a c has the probability $\frac{5}{10}$
+
+The machine then prints a, b, a, a.
+The counts are $3$, $1$, and $0$:
+
+$$
+\ba
+\text{a: } & \frac{2 + 3}{10 + 4} = \frac{5}{14} \\
+\text{b: } & \frac{3 + 1}{10 + 4} = \frac{4}{14} \\
+\text{c: } & \frac{5 + 0}{10 + 4} = \frac{5}{14}
+\ea
+$$ {#eq-exm-next-symbol}
+
+The letters a and c are now equally likely to come next.
+The three copies of a raise its number from $2$ to $5$,
+which is the shape that c started with.
+
+:::
