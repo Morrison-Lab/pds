@@ -1,0 +1,17 @@
+::: {#exm-fair-walk-waits}
+#### Waiting until heads are one ahead
+<!-- no-figure: the example finds one number -->
+<!-- check-literal-math-letters: ignore-file -->
+<!-- b is the level. -->
+
+Flip a fair coin until there is one more heads than tails.
+@thm-fair-walk-reaches with $b = 1$ says that heads get one ahead with [probability](#def-probability) $1$.
+Half of the time one flip is enough.
+But the long games are so long that the number of flips has no [expectation](#def-expectation),
+as @thm-fair-walk-waits says.
+
+Suppose that someone always stops the first time that heads are ahead.
+That person always sees more heads than tails,
+although the coin is fair.
+
+:::

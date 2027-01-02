@@ -1,0 +1,82 @@
+::: {#exm-fair-walk-reaches}
+#### A fair game against a bank without a limit ends in ruin
+<!-- check-literal-math-letters: ignore-file -->
+<!-- b is the level. -->
+
+Ann has 2 dollars and plays against a bank that never runs out of money.
+Each flip of a fair coin moves one dollar between them.
+Ann stops only when she has no money left.
+
+What the bank has won is a [simple random walk](#def-simple-random-walk) that moves up with [probability](#def-probability) $\tfrac{1}{2}$.
+@thm-fair-walk-reaches with $b = 2$ says that the bank wins her 2 dollars with probability $1$.
+Each flip is fair.
+But the bank can lose any amount and play on,
+and Ann cannot play on once she has lost 2 dollars.
+
+@fig-fair-walk-reaches shows the probability that Ann still has money after each number of flips.
+It goes to $0$ slowly:
+after $1000$ flips it is still about $0.05$.
+
+::: {#fig-fair-walk-reaches}
+
+```{r}
+#| fig-height: 3.3
+#| fig-width: 6
+#| fig-alt: >-
+#|   A falling curve of the probability that Ann still has money, for 0 to 1000
+#|   flips. It starts at 1, falls below 0.2 by flip 100, and then falls slowly
+#|   to about 0.05 at flip 1000.
+most_flips <- 1000
+most_money <- most_flips + 2
+has_money <- seq_len(most_money)
+chance <- as.numeric(has_money == 2)
+still_playing <- numeric(most_flips)
+for (flip in seq_len(most_flips)) {
+  one_less <- dplyr::lag(chance, default = 0)
+  one_more <- dplyr::lead(chance, default = 0)
+  chance <- (one_less + one_more) / 2
+  still_playing[flip] <- sum(chance)
+}
+flip_numbers <- 0:most_flips
+playing_chance <- c(1, still_playing)
+long_game <- tibble::tibble(
+  flips = flip_numbers,
+  probability = playing_chance
+)
+flips_label <- "Number of flips"
+playing_label <- "Probability that Ann has money left"
+
+long_game |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = flips,
+    y = probability
+  ) +
+  ggplot2::geom_step(color = "#0072B2") +
+  ggplot2::expand_limits(y = 0) +
+  ggplot2::labs(
+    x = flips_label,
+    y = playing_label
+  ) +
+  ggplot2::theme_minimal()
+```
+
+The [probability](#def-probability) that Ann still has money after each number of fair flips.
+
+:::
+
+```{r}
+#| include: false
+# The numbers in the text and the alt text.
+last_chance <- still_playing[most_flips]
+last_error <- abs(last_chance - 0.05)
+early_chance <- still_playing[100]
+stopifnot(
+  last_error < 5e-3,
+  early_chance < 0.2,
+  still_playing[1] == 1,
+  still_playing[2] == 0.75
+)
+```
+
+:::

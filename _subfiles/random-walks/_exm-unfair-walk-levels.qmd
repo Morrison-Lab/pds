@@ -1,0 +1,125 @@
+::: {#exm-unfair-walk-levels}
+#### A small disadvantage decides a long game
+<!-- check-literal-math-letters: ignore-file -->
+<!-- a and b are the distances of the levels, and r is the odds of a loss. -->
+
+**Ann and Bob.**
+Ann has 2 dollars and Bob has 3 dollars, as in @exr-all-the-money,
+but now the coin shows heads with [probability](#def-probability) $\tfrac{2}{3}$.
+The [odds](#def-odds) of a loss are $r = \tfrac{1}{2}$.
+@thm-unfair-walk-levels gives her the probability of getting all the money:
+
+$$
+\ba
+\frac{1 - (1/2)^2}{1 - (1/2)^5}
+&= \frac{24}{31} \\
+&\approx 0.77
+\ea
+$$ {#eq-exm-unfair-walk-levels}
+
+With a fair coin it is $\tfrac{2}{5}$.
+
+**A casino.**
+A bet of one dollar on red at an American roulette wheel wins with probability $\tfrac{18}{38}$
+[@billingsley1995probability, {sec. 7}],
+so $r = \tfrac{20}{18}$.
+A player starts with some money,
+and stops when it is doubled or gone.
+Both levels are then equally far away.
+With $a = b$, @eq-unfair-walk-levels is:
+
+$$
+\ba
+\frac{1 - r^a}{1 - r^{2 a}}
+&= \frac{1 - r^a}{(1 - r^a) (1 + r^a)}
+&& \text{(factor)} \\
+&= \frac{1}{1 + r^a}
+&& \text{(cancel)}
+\ea
+$$ {#eq-exm-unfair-walk-levels-double}
+
+The probability of doubling the money is:
+
+- $0.47$ with $1$ dollar
+- $0.11$ with $20$ dollars
+- $0.00003$ with $100$ dollars
+
+@fig-unfair-walk-levels shows this probability for other chances of winning one bet.
+With more money the game is longer,
+and the curve is steeper.
+
+::: {#fig-unfair-walk-levels}
+
+```{r}
+#| fig-height: 3.8
+#| fig-width: 6
+#| fig-alt: >-
+#|   Three rising curves of the probability of doubling the money, against the
+#|   probability of winning one bet from 0.4 to 0.6. All pass through one half
+#|   at 0.5. The curve for 1 dollar is almost a straight line. The curve for 20
+#|   dollars is steeper, and the one for 100 dollars jumps from near 0 to near
+#|   1 between 0.48 and 0.52.
+win_chances <- seq(0.4, 0.6, by = 0.001)
+start_money <- c(1, 20, 100)
+doubling_grid <- tidyr::expand_grid(
+  win_chance = win_chances,
+  money = start_money
+)
+doubling <-
+  doubling_grid |>
+  dplyr::mutate(
+    loss_odds = (1 - win_chance) / win_chance,
+    probability = 1 / (1 + loss_odds^money),
+    dollars = factor(money)
+  )
+money_colors <- c("#0072B2", "#009E73", "#D55E00")
+chance_label <- "Probability of winning one bet"
+doubling_label <- "Probability of doubling the money"
+dollars_label <- "Dollars at the start"
+
+doubling |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = win_chance,
+    y = probability,
+    color = dollars,
+    linetype = dollars
+  ) +
+  ggplot2::geom_line(linewidth = 0.9) +
+  ggplot2::scale_color_manual(
+    name = dollars_label,
+    values = money_colors
+  ) +
+  ggplot2::scale_linetype_discrete(name = dollars_label) +
+  ggplot2::labs(
+    x = chance_label,
+    y = doubling_label
+  ) +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+The [probability](#def-probability) of doubling the money with bets of one dollar.
+
+:::
+
+```{r}
+#| include: false
+# The numbers in the text and the alt text.
+ann_wins <- (1 - 0.5^2) / (1 - 0.5^5)
+roulette_odds <- 20 / 18
+roulette_wins <- 1 / (1 + roulette_odds^start_money)
+long_low <- 1 / (1 + (0.52 / 0.48)^100)
+long_high <- 1 / (1 + (0.48 / 0.52)^100)
+calculated <- c(ann_wins, roulette_wins)
+stated <- c(24 / 31, 0.47, 0.11, 0.00003)
+rounding <- c(1e-9, 5e-3, 5e-3, 5e-6)
+errors <- abs(calculated - stated)
+stopifnot(
+  errors < rounding,
+  long_low < 0.001,
+  long_high > 0.999
+)
+```
+
+:::

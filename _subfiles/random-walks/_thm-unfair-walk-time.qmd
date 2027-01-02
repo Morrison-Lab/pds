@@ -1,0 +1,40 @@
+::: {#thm-unfair-walk-time}
+#### With unequal chances up and down, the expected time to reach one of two levels is the expected final position divided by the expected move
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p is the probability of a move up, S with an index is the position, -a and b are the levels, and T is the time. -->
+
+Let $S_0, S_1, \ldots$ be a [simple random walk](#def-simple-random-walk) that moves up with [probability](#def-probability) $p \ne \tfrac{1}{2}$.
+Let $a$ and $b$ be [positive integers](@mcs:def-positive-integer),
+and let $T$ be the first time at which the walk is at $-a$ or at $b$.
+The [expectation](#def-expectation) $\E{T}$ is the [expectation of](#def-expectation) the final position $S_T$ divided by $2 p - 1$:
+
+$$
+\E{T} = \frac{b \cd \Prf{S_T = b} - a \cd \Prf{S_T = -a}}{2 p - 1}
+$$ {#eq-unfair-walk-time}
+
+:::
+
+::: proof
+
+A move is $1$ with [probability](#def-probability) $p$ and $-1$ with probability $1 - p$,
+so its [expectation](#def-expectation) is $p - (1 - p) = 2 p - 1$.
+For each $\iobs$, the first $\iobs$ moves decide whether $T = \iobs$,
+so $T$ is a [stopping time](#def-stopping-time).
+@thm-walk-leaves says that $\E{T}$ is less than infinity.
+So @thm-wald applies:
+
+$$
+\ba
+&\E{T} \cd (2 p - 1) \\
+&= \E{S_T}
+&& \text{(Wald's identity)} \\
+&= b \cd \Prf{S_T = b} - a \cd \Prf{S_T = -a}
+&& \text{(} S_T \text{ is } b \text{ or } -a \text{)}
+\ea
+$$ {#eq-unfair-walk-time-proof}
+
+The number $2 p - 1$ is not $0$
+because $p$ is not $\tfrac{1}{2}$,
+and dividing by it gives @eq-unfair-walk-time.
+
+:::

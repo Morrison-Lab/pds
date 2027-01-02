@@ -70,6 +70,65 @@ Who wins in the end is a question about which of two levels comes first.
 
 {{< include pds/_subfiles/random-walks/_exm-fair-walk-time.qmd >}}
 
+# A walk that leans one way {#sec-unfair-walk}
+
+{{< include pds/_subfiles/random-walks/_exr-power-after-one-flip.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/random-walks/_sol-power-after-one-flip.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/random-walks/_thm-odds-martingale.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/random-walks/_exm-odds-martingale.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/random-walks/_thm-unfair-walk-levels.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/random-walks/_exm-unfair-walk-levels.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/random-walks/_thm-unfair-walk-time.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/random-walks/_exm-unfair-walk-time.qmd >}}
+
+# Reaching one level {#sec-one-level}
+
+A game can also go on until one given level is reached,
+with no level on the other side.
+
+{{< include pds/_subfiles/random-walks/_thm-fair-walk-reaches.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/random-walks/_exm-fair-walk-reaches.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/random-walks/_thm-fair-walk-waits.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/random-walks/_exm-fair-walk-waits.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/random-walks/_thm-unfair-walk-reaches.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/random-walks/_exm-unfair-walk-reaches.qmd >}}
+
 # Further reading
 
 - Section 7 of @billingsley1995probability finds the [probability](#def-probability) that a gambler loses all the money,

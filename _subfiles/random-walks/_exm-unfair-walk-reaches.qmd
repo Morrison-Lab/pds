@@ -1,0 +1,63 @@
+::: {#exm-unfair-walk-reaches}
+#### The evidence for a wrong claim sometimes reaches a high level
+<!-- check-literal-math-letters: ignore-file -->
+<!-- S with an index is the number of heads minus the number of tails, and n is the number of flips. -->
+
+In @exm-odds-martingale a coin shows heads with [probability](#def-probability) $\tfrac{1}{3}$,
+and a friend says that it is $\tfrac{2}{3}$.
+The [ratio](@mds:def-ratio) for the friend's claim is $2^{S_n}$ after $n$ flips.
+It is at least $8$ [exactly when](@mcs:def-iff) $S_n$ is at least $3$.
+@thm-unfair-walk-reaches gives the probability that this ever happens:
+
+$$
+\ba
+\paren{\frac{1/3}{2/3}}^3
+&= \paren{\frac{1}{2}}^3 \\
+&= \frac{1}{8}
+\ea
+$$ {#eq-exm-unfair-walk-reaches}
+
+@thm-ville says that the probability is at most $\tfrac{1}{8}$.
+Here it is equal to $\tfrac{1}{8}$,
+so a smaller number in @thm-ville would be wrong for this [martingale](#def-martingale).
+
+@fig-unfair-walk-reaches shows the probability for other levels.
+
+::: {#fig-unfair-walk-reaches}
+
+```{r}
+#| fig-height: 3.3
+#| fig-width: 5.5
+#| fig-alt: >-
+#|   Six bars that fall by half each time. The probability that the ratio ever
+#|   reaches 2 is 0.5, 4 is 0.25, 8 is 0.125, and it is about 0.016 for 64.
+levels <- 1:6
+ratio_reached <- 2^levels
+reach_chance <- (1 / 2)^levels
+ratio_names <- factor(ratio_reached)
+wrong_evidence <- tibble::tibble(
+  ratio = ratio_names,
+  probability = reach_chance
+)
+ratio_label <- "Ratio for the wrong claim"
+reach_label <- "Probability of ever reaching it"
+
+wrong_evidence |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = ratio,
+    y = probability
+  ) +
+  ggplot2::geom_col(fill = "#0072B2") +
+  ggplot2::labs(
+    x = ratio_label,
+    y = reach_label
+  ) +
+  ggplot2::theme_minimal()
+```
+
+The [probability](#def-probability) that the [ratio](@mds:def-ratio) for the wrong claim ever reaches a level.
+
+:::
+
+:::

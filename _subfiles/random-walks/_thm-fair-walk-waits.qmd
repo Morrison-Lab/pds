@@ -1,0 +1,49 @@
+::: {#thm-fair-walk-waits}
+#### With equal chances up and down, the time to reach one given level has no expectation
+<!-- check-literal-math-letters: ignore-file -->
+<!-- S with an index is the position, a and b are levels, and T and U are times. -->
+
+Let $S_0, S_1, \ldots$ be a [simple random walk](#def-simple-random-walk) that moves up with [probability](#def-probability) $\tfrac{1}{2}$.
+Let $b$ be a [positive integer](@mcs:def-positive-integer),
+and let $U$ be the first time at which the walk is at $b$.
+@thm-fair-walk-reaches says that there is such a time with probability $1$.
+The [infinite sum](@mds:def-infinite-sum) of the probabilities $\Prf{U \ge \iobs}$ is $\infty$
+[@billingsley1995probability, {Problem 35.10}]:
+
+$$
+\sumover{\iobs = 1}^{\infty} \Prf{U \ge \iobs} = \infty
+$$ {#eq-fair-walk-waits}
+
+As @thm-mean-tail-sum says,
+$U$ then has no defined [expectation](#def-expectation).
+
+:::
+
+::: proof
+
+Let $a$ be a [positive integer](@mcs:def-positive-integer),
+and let $T$ be the first time at which the walk is at $-a$ or at $b$.
+The walk is at $b$ at the time $U$,
+so $T$ is never later than $U$.
+If $T$ is at least $\iobs$,
+then $U$ is too:
+
+$$
+\ba
+\sumover{\iobs = 1}^{\infty} \Prf{U \ge \iobs}
+&\ge \sumover{\iobs = 1}^{\infty} \Prf{T \ge \iobs}
+&& \text{(larger events)} \\
+&= \E{T}
+&& \text{(add the probabilities)} \\
+&= a b
+&& \text{(@thm-fair-walk-time)}
+\ea
+$$ {#eq-fair-walk-waits-proof}
+
+@thm-prob-monotone compares the [probabilities](#def-probability) of the [events](#def-event) one by one,
+and @thm-mean-tail-sum says that the probabilities for $T$ add up to $\E{T}$.
+The number $a$ can be as large as we like,
+and then $a b$ is larger than any given number.
+So the [infinite sum](@mds:def-infinite-sum) on the left is $\infty$.
+
+:::

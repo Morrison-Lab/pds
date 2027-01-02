@@ -1,0 +1,25 @@
+::: {#sol-power-after-one-flip}
+<!-- check-literal-math-letters: ignore-file -->
+<!-- S with an index is what Ann has won. -->
+
+For heads $S_1$ is $1$,
+and the [power](@mds:def-power) is $\tfrac{1}{2}$.
+For tails $S_1$ is $-1$,
+and the power is $2$:
+
+$$
+\ba
+\E{\paren{\tfrac{1}{2}}^{S_1}}
+&= \tfrac{2}{3} \cd \tfrac{1}{2} + \tfrac{1}{3} \cd 2
+&& \text{(two outcomes)} \\
+&= 1
+&& \text{(add)}
+\ea
+$$ {#eq-sol-power-after-one-flip}
+
+Before the flip the power is $\paren{\tfrac{1}{2}}^0$,
+which is $1$ too.
+The winnings tend to go up,
+but the mean of this power stays at $1$.
+
+:::
