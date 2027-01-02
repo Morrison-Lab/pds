@@ -3,7 +3,8 @@
 <!-- check-literal-math-letters: ignore-file -->
 <!-- X and Y are any two gamma random variables, B is the beta function, x is the variable of integration, and s is a value of the sum. -->
 
-Let $X \sim \dGamf{\shape, \rate}$ and $Y \sim \dGamf{\shapeb, \rate}$ be [independent](#def-indpt) [random variables](#def-random-variable).
+Let $X$ and $Y$ be [independent](#def-indpt) [random variables](#def-random-variable)
+with $X \sim \dGamf{\shape, \rate}$ and $Y \sim \dGamf{\shapeb, \rate}$.
 Then $X + Y$ has the [gamma distribution](#def-gamma) with the same [rate](#def-event-rate) $\rate$,
 and its shape is the [sum](@mds:def-summation) $\shape + \shapeb$ of the two shapes:
 

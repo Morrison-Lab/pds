@@ -111,7 +111,7 @@ print(calls_plot)
 ```
 
 Histograms of the times of the first three calls on 10,000 simulated days.
-The lines are the [densities](#def-pdf) of $\dGamf{1, 2}$, $\dGamf{2, 2}$, and $\dGamf{3, 2}$.
+The curves are the [densities](#def-pdf) of $\dGamf{1, 2}$, $\dGamf{2, 2}$, and $\dGamf{3, 2}$.
 
 :::
 

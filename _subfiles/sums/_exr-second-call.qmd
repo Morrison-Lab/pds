@@ -1,7 +1,7 @@
 ::: {#exr-second-call}
 #### No second call in the first hour
 
-Calls reach a help line at a [rate](#def-event-rate) of $2$ per hour.
+Calls reach a help desk at a [rate](#def-event-rate) of $2$ per hour.
 The time to the first call and the time from the first call to the second are [independent](#def-indpt),
 and each has the [exponential distribution with rate](#def-exponential) $2$.
 

@@ -70,8 +70,7 @@ $$ {#eq-gaussian-sum-density}
 
 The second equality multiplies both sides of @eq-gaussian-sum-square by $-\tfrac{1}{2}$.
 The third equality uses @thm-normal-density with [mean](#def-expectation) $a s / c$ and [variance](#def-variance) $a b / c$.
-The last line is the density of $\ndist{0, c}$,
-so $U + V \sim \ndist{0, c}$.
+So $U + V$ has the density of $\ndist{0, c}$.
 
 **The [means](#def-expectation).**
 $X + Y$ is $U + V$ plus the number $\mean_X + \mean_Y$,
