@@ -1,0 +1,72 @@
+---
+title: "Gaussian tails and errors from noise"
+format:
+  html: default
+  revealjs:
+    output-file: gaussian-tails-slides.html
+  pdf:
+    output-file: gaussian-tails-handout.pdf
+  docx:
+    output-file: gaussian-tails.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+[Noise](#rem-conditional-marginal-noise) on a wire can turn one message into another.
+It does so only when it is larger than half the [distance](@lads:def-euclidean-distance) between the two.
+This page finds simple [bounds](@mcs:def-bound) for the [probability](#def-probability) that a [Gaussian](#def-normal) variable is that large,
+and it uses them for two messages and then for many.
+<!-- no-figure: @fig-nearest-signal shows two messages in noise -->
+
+# One answer in noise {#sec-sent-answer}
+
+{{< include pds/_subfiles/gaussian-tails/_exr-sent-answer.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/gaussian-tails/_sol-sent-answer.qmd >}}
+
+# Bounds for the tail {#sec-gaussian-tail}
+
+{{< include pds/_subfiles/gaussian-tails/_thm-gaussian-tail-upper.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/gaussian-tails/_exm-gaussian-tail-upper.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/gaussian-tails/_thm-gaussian-tail-lower.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/gaussian-tails/_exm-gaussian-tail-lower.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/gaussian-tails/_thm-gaussian-tail-half.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/gaussian-tails/_exm-gaussian-tail-half.qmd >}}
+
+# Two vectors in noise {#sec-nearest-signal}
+
+{{< include pds/_subfiles/gaussian-tails/_thm-nearest-signal.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/gaussian-tails/_exm-nearest-signal.qmd >}}
+
+# Many vectors in noise {#sec-many-signals}
+
+{{< include pds/_subfiles/gaussian-tails/_thm-many-signals.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/gaussian-tails/_exm-many-signals.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

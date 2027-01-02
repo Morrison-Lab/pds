@@ -1,0 +1,14 @@
+::: {#exr-sent-answer}
+#### An answer sent as a voltage
+<!-- no-figure: the answer is one number -->
+
+A wire carries one answer, yes or no.
+The sender puts 1 volt on the wire for a yes and $-1$ volt for a no.
+[Noise](#rem-conditional-marginal-noise) adds a [Gaussian](#def-normal) voltage with [mean](#def-expectation) 0 and [variance](#def-variance) $\tfrac{1}{4}$.
+The receiver reads a yes
+if the received voltage is positive,
+and a no otherwise.
+
+What is the [probability](#def-probability) that the receiver reads the wrong answer?
+
+:::

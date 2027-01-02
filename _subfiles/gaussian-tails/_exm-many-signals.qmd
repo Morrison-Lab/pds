@@ -1,0 +1,55 @@
+::: {#exm-many-signals}
+#### A thousand messages in noise that is longer than their distance
+<!-- no-figure: the example finds single numbers -->
+<!-- check-literal-math-letters: ignore-file -->
+<!-- M is the number of messages, n is the number of entries, and d is the distance. -->
+
+A sender has $M = 1000$ possible messages.
+Each is a [vector](@lads:def-real-coordinate-space) with $n = 400$ entries,
+and every two are at least $d = 10$ apart.
+The [noise](#rem-conditional-marginal-noise) has [independent](#def-indpt) [standard Gaussian](#def-std-normal) entries.
+The receiver picks the message that is closest to the received vector.
+Number the messages so that the sent one is the first.
+@thm-many-signals says that the receiver picks a wrong message with a small [probability](#def-probability):
+
+$$
+\ba
+\Prf{\text{a wrong message}}
+&\le \frac{999}{2} \ef{-\frac{100}{8}}
+&& \text{(@thm-many-signals)} \\
+&= 499.5 \cd \ef{-12.5}
+&& \text{(divide)} \\
+&\approx 0.0019
+&& \text{(evaluate)}
+\ea
+$$ {#eq-exm-many-signals}
+
+The [length of the noise](#thm-gaussian-shell) is close to $\sqrt{400} = 20$,
+which is twice the smallest allowed [distance](@lads:def-euclidean-distance) $d = 10$.
+The receiver is still right nearly always,
+because only the noise in the direction of another message matters.
+In one direction the noise has [standard deviation](#def-sd) $1$.
+
+A million messages need only a little more distance.
+To keep $\ef{-d^2 / 8}$ times the number of messages the same,
+$d^2$ must grow by $8 \log 1000 \approx 55$.
+Then $d \approx 12.5$ is enough.
+
+```{r}
+#| include: false
+# The numbers in the text.
+wrong_bound <- 999 / 2 * exp(-12.5)
+square_growth <- 8 * log(1000)
+new_distance <- sqrt(100 + square_growth)
+calculated <- c(
+  wrong_bound,
+  square_growth,
+  new_distance
+)
+stated <- c(0.0019, 55, 12.5)
+errors <- abs(calculated - stated)
+allowed <- c(5e-5, 0.5, 0.05)
+stopifnot(errors < allowed)
+```
+
+:::

@@ -113,6 +113,7 @@ website:
           - without-replacement.qmd
           - at-least-one.qmd
           - long-gaussian-vectors.qmd
+          - gaussian-tails.qmd
           - markov-long-run.qmd
           - simulation.qmd
           - delta-method.qmd
@@ -198,6 +199,7 @@ website:
           - without-replacement.qmd
           - at-least-one.qmd
           - long-gaussian-vectors.qmd
+          - gaussian-tails.qmd
           - markov-long-run.qmd
           - simulation.qmd
           - delta-method.qmd

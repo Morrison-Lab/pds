@@ -1,0 +1,109 @@
+::: {#exm-gaussian-tail-lower}
+#### The two bounds come together for large values
+<!-- check-literal-math-letters: ignore-file -->
+<!-- Z is a standard Gaussian variable, and z is a positive number. -->
+
+@thm-gaussian-tail-lower says that the [probability](#def-probability) of a wrong answer in @sol-sent-answer is at least $\tfrac{2}{5} \cd 0.0540 = 0.0216$.
+With @exm-gaussian-tail-upper,
+it lies between $0.0216$ and $0.0270$.
+
+The [upper bound](@mds:def-upper-bound) $\normpdf(z) / z$ is $1 + \tfrac{1}{z^2}$ times the [lower bound](@mds:def-lower-bound):
+
+- For $z = 2$ it is $25\%$ larger.
+- For $z = 5$ it is $4\%$ larger.
+
+The exact value lies between the two,
+so each of them is within $4\%$ of it at $z = 5$.
+@fig-gaussian-tail-bounds shows each [bound](@mcs:def-bound) as a multiple of the exact probability.
+Near $z = 0$ the two say little:
+the upper bound grows without end,
+and the lower bound goes to $0$.
+
+::: {#fig-gaussian-tail-bounds}
+
+```{r}
+#| fig-height: 3.5
+#| fig-width: 6
+#| fig-alt: >-
+#|   Two curves against z from 0.5 to 5. The upper bound divided by the exact
+#|   value falls from 2.3 to 1.04. The lower bound divided by the exact value
+#|   rises from 0.46 to nearly 1. A dashed line marks 1.
+thresholds <- seq(
+  from = 0.5,
+  to = 5,
+  by = 0.01
+)
+exact_tails <- stats::pnorm(
+  thresholds,
+  lower.tail = FALSE
+)
+heights <- stats::dnorm(thresholds)
+upper_ratio <- heights / thresholds / exact_tails
+lower_ratio <- heights * thresholds / (thresholds^2 + 1) / exact_tails
+upper_rows <- tibble::tibble(
+  threshold = thresholds,
+  ratio = upper_ratio,
+  bound = "upper bound"
+)
+lower_rows <- tibble::tibble(
+  threshold = thresholds,
+  ratio = lower_ratio,
+  bound = "lower bound"
+)
+ratio_rows <- dplyr::bind_rows(
+  upper_rows,
+  lower_rows
+)
+bound_colors <- c("#0072B2", "#D55E00")
+threshold_label <- "Threshold (z)"
+ratio_label <- "Bound divided by exact value"
+
+ratio_rows |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = threshold,
+    y = ratio,
+    color = bound
+  ) +
+  ggplot2::geom_hline(
+    yintercept = 1,
+    linetype = "dashed"
+  ) +
+  ggplot2::geom_line(linewidth = 1) +
+  ggplot2::scale_color_manual(
+    name = NULL,
+    values = bound_colors
+  ) +
+  ggplot2::expand_limits(
+    x = 0,
+    y = 0
+  ) +
+  ggplot2::labs(
+    x = threshold_label,
+    y = ratio_label
+  ) +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+The [bounds](@mcs:def-bound) of @thm-gaussian-tail-upper and @thm-gaussian-tail-lower,
+as multiples of the exact [probability](#def-probability) $\Prf{Z \ge z}$.
+
+:::
+
+```{r}
+#| include: false
+# The numbers in the text and the alt text.
+last_place <- length(thresholds)
+calculated <- c(
+  upper_ratio[1],
+  upper_ratio[last_place],
+  lower_ratio[1],
+  lower_ratio[last_place]
+)
+stated <- c(2.3, 1.04, 0.46, 1)
+errors <- abs(calculated - stated)
+stopifnot(errors < 0.02)
+```
+
+:::

@@ -1,0 +1,50 @@
+::: {#thm-gaussian-tail-lower}
+#### A standard Gaussian variable is at least $z$ with a probability of at least $z / (z^2 + 1)$ times its density at $z$
+<!-- check-literal-math-letters: ignore-file -->
+<!-- Z is a standard Gaussian variable, z is a positive number, and u is the variable of integration. -->
+
+Let $Z$ have the [standard Gaussian distribution](#def-std-normal),
+with [density](#def-pdf) $\normpdf$.
+Let $z$ be a positive number.
+The [probability](#def-probability) $\Prf{Z \ge z}$ is at least $z \, \normpdf(z) / (z^2 + 1)$
+[@wikipedia_q_function]:
+
+$$
+\Prf{Z \ge z} \ge \frac{z}{z^2 + 1} \, \normpdf(z)
+$$ {#eq-gaussian-tail-lower}
+
+:::
+
+::: proof
+
+The [derivative](@mds:def-derivative) of $\normpdf(u)$ is $-u \, \normpdf(u)$.
+The [quotient rule](@mds:thm-quotient-rule) gives:
+
+$$
+\ba
+\frac{\diffl}{\diffl u} \paren{\frac{\normpdf(u)}{u}}
+&= \frac{-u \, \normpdf(u) \cd u - \normpdf(u)}{u^2}
+&& \text{(quotient rule)} \\
+&= -\paren{1 + \frac{1}{u^2}} \normpdf(u)
+&& \text{(divide by } u^2 \text{)}
+\ea
+$$ {#eq-gaussian-tail-lower-derivative}
+
+The [quotient](@mds:def-quotient) $\normpdf(u) / u$ goes to $0$ for large $u$.
+For $u \ge z$ the number $1 / u^2$ is at most $1 / z^2$:
+
+$$
+\ba
+\frac{\normpdf(z)}{z}
+&= \int_z^{\infty} \paren{1 + \frac{1}{u^2}} \normpdf(u) \, \diffl u
+&& \text{(@eq-gaussian-tail-lower-derivative)} \\
+&\le \paren{1 + \frac{1}{z^2}} \int_z^{\infty} \normpdf(u) \, \diffl u
+&& \text{(} 1 / u^2 \le 1 / z^2 \text{)} \\
+&= \frac{z^2 + 1}{z^2} \, \Prf{Z \ge z}
+&& \text{(common denominator)}
+\ea
+$$ {#eq-gaussian-tail-lower-proof}
+
+Multiply both sides by $z^2 / (z^2 + 1)$.
+
+:::
