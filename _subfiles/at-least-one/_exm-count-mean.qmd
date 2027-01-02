@@ -1,0 +1,18 @@
+::: {#exm-count-mean}
+#### One friend gets the right hat on average
+<!-- no-figure: the example finds one number -->
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n is the number of friends. -->
+
+Let $n$ friends take their hats out of a box,
+as in @exr-own-hat.
+Each friend gets their own hat with [probability](#def-probability) $\tfrac{1}{n}$.
+@thm-count-mean says that the [expected](#def-expectation) number of friends with their own hat is $n \cd \tfrac{1}{n} = 1$,
+for three friends and for three thousand.
+
+The number can still be $0$.
+For three friends it is $3$ once and $1$ three times in the 6 ways of @sol-own-hat,
+and $0$ two times.
+The average is $\tfrac{3 + 3}{6} = 1$.
+
+:::

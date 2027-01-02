@@ -1,0 +1,82 @@
+::: {#thm-probability-inclusion-exclusion}
+#### Inclusion-exclusion principle: the probability of at least one event is the sum for single events, minus the sum for pairs, plus the sum for triples, and so on
+<!-- check-literal-math-letters: ignore-file -->
+<!-- A with an index is an event, n is the number of events, T is a set of indices, k is its size, s with an index is a sum of probabilities, and K counts the events that happen. -->
+
+Let $\dsn{A}$ be [events](#def-event).
+For $k$ from $1$ to $n$,
+let $s_k$ be the [sum](@mds:def-summation) of the [probabilities](#def-probability) $\Prf{\bigcap_{\iobs \in T} A_\iobs}$
+over all [sets](@mcs:def-set) $T$ of $k$ different [indices](@mcs:def-index-set).
+The probability $\Prf{\bigcup_{\iobs = 1}^{n} A_\iobs}$ that at least one event happens is $s_1 - s_2 + s_3 - \cdots$,
+with a plus sign for [odd](@mcs:def-odd) $k$ and a minus sign for [even](@mcs:def-even-odd) $k$
+[@billingsley1995probability, {Equation 2.9}]:
+
+$$
+\Prf{\bigcup_{\iobs = 1}^{n} A_\iobs} = \sumto{k}{n} (-1)^{k + 1} s_k
+$$ {#eq-inclusion-exclusion}
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+Let $K$ be the number of [events](#def-event) that happen.
+
+**The [sum](@mds:def-summation) $s_k$ is a [mean](#def-expectation).**
+Exactly $\binom{K}{k}$ of the [sets](@mcs:def-set) $T$ with $k$ [indices](@mcs:def-index-set) name only events that happen.
+@thm-count-mean, for the [intersections](@mcs:def-intersection) $\bigcap_{\iobs \in T} A_\iobs$,
+says that this number is $s_k$ on average.
+
+**Counting the sets of events that happen.**
+Suppose that $K$ is at least $1$,
+and pick one event that happens.
+Take any set of events that happen.
+Put the picked event in
+if it is missing,
+and take it out
+if it is there.
+Doing so makes an [even](@mcs:def-even-odd) size [odd](@mcs:def-odd)
+and an odd size even.
+Doing so twice gives the first set back.
+So there are as many sets of even size as sets of odd size.
+The [empty set](@mcs:def-empty-set) is one of the sets of even size:
+
+$$
+\ba
+\sum_{k \text{ odd}} \binom{K}{k}
+&= \sum_{k \text{ even}} \binom{K}{k}
+&& \text{(as many of each)} \\
+&= 1 + \sum_{k \text{ even}, \ k \ge 2} \binom{K}{k}
+&& \text{(split off the empty set)}
+\ea
+$$ {#eq-inclusion-exclusion-sets}
+
+For $k$ larger than $K$ the number $\binom{K}{k}$ is $0$,
+so the sums can run up to $n$.
+Subtract the last sum from both sides:
+$\sumto{k}{n} (-1)^{k + 1} \binom{K}{k}$ is $1$.
+If $K$ is $0$,
+every $\binom{K}{k}$ with $k \ge 1$ is $0$,
+and so is the sum.
+In both cases the sum is the [indicator](@mds:def-predicate-indicator) $\indicp{K \ge 1}$.
+
+**The [probability](#def-probability).**
+Take the [mean](#def-expectation) of the indicator,
+and use @lem-linearity-finite-sum:
+
+$$
+\ba
+\Prf{K \ge 1}
+&= \E{\indicp{K \ge 1}}
+&& \text{(mean of an indicator)} \\
+&= \E{\sumto{k}{n} (-1)^{k + 1} \binom{K}{k}}
+&& \text{(the two cases)} \\
+&= \sumto{k}{n} (-1)^{k + 1} \E{\binom{K}{k}}
+&& \text{(linearity)} \\
+&= \sumto{k}{n} (-1)^{k + 1} s_k
+&& \text{(} s_k \text{ is a mean)}
+\ea
+$$ {#eq-inclusion-exclusion-proof}
+
+:::

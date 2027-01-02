@@ -1,0 +1,11 @@
+::: {#exr-own-hat}
+#### Three friends and their hats
+<!-- no-figure: the answer is one number -->
+
+Three friends put their hats in a box.
+Each of them takes out one hat without looking,
+and the 6 ways to hand out the hats are equally likely.
+
+What is the [probability](#def-probability) that at least one friend gets their own hat?
+
+:::

@@ -1,0 +1,72 @@
+---
+title: "At least one of many events"
+format:
+  html: default
+  revealjs:
+    output-file: at-least-one-slides.html
+  pdf:
+    output-file: at-least-one-handout.pdf
+  docx:
+    output-file: at-least-one.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+One repeated code or one failed part can be enough to cause trouble.
+The [union bound](#thm-countable-union-bound) says that the [probability](#def-probability) of at least one of many [events](#def-event)
+is at most the [sum](@mds:def-summation) of their probabilities.
+This page gives the exact probability,
+and it says how much too large the union bound can be.
+
+# Counting the events that happen {#sec-count-events}
+
+{{< include pds/_subfiles/at-least-one/_exr-own-hat.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/at-least-one/_sol-own-hat.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/at-least-one/_thm-count-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/at-least-one/_exm-count-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/at-least-one/_thm-union-pairs.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/at-least-one/_exm-union-pairs.qmd >}}
+
+# The exact probability {#sec-inclusion-exclusion}
+
+{{< include pds/_subfiles/at-least-one/_thm-probability-inclusion-exclusion.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/at-least-one/_exm-probability-inclusion-exclusion.qmd >}}
+
+# Lower bounds from the mean {#sec-second-moment}
+
+{{< include pds/_subfiles/at-least-one/_thm-second-moment.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/at-least-one/_exm-second-moment.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/at-least-one/_thm-pairwise-union.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/at-least-one/_exm-pairwise-union.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

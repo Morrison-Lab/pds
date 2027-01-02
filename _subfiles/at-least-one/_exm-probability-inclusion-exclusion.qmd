@@ -1,0 +1,98 @@
+::: {#exm-probability-inclusion-exclusion}
+#### The hats of any number of friends
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n is the number of friends, k is a number of friends, and s with an index is a sum of probabilities. -->
+
+Let $n$ friends take their hats out of a box,
+as in @exr-own-hat.
+This question is called the hat-check problem [@wikipedia_derangement].
+For two friends @thm-probability-inclusion-exclusion is the [addition rule](#thm-prob-union).
+
+There are $n!$ ways to hand out the hats.
+In $(n - k)!$ of them $k$ given friends all get their own hats,
+because the other $n - k$ hats can go to the other friends in any order.
+There are $\binom{n}{k}$ ways to choose the $k$ friends:
+
+$$
+\ba
+s_k
+&= \binom{n}{k} \cd \frac{(n - k)!}{n!}
+&& \text{(add over the choices)} \\
+&= \frac{n!}{k! \, (n - k)!} \cd \frac{(n - k)!}{n!}
+&& \text{(binomial coefficient)} \\
+&= \frac{1}{k!}
+&& \text{(cancel)}
+\ea
+$$ {#eq-exm-probability-inclusion-exclusion-sum}
+
+@thm-probability-inclusion-exclusion gives the [probability](#def-probability) that at least one friend gets their own hat:
+
+$$
+\Prf{\text{at least one own hat}} = \sumto{k}{n} \frac{(-1)^{k + 1}}{k!}
+$$ {#eq-exm-probability-inclusion-exclusion}
+
+For $n = 3$ it is $1 - \tfrac{1}{2} + \tfrac{1}{6} = \tfrac{2}{3}$,
+as in @sol-own-hat.
+@fig-inclusion-exclusion shows that the number of friends soon matters very little:
+from 6 friends on the probability is about $0.632$.
+An order with no own hat is called a [derangement](@mcs:def-derangement),
+and [about 37% of the orders](@mcs:rem-derangements-limit) of many hats are derangements.
+
+::: {#fig-inclusion-exclusion}
+
+```{r}
+#| fig-height: 3.3
+#| fig-width: 5.5
+#| fig-alt: >-
+#|   Points joined by a line, for 1 to 10 friends. The probability is 1 for one
+#|   friend, 0.5 for two, 0.667 for three, and 0.625 for four. Then it stays
+#|   near 0.632.
+friend_counts <- 1:10
+signs <- (-1)^(friend_counts + 1)
+hat_terms <- signs / factorial(friend_counts)
+own_hat_chance <- cumsum(hat_terms)
+hat_rows <- tibble::tibble(
+  friends = friend_counts,
+  probability = own_hat_chance
+)
+friends_label <- "Number of friends"
+hat_label <- "Probability of an own hat"
+
+hat_rows |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = friends,
+    y = probability
+  ) +
+  ggplot2::geom_line(color = "#0072B2") +
+  ggplot2::geom_point(
+    color = "#0072B2",
+    size = 2.5
+  ) +
+  ggplot2::scale_x_continuous(breaks = friend_counts) +
+  ggplot2::expand_limits(y = 0) +
+  ggplot2::labs(
+    x = friends_label,
+    y = hat_label
+  ) +
+  ggplot2::theme_minimal()
+```
+
+The [probability](#def-probability) that at least one friend gets their own hat.
+
+:::
+
+```{r}
+#| include: false
+# The numbers in the text and the alt text.
+first_four <- own_hat_chance[1:4]
+stated <- c(1, 0.5, 0.667, 0.625)
+errors <- abs(first_four - stated)
+late_errors <- abs(own_hat_chance[6:10] - 0.632)
+stopifnot(
+  errors < 5e-4,
+  late_errors < 5e-4
+)
+```
+
+:::

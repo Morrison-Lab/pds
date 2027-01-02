@@ -35,8 +35,8 @@ Authoritative style guide: [UCD-SERG Lab Manual](https://ucd-serg.github.io/lab-
     `mixture-distributions.qmd`, `multivariate-gaussian.qmd`,
     `gaussian-concentration.qmd`, `matrix-gaussian.qmd`, `limit-theorems.qmd`,
     `chernoff-bound.qmd`, `almost-sure-convergence.qmd`,
-    `poisson-approximation.qmd`, `without-replacement.qmd`, `markov-long-run.qmd`,
-    `simulation.qmd`,
+    `poisson-approximation.qmd`, `without-replacement.qmd`, `at-least-one.qmd`,
+    `markov-long-run.qmd`, `simulation.qmd`,
     `delta-method.qmd`
 
   The navbar's `left` menus mirror the sidebar's `contents` one-for-one, so

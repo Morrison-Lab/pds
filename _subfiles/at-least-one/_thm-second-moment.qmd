@@ -1,0 +1,44 @@
+::: {#thm-second-moment}
+#### The probability of at least one event is at least the squared mean of the count divided by the mean of its square
+<!-- check-literal-math-letters: ignore-file -->
+<!-- A with an index is an event, n is the number of events, and K counts the ones that happen. -->
+
+Let $\dsn{A}$ be [events](#def-event),
+at least one of them with a positive [probability](#def-probability).
+Let $K$ be the number of them that happen.
+The probability $\Prf{\bigcup_{\iobs = 1}^{n} A_\iobs}$ that at least one happens is at least the [square](@mds:def-square) of $\E{K}$ divided by $\E{K^2}$
+[@wikipedia_second_moment_method]:
+
+$$
+\Prf{\bigcup_{\iobs = 1}^{n} A_\iobs} \ge \frac{\paren{\E{K}}^2}{\E{K^2}}
+$$ {#eq-second-moment}
+
+:::
+
+::: proof
+
+The number $K$ of [events](#def-event) that happen is a whole number,
+so $K^2$ is at least $K$.
+So $\E{K^2}$ is [at least](#thm-expectation-monotone) $\E{K}$,
+which is positive by @thm-count-mean.
+
+The product of $K$ and the [indicator](@mds:def-predicate-indicator) $\indicp{K \ge 1}$ is $K$.
+The indicator is its own [square](@mds:def-square).
+Apply the [Cauchy-Schwarz inequality](#thm-cauchy-schwarz-expectation) to the product:
+
+$$
+\ba
+\E{K}
+&= \E{K \cd \indicp{K \ge 1}}
+&& \text{(same variable)} \\
+&\le \sqrt{\E{K^2}} \cd \sqrt{\E{\indicp{K \ge 1}}}
+&& \text{(Cauchy-Schwarz inequality)} \\
+&= \sqrt{\E{K^2}} \cd \sqrt{\Prf{K \ge 1}}
+&& \text{(mean of an indicator)}
+\ea
+$$ {#eq-second-moment-proof}
+
+Square both sides,
+and [divide](@mds:def-quotient) by $\E{K^2}$.
+
+:::

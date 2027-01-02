@@ -1,0 +1,23 @@
+::: {#exm-second-moment}
+#### At least half of the time somebody gets the right hat
+<!-- no-figure: the example finds one number -->
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n is the number of friends, and K is the number with their own hat. -->
+
+Let $n \ge 2$ friends take their hats out of a box,
+as in @exr-own-hat.
+Let $K$ be the number of friends with their own hat.
+Its [mean](#def-expectation) is $1$ by @exm-count-mean.
+
+The [square](@mds:def-square) $K^2$ counts the [pairs](@mcs:def-ordered-pair) of friends who both have their own hats:
+
+- A friend paired with the same friend has the right hat with [probability](#def-probability) $\tfrac{1}{n}$,
+  and there are $n$ such pairs.
+- Two different friends both have their own hats with probability $\tfrac{1}{n (n - 1)}$,
+  and there are $n (n - 1)$ such pairs.
+
+@thm-count-mean for these [events](#def-event) gives $\E{K^2} = 1 + 1$.
+@thm-second-moment then says that at least one friend gets their own hat with probability at least $\tfrac{1}{2}$.
+For two friends the probability is exactly $\tfrac{1}{2}$.
+
+:::

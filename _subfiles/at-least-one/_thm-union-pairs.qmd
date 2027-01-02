@@ -1,0 +1,50 @@
+::: {#thm-union-pairs}
+#### The probability of at least one event is at least the sum of the probabilities minus the sum for all pairs
+<!-- check-literal-math-letters: ignore-file -->
+<!-- A with an index is an event, n is the number of events, j is an index, and K counts the events that happen. -->
+
+Let $\dsn{A}$ be [events](#def-event).
+The [probability](#def-probability) $\Prf{\bigcup_{\iobs = 1}^{n} A_\iobs}$ that at least one of them happens is at least the [sum](@mds:def-summation) of their probabilities
+minus the sum of the probabilities that two given events both happen
+[@wikipedia_inclusion_exclusion]:
+
+$$
+\Prf{\bigcup_{\iobs = 1}^{n} A_\iobs} \ge \sumin \Prf{A_\iobs} - \sum_{\iobs < j} \Prf{A_\iobs \cap A_j}
+$$ {#eq-union-pairs}
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+Let $K$ be the number of [events](#def-event) that happen.
+These $K$ events make $K (K - 1) / 2$ [subsets](@mcs:def-subset) of two.
+The [indicator](@mds:def-predicate-indicator) $\indicp{K \ge 1}$ of at least one event is never smaller than $K - K (K - 1) / 2$:
+
+- For $K = 0$ both are $0$.
+- For $K = 1$ and for $K = 2$ both are $1$.
+- For $K \ge 3$ the second number is $K (3 - K) / 2$,
+  which is not positive.
+
+The [mean](#def-expectation) of the indicator is then [at least the mean](#thm-expectation-monotone) of the second number:
+
+$$
+\ba
+\Prf{\bigcup_{\iobs = 1}^{n} A_\iobs}
+&= \E{\indicp{K \ge 1}}
+&& \text{(mean of an indicator)} \\
+&\ge \E{K - \frac{K (K - 1)}{2}}
+&& \text{(the three cases)} \\
+&= \E{K} - \E{\frac{K (K - 1)}{2}}
+&& \text{(linearity)} \\
+&= \sumin \Prf{A_\iobs} - \sum_{\iobs < j} \Prf{A_\iobs \cap A_j}
+&& \text{(@thm-count-mean, two times)}
+\ea
+$$ {#eq-union-pairs-proof}
+
+The last equality uses @thm-count-mean for the events $A_\iobs$
+and for the [intersections](@mcs:def-intersection) $A_\iobs \cap A_j$:
+exactly $K (K - 1) / 2$ of the intersections happen.
+
+:::

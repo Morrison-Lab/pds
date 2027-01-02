@@ -1,0 +1,59 @@
+::: {#thm-pairwise-union}
+#### If every two events are independent, the probability of at least one is at least the expected count divided by one plus the expected count
+<!-- check-literal-math-letters: ignore-file -->
+<!-- A with an index is an event, n is the number of events, j is an index, and K counts the events that happen. -->
+
+Let $\dsn{A}$ be [events](#def-event) with $\Prf{A_\iobs \cap A_j} = \Prf{A_\iobs} \cd \Prf{A_j}$ for any two different events.
+Let $\mean$ be the [sum](@mds:def-summation) of their [probabilities](#def-probability),
+which is the [expected](#def-expectation) number of events that happen.
+The probability $\Prf{\bigcup_{\iobs = 1}^{n} A_\iobs}$ that at least one happens is at least $\mean / (1 + \mean)$:
+
+$$
+\Prf{\bigcup_{\iobs = 1}^{n} A_\iobs} \ge \frac{\mean}{1 + \mean}
+$$ {#eq-pairwise-union}
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+If $\mean$ is $0$,
+the right side is $0$,
+and no [probability](#def-probability) is smaller.
+
+Let $\mean$ be positive,
+and let $K$ be the number of [events](#def-event) that happen.
+Its [square](@mds:def-square) counts the [ordered pairs](@mcs:def-ordered-pair) of events that both happen.
+An event paired with itself counts
+if the event happens:
+
+$$
+\ba
+\E{K^2}
+&= \sumin \Prf{A_\iobs} + \sum_{\iobs \ne j} \Prf{A_\iobs \cap A_j}
+&& \text{(@thm-count-mean for the pairs)} \\
+&= \mean + \sum_{\iobs \ne j} \Prf{A_\iobs} \cd \Prf{A_j}
+&& \text{(every two are independent)} \\
+&\le \mean + \sumin \sumjn \Prf{A_\iobs} \cd \Prf{A_j}
+&& \text{(add the pairs with } \iobs = j \text{)} \\
+&= \mean + \mean^2
+&& \text{(the double sum is a product)}
+\ea
+$$ {#eq-pairwise-union-square}
+
+Put this [bound](@mcs:def-bound) into @thm-second-moment:
+
+$$
+\ba
+\Prf{\bigcup_{\iobs = 1}^{n} A_\iobs}
+&\ge \frac{\mean^2}{\E{K^2}}
+&& \text{(@thm-second-moment)} \\
+&\ge \frac{\mean^2}{\mean + \mean^2}
+&& \text{(@eq-pairwise-union-square)} \\
+&= \frac{\mean}{1 + \mean}
+&& \text{(cancel } \mean \text{)}
+\ea
+$$ {#eq-pairwise-union-proof}
+
+:::
