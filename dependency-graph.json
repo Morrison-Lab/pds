@@ -200,6 +200,10 @@
      "title": "Almost sure convergence"
     },
     {
+     "page": "poisson-approximation",
+     "title": "Counting rare events with the Poisson distribution"
+    },
+    {
      "page": "markov-long-run",
      "title": "Markov chains in the long run"
     },
@@ -4272,6 +4276,36 @@
    "div": "thm-point-probability-no-density",
    "kind": "thm",
    "title": "A distribution with a positive probability at one point does not have a density with respect to Lebesgue measure",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "pds/poisson-approximation#thm-bernoulli-poisson-coupling",
+   "site": "pds",
+   "page": "poisson-approximation",
+   "div": "thm-bernoulli-poisson-coupling",
+   "kind": "thm",
+   "title": "A rare event and a Poisson count can be linked so that they rarely differ",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "pds/poisson-approximation#thm-binomial-poisson-limit",
+   "site": "pds",
+   "page": "poisson-approximation",
+   "div": "thm-binomial-poisson-limit",
+   "kind": "thm",
+   "title": "The Poisson limit: binomial probabilities with a fixed mean approach Poisson probabilities",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "pds/poisson-approximation#thm-poisson-approximation",
+   "site": "pds",
+   "page": "poisson-approximation",
+   "div": "thm-poisson-approximation",
+   "kind": "thm",
+   "title": "Le Cam's theorem: the number of independent rare events is close to a Poisson variable",
    "external": false,
    "position": 1
   },
@@ -8798,6 +8832,14 @@
   [
    "pds/point-masses#thm-point-probability-no-density",
    "pds/random-variables#def-range"
+  ],
+  [
+   "pds/poisson-approximation#thm-binomial-poisson-limit",
+   "pds/poisson-approximation#thm-poisson-approximation"
+  ],
+  [
+   "pds/poisson-approximation#thm-poisson-approximation",
+   "pds/poisson-approximation#thm-bernoulli-poisson-coupling"
   ],
   [
    "pds/probability-basics#cor-p-neg",
