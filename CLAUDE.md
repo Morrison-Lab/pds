@@ -64,8 +64,8 @@ Authoritative style guide: [UCD-SERG Lab Manual](https://ucd-serg.github.io/lab-
   (the directory, or a file under it) collapses onto the exact same absolute
   path as the real file it aliases and silently excludes that real file too
   --- there is no exclusions-list syntax that can single out the symlinked
-  duplicate without also matching the original. `lint-project.yaml` and
-  `lint-changed-files.yaml` instead `rm -f pds` right after checkout, before
+  duplicate without also matching the original.
+  `lint-project.yaml` instead runs `rm -f pds` right after checkout, before
   invoking lintr, so its directory walk never sees the symlink at all.
 - `_extensions/` --- vendored Quarto extensions
 - `latex-macros/` --- git submodule for shortcode/macro definitions (see `.gitmodules`)
