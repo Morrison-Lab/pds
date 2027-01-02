@@ -1,0 +1,31 @@
+::: {#exm-dirichlet-merge}
+#### A die with two red faces and four blue faces
+<!-- no-figure: the example adds six shapes -->
+<!-- check-literal-math-letters: ignore-file -->
+<!-- Q with an index is the probability of a face, and q is the probability of red. -->
+
+A die may be unfair.
+The [probabilities](#def-probability) $Q_1, \ldots, Q_6$ of its faces have the [Dirichlet distribution](#def-dirichlet-dist) with all six shapes equal to $1$.
+Faces 1 and 2 are red,
+and the other four are blue
+[@mackay2003information, {Exercise 23.3}].
+
+@thm-dirichlet-order lets us put any two faces last,
+so @thm-dirichlet-merge can add any two of the probabilities.
+Add the two red ones.
+Then add the blue ones, one at a time.
+The probabilities of red and blue have the Dirichlet distribution with shapes $1 + 1 = 2$ and $1 + 1 + 1 + 1 = 4$.
+For $q \in (0, 1)$,
+the [density of](#def-pdf) the probability of red is:
+
+$$
+\ba
+\pdf(q)
+&= \frac{\gammafn(6)}{\gammafn(2) \, \gammafn(4)} \, q \, (1 - q)^3
+&& \text{(@eq-def-dirichlet-dist)} \\
+&= 20 \, q \, (1 - q)^3
+&& \text{(} 120 / 6 = 20 \text{)}
+\ea
+$$ {#eq-exm-dirichlet-merge}
+
+:::

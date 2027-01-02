@@ -1,0 +1,14 @@
+::: {#exr-triangle-integral}
+#### The integral of the third of three numbers that add up to 1
+<!-- no-figure: the answer is one number -->
+<!-- check-literal-math-letters: ignore-file -->
+<!-- D_3 is the region, and q with an index is a number. -->
+
+Let $D_3$ be the [set](@mcs:def-set) of all $(q_1, q_2)$
+for which $q_1$ and $q_2$ are positive
+and $q_1 + q_2 < 1$.
+Let $q_3 \eqdef 1 - q_1 - q_2$.
+
+What is the [integral](@mds:def-integral) of $q_3$ over $D_3$?
+
+:::

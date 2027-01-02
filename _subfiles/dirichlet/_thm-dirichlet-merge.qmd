@@ -1,0 +1,43 @@
+::: {#thm-dirichlet-merge}
+#### Adding two variables of a Dirichlet distribution adds their shapes
+<!-- check-literal-math-letters: ignore-file -->
+<!-- K is the number of variables, k is one of their indices, Q with an index is a random variable, q with an index is its value, and r is the rest. -->
+
+Let $K$ be an [integer](@mcs:def-integers) that is at least $3$.
+Let $Q_1, \ldots, Q_K$ have the [Dirichlet distribution](#def-dirichlet-dist) with shapes $\shape_1, \ldots, \shape_K$,
+whose [sum](@mds:def-summation) is $\shape_0$.
+Replace the last two variables by their sum $Q_{K - 1} + Q_K$.
+The $K - 1$ variables now have the Dirichlet distribution with shapes $\shape_1, \ldots, \shape_{K - 2}$ and $\shape_{K - 1} + \shape_K$.
+In symbols, $Q_1, \ldots, Q_{K - 2}$ have this [joint density](#def-joint-pdf)
+when their values are in $D_{K - 1}$,
+where $r = 1 - q_1 - \cdots - q_{K - 2}$:
+
+$$
+\pdf(q_1, \ldots, q_{K - 2}) = \frac{\gammafn(\shape_0)}{\gammafn(\shape_1) \cdots \gammafn(\shape_{K - 2}) \, \gammafn(\shape_{K - 1} + \shape_K)} \, r^{\shape_{K - 1} + \shape_K - 1} \prodto{k}{K - 2} q_k^{\shape_k - 1}
+$$ {#eq-dirichlet-merge}
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+All $K$ variables add up to $1$,
+so the [sum](@mds:def-summation) $Q_{K - 1} + Q_K$ has the value $r$
+when the others have the values $q_1, \ldots, q_{K - 2}$.
+The [joint density of](#def-joint-pdf) $Q_1, \ldots, Q_{K - 2}$ is the [integral](@mds:def-integral) of @eq-def-dirichlet-dist over $q_{K - 1}$,
+for the same reason as in @thm-marginal-density.
+@eq-dirichlet-integral-inner gives this integral:
+
+$$
+\ba
+&\pdf(q_1, \ldots, q_{K - 2}) \\
+&= \frac{\gammafn(\shape_0)}{\gammafn(\shape_1) \cdots \gammafn(\shape_K)} \prodto{k}{K - 2} q_k^{\shape_k - 1}
+\cd r^{\shape_{K - 1} + \shape_K - 1} \, \frac{\gammafn(\shape_{K - 1}) \, \gammafn(\shape_K)}{\gammafn(\shape_{K - 1} + \shape_K)}
+\ea
+$$ {#eq-dirichlet-merge-proof}
+
+The factors $\gammafn(\shape_{K - 1})$ and $\gammafn(\shape_K)$ cancel,
+which leaves @eq-dirichlet-merge.
+
+:::

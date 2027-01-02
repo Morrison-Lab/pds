@@ -1,0 +1,31 @@
+::: {#exm-dirichlet-mean}
+#### Shapes that are 10 times as large keep the means and lower the variances
+<!-- no-figure: the example compares a few numbers -->
+<!-- check-literal-math-letters: ignore-file -->
+<!-- Q with an index is a random variable. -->
+
+For the shapes $2$, $3$, and $5$ of @exm-dirichlet-dist,
+@thm-dirichlet-mean gives these [expectations](#def-expectation):
+
+$$
+\ba
+\E{Q_1} &= \tfrac{2}{10} \\
+\E{Q_2} &= \tfrac{3}{10} \\
+\E{Q_3} &= \tfrac{5}{10}
+\ea
+$$ {#eq-exm-dirichlet-mean}
+
+The shapes $20$, $30$, and $50$ give the same expectations.
+@thm-dirichlet-marginal and @thm-beta-variance give the two [variances](#def-variance) of $Q_1$:
+
+$$
+\ba
+\frac{2 \cd 8}{10^2 \cd 11} &\approx 0.0145 \\
+\frac{20 \cd 80}{100^2 \cd 101} &\approx 0.0016
+\ea
+$$ {#eq-exm-dirichlet-mean-variance}
+
+So the shapes $20$, $30$, and $50$ describe more certainty about $Q_1$
+than the shapes $2$, $3$, and $5$ do.
+
+:::

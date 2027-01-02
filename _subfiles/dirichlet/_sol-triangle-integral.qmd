@@ -1,0 +1,19 @@
+::: {#sol-triangle-integral}
+<!-- check-literal-math-letters: ignore-file -->
+<!-- D_3 is the region, and q with an index is a number. -->
+
+For each $q_1$ in $(0, 1)$,
+the number $q_2$ runs from $0$ to $1 - q_1$.
+So the [integral](@mds:def-integral) over $D_3$ is an [iterated integral](@mds:def-iterated-integral):
+
+$$
+\ba
+&\int_0^1 \int_0^{1 - q_1} (1 - q_1 - q_2) \, \diffl q_2 \, \diffl q_1 \\
+&= \int_0^1 \frac{(1 - q_1)^2}{2} \, \diffl q_1
+&& \text{(inner integral)} \\
+&= \frac{1}{6}
+&& \text{(outer integral)}
+\ea
+$$ {#eq-sol-triangle-integral}
+
+:::

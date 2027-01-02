@@ -1,0 +1,88 @@
+---
+title: "Dirichlet distribution"
+format:
+  html: default
+  revealjs:
+    output-file: dirichlet-distribution-slides.html
+  pdf:
+    output-file: dirichlet-distribution-handout.pdf
+  docx:
+    output-file: dirichlet-distribution.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+The [beta distribution](#def-beta-dist) describes an unknown [probability](#def-probability) of heads.
+A text has more than two symbols,
+and one unknown probability for each of them.
+These probabilities add up to $1$,
+and one [joint density](#def-joint-pdf) describes them together.
+
+# An integral over numbers that add up to 1 {#sec-dirichlet-integral}
+
+{{< include pds/_subfiles/dirichlet/_exr-triangle-integral.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/dirichlet/_sol-triangle-integral.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/dirichlet/_thm-dirichlet-integral.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/dirichlet/_exm-dirichlet-integral.qmd >}}
+
+# The Dirichlet distribution {#sec-dirichlet-dist}
+
+{{< include pds/_subfiles/dirichlet/_def-dirichlet-dist.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/dirichlet/_exm-dirichlet-dist.qmd >}}
+
+# Reordering and adding the variables {#sec-dirichlet-merge}
+
+{{< include pds/_subfiles/dirichlet/_thm-dirichlet-order.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/dirichlet/_exm-dirichlet-order.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/dirichlet/_thm-dirichlet-merge.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/dirichlet/_exm-dirichlet-merge.qmd >}}
+
+# One of the variables {#sec-dirichlet-marginal}
+
+{{< include pds/_subfiles/dirichlet/_exr-one-entry-flat.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/dirichlet/_sol-one-entry-flat.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/dirichlet/_thm-dirichlet-marginal.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/dirichlet/_exm-dirichlet-marginal.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/dirichlet/_thm-dirichlet-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/dirichlet/_exm-dirichlet-mean.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

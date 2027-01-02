@@ -1,0 +1,92 @@
+::: {#exm-dirichlet-marginal}
+#### The probability of each letter has a beta distribution
+<!-- check-literal-math-letters: ignore-file -->
+<!-- Q with an index is a random variable. -->
+
+In @exm-dirichlet-dist,
+the [probabilities](#def-probability) $Q_1$, $Q_2$, and $Q_3$ of the letters a, b, and c have the [Dirichlet distribution](#def-dirichlet-dist) with shapes $2$, $3$, and $5$.
+The [sum](@mds:def-summation) of the shapes is $10$.
+@thm-dirichlet-marginal gives each of the three a [beta distribution](#def-beta-dist):
+
+$$
+\ba
+Q_1 &\sim \dBetaf{2, 8} \\
+Q_2 &\sim \dBetaf{3, 7} \\
+Q_3 &\sim \dBetaf{5, 5}
+\ea
+$$ {#eq-exm-dirichlet-marginal}
+
+@fig-dirichlet-marginal shows the three [densities](#def-pdf).
+
+::: {#fig-dirichlet-marginal}
+
+```{r}
+#| fig-height: 3.5
+#| fig-width: 6
+#| fig-alt: >-
+#|   Three curves over the values from 0 to 1. The curve for a is the
+#|   highest and peaks near 0.13. The curve for b peaks at 0.25. The curve
+#|   for c is the lowest and widest, with its peak at 0.5.
+letter_shapes <- dplyr::tribble(
+  ~letter, ~shape,
+  "a", 2,
+  "b", 3,
+  "c", 5
+)
+shape_total <- sum(letter_shapes$shape)
+value_grid <- 0:200 / 200
+letter_densities <-
+  letter_shapes |>
+  dplyr::reframe(
+    .by = c(letter, shape),
+    value = value_grid
+  ) |>
+  dplyr::mutate(density = dbeta(value, shape, shape_total - shape))
+letter_colors <- c("#0072B2", "#D55E00", "#009E73")
+value_label <- "Probability of the letter"
+density_label <- "Density"
+legend_label <- "Letter"
+
+letter_densities |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = value,
+    y = density,
+    color = letter,
+    linetype = letter
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::scale_color_manual(
+    name = legend_label,
+    values = letter_colors
+  ) +
+  ggplot2::scale_linetype_discrete(name = legend_label) +
+  ggplot2::labs(
+    x = value_label,
+    y = density_label
+  ) +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+The [density of](#def-pdf) the [probability](#def-probability) of each letter.
+
+:::
+
+```{r}
+#| include: false
+# The numbers in the alt text.
+peaks <-
+  letter_densities |>
+  dplyr::slice_max(density, by = letter)
+peak_values <- peaks$value
+peak_text <- c(0.125, 0.25, 0.5)
+peak_heights <- peaks$density
+height_changes <- diff(peak_heights)
+stopifnot(
+  abs(peak_values - peak_text) < 1e-9,
+  height_changes < 0
+)
+```
+
+:::

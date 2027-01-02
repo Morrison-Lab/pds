@@ -1,0 +1,17 @@
+::: {#exm-dirichlet-order}
+#### The letters of a machine in another order
+<!-- no-figure: the example only puts three letters in another order -->
+<!-- check-literal-math-letters: ignore-file -->
+<!-- Q with an index is a random variable, and q with an index is its value. -->
+
+In @exm-dirichlet-dist,
+the [probabilities](#def-probability) $Q_1$, $Q_2$, and $Q_3$ of the letters a, b, and c have the [Dirichlet distribution](#def-dirichlet-dist) with shapes $2$, $3$, and $5$.
+Put the letters in the order c, a, b.
+@thm-dirichlet-order says that $Q_3$, $Q_1$, and $Q_2$ have the Dirichlet distribution with shapes $5$, $2$, and $3$.
+The [joint density of](#def-joint-pdf) $Q_3$ and $Q_1$ is:
+
+$$
+\pdf(q_3, q_1) = 7560 \, q_3^4 \, q_1 \, (1 - q_3 - q_1)^2, \quad (q_3, q_1) \in D_3
+$$ {#eq-exm-dirichlet-order}
+
+:::
