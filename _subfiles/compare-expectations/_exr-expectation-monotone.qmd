@@ -1,0 +1,15 @@
+::: {#exr-expectation-monotone}
+#### The larger of two dice
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is the first die, and M is the larger of two dice. -->
+<!-- no-figure: the answer is one inequality -->
+
+Roll two fair six-sided dice.
+Let $X$ be the number on the first die,
+and let $M$ be the larger of the two numbers.
+The [expectation of](#def-expectation) $X$ is $3.5$.
+
+Without finding the [distribution](#def-distribution) of $M$,
+show that its [expectation](#def-expectation) is at least $3.5$.
+
+:::

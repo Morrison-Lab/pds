@@ -100,7 +100,28 @@ format:
 
 {{< include pds/_subfiles/_thm-sample-mean-expectation.qmd >}}
 
-# The absolute value of an expectation
+# Comparing expectations {#sec-compare-expectations}
+
+## One random variable that is never larger than another {#sec-never-larger}
+
+This section compares the [expectations](#def-expectation) of two [random variables](#def-random-variable)
+when one is never larger than the other.
+
+{{< include pds/_subfiles/compare-expectations/_exr-expectation-monotone.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/compare-expectations/_sol-expectation-monotone.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/compare-expectations/_thm-expectation-monotone.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/compare-expectations/_exm-expectation-monotone.qmd >}}
+
+## The absolute value of an expectation
 
 <!-- No slidebreak here: the heading shares its slide with the exr-abs-expectation div. -->
 
@@ -135,6 +156,34 @@ format:
 {{< slidebreak >}}
 
 {{< include pds/_subfiles/zero-mean/_exm-zero-mean.qmd >}}
+
+# Values at or below the mean {#sec-both-sides-of-mean}
+
+A [random variable](#def-random-variable) cannot always be larger than its mean.
+This section uses that fact to show that at least one [outcome](#def-experiment-outcome) gives a value at or below the mean,
+without finding the outcome.
+
+{{< include pds/_subfiles/compare-expectations/_exr-both-sides-of-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/compare-expectations/_sol-both-sides-of-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/compare-expectations/_thm-both-sides-of-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/compare-expectations/_exm-both-sides-of-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/compare-expectations/_thm-outcome-at-most-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/compare-expectations/_exm-outcome-at-most-mean.qmd >}}
 
 # Further reading
 

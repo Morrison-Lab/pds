@@ -1,0 +1,113 @@
+::: {#exm-outcome-at-most-mean}
+#### Two teams that separate at least half of the friendships
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is the number of friendships inside a team, and the letters A to E name people. -->
+
+Five people are $A$, $B$, $C$, $D$, and $E$.
+They have six friendships: $AB$, $BC$, $CD$, $DE$, $EA$, and $AC$.
+A friendship is inside a team when both friends are on that team.
+A teacher wants two teams that leave at most three of these friendships inside a team.
+Is that possible?
+
+Flip a fair coin for each person to choose a team,
+with [independent](#def-indpt) flips.
+Two friends are on the same team with [probability](#def-probability) $\frac{1}{2}$.
+Let $X$ be the number of friendships inside a team,
+and let $X_i$ be $1$ if friendship $i$ is inside a team and $0$ if it is not.
+Their [expectations](#def-expectation) give the mean of $X$:
+
+$$
+\ba
+\E{X}
+&= \E{\sumto{i}{6} X_i}
+&& \text{(count the friendships)} \\
+&= \sumto{i}{6} \E{X_i}
+&& \text{(@lem-linearity-finite-sum)} \\
+&= \sumto{i}{6} \frac{1}{2}
+&& \text{(@thm-bernoulli-mean)} \\
+&= 3
+&& \text{(six terms)}
+\ea
+$$ {#eq-exm-outcome-at-most-mean}
+
+@thm-outcome-at-most-mean with $c = 3$ says that some [outcome](#def-experiment-outcome) of the flips leaves at most three friendships inside a team.
+So the teams exist,
+although the calculation does not name them.
+The same kind of calculation shows that many other objects are possible [@wikipedia_probabilistic_method].
+
+@fig-outcome-at-most-mean counts these friendships for each of the $2^5 = 32$ outcomes of the flips.
+The best of them leave only one friendship inside a team.
+
+::: {#fig-outcome-at-most-mean}
+
+```{r}
+#| fig-height: 3.5
+#| fig-width: 6
+#| fig-alt: >-
+#|   Bar chart of the number of outcomes against the number of
+#|   friendships inside a team. The bars are 4 outcomes at 1, 6 at 2,
+#|   12 at 3, 8 at 4, and 2 at 6. A dashed vertical line marks the
+#|   mean, 3.
+team <- 0:1
+team_choices <- tidyr::expand_grid(
+  A = team,
+  B = team,
+  C = team,
+  D = team,
+  E = team
+)
+friend_counts <- team_choices |>
+  dplyr::mutate(
+    together = (A == B) + (B == C) + (C == D) +
+      (D == E) + (E == A) + (A == C)
+  )
+mean_together <- mean(friend_counts$together)
+pair_breaks <- 0:6
+pair_limits <- c(-0.5, 6.5)
+together_label <- "Friendships inside a team"
+outcomes_label <- "Number of outcomes"
+
+friend_counts |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = together) +
+  ggplot2::geom_bar(
+    fill = "#0072B2",
+    width = 0.7
+  ) +
+  ggplot2::geom_vline(
+    xintercept = mean_together,
+    linetype = "dashed"
+  ) +
+  ggplot2::scale_x_continuous(
+    breaks = pair_breaks,
+    limits = pair_limits
+  ) +
+  ggplot2::labs(
+    x = together_label,
+    y = outcomes_label
+  ) +
+  ggplot2::theme_minimal()
+```
+
+Each of the [outcomes](#def-experiment-outcome) has the same [probability](#def-probability).
+The dashed vertical mark is the mean, $3$.
+Some outcomes give a count at or below it,
+and some give a count at or above it.
+
+:::
+
+```{r}
+#| include: false
+# The numbers in the text and the alt text.
+together_counts <- dplyr::count(friend_counts, together)
+counted_pairs <- c(1, 2, 3, 4, 6)
+counted_outcomes <- c(4, 6, 12, 8, 2)
+stopifnot(
+  mean_together == 3,
+  nrow(team_choices) == 32,
+  together_counts$together == counted_pairs,
+  together_counts$n == counted_outcomes
+)
+```
+
+:::

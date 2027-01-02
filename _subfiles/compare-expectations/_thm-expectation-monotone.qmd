@@ -1,0 +1,51 @@
+::: {#thm-expectation-monotone}
+#### The expectation of a random variable is at most the expectation of any variable that is never smaller
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X and Y are any random variables, D is their difference, and x is a value of it. -->
+
+Let $X$ and $Y$ be [random variables](#def-random-variable) with defined [expectations](#def-expectation).
+Let $X$ be at most $Y$ with [probability](#def-probability) $1$.
+The [expectation](#def-expectation) $\E{X}$ is at most the expectation $\E{Y}$
+[@billingsley1995probability, {Theorem 16.1}]:
+
+$$
+\E{X} \le \E{Y}
+$$ {#eq-expectation-monotone}
+
+:::
+
+::: proof
+
+Let $D = Y - X$.
+Its [expectation](#def-expectation) is defined, by @thm-linearity-expectation.
+$D$ is at least $0$ with [probability](#def-probability) $1$,
+so its [distribution](#def-distribution) gives the negative numbers the probability $0$.
+They add nothing to the [integral](@mds:def-integral) in @eq-expectation:
+
+$$
+\ba
+\E{D}
+&= \int_{\reals} x \, \Pr(D \in dx)
+&& \text{(@eq-expectation)} \\
+&= \int_{[0, \infty)} x \, \Pr(D \in dx)
+&& \text{(} \Pr(D < 0) = 0 \text{)} \\
+&\ge 0
+&& \text{(} x \ge 0 \text{ on } [0, \infty) \text{)}
+\ea
+$$ {#eq-expectation-monotone-difference}
+
+Linearity then compares the two [expectations](#def-expectation):
+
+$$
+\ba
+\E{Y} - \E{X}
+&= \E{Y - X}
+&& \text{(@thm-linearity-expectation)} \\
+&= \E{D}
+&& \text{(} D = Y - X \text{)} \\
+&\ge 0
+&& \text{(@eq-expectation-monotone-difference)}
+\ea
+$$ {#eq-expectation-monotone-proof}
+
+:::

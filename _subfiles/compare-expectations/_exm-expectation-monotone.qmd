@@ -1,0 +1,132 @@
+::: {#exm-expectation-monotone}
+#### A parking garage that rounds up
+<!-- check-literal-math-letters: ignore-file -->
+<!-- T is the time that a car stays, and R is the rounded time that its driver pays for. -->
+
+A parking garage rounds each stay up to a whole number of hours.
+Let $T$ be the number of hours that a car stays,
+and let $R$ be the number of hours that its driver pays for.
+Rounding up adds less than one hour,
+so $T \le R$ and $R \le T + 1$,
+as @fig-expectation-monotone shows.
+
+Let the mean stay be $\E{T} = 2.4$ hours.
+The paid time $R$ is never negative and is at most $T + 1$,
+so its [expectation](#def-expectation) is defined too.
+@thm-expectation-monotone applies to $T$ and $R$,
+and then to $R$ and $T + 1$:
+
+$$
+\ba
+2.4
+&= \E{T}
+&& \text{(given)} \\
+&\le \E{R}
+&& \text{(} T \le R \text{)} \\
+&\le \E{T + 1}
+&& \text{(} R \le T + 1 \text{)} \\
+&= \E{T} + 1
+&& \text{(@thm-linearity-expectation)} \\
+&= 3.4
+&& \text{(} \E{T} = 2.4 \text{)}
+\ea
+$$ {#eq-exm-expectation-monotone}
+
+The mean number of paid hours is in $[2.4, 3.4]$.
+These two numbers use only the mean of $T$,
+and no other fact about its [distribution](#def-distribution).
+
+::: {#fig-expectation-monotone}
+
+```{r}
+#| fig-height: 3.5
+#| fig-width: 6
+#| fig-alt: >-
+#|   Three graphs against the length of a stay from 0 to 4 hours. The
+#|   paid time has flat pieces at heights 1, 2, 3 and 4. It jumps after
+#|   stays of 1, 2 and 3 hours, and each piece holds its right end. It
+#|   lies between the length of the stay and that length plus one.
+whole_hours <- 1:4
+stairs <- tibble::tibble(
+  from = whole_hours - 1,
+  to = whole_hours,
+  paid = whole_hours
+)
+length_name <- "length of the stay"
+paid_name <- "paid time"
+longer_name <- "length of the stay plus one"
+stay_range <- c(0, 4)
+length_graph <- tibble::tibble(
+  stay = stay_range,
+  hours = stay_range,
+  quantity = length_name
+)
+longer_graph <- tibble::tibble(
+  stay = stay_range,
+  hours = stay_range + 1,
+  quantity = longer_name
+)
+outer_graphs <- dplyr::bind_rows(length_graph, longer_graph)
+quantity_colors <- c("#0072B2", "#D55E00", "#000000")
+stay_label <- "Length of the stay (hours)"
+hours_label <- "Hours"
+
+outer_graphs |>
+  ggplot2::ggplot() +
+  ggplot2::geom_line(
+    ggplot2::aes(
+      x = stay,
+      y = hours,
+      color = quantity
+    )
+  ) +
+  ggplot2::geom_segment(
+    data = stairs,
+    mapping = ggplot2::aes(
+      x = from,
+      xend = to,
+      y = paid,
+      yend = paid,
+      color = paid_name
+    ),
+    linewidth = 1
+  ) +
+  ggplot2::geom_point(
+    data = stairs,
+    mapping = ggplot2::aes(
+      x = to,
+      y = paid,
+      color = paid_name
+    ),
+    size = 2
+  ) +
+  ggplot2::geom_point(
+    data = stairs,
+    mapping = ggplot2::aes(
+      x = from,
+      y = paid,
+      color = paid_name
+    ),
+    shape = 21,
+    fill = "white",
+    size = 2
+  ) +
+  ggplot2::scale_color_manual(
+    name = NULL,
+    values = quantity_colors
+  ) +
+  ggplot2::labs(
+    x = stay_label,
+    y = hours_label
+  ) +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+The paid time lies between the length of the stay and that length plus one hour.
+A filled dot marks an end that belongs to the flat piece,
+and an open dot marks an end that does not.
+
+:::
+
+:::

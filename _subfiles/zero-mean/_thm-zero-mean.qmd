@@ -38,7 +38,7 @@ Its mean [is the probability](#thm-bernoulli-mean) of $A_n$.
 If $A_n$ happens, then $X$ is at least $\frac{1}{n}$.
 If it does not happen, then $X$ is at least $0$.
 So $X - \frac{1}{n} \indic{A_n}$ is never negative,
-and neither is its mean:
+and [neither is its mean](#thm-expectation-monotone):
 
 $$
 \ba

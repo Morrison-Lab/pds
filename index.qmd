@@ -50,7 +50,9 @@ Some key results are listed here, organized by topic:
   the [definition](#def-markov-chain), the [transition matrix](#def-transition-matrix),
   and [stationary distributions](#def-stationary-distribution)
 - [Expectation](expectation.qmd):
-  expectation, LOTUS, and linearity
+  expectation, LOTUS, and linearity,
+  with the [comparison of two expectations](#thm-expectation-monotone)
+  and an [outcome at or below the mean](#thm-outcome-at-most-mean)
 - [Jensen's inequality](jensens-inequality.qmd): <!-- check-title-references: allow: this list names pages -->
   the [inequality](#thm-jensen-expectation) for a [convex function](@mds:def-convex-function) of a random variable,
   and [when its two sides are equal](#thm-jensen-equality)

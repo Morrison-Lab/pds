@@ -1,0 +1,11 @@
+::: {#exr-both-sides-of-mean}
+#### Four prizes above their mean
+<!-- no-figure: the answer is a short argument about one total -->
+
+A raffle has four tickets,
+and each ticket has a prize.
+The mean of the four prizes is 20 dollars.
+
+Can all four prizes be more than 20 dollars?
+
+:::
