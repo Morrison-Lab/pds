@@ -1,0 +1,27 @@
+::: {#sol-wasserstein-dice}
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p and q are the distributions of the two dice, X and Y are the two rolls. -->
+
+Let $X$ be the fair roll and $Y$ the loaded roll,
+with [distributions](#def-distribution) $p$ and $q$.
+Every face below $6$ has less [probability](#def-probability) on the loaded die,
+so the [CDF](#def-cdf) of the loaded die is never above the CDF of the fair die.
+@cor-wasserstein-distance-ordered-cdfs then gives the [difference](@mds:def-signed-difference) of the [means](#def-expectation):
+
+$$
+\ba
+\wassdistf{1}{p}{q}
+&= \E{Y} - \E{X}
+&& \text{(ordered CDFs)} \\
+&= \paren{(1 + 2 + 3 + 4 + 5) \cd \tfrac{2}{15} + 6 \cd \tfrac{1}{3}} - \tfrac{7}{2}
+&& \text{(two means)} \\
+&= 4 - \tfrac{7}{2}
+&& \text{(add)} \\
+&= \tfrac{1}{2}
+&& \text{(subtract)}
+\ea
+$$ {#eq-sol-wasserstein-dice}
+
+The [Wasserstein distance](#def-wasserstein-distance) is $\tfrac{1}{2}$.
+
+:::

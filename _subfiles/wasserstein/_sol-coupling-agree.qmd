@@ -1,0 +1,32 @@
+::: {#sol-coupling-agree}
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is the flip of the fair coin, and Y is the flip of the biased coin. -->
+
+Let $X$ be the flip of the fair coin,
+and let $Y$ be the flip of the biased coin,
+with heads as $1$ and tails as $0$.
+The flips agree if both are heads or both are tails.
+Both are heads only if the fair coin is,
+and both are tails only if the biased coin is.
+An [event](#def-event) that contains another is at least as probable,
+by @cor-probability-finitely-additive:
+
+$$
+\ba
+\Prf{X = Y}
+&= \Prf{X = 1, \ Y = 1} + \Prf{X = 0, \ Y = 0}
+&& \text{(two ways to agree)} \\
+&\le \Prf{X = 1} + \Prf{Y = 0}
+&& \text{(larger events)} \\
+&= \tfrac{1}{2} + \tfrac{1}{10}
+&& \text{(the two coins)} \\
+&= \tfrac{3}{5}
+&& \text{(add)}
+\ea
+$$ {#eq-sol-coupling-agree}
+
+In the [coupling](#def-coupling) with the most overlap in @fig-coupling-coins,
+the flips agree with [probability](#def-probability) $0.1 + 0.5 = 0.6$.
+So the largest probability is $\tfrac{3}{5}$.
+
+:::

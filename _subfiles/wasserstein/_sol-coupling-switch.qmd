@@ -1,0 +1,36 @@
+::: {#sol-coupling-switch}
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p and q are two probability mass functions, and X and Y are the two linked variables. -->
+
+The value $1$ has too much [probability](#def-probability) under $p$,
+and the value $2$ has too little,
+by $\tfrac{1}{4}$ each.
+Draw $X$ from $p$.
+If $X = 1$,
+flip a fair coin:
+let $Y = 2$ for heads,
+and let $Y = 1$ for tails.
+If $X$ is $2$ or $3$,
+let $Y = X$.
+
+Then $Y$ has the [probability mass function](#def-pmf) $q$:
+
+$$
+\ba
+\Prf{Y = 1} &= \tfrac{1}{2} \cd \tfrac{1}{2}
+&& \text{(} X = 1 \text{ and tails)} \\
+&= \tfrac{1}{4}
+&& \text{(multiply)} \\
+\Prf{Y = 2} &= \tfrac{1}{4} + \tfrac{1}{2} \cd \tfrac{1}{2}
+&& \text{(} X = 2 \text{, or } X = 1 \text{ and heads)} \\
+&= \tfrac{1}{2}
+&& \text{(add)} \\
+\Prf{Y = 3} &= \tfrac{1}{4}
+&& \text{(} X = 3 \text{)}
+\ea
+$$ {#eq-sol-coupling-switch}
+
+The two variables differ only for $X = 1$ and heads,
+which has probability $\tfrac{1}{2} \cd \tfrac{1}{2} = \tfrac{1}{4}$.
+
+:::

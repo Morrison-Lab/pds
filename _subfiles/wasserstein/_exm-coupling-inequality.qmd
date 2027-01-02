@@ -1,0 +1,28 @@
+::: {#exm-coupling-inequality}
+#### Independent flips of the two coins differ more often than they must
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p and q are the distributions of the two coins, X and Y are the two flips. -->
+<!-- no-figure: the example adds two products, and there is nothing to plot -->
+
+The [total variation distance](#def-tv-distance) between the two coins of @exm-coupling-coins is $\tfrac{2}{5}$,
+as @exm-tv-distance-coins shows.
+Flip the two coins [independently](#def-indpt):
+
+$$
+\ba
+\Prf{X \ne Y}
+&= \Prf{X = 1} \cd \Prf{Y = 0} + \Prf{X = 0} \cd \Prf{Y = 1}
+&& \text{(independence)} \\
+&= \tfrac{1}{2} \cd \tfrac{1}{10} + \tfrac{1}{2} \cd \tfrac{9}{10}
+&& \text{(the two coins)} \\
+&= \tfrac{1}{2}
+&& \text{(add)}
+\ea
+$$ {#eq-exm-coupling-inequality}
+
+@thm-coupling-inequality names the values $1$ and $2$ instead of $0$ and $1$.
+New names do not change how often the flips differ,
+so @thm-coupling-inequality also covers the two coins.
+The [probability](#def-probability) $\tfrac{1}{2}$ is indeed at least $\tfrac{2}{5}$.
+
+:::

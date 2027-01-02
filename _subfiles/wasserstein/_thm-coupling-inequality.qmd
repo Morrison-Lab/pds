@@ -1,0 +1,44 @@
+::: {#thm-coupling-inequality}
+#### The coupling inequality: two linked variables differ at least as often as the total variation distance
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p and q are any two probability mass functions, and X and Y are any two linked variables. -->
+
+Let $p$ and $q$ be [probability mass functions](#def-pmf) on $\set{1, \ldots, K}$.
+Let $X$ and $Y$ be the two variables of any [coupling](#def-coupling) of $p$ and $q$.
+The [probability](#def-probability) $\Prf{X \ne Y}$ that they differ is at least the [total variation distance](#def-tv-distance) between $p$ and $q$
+[@wikipedia_total_variation]:
+
+$$
+\Prf{X \ne Y} \ge \tvdistf{p}{q}
+$$ {#eq-coupling-inequality}
+
+:::
+
+::: proof
+
+Let $A$ be any [subset of](@mcs:def-subset) $\set{1, \ldots, K}$.
+If $X$ is in $A$ and $Y$ is not,
+then $X$ and $Y$ differ.
+If one [event](#def-event) is inside another,
+the larger event is the smaller one plus a part that does not overlap it.
+@cor-probability-finitely-additive then makes the larger event at least as probable:
+
+$$
+\ba
+\Prf{X \in A}
+&= \Prf{X \in A, \ Y \in A} + \Prf{X \in A, \ Y \notin A}
+&& \text{(split by } Y \text{)} \\
+&\le \Prf{Y \in A} + \Prf{X \ne Y}
+&& \text{(larger events)}
+\ea
+$$ {#eq-prf-coupling-inequality}
+
+So $\Prf{X \in A} - \Prf{Y \in A}$ is at most $\Prf{X \ne Y}$.
+The same reasoning with $X$ and $Y$ swapped shows that $\Prf{Y \in A} - \Prf{X \in A}$ is at most $\Prf{X \ne Y}$.
+The larger of these two numbers is $\abs{\Prf{X \in A} - \Prf{Y \in A}}$,
+so it is also at most $\Prf{X \ne Y}$.
+
+The [total variation distance](#def-tv-distance) is the [largest](@mds:def-maximum) of these [absolute values](@mds:def-absolute-value) over all $A$,
+so it is at most $\Prf{X \ne Y}$.
+
+:::

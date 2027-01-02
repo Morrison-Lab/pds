@@ -14,26 +14,24 @@ From @fig-coupling-coins, that probability is:
 - **[Independent](#def-indpt):** $0.45 + 0.05 = 0.5$
 - **Most overlap:** $0.4 + 0 = 0.4$
 
-No [coupling](#def-coupling) does better:
+No [coupling](#def-coupling) does better,
+by @thm-coupling-inequality.
+The [total variation distance](#def-tv-distance) between the two coins is $0.4$,
+as @exm-tv-distance-coins shows:
 
 $$
 \ba
 \E{\abs{X - Y}}
 &= \P(X \ne Y)
 && \text{(both are 0 or 1)} \\
-&\ge \P(Y = 1, X = 0)
-&& \text{(one of the two ways to differ)} \\
-&= \P(Y = 1) - \P(Y = 1, X = 1)
-&& \text{(additivity)} \\
-&\ge \P(Y = 1) - \P(X = 1)
-&& \text{(} \P(Y = 1, X = 1) \le \P(X = 1) \text{)} \\
-&= \tfrac{9}{10} - \tfrac{1}{2}
-&& \text{(the marginals are } q \text{ and } p \text{)} \\
-&= \tfrac{4}{10}
-&& \text{(subtract)}
+&\ge \tvdistf{p}{q}
+&& \text{(coupling inequality)} \\
+&= 0.4
+&& \text{(the two coins)}
 \ea
 $$ {#eq-wasserstein-distance-coins}
 
-So the [Wasserstein distance](#def-wasserstein-distance) is $\wassdistf{1}{p}{q} = 0.4$.
+The coupling with the most overlap has exactly this probability,
+so the [Wasserstein distance](#def-wasserstein-distance) is $\wassdistf{1}{p}{q} = 0.4$.
 
 :::

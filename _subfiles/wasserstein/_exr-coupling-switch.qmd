@@ -1,0 +1,11 @@
+::: {#exr-coupling-switch}
+#### A coupling that changes a value as rarely as possible
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p and q are two probability mass functions, and X and Y are the two linked variables. -->
+
+Let $p = (\tfrac{1}{2}, \tfrac{1}{4}, \tfrac{1}{4})$ and $q = (\tfrac{1}{4}, \tfrac{1}{2}, \tfrac{1}{4})$ be the [probability mass functions](#def-pmf) of @exm-tv-distance-three-outcomes,
+whose [total variation distance](#def-tv-distance) is $\tfrac{1}{4}$.
+
+Find a [coupling](#def-coupling) of $p$ and $q$ in which $X$ and $Y$ differ with [probability](#def-probability) $\tfrac{1}{4}$.
+
+:::

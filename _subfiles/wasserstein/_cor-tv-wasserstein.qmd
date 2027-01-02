@@ -1,0 +1,51 @@
+::: {#cor-tv-wasserstein}
+#### On the numbers 1 to K, the Wasserstein distance is between the total variation distance and K - 1 times it
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p and q are any two probability mass functions, and X and Y are two linked variables. -->
+
+Let $p$ and $q$ be [probability mass functions](#def-pmf) on $\set{1, \ldots, K}$.
+The [Wasserstein distance](#def-wasserstein-distance) between $p$ and $q$
+is at least their [total variation distance](#def-tv-distance)
+and at most $K - 1$ times it:
+
+$$
+\wassdistf{1}{p}{q} \in \sb{\tvdistf{p}{q}, \ (K - 1) \cd \tvdistf{p}{q}}
+$$ {#eq-tv-wasserstein}
+
+:::
+
+::: proof
+
+Take any [coupling](#def-coupling) of $p$ and $q$.
+If $X$ and $Y$ are equal,
+then $\abs{X - Y}$ is $0$.
+If they differ,
+then $\abs{X - Y}$ is at least $1$ and at most $K - 1$.
+The [indicator](@mds:def-indicator-function) $\indicp{X \ne Y}$ states both cases at once:
+
+$$
+\abs{X - Y} \in \sb{\indicp{X \ne Y}, \ (K - 1) \cd \indicp{X \ne Y}}
+$$ {#eq-prf-tv-wasserstein-indicator}
+
+The [mean](#def-expectation) of the indicator is the [probability](#def-probability) that $X$ and $Y$ differ,
+by @thm-bernoulli-mean.
+An [expectation](#def-expectation) keeps the order of two variables,
+so the mean of $\abs{X - Y}$ is between two multiples of that probability:
+
+$$
+\E{\abs{X - Y}} \in \sb{\Prf{X \ne Y}, \ (K - 1) \cd \Prf{X \ne Y}}
+$$ {#eq-prf-tv-wasserstein}
+
+**The [lower bound](@mds:def-lower-bound).**
+The left end of the [interval](@mcs:def-closed-interval) in @eq-prf-tv-wasserstein is at least $\tvdistf{p}{q}$ by @thm-coupling-inequality.
+So $\E{\abs{X - Y}}$ is at least $\tvdistf{p}{q}$ in every coupling,
+and so is its [infimum](@mds:def-infimum),
+the [Wasserstein distance](#def-wasserstein-distance).
+
+**The [upper bound](@mds:def-upper-bound).**
+Take the coupling of @thm-maximal-coupling,
+in which $\Prf{X \ne Y} = \tvdistf{p}{q}$.
+The right end of the interval in @eq-prf-tv-wasserstein is then $(K - 1) \cd \tvdistf{p}{q}$.
+The Wasserstein distance is at most $\E{\abs{X - Y}}$ in this coupling.
+
+:::

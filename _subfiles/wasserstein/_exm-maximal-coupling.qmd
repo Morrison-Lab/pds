@@ -1,0 +1,104 @@
+::: {#exm-maximal-coupling}
+#### A fair die passes for a loaded die on five rolls out of six
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p and q are the distributions of the two dice, X and Y are the two rolls. -->
+
+Let $p$ be the [distribution](#def-distribution) of a roll of a fair die.
+Let $q$ be the distribution of a roll of a loaded die,
+which shows $6$ with [probability](#def-probability) $\tfrac{1}{3}$
+and each other face with probability $\tfrac{2}{15}$.
+@thm-tv-distance-half-sum gives the [total variation distance](#def-tv-distance):
+
+$$
+\ba
+\tvdistf{p}{q}
+&= \tfrac{1}{2} \paren{5 \cd \abs{\tfrac{1}{6} - \tfrac{2}{15}} + \abs{\tfrac{1}{6} - \tfrac{1}{3}}}
+&& \text{(half the sum)} \\
+&= \tfrac{1}{2} \paren{5 \cd \tfrac{1}{30} + \tfrac{1}{6}}
+&& \text{(subtract)} \\
+&= \tfrac{1}{6}
+&& \text{(add)}
+\ea
+$$ {#eq-exm-maximal-coupling}
+
+@thm-maximal-coupling says that the two rolls can be linked so that they differ on only one roll in six.
+@fig-maximal-coupling shows that [coupling](#def-coupling).
+It has a short recipe:
+roll the fair die,
+keep a $6$,
+and turn any other face into a $6$ with probability $\tfrac{1}{5}$.
+
+:::{#fig-maximal-coupling}
+
+```{r}
+#| fig-alt: >-
+#|   A table of six rows for the fair die and six columns for the loaded die.
+#|   The cells on the diagonal are dark, with 4/30 for the faces 1 to 5 and
+#|   5/30 for 6. In the last column, the rows 1 to 5 have 1/30 each. All other
+#|   cells are 0.
+#| fig-width: 5
+#| fig-height: 4.4
+
+face_names <- as.character(1:6)
+
+dice <-
+  tidyr::expand_grid(
+    fair = 1:6,
+    loaded = 1:6
+  ) |>
+  dplyr::mutate(
+    thirtieths = dplyr::case_when(
+      fair == 6 & loaded == 6 ~ 5,
+      fair == loaded ~ 4,
+      loaded == 6 ~ 1,
+      .default = 0
+    ),
+    cell = dplyr::if_else(
+      thirtieths == 0,
+      "0",
+      paste0(thirtieths, "/30")
+    ),
+    fair = factor(
+      fair,
+      levels = rev(face_names)
+    ),
+    loaded = factor(
+      loaded,
+      levels = face_names
+    )
+  )
+
+loaded_label <- "Loaded die (Y)"
+fair_label <- "Fair die (X)"
+
+dice_plot <-
+  dice |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = loaded,
+    y = fair
+  ) +
+  ggplot2::geom_tile(
+    mapping = ggplot2::aes(fill = thirtieths),
+    color = "white",
+    linewidth = 1
+  ) +
+  ggplot2::geom_text(mapping = ggplot2::aes(label = cell)) +
+  ggplot2::scale_fill_gradient(
+    low = "grey95",
+    high = "skyblue3"
+  ) +
+  ggplot2::labs(
+    x = loaded_label,
+    y = fair_label
+  ) +
+  ggplot2::theme(legend.position = "none")
+
+print(dice_plot)
+```
+
+[Joint probabilities](#def-joint-pmf) of the two rolls in the [coupling](#def-coupling) that makes them differ least often.
+
+:::
+
+:::

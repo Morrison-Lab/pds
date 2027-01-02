@@ -1,0 +1,18 @@
+The [total variation distance](#def-tv-distance) ignores how far apart the values are,
+and the [Wasserstein distance](#def-wasserstein-distance) uses it.
+If the total variation distance between two dice is small,
+must the Wasserstein distance between them be small too?
+
+{{< include /pds/_subfiles/wasserstein/_exr-wasserstein-dice.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/wasserstein/_sol-wasserstein-dice.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/wasserstein/_cor-tv-wasserstein.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/wasserstein/_exm-tv-wasserstein.qmd >}}

@@ -73,7 +73,8 @@ Some key results are listed here, organized by topic:
   [Jensen-Shannon divergence](divergences.qmd#def-js-divergence)
   and [total variation distance](divergences.qmd#def-tv-distance)
 - [Couplings and the Wasserstein distance](wasserstein-distance.qmd): <!-- check-title-references: allow -->
-  [couplings](#def-coupling) and the [Wasserstein distance](#def-wasserstein-distance)
+  [couplings](#def-coupling), [how often two linked variables must differ](#thm-maximal-coupling),
+  and the [Wasserstein distance](#def-wasserstein-distance)
   <!-- links by id alone (CLAUDE.md, "Cross-page references"): the qwx filter adds the page, wasserstein-distance.html, when the site renders -->
 - [Deviations and variance](variance-covariance.qmd): <!-- check-title-references: allow: this list names pages -->
   [deviations](#def-deviation), [variance](#def-variance), and [conditional variance](#def-cond-variance)

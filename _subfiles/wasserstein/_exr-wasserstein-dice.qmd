@@ -1,0 +1,8 @@
+::: {#exr-wasserstein-dice}
+#### Find the Wasserstein distance between a fair die and a loaded die
+
+Take the fair die and the loaded die of @exm-maximal-coupling.
+
+What is the [Wasserstein distance](#def-wasserstein-distance) between the [distributions](#def-distribution) of the two rolls?
+
+:::
