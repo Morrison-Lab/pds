@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 23:45:20 (PST)
+Last modified: 2027-01-02 00:29:57 (PST)
 
 # Welcome
 
@@ -42,6 +42,7 @@ These notes collect the probability that data science courses assume. Some key r
 - [Categorical and multinomial distributions](categorical-multinomial.llms.md): the [categorical](categorical-multinomial.llms.md#def-categorical-dist) and [multinomial](categorical-multinomial.llms.md#def-multinomial-dist) distributions, and the [covariance of two counts](categorical-multinomial.llms.md#thm-multinomial-covariance)
 - [Geometric distribution](geometric-distribution.llms.md): the [definition](geometric-distribution.llms.md#def-geometric-dist), its [memoryless property](geometric-distribution.llms.md#thm-geometric-memoryless), its [mean](geometric-distribution.llms.md#thm-geometric-mean), and its [entropy](geometric-distribution.llms.md#thm-geometric-entropy)
 - [Beta distribution](beta-distribution.llms.md): the [definition](beta-distribution.llms.md#def-beta-dist), its [mean](beta-distribution.llms.md#thm-beta-mean), and its [variance](beta-distribution.llms.md#thm-beta-variance), with the [rule of succession](beta-distribution.llms.md#thm-rule-of-succession) for coin tosses
+- [Dirichlet distribution](dirichlet-distribution.llms.md): the [definition](dirichlet-distribution.llms.md#def-dirichlet-dist), the [beta distribution of one variable](dirichlet-distribution.llms.md#thm-dirichlet-marginal), and its [mean](dirichlet-distribution.llms.md#thm-dirichlet-mean)
 - [Sums of independent random variables](sums.llms.md): the [PMF](sums.llms.md#thm-pmf-sum) and the [density](sums.llms.md#thm-density-sum) of a sum, the [convolution](sums.llms.md#def-convolution) of two functions, and sums of [Gaussian](sums.llms.md#thm-gaussian-sum) and [gamma](sums.llms.md#thm-gamma-sum) variables
 - [The largest and the smallest of independent variables](largest-smallest.llms.md): the [CDF of the largest](largest-smallest.llms.md#thm-cdf-largest), the [survival function of the smallest](largest-smallest.llms.md#thm-survival-smallest), the [smallest of several exponential times](largest-smallest.llms.md#thm-smallest-exponential), and [which of two comes first](largest-smallest.llms.md#thm-first-exponential)
 - [Chaos and probability](chaos.llms.md): the [doubling map](chaos.llms.md#def-doubling-map), [sensitive dependence on the start](chaos.llms.md#def-sensitive-dependence), and [how a rule without chance gives coin flips](chaos.llms.md#thm-doubling-coin-flips)

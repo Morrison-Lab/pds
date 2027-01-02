@@ -161,6 +161,10 @@
      "title": "Beta distribution"
     },
     {
+     "page": "dirichlet-distribution",
+     "title": "Dirichlet distribution"
+    },
+    {
      "page": "sums",
      "title": "Sums of independent random variables"
     },
@@ -3299,6 +3303,66 @@
    "title": "A sum of convergent sequences converges in probability to the sum of their limits",
    "external": false,
    "position": 1
+  },
+  {
+   "id": "pds/dirichlet-distribution#def-dirichlet-dist",
+   "site": "pds",
+   "page": "dirichlet-distribution",
+   "div": "def-dirichlet-dist",
+   "kind": "def",
+   "title": "Dirichlet distribution",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "pds/dirichlet-distribution#thm-dirichlet-integral",
+   "site": "pds",
+   "page": "dirichlet-distribution",
+   "div": "thm-dirichlet-integral",
+   "kind": "thm",
+   "title": "The gamma function gives the integral of a product of powers of numbers that add up to 1",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "pds/dirichlet-distribution#thm-dirichlet-marginal",
+   "site": "pds",
+   "page": "dirichlet-distribution",
+   "div": "thm-dirichlet-marginal",
+   "kind": "thm",
+   "title": "One variable of a Dirichlet distribution has a beta distribution",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "pds/dirichlet-distribution#thm-dirichlet-mean",
+   "site": "pds",
+   "page": "dirichlet-distribution",
+   "div": "thm-dirichlet-mean",
+   "kind": "thm",
+   "title": "The mean of one variable of a Dirichlet distribution is its share of the sum of the shapes",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "pds/dirichlet-distribution#thm-dirichlet-merge",
+   "site": "pds",
+   "page": "dirichlet-distribution",
+   "div": "thm-dirichlet-merge",
+   "kind": "thm",
+   "title": "Adding two variables of a Dirichlet distribution adds their shapes",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "pds/dirichlet-distribution#thm-dirichlet-order",
+   "site": "pds",
+   "page": "dirichlet-distribution",
+   "div": "thm-dirichlet-order",
+   "kind": "thm",
+   "title": "Variables with a Dirichlet distribution have a Dirichlet distribution in any other order",
+   "external": false,
+   "position": 2
   },
   {
    "id": "pds/distributions#cor-gamma-exponential",
@@ -10531,6 +10595,150 @@
   [
    "pds/delta-method#thm-sum-in-probability",
    "pds/random-variables#def-random-variable"
+  ],
+  [
+   "pds/dirichlet-distribution#def-dirichlet-dist",
+   "mcs/sets#def-integers"
+  ],
+  [
+   "pds/dirichlet-distribution#def-dirichlet-dist",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "pds/dirichlet-distribution#def-dirichlet-dist",
+   "mds/calculus-improper-integrals#def-gamma-function"
+  ],
+  [
+   "pds/dirichlet-distribution#def-dirichlet-dist",
+   "mds/measures-integrals#def-integral"
+  ],
+  [
+   "pds/dirichlet-distribution#def-dirichlet-dist",
+   "pds/dirichlet-distribution#thm-dirichlet-integral"
+  ],
+  [
+   "pds/dirichlet-distribution#def-dirichlet-dist",
+   "pds/joint-conditional#def-joint-pdf"
+  ],
+  [
+   "pds/dirichlet-distribution#def-dirichlet-dist",
+   "pds/joint-conditional#def-jointly-distributed"
+  ],
+  [
+   "pds/dirichlet-distribution#def-dirichlet-dist",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "pds/dirichlet-distribution#thm-dirichlet-integral",
+   "mcs/sets#def-integers"
+  ],
+  [
+   "pds/dirichlet-distribution#thm-dirichlet-integral",
+   "mcs/sets#def-set"
+  ],
+  [
+   "pds/dirichlet-distribution#thm-dirichlet-integral",
+   "mds/algebra-basics#def-power-exponent"
+  ],
+  [
+   "pds/dirichlet-distribution#thm-dirichlet-integral",
+   "mds/algebra-sums#def-ratio"
+  ],
+  [
+   "pds/dirichlet-distribution#thm-dirichlet-integral",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "pds/dirichlet-distribution#thm-dirichlet-integral",
+   "mds/calculus-improper-integrals#def-gamma-function"
+  ],
+  [
+   "pds/dirichlet-distribution#thm-dirichlet-integral",
+   "mds/measures-integrals#def-integral"
+  ],
+  [
+   "pds/dirichlet-distribution#thm-dirichlet-marginal",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "pds/dirichlet-distribution#thm-dirichlet-marginal",
+   "pds/beta-distribution#def-beta-dist"
+  ],
+  [
+   "pds/dirichlet-distribution#thm-dirichlet-marginal",
+   "pds/beta-distribution#def-beta-function"
+  ],
+  [
+   "pds/dirichlet-distribution#thm-dirichlet-marginal",
+   "pds/beta-distribution#thm-beta-function-gamma"
+  ],
+  [
+   "pds/dirichlet-distribution#thm-dirichlet-marginal",
+   "pds/dirichlet-distribution#def-dirichlet-dist"
+  ],
+  [
+   "pds/dirichlet-distribution#thm-dirichlet-marginal",
+   "pds/dirichlet-distribution#thm-dirichlet-merge"
+  ],
+  [
+   "pds/dirichlet-distribution#thm-dirichlet-marginal",
+   "pds/dirichlet-distribution#thm-dirichlet-order"
+  ],
+  [
+   "pds/dirichlet-distribution#thm-dirichlet-marginal",
+   "pds/random-variables#def-pdf"
+  ],
+  [
+   "pds/dirichlet-distribution#thm-dirichlet-mean",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "pds/dirichlet-distribution#thm-dirichlet-mean",
+   "pds/beta-distribution#def-beta-dist"
+  ],
+  [
+   "pds/dirichlet-distribution#thm-dirichlet-mean",
+   "pds/beta-distribution#thm-beta-mean"
+  ],
+  [
+   "pds/dirichlet-distribution#thm-dirichlet-mean",
+   "pds/dirichlet-distribution#def-dirichlet-dist"
+  ],
+  [
+   "pds/dirichlet-distribution#thm-dirichlet-mean",
+   "pds/dirichlet-distribution#thm-dirichlet-marginal"
+  ],
+  [
+   "pds/dirichlet-distribution#thm-dirichlet-mean",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/dirichlet-distribution#thm-dirichlet-merge",
+   "mcs/sets#def-integers"
+  ],
+  [
+   "pds/dirichlet-distribution#thm-dirichlet-merge",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "pds/dirichlet-distribution#thm-dirichlet-merge",
+   "pds/dirichlet-distribution#def-dirichlet-dist"
+  ],
+  [
+   "pds/dirichlet-distribution#thm-dirichlet-merge",
+   "pds/joint-conditional#def-joint-pdf"
+  ],
+  [
+   "pds/dirichlet-distribution#thm-dirichlet-order",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "pds/dirichlet-distribution#thm-dirichlet-order",
+   "pds/dirichlet-distribution#def-dirichlet-dist"
+  ],
+  [
+   "pds/dirichlet-distribution#thm-dirichlet-order",
+   "pds/joint-conditional#def-joint-pdf"
   ],
   [
    "pds/distributions#cor-gamma-exponential",

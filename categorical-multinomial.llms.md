@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 23:45:20 (PST)
+Last modified: 2027-01-02 00:29:57 (PST)
 
 # 1 The categorical distribution
 
