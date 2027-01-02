@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 15:57:54 (PST)
+Last modified: 2027-01-01 16:19:22 (PST)
 
 The total of two [independent](independence.llms.md#def-indpt) [random variables](random-variables.llms.md#def-random-variable) is a random variable too. This page finds its [distribution](random-variables.llms.md#def-distribution) from the distributions of the two parts.
 
@@ -515,7 +515,7 @@ The total of two [independent](independence.llms.md#def-indpt) [random variables
 > \end{aligned}
 > \tag{16}$$
 >
-> The second equality multiplies both sides of [Equation 14](#eq-gaussian-sum-square) by $-\tfrac{1}{2}$. The third equality uses [Theorem: The normal density integrates to 1](random-variables.llms.md#thm-normal-density) with [mean](expectation.llms.md#def-expectation) $a s / c$ and [variance](variance-covariance.llms.md#def-variance) $a b / c$. The last line is the density of ${\operatorname{N}\mathopen{}\left(0, c\right)\mathclose{}}$, so $U + V \sim {\operatorname{N}\mathopen{}\left(0, c\right)\mathclose{}}$.
+> The second equality multiplies both sides of [Equation 14](#eq-gaussian-sum-square) by $-\tfrac{1}{2}$. The third equality uses [Theorem: The normal density integrates to 1](random-variables.llms.md#thm-normal-density) with [mean](expectation.llms.md#def-expectation) $a s / c$ and [variance](variance-covariance.llms.md#def-variance) $a b / c$. So $U + V$ has the density of ${\operatorname{N}\mathopen{}\left(0, c\right)\mathclose{}}$.
 >
 > **The [means](expectation.llms.md#def-expectation).** $X + Y$ is $U + V$ plus the number $\mu_X + \mu_Y$, so [Theorem: Gaussian distributions are closed under affine transformations](cumulative-distributions.llms.md#thm-normal-affine) gives [Equation 13](#eq-gaussian-sum).
 
@@ -579,7 +579,7 @@ The total of two [independent](independence.llms.md#def-indpt) [random variables
 
 > **NOTE:**
 >
-> **Exercise 4 (No second call in the first hour)** Calls reach a help line at a [rate](distributions.llms.md#def-event-rate) of $2$ per hour. The time to the first call and the time from the first call to the second are [independent](independence.llms.md#def-indpt), and each has the [exponential distribution with rate](random-variables.llms.md#def-exponential) $2$.
+> **Exercise 4 (No second call in the first hour)** Calls reach a help desk at a [rate](distributions.llms.md#def-event-rate) of $2$ per hour. The time to the first call and the time from the first call to the second are [independent](independence.llms.md#def-indpt), and each has the [exponential distribution with rate](random-variables.llms.md#def-exponential) $2$.
 >
 > What is the [probability](probability-basics.llms.md#def-probability) that the second call comes after more than $1$ hour?
 
@@ -621,7 +621,7 @@ The total of two [independent](independence.llms.md#def-indpt) [random variables
 >
 > **Theorem 4 (The sum of two independent gamma variables with the same rate is gamma)**
 >
-> Let $X \sim {\operatorname{Gam}\mathopen{}\left(\alpha, {\lambda}\right)\mathclose{}}$ and $Y \sim {\operatorname{Gam}\mathopen{}\left(\beta, {\lambda}\right)\mathclose{}}$ be [independent](independence.llms.md#def-indpt) [random variables](random-variables.llms.md#def-random-variable). Then $X + Y$ has the [gamma distribution](distributions.llms.md#def-gamma) with the same [rate](distributions.llms.md#def-event-rate) ${\lambda}$, and its shape is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) $\alpha+ \beta$ of the two shapes:
+> Let $X$ and $Y$ be [independent](independence.llms.md#def-indpt) [random variables](random-variables.llms.md#def-random-variable) with $X \sim {\operatorname{Gam}\mathopen{}\left(\alpha, {\lambda}\right)\mathclose{}}$ and $Y \sim {\operatorname{Gam}\mathopen{}\left(\beta, {\lambda}\right)\mathclose{}}$. Then $X + Y$ has the [gamma distribution](distributions.llms.md#def-gamma) with the same [rate](distributions.llms.md#def-event-rate) ${\lambda}$, and its shape is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) $\alpha+ \beta$ of the two shapes:
 >
 > $$X + Y \sim {\operatorname{Gam}\mathopen{}\left(\alpha+ \beta, {\lambda}\right)\mathclose{}}
 > \tag{20}$$
@@ -739,9 +739,9 @@ The total of two [independent](independence.llms.md#def-indpt) [random variables
 > > print(calls_plot)
 > > ```
 > >
-> > [![Three panels of histograms with curves over them, for the time to the first, second, and third call. The first falls from a height near 2. The second peaks at half an hour, and the third has a lower peak at one hour. Each panel has a longer tail than the one before. Each curve follows its bars.](sums_files/figure-html/unnamed-chunk-6-1.png)](sums_files/figure-html/unnamed-chunk-6-1.png "Figure 6: Histograms of the times of the first three calls on 10,000 simulated days. The lines are the densities of {\operatorname{Gam}\mathopen{}\left(1, 2\right)\mathclose{}}, {\operatorname{Gam}\mathopen{}\left(2, 2\right)\mathclose{}}, and {\operatorname{Gam}\mathopen{}\left(3, 2\right)\mathclose{}}.")
+> > [![Three panels of histograms with curves over them, for the time to the first, second, and third call. The first falls from a height near 2. The second peaks at half an hour, and the third has a lower peak at one hour. Each panel has a longer tail than the one before. Each curve follows its bars.](sums_files/figure-html/unnamed-chunk-6-1.png)](sums_files/figure-html/unnamed-chunk-6-1.png "Figure 6: Histograms of the times of the first three calls on 10,000 simulated days. The curves are the densities of {\operatorname{Gam}\mathopen{}\left(1, 2\right)\mathclose{}}, {\operatorname{Gam}\mathopen{}\left(2, 2\right)\mathclose{}}, and {\operatorname{Gam}\mathopen{}\left(3, 2\right)\mathclose{}}.")
 > >
-> > Figure 6: Histograms of the times of the first three calls on 10,000 simulated days. The lines are the [densities](random-variables.llms.md#def-pdf) of ${\operatorname{Gam}\mathopen{}\left(1, 2\right)\mathclose{}}$, ${\operatorname{Gam}\mathopen{}\left(2, 2\right)\mathclose{}}$, and ${\operatorname{Gam}\mathopen{}\left(3, 2\right)\mathclose{}}$.
+> > Figure 6: Histograms of the times of the first three calls on 10,000 simulated days. The curves are the [densities](random-variables.llms.md#def-pdf) of ${\operatorname{Gam}\mathopen{}\left(1, 2\right)\mathclose{}}$, ${\operatorname{Gam}\mathopen{}\left(2, 2\right)\mathclose{}}$, and ${\operatorname{Gam}\mathopen{}\left(3, 2\right)\mathclose{}}$.
 >
 > The bin width is 0.1 hours because wider bins hide the steep fall in the first panel. The horizontal axis stops at 4 hours, because few third calls come later.
 

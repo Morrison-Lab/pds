@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 15:57:54 (PST)
+Last modified: 2027-01-01 16:19:22 (PST)
 
 # 1 Covariances of a random vector
 
