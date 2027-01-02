@@ -1,0 +1,40 @@
+::: {#sol-sent-answer}
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is the noise, and Z is a standard Gaussian variable. -->
+
+Let $X \sim \ndist{0, \tfrac{1}{4}}$ be the [noise](#rem-conditional-marginal-noise).
+Its [standard deviation](#def-sd) is $\tfrac{1}{2}$,
+so $Z \eqdef 2 X$ is a [standard Gaussian](#def-std-normal) variable.
+
+A sent no is read as a yes
+if $-1 + X$ is positive:
+
+$$
+\ba
+\Prf{-1 + X > 0}
+&= \Prf{Z > 2}
+&& \text{(multiply by 2)} \\
+&= 1 - \normcdf(2)
+&& \text{(complement)} \\
+&\approx 0.023
+&& \text{(evaluate)}
+\ea
+$$ {#eq-sol-sent-answer}
+
+A sent yes is read as a no
+if $X \le -1$.
+The [density of](#def-pdf) $X$ has the same value at $x$ and at $-x$,
+so this [probability](#def-probability) is also $0.023$.
+The receiver reads the wrong answer with probability $0.023$,
+whichever answer is sent.
+
+@mackay2003information [{Exercise 9.18}] asks for the same probability with letters in place of the numbers.
+
+```{r}
+#| include: false
+error_chance <- 1 - stats::pnorm(2)
+stated_gap <- abs(error_chance - 0.023)
+stopifnot(stated_gap < 5e-4)
+```
+
+:::

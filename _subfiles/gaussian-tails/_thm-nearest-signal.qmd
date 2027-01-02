@@ -1,0 +1,78 @@
+::: {#thm-nearest-signal}
+#### Noise moves a vector closer to another one with a probability that depends on the distance of the two
+<!-- check-literal-math-letters: ignore-file -->
+<!-- a and b are the two vectors, u is their difference, X is the noise, Y is the received vector, Z is a standard Gaussian variable, n is the number of entries, and d is the distance. -->
+
+Let $\va$ and $\vecf{b}$ be two [vectors](@lads:def-real-coordinate-space) with $n$ entries,
+at a positive [distance](@lads:def-euclidean-distance) $d$ from each other.
+Let $\vX$ be a [random vector](#def-random-vector) with $n$ [independent](#def-indpt) entries $X_\iobs \sim \ndist{0, \ss}$,
+and let $\vY \eqdef \va + \vX$.
+The [probability](#def-probability) $\Prf{\norm{\vY - \vecf{b}} \le \norm{\vY - \va}}$ that $\vY$ is at least as close to $\vecf{b}$ as to $\va$ is $1 - \normcdf\paren{d / (2 \sdpar)}$
+[@wikipedia_pairwise_error_probability]:
+
+$$
+\Prf{\norm{\vY - \vecf{b}} \le \norm{\vY - \va}} = 1 - \normcdf\paren{\frac{d}{2 \sdpar}}
+$$ {#eq-nearest-signal}
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+Let $\vu \eqdef \vecf{b} - \va$,
+which has [length](@lads:def-euclidean-norm) $d$.
+
+**Which values of the [noise](#rem-conditional-marginal-noise) matter.**
+The [vector](@lads:def-real-coordinate-space) $\vY - \va$ is $\vX$,
+and $\vY - \vecf{b}$ is $\vX - \vu$:
+
+$$
+\ba
+\normsq{\vY - \vecf{b}}
+&= \normsq{\vX - \vu}
+&& \text{(} \vY = \va + \vX \text{)} \\
+&= \normsq{\vX} - 2 \, \dprod{\vu}{\vX} + d^2
+&& \text{(multiply out)}
+\ea
+$$ {#eq-nearest-signal-square}
+
+The squared [distance](@lads:def-euclidean-distance) from $\vY$ to $\va$ is $\normsq{\vX}$.
+So $\vY$ is at least as close to $\vecf{b}$
+exactly if the [dot product](@lads:def-dot-product) $\dprod{\vu}{\vX}$ is at least $d^2 / 2$.
+
+**The [distribution](#def-distribution) of the dot product.**
+The dot product is the [sum](@mds:def-summation) of the terms $u_\iobs X_\iobs$.
+A term with $u_\iobs = 0$ adds nothing.
+Every term with $u_\iobs \ne 0$ [has the distribution](#thm-normal-affine) $\ndist{0, u_\iobs^2 \ss}$.
+The terms are [independent](#thm-indpt-functions).
+Add them one at a time.
+Each new term is [independent of the sum so far](#rem-indpt-groups),
+so the [sum rule for Gaussian variables](#thm-gaussian-sum) adds the [variances](#def-variance):
+
+$$
+\ba
+\sumin u_\iobs^2 \ss
+&= \normsq{\vu} \, \ss
+&& \text{(squared length)} \\
+&= d^2 \ss
+&& \text{(length } d \text{)}
+\ea
+$$ {#eq-nearest-signal-variance}
+
+So $Z \eqdef \dprod{\vu}{\vX} / (d \sdpar)$ is a [standard Gaussian](#def-std-normal) variable.
+
+**The [probability](#def-probability).**
+[Divide](@mds:def-quotient) both sides of the [inequality](@mcs:def-inequality) by $d \sdpar$:
+
+$$
+\ba
+\Prf{\dprod{\vu}{\vX} \ge \frac{d^2}{2}}
+&= \Prf{Z \ge \frac{d}{2 \sdpar}}
+&& \text{(divide by } d \sdpar \text{)} \\
+&= 1 - \normcdf\paren{\frac{d}{2 \sdpar}}
+&& \text{(} Z \text{ is continuous)}
+\ea
+$$ {#eq-nearest-signal-proof}
+
+:::

@@ -1,0 +1,126 @@
+::: {#exm-nearest-signal}
+#### Sending an answer more than once
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n is the number of times that the answer is sent, and d is the distance. -->
+
+The sender of @exr-sent-answer sends the same answer $n$ times.
+The wire is worse now:
+the [noise](#rem-conditional-marginal-noise) values are [independent](#def-indpt) with [variance](#def-variance) $1$.
+A yes is the [vector](@lads:def-real-coordinate-space) $(1, \ldots, 1)$,
+and a no is $(-1, \ldots, -1)$.
+Each of the $n$ entries differs by $2$,
+so the squared [distance](@lads:def-euclidean-distance) is $4 n$,
+and the distance is $d = 2 \sqrt{n}$.
+
+The receiver picks the closer one of the two vectors.
+@thm-nearest-signal says that it is wrong with [probability](#def-probability) $1 - \normcdf(\sqrt{n})$:
+
+- $0.159$ for $n = 1$
+- $0.079$ for $n = 2$
+- $0.0013$ for $n = 9$
+
+@fig-nearest-signal shows 400 simulated messages for $n = 2$
+when a yes is sent.
+Only the noise in the direction from one sent vector to the other matters.
+Noise that is [orthogonal](@lads:def-orthogonal-vectors) to this direction moves a received vector parallel to the dashed [line](@mds:def-affine-function) in the figure,
+and never across it.
+
+::: {#fig-nearest-signal}
+
+```{r}
+#| fig-height: 4.3
+#| fig-width: 5
+#| fig-alt: >-
+#|   Scatterplot of the first against the second received voltage. A cloud of
+#|   400 points surrounds the sent vector (1, 1). A dashed line with slope
+#|   minus 1 through the origin separates it from the other vector (-1, -1).
+#|   Most points are above the line, and a few are below it.
+set.seed(912)
+point_count <- 400
+first_noise <- stats::rnorm(point_count)
+second_noise <- stats::rnorm(point_count)
+first_voltage <- 1 + first_noise
+second_voltage <- 1 + second_noise
+is_wrong <- first_voltage + second_voltage <= 0
+readings <- ifelse(
+  test = is_wrong,
+  yes = "read as no",
+  no = "read as yes"
+)
+received <- tibble::tibble(
+  first = first_voltage,
+  second = second_voltage,
+  reading = readings
+)
+signals <- tibble::tribble(
+  ~first, ~second,
+  1, 1,
+  -1, -1
+)
+reading_colors <- c("#0072B2", "#D55E00")
+first_label <- "First received voltage"
+second_label <- "Second received voltage"
+
+received |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = first,
+    y = second
+  ) +
+  ggplot2::geom_abline(
+    intercept = 0,
+    slope = -1,
+    linetype = "dashed"
+  ) +
+  ggplot2::geom_point(
+    mapping = ggplot2::aes(
+      color = reading,
+      shape = reading
+    ),
+    alpha = 0.6
+  ) +
+  ggplot2::geom_point(
+    data = signals,
+    size = 4
+  ) +
+  ggplot2::scale_color_manual(
+    name = NULL,
+    values = reading_colors
+  ) +
+  ggplot2::scale_shape_discrete(name = NULL) +
+  ggplot2::coord_equal() +
+  ggplot2::labs(
+    x = first_label,
+    y = second_label
+  ) +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+Received [vectors](@lads:def-real-coordinate-space) for an answer that is sent two times.
+The two large dots are the vectors for yes and no,
+and the vectors on the dashed [line](@mds:def-affine-function) are equally far from both.
+
+:::
+
+```{r}
+#| include: false
+# The numbers in the text and the alt text.
+send_counts <- c(1, 2, 9)
+roots <- sqrt(send_counts)
+wrong_chances <- stats::pnorm(
+  roots,
+  lower.tail = FALSE
+)
+stated <- c(0.159, 0.079, 0.0013)
+errors <- abs(wrong_chances - stated)
+allowed <- c(5e-4, 5e-4, 1e-4)
+wrong_share <- mean(is_wrong)
+stopifnot(
+  errors < allowed,
+  wrong_share > 0.04,
+  wrong_share < 0.12
+)
+```
+
+:::

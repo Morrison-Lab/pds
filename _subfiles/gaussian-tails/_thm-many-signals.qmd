@@ -1,0 +1,45 @@
+::: {#thm-many-signals}
+#### If the possible vectors are far apart, noise rarely brings a sent vector closer to another one
+<!-- check-literal-math-letters: ignore-file -->
+<!-- a with an index is a possible vector, M is their number, X is the noise, Y is the received vector, n is the number of entries, j is an index, A with an index is an event, and d is a distance. -->
+
+Let $\va_1, \ldots, \va_M$ be $M \ge 2$ [vectors](@lads:def-real-coordinate-space) with $n$ entries each.
+Let $d$ be a positive number,
+and let every two of them have a [distance](@lads:def-euclidean-distance) of at least $d$.
+Let $\vX$ be a [random vector](#def-random-vector) with $n$ [independent](#def-indpt) entries $X_\iobs \sim \ndist{0, \ss}$,
+and let $\vY \eqdef \va_1 + \vX$.
+For each $j$ from $2$ to $M$,
+let $A_j$ be the [event](#def-event) that $\vY$ is at least as close to $\va_j$ as to $\va_1$.
+The [probability](#def-probability) $\Prf{\bigcup_{j = 2}^{M} A_j}$ that at least one of them happens is at most $\tfrac{M - 1}{2} \ef{-d^2 / (8 \ss)}$:
+
+$$
+\Prf{\bigcup_{j = 2}^{M} A_j} \le \frac{M - 1}{2} \ef{-\frac{d^2}{8 \ss}}
+$$ {#eq-many-signals}
+
+:::
+
+::: proof
+
+Let $d_j \ge d$ be the [distance](@lads:def-euclidean-distance) between $\va_1$ and $\va_j$.
+For one $j$,
+@thm-nearest-signal and @thm-gaussian-tail-half [bound](@mcs:def-bound) the [probability](#def-probability):
+
+$$
+\ba
+\Prf{A_j}
+&= 1 - \normcdf\paren{\frac{d_j}{2 \sdpar}}
+&& \text{(@thm-nearest-signal)} \\
+&\le \frac{1}{2} \ef{-\frac{d_j^2}{8 \ss}}
+&& \text{(@thm-gaussian-tail-half)} \\
+&\le \frac{1}{2} \ef{-\frac{d^2}{8 \ss}}
+&& \text{(} d_j \ge d \text{)}
+\ea
+$$ {#eq-many-signals-pair}
+
+There are $M - 1$ [events](#def-event) $A_j$.
+The [union bound](#thm-countable-union-bound) takes a [sequence](@mcs:def-sequence) of events,
+so add impossible events,
+which have probability $0$.
+The probability of at least one of the $M - 1$ events is then at most $M - 1$ times the bound in @eq-many-signals-pair.
+
+:::

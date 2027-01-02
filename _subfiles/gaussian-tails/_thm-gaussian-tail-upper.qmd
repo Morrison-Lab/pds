@@ -1,0 +1,40 @@
+::: {#thm-gaussian-tail-upper}
+#### A standard Gaussian variable is at least $z$ with a probability of at most its density at $z$ divided by $z$
+<!-- check-literal-math-letters: ignore-file -->
+<!-- Z is a standard Gaussian variable, z is a positive number, and u is the variable of integration. -->
+
+Let $Z$ have the [standard Gaussian distribution](#def-std-normal),
+with [density](#def-pdf) $\normpdf$.
+Let $z$ be a positive number.
+The [probability](#def-probability) $\Prf{Z \ge z}$ is at most $\normpdf(z) / z$
+[@wikipedia_q_function]:
+
+$$
+\Prf{Z \ge z} \le \frac{\normpdf(z)}{z}
+$$ {#eq-gaussian-tail-upper}
+
+:::
+
+::: proof
+
+The [density](#def-pdf) is $\normpdf(u) = \tfrac{1}{\sqrt{2 \pi}} \ef{-u^2 / 2}$.
+The [chain rule](@mds:thm-chain-rule) gives $-\normpdf$ the [derivative](@mds:def-derivative) $u \, \normpdf(u)$.
+For $u \ge z$ the number $u / z$ is at least $1$:
+
+$$
+\ba
+\Prf{Z \ge z}
+&= \int_z^{\infty} \normpdf(u) \, \diffl u
+&& \text{(integrate the density function)} \\
+&\le \int_z^{\infty} \frac{u}{z} \, \normpdf(u) \, \diffl u
+&& \text{(} u / z \ge 1 \text{)} \\
+&= \frac{1}{z} \paren{\normpdf(z) - 0}
+&& \text{(antiderivative } -\normpdf \text{)} \\
+&= \frac{\normpdf(z)}{z}
+&& \text{(multiply)}
+\ea
+$$ {#eq-gaussian-tail-upper-proof}
+
+The $0$ is the [limit](@mds:def-limit-at-infinity) of $\normpdf(u)$ for large $u$.
+
+:::

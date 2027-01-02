@@ -1,0 +1,29 @@
+::: {#exm-gaussian-tail-upper}
+#### The bound for a wrong answer is a fifth too large
+<!-- no-figure: the example compares two numbers -->
+<!-- check-literal-math-letters: ignore-file -->
+<!-- Z is a standard Gaussian variable. -->
+
+The [probability](#def-probability) of a wrong answer in @sol-sent-answer is $\Prf{Z > 2} \approx 0.0228$.
+The [density](#def-pdf) at $2$ is $\tfrac{1}{\sqrt{2 \pi}} \ef{-2} \approx 0.0540$.
+@thm-gaussian-tail-upper says that the probability is at most $\tfrac{0.0540}{2} = 0.0270$.
+This [bound](@mcs:def-bound) is about $19\%$ larger than the exact value.
+It needs no table and no computer program for $\normcdf$.
+
+```{r}
+#| include: false
+# The numbers in the text.
+exact_tail <- 1 - stats::pnorm(2)
+upper_tail <- stats::dnorm(2) / 2
+calculated <- c(
+  exact_tail,
+  upper_tail,
+  upper_tail / exact_tail
+)
+stated <- c(0.0228, 0.027, 1.19)
+errors <- abs(calculated - stated)
+allowed <- c(5e-5, 5e-5, 5e-3)
+stopifnot(errors < allowed)
+```
+
+:::

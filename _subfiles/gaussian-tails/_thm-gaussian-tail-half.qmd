@@ -1,0 +1,41 @@
+::: {#thm-gaussian-tail-half}
+#### A standard Gaussian variable is at least $z$ with a probability of at most half of $\ef{-z^2 / 2}$
+<!-- check-literal-math-letters: ignore-file -->
+<!-- Z is a standard Gaussian variable, z is a number, and u and t are variables of integration. -->
+
+Let $Z$ have the [standard Gaussian distribution](#def-std-normal).
+Let $z$ be a nonnegative number.
+The [probability](#def-probability) $\Prf{Z \ge z}$ is at most $\tfrac{1}{2} \ef{-z^2 / 2}$:
+
+$$
+\Prf{Z \ge z} \le \frac{1}{2} \ef{-\frac{z^2}{2}}
+$$ {#eq-gaussian-tail-half}
+
+:::
+
+::: proof
+
+Let $\normpdf$ be the [density of](#def-pdf) $Z$.
+Move the start of the [integral](@mds:def-integral) to $0$,
+and multiply out the [square](@mds:def-square) in the [exponent](@mds:def-power-exponent):
+
+$$
+\ba
+\Prf{Z \ge z}
+&= \int_z^{\infty} \normpdf(t) \, \diffl t
+&& \text{(integrate the density function)} \\
+&= \int_0^{\infty} \normpdf(z + u) \, \diffl u
+&& \text{(} t = z + u \text{)} \\
+&= \ef{-\frac{z^2}{2}} \int_0^{\infty} \ef{-z u} \, \normpdf(u) \, \diffl u
+&& \text{(} (z + u)^2 = z^2 + 2 z u + u^2 \text{)} \\
+&\le \ef{-\frac{z^2}{2}} \int_0^{\infty} \normpdf(u) \, \diffl u
+&& \text{(} \ef{-z u} \le 1 \text{)} \\
+&= \frac{1}{2} \ef{-\frac{z^2}{2}}
+&& \text{(half lies above 0)}
+\ea
+$$ {#eq-gaussian-tail-half-proof}
+
+In the last equality,
+[half of the probability](#exm-std-normal) lies above $0$.
+
+:::

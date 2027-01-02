@@ -1,0 +1,39 @@
+::: {#exm-gaussian-tail-half}
+#### The bound with the factor one half is exact at 0
+<!-- no-figure: the example compares single numbers -->
+<!-- check-literal-math-letters: ignore-file -->
+<!-- Z is a standard Gaussian variable, and z is a number. -->
+
+At $z = 0$ the [bound](@mcs:def-bound) of @thm-gaussian-tail-half is $\tfrac{1}{2}$,
+which is the exact [probability](#def-probability) $\Prf{Z \ge 0}$.
+The bound $\normpdf(z) / z$ of @thm-gaussian-tail-upper does not exist there.
+
+At $z = 2$ the bound of @thm-gaussian-tail-half is $\tfrac{1}{2} \ef{-2} \approx 0.068$.
+It is three times the exact value $0.023$ in @sol-sent-answer,
+and @thm-gaussian-tail-upper is closer with $0.027$.
+In general $\normpdf(z) / z$ is the smaller one of the two
+when $z$ is more than $\sqrt{2 / \pi} \approx 0.80$.
+
+The bound with $\tfrac{1}{2}$ is still useful for large $z$,
+because it is simpler.
+Its [logarithm](@mds:def-logarithm) is $-\tfrac{z^2}{2}$ minus a fixed number.
+The logarithm of $\normpdf(z) / z$ also has a term with $\log z$.
+
+```{r}
+#| include: false
+# The numbers in the text.
+half_bound <- exp(-2) / 2
+half_ratio <- half_bound / (1 - stats::pnorm(2))
+crossing <- sqrt(2 / pi)
+calculated <- c(
+  half_bound,
+  half_ratio,
+  crossing
+)
+stated <- c(0.068, 3, 0.8)
+errors <- abs(calculated - stated)
+allowed <- c(5e-4, 0.05, 5e-3)
+stopifnot(errors < allowed)
+```
+
+:::
