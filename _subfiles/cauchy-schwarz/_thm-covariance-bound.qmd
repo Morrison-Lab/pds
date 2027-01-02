@@ -1,0 +1,54 @@
+::: {#thm-covariance-bound}
+#### A covariance is at most the product of the standard deviations in absolute value
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X and Y are any two random variables, and U and V are their deviations. -->
+
+Let $X$ and $Y$ be [random variables](#def-random-variable)
+whose [squares](@mds:def-square) have [expectations](#def-expectation) $\E{X^2}$ and $\E{Y^2}$ that are less than $\infty$.
+Then their [covariance](#def-cov) $\Cov{X,Y}$ is a [real number](@mcs:def-real-numbers),
+and its [absolute value](@mds:def-absolute-value) is at most the product of their [standard deviations](#def-sd) $\SD{X}$ and $\SD{Y}$
+[@wikipedia_cauchy_schwarz]:
+
+$$
+\abs{\Cov{X,Y}} \le \SD{X} \cd \SD{Y}
+$$ {#eq-covariance-bound}
+
+:::
+
+::: proof
+
+*Both [expectations](#def-expectation) are [real numbers](@mcs:def-real-numbers).*
+Apply @thm-cauchy-schwarz-expectation to $X$ and the constant $1$.
+It gives $\E{\abs{X}} \le \sqrt{\E{X^2}}$, <!-- inline-ok -->
+which is less than $\infty$.
+So $\E{X}$ is a real number,
+and $\E{Y}$ is one for the same reason.
+
+*The [covariance](#def-cov) has the [bound](@mcs:def-bound).*
+Let $U \eqdef \devof{X}{\E{X}}$ and $V \eqdef \devof{Y}{\E{Y}}$ be the two [deviations](#def-deviation).
+By the [definition](@mcs:def-definition) of the [standard deviation](#def-sd),
+$\sqrt{\E{U^2}}$ is $\SD{X}$ and $\sqrt{\E{V^2}}$ is $\SD{Y}$.
+The [simplified expression for variance](#thm-variance) makes $\E{U^2}$ equal to $\E{X^2} - \sqf{\E{X}}$,
+which is less than $\infty$.
+The same is true of $\E{V^2}$,
+so @thm-cauchy-schwarz-expectation applies to $U$ and $V$.
+It shows that $\E{\abs{U V}}$ is less than $\infty$,
+so the [expectation of](#def-expectation) $U V$ is a real number.
+It is the covariance,
+and @thm-abs-expectation gives the first [inequality](@mcs:def-inequality):
+
+$$
+\ba
+\abs{\Cov{X,Y}}
+&= \abs{\E{U V}}
+&& \text{(definition of covariance)} \\
+&\le \E{\abs{U V}}
+&& \text{(absolute value of an expectation)} \\
+&\le \sqrt{\E{U^2}} \cd \sqrt{\E{V^2}}
+&& \text{(Cauchy-Schwarz inequality)} \\
+&= \SD{X} \cd \SD{Y}
+&& \text{(definition of standard deviation)}
+\ea
+$$ {#eq-covariance-bound-proof}
+
+:::

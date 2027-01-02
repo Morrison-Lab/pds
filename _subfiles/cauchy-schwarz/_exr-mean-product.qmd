@@ -1,0 +1,15 @@
+::: {#exr-mean-product}
+#### Ruling out a mean of a product
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X and Y are the errors of two instruments. -->
+<!-- no-figure: the answer is one number -->
+
+Let $X$ and $Y$ be the errors of two instruments for the same quantity,
+with $\E{X^2} = 4$ and $\E{Y^2} = 9$.
+A report says that $\E{XY} = 7$.
+
+A [square](@mds:def-square) such as $\paren{\frac{X}{2} - \frac{Y}{3}}^2$ is never negative.
+
+Use its [expectation](#def-expectation) to show that the report is wrong.
+
+:::

@@ -1,0 +1,25 @@
+::: {#sol-mean-product}
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X and Y are the errors of two instruments. -->
+
+The [random variable](#def-random-variable) $\paren{\frac{X}{2} - \frac{Y}{3}}^2$ is never negative,
+so its [expectation](#def-expectation) is not negative either:
+
+$$
+\ba
+0
+&\le \E{\paren{\frac{X}{2} - \frac{Y}{3}}^2}
+&& \text{(a square is not negative)} \\
+&= \E{\frac{X^2}{4} - \frac{XY}{3} + \frac{Y^2}{9}}
+&& \text{(expand the square)} \\
+&= \frac{\E{X^2}}{4} - \frac{\E{XY}}{3} + \frac{\E{Y^2}}{9}
+&& \text{(linearity of expectation)} \\
+&= 2 - \frac{\E{XY}}{3}
+&& \text{(substitute } 4 \text{ and } 9 \text{)}
+\ea
+$$ {#eq-sol-mean-product}
+
+So $\E{XY}$ is at most $6$.
+The reported value $7$ is too large.
+
+:::

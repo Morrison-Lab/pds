@@ -1,0 +1,71 @@
+::: {#thm-cauchy-schwarz-expectation}
+#### Cauchy-Schwarz inequality for random variables: the mean of an absolute product is at most the product of the root mean squares
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X and Y are any two random variables, and s and t are their root mean squares. -->
+
+Let $X$ and $Y$ be [random variables](#def-random-variable)
+whose [squares](@mds:def-square) have [expectations](#def-expectation) $\E{X^2}$ and $\E{Y^2}$ that are less than $\infty$.
+The [absolute value](@mds:def-absolute-value) $\abs{XY}$ of their product has a mean $\E{\abs{XY}}$
+that is at most the product of the [square roots](@mds:def-square-root) of $\E{X^2}$ and $\E{Y^2}$
+[@billingsley1995probability, {Equation 21.16}]
+[@wikipedia_cauchy_schwarz]:
+
+$$
+\E{\abs{XY}} \le \sqrt{\E{X^2}} \cd \sqrt{\E{Y^2}}
+$$ {#eq-cauchy-schwarz-expectation}
+
+:::
+
+::: proof
+
+Let $s \eqdef \sqrt{\E{X^2}}$ and $t \eqdef \sqrt{\E{Y^2}}$.
+
+*One of them is 0.*
+If $s = 0$,
+then $X^2$ is $0$ with [probability](#def-probability) $1$,
+by @thm-zero-mean.
+So $\abs{XY}$ is $0$ with probability $1$ too,
+and its mean is $0$ by @thm-zero-mean again.
+Both sides of @eq-cauchy-schwarz-expectation are then $0$.
+The case $t = 0$ is the same with $X$ and $Y$ exchanged.
+
+*Both are positive.*
+The [square](@mds:def-square) of $\frac{\abs{X}}{s} - \frac{\abs{Y}}{t}$ is never negative.
+[Expand](@mds:def-expand-product) it:
+
+$$
+\ba
+0
+&\le \paren{\frac{\abs{X}}{s} - \frac{\abs{Y}}{t}}^2
+&& \text{(a square is not negative)} \\
+&= \frac{X^2}{s^2} - \frac{2 \abs{XY}}{s t} + \frac{Y^2}{t^2}
+&& \text{(expand the square)}
+\ea
+$$ {#eq-cauchy-schwarz-expectation-square}
+
+Move the middle [term](@mds:def-term) to the other side and multiply by $\frac{1}{2}$:
+
+$$
+\frac{\abs{XY}}{s t} \le \frac{1}{2} \paren{\frac{X^2}{s^2} + \frac{Y^2}{t^2}}
+$$ {#eq-cauchy-schwarz-expectation-pointwise}
+
+The right side has an [expectation](#def-expectation) less than $\infty$.
+The left side is never negative and never larger than the right side.
+So its expectation is less than $\infty$ too.
+That expectation is at most the [expectation of](#def-expectation) the right side:
+
+$$
+\ba
+\frac{\E{\abs{XY}}}{s t}
+&\le \frac{1}{2} \paren{\frac{\E{X^2}}{s^2} + \frac{\E{Y^2}}{t^2}}
+&& \text{(linearity of expectation)} \\
+&= \frac{1}{2} (1 + 1)
+&& \text{(definitions of } s \text{ and } t \text{)} \\
+&= 1
+&& \text{(add)}
+\ea
+$$ {#eq-cauchy-schwarz-expectation-scaled}
+
+Multiply both sides by $s t$.
+
+:::

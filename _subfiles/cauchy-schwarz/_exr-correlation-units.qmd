@@ -1,0 +1,13 @@
+::: {#exr-correlation-units}
+#### Finding the correlation of one temperature in two units
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X and Y are one temperature in degrees Celsius and in degrees Fahrenheit. -->
+<!-- no-figure: the answer is one number -->
+
+Let $X$ be the temperature in Celsius at noon on a [random](#def-random-choice) day,
+with [variance](#def-variance) $\Var{X} = 25$.
+The same temperature in Fahrenheit is $Y = 32 + 1.8 X$.
+
+Compute the [correlation](#def-correlation) $\Cor{X,Y}$.
+
+:::

@@ -81,7 +81,8 @@ Some key results are listed here, organized by topic:
 - [Covariance and correlation](covariance.qmd): <!-- check-title-references: allow: this list names pages -->
   [covariance](#def-cov), [correlation](#def-correlation), and [conditional covariance](#def-cond-cov)
 - [Covariance matrices](covariance-matrix.qmd): <!-- check-title-references: allow: this list names pages -->
-  the [covariance matrix](#def-cov-vec-x) of a [random vector](#def-random-vector) and its [inverse](#def-precision-matrix)
+  the [covariance matrix](#def-cov-vec-x) of a [random vector](#def-random-vector) and its [inverse](#def-precision-matrix),
+  and the [Cauchy-Schwarz inequality](#thm-cauchy-schwarz-expectation)
 - [Moments](moments.qmd): <!-- check-title-references: allow: this list names pages -->
   [moments](#def-moment) and [moment generating functions](#def-mgf)
 - [Loss and risk](loss-risk.qmd): <!-- check-title-references: allow -->

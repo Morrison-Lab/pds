@@ -1,0 +1,30 @@
+::: {#exm-cauchy-schwarz-expectation}
+#### The mean product of two binary variables is below the Cauchy-Schwarz limit
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X and Y are two binary random variables. -->
+<!-- no-figure: the example compares two numbers -->
+
+In @exm-alt-cov,
+the [random variables](#def-random-variable) $X$ and $Y$ take the values $0$ and $1$.
+Their [expectations](#def-expectation) are $0.5$ and $0.7$,
+and the mean of their product is $0.4$.
+
+A number that is $0$ or $1$ is its own [square](@mds:def-square),
+so $\E{X^2} = 0.5$ and $\E{Y^2} = 0.7$.
+The product $XY$ is never negative,
+so $\E{\abs{XY}} = \E{XY}$.
+@thm-cauchy-schwarz-expectation allows a mean product up to:
+
+$$
+\ba
+\sqrt{\E{X^2}} \cd \sqrt{\E{Y^2}}
+&= \sqrt{0.5} \cd \sqrt{0.7}
+&& \text{(substitute)} \\
+&\approx 0.592
+&& \text{(multiply)}
+\ea
+$$ {#eq-exm-cauchy-schwarz-expectation}
+
+The mean product $0.4$ is below $0.592$.
+
+:::

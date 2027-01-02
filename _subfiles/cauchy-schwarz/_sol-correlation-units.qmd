@@ -1,0 +1,21 @@
+::: {#sol-correlation-units}
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X and Y are one temperature in degrees Celsius and in degrees Fahrenheit. -->
+
+The [deviation](#def-deviation) of $Y$ from its [expectation](#def-expectation) is $1.8$ times the deviation of $X$,
+because $\E{Y} = 32 + 1.8 \E{X}$.
+So $\Var{Y} = 1.8^2 \cd 25$ and $\Cov{X,Y} = 1.8 \cd 25$:
+
+$$
+\ba
+\Cor{X,Y}
+&= \frac{\Cov{X,Y}}{\SD{X} \, \SD{Y}}
+&& \text{(definition of correlation)} \\
+&= \frac{1.8 \cd 25}{5 \cd (1.8 \cd 5)}
+&& \text{(substitute)} \\
+&= 1
+&& \text{(divide)}
+\ea
+$$ {#eq-sol-correlation-units}
+
+:::
