@@ -22,6 +22,7 @@ $$
 \ea
 $$ {#eq-prf-density-sums-to-one}
 
+The first equality writes the upper end of the [improper integral](@mds:def-improper-integral-real-line) as a [limit at infinity](@mds:def-limit-at-infinity).
 The last equality is @thm-cdf-properties.
 
 :::
