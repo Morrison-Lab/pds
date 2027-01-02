@@ -35,9 +35,10 @@ $$
 $$ {#eq-repeat-pair}
 
 There are $\binom{n}{2} = n (n - 1) / 2$ [subsets](@mcs:def-subset) of two draws.
-The [union bound](#thm-countable-union-bound) takes a [sequence](@mcs:def-sequence) of [events](#def-event),
-so add impossible events after the events of a repeat.
-The union bound says that the probability of at least one repeat is at most the [sum](@mds:def-summation) of the probabilities in @eq-repeat-pair,
+Each of them gives the [event](#def-event) that its two draws are the same item.
+Impossible events after them make an infinite [sequence](@mcs:def-sequence),
+and they add nothing to the probabilities.
+The [union bound](#thm-countable-union-bound) says that the probability of at least one repeat is at most the [sum](@mds:def-summation) of the probabilities in @eq-repeat-pair,
 which is $\tfrac{n (n - 1)}{2} \cd \tfrac{1}{N}$.
 
 :::

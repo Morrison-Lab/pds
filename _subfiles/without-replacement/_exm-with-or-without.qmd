@@ -18,14 +18,15 @@ so the two ways to ask give nearly the same probabilities.
 
 @fig-with-or-without compares the bound with the largest true gap.
 This gap is the [total variation distance](#def-tv-distance) between the two [distributions](#def-distribution) of the count,
-with the 21 counts numbered from 1 to 21.
+which has 21 possible values from 0 to 20.
 It is [half the sum of the absolute differences](#thm-tv-distance-half-sum) between their probabilities.
 Both axes have a logarithmic scale,
 because the gaps go from about $0.0001$ to about $0.5$.
-The true gap is much smaller than the bound,
-because the bound also holds for questions about the order of the draws,
-or about who is asked.
-Both are about ten times smaller
+The true gap is much smaller than the bound.
+The bound also holds for questions about the order of the draws,
+or about who is asked,
+and the figure shows only questions about the count.
+The true gap and the bound are both about ten times smaller
 when the town is ten times larger.
 
 ::: {#fig-with-or-without}
