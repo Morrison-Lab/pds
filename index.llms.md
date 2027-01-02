@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 15:26:30 (PST)
+Last modified: 2027-01-01 15:59:24 (PST)
 
 # Welcome
 
@@ -42,6 +42,7 @@ These notes collect the probability that data science courses assume. Some key r
 - [Categorical and multinomial distributions](categorical-multinomial.llms.md): the [categorical](categorical-multinomial.llms.md#def-categorical-dist) and [multinomial](categorical-multinomial.llms.md#def-multinomial-dist) distributions, and the [covariance of two counts](categorical-multinomial.llms.md#thm-multinomial-covariance)
 - [Geometric distribution](geometric-distribution.llms.md): the [definition](geometric-distribution.llms.md#def-geometric-dist), its [memoryless property](geometric-distribution.llms.md#thm-geometric-memoryless), its [mean](geometric-distribution.llms.md#thm-geometric-mean), and its [entropy](geometric-distribution.llms.md#thm-geometric-entropy)
 - [Beta distribution](beta-distribution.llms.md): the [definition](beta-distribution.llms.md#def-beta-dist), its [mean](beta-distribution.llms.md#thm-beta-mean), and its [variance](beta-distribution.llms.md#thm-beta-variance)
+- [Sums of independent random variables](sums.llms.md): the [PMF](sums.llms.md#thm-pmf-sum) and the [density](sums.llms.md#thm-density-sum) of a sum, and the [convolution](sums.llms.md#def-convolution) of two functions
 - [Chaos and probability](chaos.llms.md): the [doubling map](chaos.llms.md#def-doubling-map), [sensitive dependence on the start](chaos.llms.md#def-sensitive-dependence), and [how a rule without chance gives coin flips](chaos.llms.md#thm-doubling-coin-flips)
 - [Mixture distributions](mixture-distributions.llms.md): the [mixture of densities](mixture-distributions.llms.md#def-mixture), its [mean](mixture-distributions.llms.md#thm-mixture-mean), and the [negative binomial distribution](mixture-distributions.llms.md#def-nb)
 - [Multivariate Gaussian distribution](multivariate-gaussian.llms.md): [Mahalanobis distance](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis), and [conditional](joint-conditional.llms.md#def-cond-density) and [marginal distributions](joint-conditional.llms.md#def-marginal)
