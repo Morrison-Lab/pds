@@ -1,0 +1,15 @@
+::: {#exr-ten-times-money}
+#### Multiplying one's money by ten in a fair game
+<!-- no-figure: the answer is one number -->
+
+A player starts with 1 dollar and makes fair bets.
+No bet is larger than what the player has,
+so the player never owes money.
+The player quits on reaching 10 dollars or more,
+and after round 50 at the latest.
+The amount won or lost in each round is a [discrete random variable](#def-discrete-rv),
+and the amounts of money after each round are a [martingale](#def-martingale) for these variables.
+
+Show that the [probability](#def-probability) of reaching 10 dollars is at most $\frac{1}{10}$.
+
+:::

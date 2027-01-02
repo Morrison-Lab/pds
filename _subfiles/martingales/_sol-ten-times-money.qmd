@@ -1,0 +1,27 @@
+::: {#sol-ten-times-money}
+<!-- check-literal-math-letters: ignore-file -->
+<!-- a is the probability of reaching 10 dollars. -->
+
+The player quits at a [stopping time](#def-stopping-time),
+because the rounds so far decide whether to quit now.
+This time is at most 50.
+@thm-optional-stopping says that the player quits with a [mean](#def-expectation) of 1 dollar.
+
+Let $a$ be the [probability](#def-probability) of reaching 10 dollars.
+If the player reaches 10 dollars,
+then the amount at the end is at least 10 dollars.
+If not, it is at least 0 dollars:
+
+$$
+\ba
+1
+&\ge a \cd 10 + (1 - a) \cd 0
+&& \text{(mean amount at the end)} \\
+&= 10 a
+&& \text{(multiply)}
+\ea
+$$ {#eq-sol-ten-times-money}
+
+So $a$ is at most $\frac{1}{10}$.
+
+:::
