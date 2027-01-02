@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-02 06:34:54 (PST)
+Last modified: 2027-01-02 06:52:12 (PST)
 
 A player wins or loses one dollar at a time, and the winnings move up and down by chance. When data arrive one at a time, the evidence for one [probability](probability-basics.llms.md#def-probability) model over another moves in the same way. Who wins in the end is a question about which of two levels comes first.
 

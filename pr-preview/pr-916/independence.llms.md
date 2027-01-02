@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-02 06:34:54 (PST)
+Last modified: 2027-01-02 06:52:12 (PST)
 
 # 1 Independent random variables
 
@@ -239,7 +239,7 @@ Last modified: 2027-01-02 06:34:54 (PST)
 
 > **NOTE:**
 >
-> *Remark 1* (An association is not a causal effect). An [association](#def-association) compares different car models, or different people, as they are. It does not say what would happen to one of them if we changed it [\[4, Sec. 1.5\]](#ref-hernan2020causal). In [Example 4](#exm-association-weight-mpg), the heavy car models also have larger engines, so the figure alone does not say what the mileage of one car would be if we made it heavier. Asked about one person, that is the question of the [individual causal effect](https://morrison-lab.github.io/win/chapters/01-introduction.html#def-individual-causal-effect).
+> *Remark 1* (An association is not a causal effect). An [association](#def-association) compares different car models, or different people, as they are. It does not say what would happen to one of them if we changed it [\[4, Sec. 1.5\]](#ref-hernan2020causal). In [Example 4](#exm-association-weight-mpg), the heavy car models also have larger engines: their [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) engine size is 297 cubic inches, against 118 for the others. So the figure alone does not say what the mileage of one car would be if we made it heavier. Asked about one person, that is the question of the [individual causal effect](https://morrison-lab.github.io/win/chapters/01-introduction.html#def-individual-causal-effect).
 
 # 3 Functions and groups of independent random variables
 

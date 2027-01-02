@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-02 06:34:54 (PST)
+Last modified: 2027-01-02 06:52:12 (PST)
 
 Most samples are drawn without replacement [\[1\]](#ref-wikipedia_simple_random_sample): nobody is asked twice, and no file is checked twice. The draws are then not [independent](independence.llms.md#def-indpt), and the number of draws with a given property is not [binomial](distributions.llms.md#def-binomial).
 

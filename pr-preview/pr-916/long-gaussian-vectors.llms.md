@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-02 06:34:54 (PST)
+Last modified: 2027-01-02 06:52:12 (PST)
 
 The [noise](variance-covariance.llms.md#rem-conditional-marginal-noise) in a long message is a [random vector](random-vectors.llms.md#def-random-vector) with many [Gaussian](random-variables.llms.md#def-normal) entries. One entry varies a lot, but the [length](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-norm) of the whole [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) is nearly always close to one value. This page finds the [distribution](random-variables.llms.md#def-distribution) of the length, and it shows that the [angle between](https://morrison-lab.github.io/lads/linear-algebra-angles.html#def-angle) two [independent](independence.llms.md#def-indpt) long vectors is nearly $90^\circ$.
 

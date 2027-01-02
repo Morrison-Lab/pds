@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-02 06:34:54 (PST)
+Last modified: 2027-01-02 06:52:12 (PST)
 
 One repeated code or one failed part can be enough to cause trouble. The [union bound](almost-sure-convergence.llms.md#thm-countable-union-bound) says that the [probability](probability-basics.llms.md#def-probability) of at least one of many [events](probability-basics.llms.md#def-event) is at most the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of their probabilities. This page gives the exact probability, and it says how much too large the union bound can be.
 
