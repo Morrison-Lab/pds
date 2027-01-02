@@ -68,7 +68,8 @@ Some key results are listed here, organized by topic:
   the [definition](#def-martingale), its [constant mean](#thm-martingale-mean),
   the [Doob martingale](#def-doob-martingale) of a variable,
   the [optional stopping theorem](#thm-optional-stopping),
-  and [Ville's inequality](#thm-ville)
+  [Ville's inequality](#thm-ville),
+  and [Wald's identity](#thm-wald)
 - [Surprisal and entropy](entropy.qmd): <!-- check-title-references: allow -->
   [surprisal](entropy.qmd#def-surprisal) and [entropy](entropy.qmd#def-entropy)
 - [Cross-entropy and Kullback-Leibler divergence](cross-entropy.qmd): <!-- check-title-references: allow -->

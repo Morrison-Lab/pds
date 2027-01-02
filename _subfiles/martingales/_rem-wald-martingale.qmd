@@ -1,0 +1,17 @@
+::: {#rem-wald-martingale}
+#### Wald's identity extends optional stopping for sums of independent variables with one distribution
+<!-- check-literal-math-letters: ignore-file -->
+<!-- S with an index is a sum, and n is a number of variables. -->
+
+Let $S_n$ be the [sum](@mds:def-summation) of the first $n$ variables in @thm-wald, with $S_0 = 0$.
+Each variable is [independent](#def-indpt) of the ones before it.
+Given those earlier variables, the variable minus $\mean$ therefore still has the [expectation](#def-expectation) $0$.
+So the sums $S_n - n \cd \mean$ are a [martingale](#def-martingale) that starts at $0$.
+
+@thm-optional-stopping says that this martingale has the expectation $0$ at each [stopping time](#def-stopping-time) that is never larger than some number.
+@thm-wald says the same about this martingale for each stopping time whose expectation is less than infinity.
+Other martingales can have another expectation at such a time.
+In @exm-unbounded-stopping the stakes double without end,
+and the expectation goes from $0$ to $1$.
+
+:::
