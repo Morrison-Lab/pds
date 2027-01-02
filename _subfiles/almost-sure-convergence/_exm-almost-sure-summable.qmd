@@ -5,15 +5,18 @@
 
 Let $U_1, U_2, \ldots$ be [independent](#def-indpt) variables with the [uniform distribution](#def-uniform) on $\sb{0, 1}$,
 and let $X_n$ be the smallest of the first $n$ of them.
-Let $\tolout \in (0, 1)$:
+Let $\tolout \in (0, 1)$.
+@thm-survival-smallest gives the second equality:
 
 $$
 \ba
 \Prf{\abs{X_n - 0} \ge \tolout}
-&= \Prf{U_i \ge \tolout \text{ for } i = 1, \ldots, n}
-&& \text{(smallest value)} \\
+&= \Prf{X_n > \tolout}
+&& \text{(}X_n \text{ is continuous and positive)} \\
+&= \prodin{\Prf{U_i > \tolout}}
+&& \text{(independence)} \\
 &= \paren{1 - \tolout}^n
-&& \text{(independent, uniform)}
+&& \text{(uniform distribution)}
 \ea
 $$ {#eq-exm-almost-sure-summable}
 

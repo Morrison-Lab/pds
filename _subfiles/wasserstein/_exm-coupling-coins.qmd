@@ -8,7 +8,7 @@ Let $p$ be the [distribution](#def-distribution) of one flip of a fair coin,
 and let $q$ be the distribution of one flip of a coin that lands heads with [probability](#def-probability) $\tfrac{9}{10}$.
 @fig-coupling-coins shows two [couplings](#def-coupling) of $p$ and $q$:
 
-- **[Independent](#def-indpt):** each [joint probability](#def-joint-pmf) is a [product](@mds:def-product) of the two coins' probabilities.
+- **[Independent](#def-indpt):** each [joint probability](#def-joint-pmf) is the first coin's probability times the second coin's.
 - **Most overlap:** $X$ and $Y$ agree as often as the two coins allow.
 
 In both, each [row](@lads:def-matrix-row) [sums](@mds:def-summation) to $\tfrac{1}{2}$,

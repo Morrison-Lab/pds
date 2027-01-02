@@ -25,7 +25,11 @@ with [probability](#def-probability) about $0.578$.
 
 The CDF of $M$ is $0$ for $t < 0$ and $1$ for $t > 1$,
 so it is [continuous](@mds:def-continuous).
-Its [derivative](@mds:def-derivative) is $3 t^2$ for $t \in (0, 1)$ and $0$ for $t \notin \sb{0, 1}$.
+Its [derivative](@mds:def-derivative) is:
+
+- $3 t^2$ for $t \in (0, 1)$
+- $0$ for $t \notin \sb{0, 1}$
+
 The derivative jumps only at $t = 1$.
 So @thm-cdf-derivative-density gives $M$ the [density](#def-pdf) $3 t^2$ on $\sb{0, 1}$ and $0$ elsewhere.
 This density is largest at $t = 1$.
