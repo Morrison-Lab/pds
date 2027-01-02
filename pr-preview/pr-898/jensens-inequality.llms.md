@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 22:57:43 (PST)
+Last modified: 2027-01-01 23:20:34 (PST)
 
 Suppose that you know the mean fuel economy of some cars, in miles per gallon. Does it tell you the mean fuel that they use to drive 100 miles? It does not, because the [expectation of](expectation.llms.md#def-expectation) a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of a [random variable](random-variables.llms.md#def-random-variable) is usually not the function of the [expectation](expectation.llms.md#def-expectation). [Jensen’s inequality](#thm-jensen-expectation) says which of the two is at least as large as the other when the function is [convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function), and [Theorem 2](#thm-jensen-equality) says when they are equal.
 

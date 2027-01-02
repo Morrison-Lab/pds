@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 22:57:43 (PST)
+Last modified: 2027-01-01 23:20:34 (PST)
 
 In a fair game, your mean winnings after the next round are what you have now, no matter how the earlier rounds went. A [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of [random variables](random-variables.llms.md#def-random-variable) with this property is a [martingale](#def-martingale). Shares, forecasts, and fair bets can all be martingales.
 
