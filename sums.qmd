@@ -47,11 +47,11 @@ This page finds its [distribution](#def-distribution) from the distributions of 
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/sums/_rem-convolution-signed.qmd >}}
+{{< include pds/_subfiles/sums/_exm-convolution.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/sums/_exm-convolution.qmd >}}
+{{< include pds/_subfiles/sums/_rem-convolution-signed.qmd >}}
 
 {{< slidebreak >}}
 
@@ -60,6 +60,38 @@ This page finds its [distribution](#def-distribution) from the distributions of 
 {{< slidebreak >}}
 
 {{< include pds/_subfiles/sums/_exm-density-sum.qmd >}}
+
+# Gaussian variables {#sec-gaussian-sum}
+
+{{< include pds/_subfiles/sums/_exr-noisy-signal.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/sums/_sol-noisy-signal.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/sums/_thm-gaussian-sum.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/sums/_exm-gaussian-sum.qmd >}}
+
+# Gamma variables {#sec-gamma-sum}
+
+{{< include pds/_subfiles/sums/_exr-second-call.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/sums/_sol-second-call.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/sums/_thm-gamma-sum.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/sums/_exm-gamma-sum.qmd >}}
 
 # Further reading
 

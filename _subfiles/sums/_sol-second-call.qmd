@@ -1,0 +1,40 @@
+::: {#sol-second-call}
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X and Y are the two times, x is the variable of integration, and s is a value of their sum. -->
+
+Let $X$ and $Y$ be the two times in hours.
+The second call comes at the time $X + Y$.
+For $s > 0$, @thm-density-sum gives its [density](#def-pdf):
+
+$$
+\ba
+\pdf_{X + Y}(s)
+&= \int_0^s 2 \ef{-2x} \cd 2 \ef{-2(s - x)} \, \diffl x
+&& \text{(no time is negative)} \\
+&= \int_0^s 4 \ef{-2s} \, \diffl x
+&& \text{(add the exponents)} \\
+&= 4 s \, \ef{-2s}
+&& \text{(constant in } x \text{)}
+\ea
+$$ {#eq-sol-second-call-density}
+
+An [antiderivative](@mds:def-antiderivative) of $4 s \, \ef{-2s}$ is $-(2s + 1) \ef{-2s}$,
+which goes to $0$ as $s$ grows:
+
+$$
+\ba
+\Prf{X + Y > 1}
+&= \int_1^{\infty} 4 s \, \ef{-2s} \, \diffl s
+&& \text{(@eq-sol-second-call-density)} \\
+&= 0 - \paren{-(2 \cd 1 + 1) \ef{-2 \cd 1}}
+&& \text{(use the antiderivative)} \\
+&= 3 \ef{-2}
+&& \text{(multiply)} \\
+&\approx 0.406
+&& \text{(round)}
+\ea
+$$ {#eq-sol-second-call}
+
+The [probability](#def-probability) is about $0.406$.
+
+:::

@@ -1,0 +1,24 @@
+::: {#sol-noisy-signal}
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is the signal and Y is the interference. -->
+
+Let $X$ be the signal and $Y$ the interference.
+The sensor receives $X + Y$.
+@cor-var-sum-indpt says that the [variances](#def-variance) of [independent](#def-indpt) variables add up
+when both variances are less than $\infty$:
+
+$$
+\ba
+\Var{X + Y}
+&= \Var{X} + \Var{Y}
+&& \text{(independence)} \\
+&= 4 + 1
+&& \text{(the two variances)} \\
+&= 5
+&& \text{(add)}
+\ea
+$$ {#eq-sol-noisy-signal}
+
+The variance is $5$.
+
+:::

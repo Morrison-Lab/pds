@@ -4,7 +4,8 @@
 <!-- f is the uniform density, x is the variable of integration, and s is the argument. -->
 
 Let $f$ be the [density of](#def-pdf) the [uniform distribution](#def-uniform) on $\sb{0, 1}$.
-Then $f(x)\,f(s - x)$ is $1$ if both $x$ and $s - x$ are between $0$ and $1$,
+Then $f(x)\,f(s - x)$ is $1$
+if both $x$ and $s - x$ are between $0$ and $1$,
 and $0$ otherwise.
 Both hold when $x$ is between $s - 1$ and $s$, and also between $0$ and $1$.
 For $s \in \sb{0, 1}$ these $x$ run from $0$ to $s$.

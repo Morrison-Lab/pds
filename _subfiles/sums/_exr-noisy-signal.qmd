@@ -1,0 +1,11 @@
+::: {#exr-noisy-signal}
+#### The variance of a signal with interference
+
+A sensor receives a signal plus interference.
+The signal has a [Gaussian distribution](#def-normal) with [mean](#def-expectation) $0$ and [variance](#def-variance) $4$.
+The interference has a Gaussian distribution with mean $0$ and variance $1$,
+and is [independent](#def-indpt) of the signal.
+
+What is the variance of what the sensor receives?
+
+:::

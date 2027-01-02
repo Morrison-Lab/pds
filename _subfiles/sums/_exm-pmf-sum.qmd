@@ -17,7 +17,8 @@ $$
 \qquad s \in \set{2, 3, \ldots, 12}
 $$ {#eq-exm-pmf-sum}
 
-For $s = 4$ the value is $\tfrac{3}{36} = \tfrac{1}{12}$, as in @sol-sum-two-dice.
+For $s = 4$ the value is $\tfrac{3}{36} = \tfrac{1}{12}$,
+as in @sol-sum-two-dice.
 The largest value is $\tfrac{6}{36}$, at $s = 7$.
 @fig-pmf-sum computes each term of @eq-pmf-sum and stacks the terms for each total.
 The axis breaks are the 11 totals from $2$ to $12$,
