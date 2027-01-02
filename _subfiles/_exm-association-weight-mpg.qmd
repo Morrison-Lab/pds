@@ -2,7 +2,7 @@
 #### Weight and mileage in the Auto data
 <!-- check-literal-math-letters: ignore-file: X and Y are the weight and the mileage of a random car model -->
 
-Pick a car model [at random](#def-random-choice) from the Auto data,
+Pick a car model [at random](#def-random-choice) from the Auto data of the [random experiment](#exm-random-experiment),
 and let $X$ be its weight in pounds and $Y$ its miles per gallon.
 Take the [set](@mcs:def-set) of weights above $3000$ and the set of mileages above $25$.
 The two sides of @eq-def-association are
@@ -18,7 +18,10 @@ is_heavy <- auto$weight > 3000
 is_thrifty <- auto$mpg > 25
 p_both <- mean(is_heavy & is_thrifty)
 p_product <- mean(is_heavy) * mean(is_thrifty)
-c(left_side = p_both, right_side = p_product)
+c(
+  left_side = p_both,
+  right_side = p_product
+)
 ```
 
 The left side is smaller than the right side,
@@ -30,7 +33,13 @@ few car models are both heavy and thrifty.
 
 ```{r}
 #| label: association-weight-mpg
-#| fig-alt: "Scatterplot of miles per gallon against weight for the car models in the Auto data. Mileage falls as weight rises. Dashed lines at 3000 pounds and 25 miles per gallon cut the plot into four parts, and the upper right part is almost empty."
+#| fig-alt: >-
+#|   Scatterplot of miles per gallon against weight for the car models
+#|   in the Auto data.
+#|   Mileage falls as weight rises.
+#|   Dashed lines at 3000 pounds and 25 miles per gallon
+#|   cut the plot into four parts,
+#|   and the upper right part is almost empty.
 attr(auto$weight, "label") <- "Weight (pounds)"
 attr(auto$mpg, "label") <- "Miles per gallon"
 auto |>
@@ -47,7 +56,8 @@ auto |>
   ggplot2::geom_hline(
     yintercept = 25,
     linetype = "dashed"
-  )
+  ) +
+  ggplot2::theme_bw()
 ```
 
 Weight and mileage of the car models in the Auto data.
