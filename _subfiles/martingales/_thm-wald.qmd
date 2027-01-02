@@ -5,7 +5,8 @@
 
 Let $\Rvar_1, \Rvar_2, \ldots$ be a [sequence](@mcs:def-sequence) of [random variables](#def-random-variable),
 where the first $n$ of them are [independent and identically distributed](#def-iid) [for every](@mcs:def-universal-quantifier) $n$.
-They are all [discrete](#def-discrete-rv), or they all have a [density](#def-pdf) $\pdf$.
+They are all [discrete](#def-discrete-rv),
+or they all have a [density](#def-pdf) $\pdf$.
 Their [expectation](#def-expectation) is $\mean$.
 Let $T$ be a [stopping time](#def-stopping-time) for them
 with an expectation $\E{T}$ less than infinity.
@@ -65,7 +66,8 @@ $$
 \E{\indicp{T \ge \iobs} \cd g(\Rvar_\iobs)} = \Prf{T \ge \iobs} \cd \E{g(\Rvar_1)}
 $$ {#eq-wald-term}
 
-For $\iobs = 1$, nothing has been seen and $\indicp{T \ge 1}$ is a number,
+For $\iobs = 1$, nothing has been seen
+and $\indicp{T \ge 1}$ is a number,
 so @eq-wald-term holds too.
 
 **The sum of the terms.**

@@ -32,12 +32,14 @@ $$
 \E{T} \in \sb{\frac{\log(20)}{\mean},\; \frac{\log(20) + \log(1.2)}{\mean}}
 $$ {#eq-exm-time-to-level}
 
-Its two ends are about $148.8$ and $157.8$, which are close together.
+Its two ends are about $148.8$ and $157.8$,
+which are close together.
 
 @fig-time-to-level shows the probability that the person needs at least a given number of flips.
 @thm-mean-tail-sum says that all these probabilities add up to $\E{T}$,
 which is about $152.9$.
-The person often stops much earlier, and sometimes much later:
+The person often stops much earlier,
+and sometimes much later:
 the probability of more than $300$ flips is about $0.10$.
 
 ::: {#fig-time-to-level}
@@ -107,14 +109,14 @@ lower_end <- log_level / drift
 upper_end <- (log_level + log_up) / drift
 late <- still_below[301]
 half_flip <- sum(still_below >= 0.5)
+certain <- still_below[17]
+calculated <- c(drift, lower_end, upper_end, expected_flips, late, certain)
+stated <- c(0.0201, 148.8, 157.8, 152.9, 0.10, 1)
+rounding <- c(5e-5, 0.05, 0.05, 0.05, 5e-3, 1e-9)
+errors <- abs(calculated - stated)
 stopifnot(
-  round(drift, 4) == 0.0201,
-  round(lower_end, 1) == 148.8,
-  round(upper_end, 1) == 157.8,
-  round(expected_flips, 1) == 152.9,
-  round(late, 2) == 0.10,
-  still_below[17] == 1,
-  still_below[18] < 1,
+  errors < rounding,
+  still_below[18] < 0.9999,
   half_flip == 117,
   still_below[600] < 0.02,
   still_below[most_flips] < 1e-6
