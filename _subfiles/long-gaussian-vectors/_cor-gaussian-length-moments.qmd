@@ -1,0 +1,46 @@
+::: {#cor-gaussian-length-moments}
+#### The squared length has mean $n \ss$ and variance $2 n \sigma^4$
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is the random vector, and n is the number of entries. -->
+
+Let $\vX$ be a [random vector](#def-random-vector) with $n$ [independent](#def-indpt) entries $X_\iobs \sim \ndist{0, \ss}$.
+The [mean](#def-expectation) of its squared [length](@lads:def-euclidean-norm) is $n \ss$,
+and the [variance](#def-variance) is $2 n \sigma^4$:
+
+$$
+\ba
+\E{\normsq{\vX}} &= n \ss \\
+\Var{\normsq{\vX}} &= 2 n \sigma^4
+\ea
+$$ {#eq-gaussian-length-moments}
+
+:::
+
+::: proof
+
+@thm-gaussian-length gives the shape $\tfrac{n}{2}$ and the [rate](#def-event-rate) $\tfrac{1}{2 \ss}$.
+The [mean of a gamma variable](#cor-gamma-mean) is the shape divided by the rate:
+
+$$
+\ba
+\E{\normsq{\vX}}
+&= \frac{n}{2} \cd 2 \ss
+&& \text{(mean of a gamma variable)} \\
+&= n \ss
+&& \text{(cancel)}
+\ea
+$$ {#eq-gaussian-length-mean-proof}
+
+Its [variance](#cor-gamma-variance) is the shape divided by the squared rate:
+
+$$
+\ba
+\Var{\normsq{\vX}}
+&= \frac{n}{2} \cd \paren{2 \ss}^2
+&& \text{(variance of a gamma variable)} \\
+&= 2 n \sigma^4
+&& \text{(multiply)}
+\ea
+$$ {#eq-gaussian-length-variance-proof}
+
+:::

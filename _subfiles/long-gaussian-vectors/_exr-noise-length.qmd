@@ -1,0 +1,10 @@
+::: {#exr-noise-length}
+#### The length of the noise in a message
+<!-- no-figure: the answer is one number -->
+
+A message holds 100 numbers.
+[Noise](#rem-conditional-marginal-noise) adds a [Gaussian](#def-normal) number with [mean](#def-expectation) 0 and [variance](#def-variance) 4 to each of them.
+
+What is the mean of the squared [length](@lads:def-euclidean-norm) of the [vector](@lads:def-real-coordinate-space) of the 100 noise values?
+
+:::

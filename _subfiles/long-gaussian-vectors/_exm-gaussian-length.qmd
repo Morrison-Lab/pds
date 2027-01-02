@@ -1,0 +1,13 @@
+::: {#exm-gaussian-length}
+#### The sum of a hundred squared noise values varies little compared with its mean
+<!-- no-figure: the example finds two numbers -->
+
+The [noise](#rem-conditional-marginal-noise) in @exr-noise-length has $100$ entries with [variance](#def-variance) $4$.
+Let them be [independent](#def-indpt).
+@cor-gaussian-length-moments gives its squared [length](@lads:def-euclidean-norm) the [mean](#def-expectation) $400$,
+as in @sol-noise-length.
+The variance of the squared length is $2 \cd 100 \cd 4^2 = 3200$.
+The [standard deviation](#def-sd) $\sqrt{3200} \approx 57$ is only about $14\%$ of the mean.
+For one squared value in @exm-gaussian-square-gamma it was more than the mean.
+
+:::

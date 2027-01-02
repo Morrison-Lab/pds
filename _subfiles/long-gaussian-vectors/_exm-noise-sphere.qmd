@@ -1,0 +1,95 @@
+::: {#exm-noise-sphere}
+#### A message and its noise make a right triangle
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is the message, Y is the noise, and n is the number of entries. -->
+
+A sender picks a message $\vX$ with $n = 1000$ entries from $\ndist{0, 4}$.
+[Noise](#rem-conditional-marginal-noise) $\vY$ with $n$ entries from $\ndist{0, 1}$ is added to it.
+All $2 n$ entries are [independent](#def-indpt).
+The receiver gets $\vX + \vY$,
+whose entries [have the distribution](#thm-gaussian-sum) $\ndist{0, 5}$.
+
+@cor-gaussian-length-moments gives the mean squared [lengths](@lads:def-euclidean-norm).
+Their [square roots](@mds:def-square-root) are the values that the three lengths are close to:
+
+- $\sqrt{1000 \cd 4} \approx 63.2$ for the message
+- $\sqrt{1000 \cd 1} \approx 31.6$ for the noise
+- $\sqrt{1000 \cd 5} \approx 70.7$ for the received [vector](@lads:def-real-coordinate-space)
+
+The squared lengths $4000$ and $1000$ add up to $5000$,
+as in a triangle whose two short sides are [orthogonal](@lads:def-orthogonal-vectors).
+In @fig-noise-sphere the short sides are the message and the noise.
+
+The received vector differs from the message by the noise,
+whose length is close to $31.6$.
+So the received vector is close to a sphere with radius $31.6$ around the message.
+@mackay2003information [{chap. 11}] counts how many such spheres fit side by side,
+to find how much information a noisy channel can carry.
+
+::: {#fig-noise-sphere}
+
+```{r}
+#| fig-height: 3
+#| fig-width: 6
+#| fig-alt: >-
+#|   A right triangle. The message is the horizontal side, 63.2 long. The noise
+#|   is the vertical side at its right end, 31.6 long. The received vector is
+#|   the slanted side from the left corner to the top of the noise, 70.7 long.
+message_length <- sqrt(4000)
+noise_length <- sqrt(1000)
+sides <- tibble::tribble(
+  ~side, ~x, ~y, ~x_end, ~y_end,
+  "message", 0, 0, message_length, 0,
+  "noise", message_length, 0, message_length, noise_length,
+  "received", 0, 0, message_length, noise_length
+)
+names_of_sides <- tibble::tribble(
+  ~side, ~x, ~y, ~text,
+  "message", 32, -3, "message, length 63.2",
+  "noise", 77, 16, "noise, length 31.6",
+  "received", 20, 20, "received, length 70.7"
+)
+side_colors <- c("#0072B2", "#D55E00", "#000000")
+head_size <- grid::unit(
+  x = 0.1,
+  units = "inches"
+)
+arrow_head <- grid::arrow(length = head_size)
+width_limits <- c(0, 92)
+
+ggplot2::ggplot() +
+  ggplot2::geom_segment(
+    data = sides,
+    mapping = ggplot2::aes(
+      x = x,
+      y = y,
+      xend = x_end,
+      yend = y_end,
+      color = side
+    ),
+    arrow = arrow_head,
+    linewidth = 1
+  ) +
+  ggplot2::geom_text(
+    data = names_of_sides,
+    mapping = ggplot2::aes(
+      x = x,
+      y = y,
+      label = text,
+      color = side
+    )
+  ) +
+  ggplot2::scale_color_manual(values = side_colors) +
+  ggplot2::coord_equal(xlim = width_limits) +
+  ggplot2::theme_void() +
+  ggplot2::theme(legend.position = "none")
+```
+
+The values that the [lengths](@lads:def-euclidean-norm) are close to,
+for a message,
+its [noise](#rem-conditional-marginal-noise),
+and the received [vector](@lads:def-real-coordinate-space).
+
+:::
+
+:::
