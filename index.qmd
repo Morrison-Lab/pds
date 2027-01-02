@@ -62,7 +62,8 @@ Some key results are listed here, organized by topic:
   and their properties
 - [Fubini--Tonelli for expectations](fubini-tonelli.qmd): <!-- check-title-references: allow -->
   the Fubini--Tonelli theorem, the law of iterated expectations,
-  and expectations of time-to-event variables
+  the [expectation of an infinite sum](#thm-expectation-infinite-sum),
+  and expectations of time-to-event variables and [counts](#thm-mean-tail-sum)
 - [Martingales](martingales.qmd): <!-- check-title-references: allow: this list names pages -->
   the [definition](#def-martingale), its [constant mean](#thm-martingale-mean),
   the [Doob martingale](#def-doob-martingale) of a variable,

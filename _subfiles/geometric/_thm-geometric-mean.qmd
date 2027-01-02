@@ -1,7 +1,7 @@
 ::: {#thm-geometric-mean}
 #### The mean of a geometric distribution is one divided by its success probability
 <!-- check-literal-math-letters: ignore-file -->
-<!-- X is the number of trials, x is a value of it, and w is the index of a second sum. -->
+<!-- X is the number of trials, x is a value of it, and w is a number of trials. -->
 
 Let $X$ have the [geometric distribution](#def-geometric-dist) with success [probability](#def-probability) $\prob$.
 The [expectation of](#def-expectation) $X$ is one divided by the success probability $\prob$:
@@ -14,29 +14,14 @@ $$ {#eq-geometric-mean}
 
 ::: proof
 
-A [positive integer](@mcs:def-positive-integer) $x$ is the number of [integers](@mcs:def-integers) $w$ from $0$ to $x - 1$.
-So the [sum](@mds:def-summation) that defines the [expectation](#def-expectation) is a double sum.
-Its terms are non-negative,
-so [Tonelli's theorem](@mds:thm-tonelli-measure) lets us add them in the other order:
+@thm-mean-tail-sum says that the [expectation of](#def-expectation) $X$ is the [sum](@mds:def-infinite-sum) of the [probabilities](#def-probability) that $X$ is at least $1$, at least $2$, and so on.
+$X$ is at least $w + 1$ [exactly when](@mcs:def-iff) it is more than $w$:
 
 $$
-\ba
-\E{X}
-&= \sumto{x}{\infty} x \cd \Prf{X = x}
-&& \text{(definition of expectation)}
-\\
-&= \sumto{x}{\infty} \sum_{w = 0}^{x - 1} \Prf{X = x}
-&& \text{(} x \text{ equal terms)}
-\\
-&= \sum_{w = 0}^{\infty} \sum_{x = w + 1}^{\infty} \Prf{X = x}
-&& \text{(Tonelli's theorem)}
-\\
-&= \sum_{w = 0}^{\infty} \Prf{X > w}
-&& \text{(add the masses)}
-\ea
+\E{X} = \sum_{w = 0}^{\infty} \Prf{X > w}
 $$ {#eq-prf-geometric-mean-tails}
 
-@thm-geometric-tail gives each of these [probabilities](#def-probability):
+@thm-geometric-tail gives each of these probabilities:
 
 $$
 \ba
@@ -57,5 +42,7 @@ $$
 $$ {#eq-prf-geometric-mean}
 
 The last line uses @lem-geometric-partial-sum.
+This sum is less than infinity,
+so $\E{X}$ is defined and @thm-mean-tail-sum applies.
 
 :::

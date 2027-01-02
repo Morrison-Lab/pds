@@ -1,0 +1,24 @@
+::: {#sol-count-tail-sum}
+<!-- check-literal-math-letters: ignore-file -->
+<!-- N is the number of heads. -->
+
+Both flips are tails with [probability](#def-probability) $\tfrac{1}{4}$,
+and both are heads with probability $\tfrac{1}{4}$:
+
+$$
+\ba
+\Prf{N \ge 1} + \Prf{N \ge 2}
+&= \paren{1 - \tfrac{1}{4}} + \tfrac{1}{4}
+&& \text{(complement rule)} \\
+&= 1
+&& \text{(add)}
+\ea
+$$ {#eq-sol-count-tail-sum}
+
+The [expected](#def-expectation) number of heads is $\tfrac{1}{2} + \tfrac{1}{2} = 1$ too.
+An [outcome](#def-experiment-outcome) with two heads is in both [events](#def-event),
+so the two probabilities count it twice.
+An outcome with one head is only in the first event,
+so they count it once.
+
+:::

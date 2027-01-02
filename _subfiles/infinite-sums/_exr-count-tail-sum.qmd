@@ -1,0 +1,12 @@
+::: {#exr-count-tail-sum}
+#### Adding the probabilities of at least one and at least two heads
+<!-- no-figure: the answer is one number -->
+<!-- check-literal-math-letters: ignore-file -->
+<!-- N is the number of heads. -->
+
+Flip a fair coin twice, where the flips are [independent](#def-indpt).
+Let $N$ be the number of heads.
+
+What is $\Prf{N \ge 1} + \Prf{N \ge 2}$?
+
+:::

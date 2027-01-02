@@ -1,0 +1,95 @@
+::: {#exm-smaller-of-two-dice}
+#### The expectation of the smaller of two dice
+<!-- check-literal-math-letters: ignore-file -->
+<!-- N is the smaller number, and k is a value of it. -->
+
+Roll two fair dice, where the rolls are [independent](#def-indpt).
+Let $N$ be the smaller of the two numbers,
+or the number that both dice show if they agree.
+$N$ is at least $k$ [exactly when](@mcs:def-iff) both dice show at least $k$.
+Each die does so with [probability](#def-probability) $\tfrac{7 - k}{6}$,
+because $7 - k$ of its six faces show at least $k$.
+The rolls are independent,
+so the two probabilities multiply:
+
+$$
+\Prf{N \ge k} = \paren{\frac{7 - k}{6}}^2, \quad k \in \set{1, \ldots, 6}
+$$ {#eq-exm-smaller-die-tail}
+
+$N$ is never more than $6$,
+so the other probabilities are $0$.
+@thm-mean-tail-sum gives the [expectation](#def-expectation) with no need for the [PMF](#def-pmf) of $N$:
+
+$$
+\ba
+\E{N}
+&= \sumover{k = 1}^{6} \paren{\frac{7 - k}{6}}^2
+&& \text{(@thm-mean-tail-sum)} \\
+&= \frac{36 + 25 + 16 + 9 + 4 + 1}{36}
+&& \text{(square)} \\
+&= \frac{91}{36}
+&& \text{(add)} \\
+&\approx 2.53
+&& \text{(divide)}
+\ea
+$$ {#eq-exm-smaller-die}
+
+In @fig-smaller-die the heights of the bars add up to $\E{N}$.
+
+::: {#fig-smaller-die}
+
+```{r}
+#| fig-height: 3
+#| fig-width: 5
+#| fig-alt: >-
+#|   Six touching bars for the values 1 to 6. The height of each bar is the
+#|   probability that the smaller of two dice is at least that value. The
+#|   heights fall from 1 through 0.69, 0.44, 0.25, and 0.11 to 0.03.
+faces <- 1:6
+both_at_least <- ((7 - faces) / 6)^2
+face_names <- as.character(faces)
+smaller_die <- tibble::tibble(
+  face = face_names,
+  at_least = both_at_least
+)
+face_label <- "Value"
+tail_label <- "Probability of at least this value"
+
+smaller_die |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = face,
+    y = at_least
+  ) +
+  ggplot2::geom_col(
+    width = 1,
+    fill = "#56B4E9",
+    color = "white"
+  ) +
+  ggplot2::labs(
+    x = face_label,
+    y = tail_label
+  ) +
+  ggplot2::theme_minimal()
+```
+
+The [probability](#def-probability) that the smaller of two dice is at least each value.
+The heights of the bars add up to the [expectation](#def-expectation), $\tfrac{91}{36}$.
+
+:::
+
+```{r}
+#| include: false
+# The numbers in the text and the alt text.
+total_height <- sum(both_at_least)
+total_gap <- abs(total_height - 91 / 36)
+stated_heights <- c(1, 0.69, 0.44, 0.25, 0.11, 0.03)
+height_gaps <- abs(both_at_least - stated_heights)
+largest_height_gap <- max(height_gaps)
+stopifnot(
+  total_gap < 1e-12,
+  largest_height_gap < 0.005
+)
+```
+
+:::
