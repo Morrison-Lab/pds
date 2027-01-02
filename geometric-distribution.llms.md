@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 22:25:59 (PST)
+Last modified: 2027-01-01 23:10:01 (PST)
 
 # 1 Counting trials until a success
 
@@ -394,25 +394,12 @@ Last modified: 2027-01-01 22:25:59 (PST)
 
 > **NOTE:**
 >
-> *Proof*. A [positive integer](https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer) $x$ is the number of [integers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers) $w$ from $0$ to $x - 1$. So the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) that defines the [expectation](expectation.llms.md#def-expectation) is a double sum. Its terms are non-negative, so [Tonelli’s theorem](https://morrison-lab.github.io/mds/calculus-double-integrals.html#thm-tonelli-measure) lets us add them in the other order:
+> *Proof*. [Theorem: The expectation of a count is the sum of the probabilities that it is at least 1, at least 2, and so on](fubini-tonelli.llms.md#thm-mean-tail-sum) says that the [expectation of](expectation.llms.md#def-expectation) $X$ is the [sum](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-infinite-sum) of the [probabilities](probability-basics.llms.md#def-probability) that $X$ is at least $1$, at least $2$, and so on. $X$ is at least $w + 1$ [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) it is more than $w$:
 >
-> $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}
-> &= \sum_{x=1}^{\infty} x \cdot{\Pr\mathopen{}\left(X = x\right)\mathclose{}}
-> && \text{(definition of expectation)}
-> \\
-> &= \sum_{x=1}^{\infty} \sum_{w = 0}^{x - 1} {\Pr\mathopen{}\left(X = x\right)\mathclose{}}
-> && \text{(} x \text{ equal terms)}
-> \\
-> &= \sum_{w = 0}^{\infty} \sum_{x = w + 1}^{\infty} {\Pr\mathopen{}\left(X = x\right)\mathclose{}}
-> && \text{(Tonelli's theorem)}
-> \\
-> &= \sum_{w = 0}^{\infty} {\Pr\mathopen{}\left(X > w\right)\mathclose{}}
-> && \text{(add the masses)}
-> \end{aligned}
+> $${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = \sum_{w = 0}^{\infty} {\Pr\mathopen{}\left(X > w\right)\mathclose{}}
 > \tag{20}$$
 >
-> [Theorem 2](#thm-geometric-tail) gives each of these [probabilities](probability-basics.llms.md#def-probability):
+> [Theorem 2](#thm-geometric-tail) gives each of these probabilities:
 >
 > $$\begin{aligned}
 > \sum_{w = 0}^{\infty} {\Pr\mathopen{}\left(X > w\right)\mathclose{}}
@@ -431,7 +418,7 @@ Last modified: 2027-01-01 22:25:59 (PST)
 > \end{aligned}
 > \tag{21}$$
 >
-> The last line uses [Lemma 1](#lem-geometric-partial-sum).
+> The last line uses [Lemma 1](#lem-geometric-partial-sum). This sum is less than infinity, so ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$ is defined and [Theorem: The expectation of a count is the sum of the probabilities that it is at least 1, at least 2, and so on](fubini-tonelli.llms.md#thm-mean-tail-sum) applies.
 
 > **NOTE:**
 >

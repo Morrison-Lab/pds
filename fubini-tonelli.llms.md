@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 22:25:59 (PST)
+Last modified: 2027-01-01 23:10:01 (PST)
 
 # 1 Exchanging the order of integration
 
@@ -940,16 +940,134 @@ Last modified: 2027-01-01 22:25:59 (PST)
 > >
 > > Table 1: The mean of X for q = 1/2, from two calculations.
 
-# 2 Expectation of time-to-event variables
+# 2 The expectation of an infinite sum
 
 > **NOTE:**
 >
-> **Theorem 4 (Expectation of time-to-event variables)**
+> **Exercise 5 (Payments that halve with every flip)**
+>
+> Flip a fair coin again and again, without end. Flip $i$ pays $2^{-i}$ dollars if it is heads, and nothing if it is tails.
+>
+> What is the [expectation of](expectation.llms.md#def-expectation) the total payment?
+
+> **NOTE:**
+>
+> *Solution 3*.
+>
+> Let $X_i$ be the payment of flip $i$ in dollars. It is $2^{-i}$ with [probability](probability-basics.llms.md#def-probability) $\tfrac{1}{2}$, and $0$ if not, so its [expectation](expectation.llms.md#def-expectation) ${\mathbb{E}\mathopen{}\left[X_i\right]\mathclose{}}$ is $2^{-i} / 2$. [Lemma: Linearity of expectation for finite sums](expectation.llms.md#lem-linearity-finite-sum) adds the expectations of the first $n$ payments:
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[\sum_{i= 1}^{n} X_i\right]\mathclose{}}
+> &= \sum_{i= 1}^{n} \frac{2^{-i}}{2}
+> && \text{(linearity)} \\
+> &= \frac{1}{2} \cdot\sum_{i= 1}^{n} 2^{-i}
+> && \text{(factor out)} \\
+> &= \frac{1}{2} \cdot\mathopen{}\left(1 - 2^{-n}\right)\mathclose{}
+> && \text{(geometric sum)}
+> \end{aligned}
+> \tag{39}$$
+>
+> The later flips together pay at least $0$. They pay at most $2^{-n}$, which is what they pay if every one of them is heads. Let $Y$ be the total payment. It is never less than $0$ or more than $1$, so ${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$ is defined. [Theorem: The expectation of a random variable is at most the expectation of any variable that is never smaller](expectation.llms.md#thm-expectation-monotone) says that ${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$ is at least the [expected](expectation.llms.md#def-expectation) payment of the first $n$ flips, and at most $2^{-n}$ dollars more:
+>
+> $${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} \in \mathopen{}\left[\frac{1}{2} \cdot\mathopen{}\left(1 - 2^{-n}\right)\mathclose{},\; \frac{1}{2} \cdot\mathopen{}\left(1 - 2^{-n}\right)\mathclose{} + 2^{-n}\right]\mathclose{}
+> \tag{40}$$
+>
+> Both ends [converge to](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit) $\tfrac{1}{2}$ as $n$ grows, so the expected total payment is half a dollar. Half a dollar is also the [infinite sum](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-infinite-sum) of the expected payments $2^{-i} / 2$. Here the [expectation of](expectation.llms.md#def-expectation) an infinite sum is the infinite sum of the expectations.
+
+> **NOTE:**
+>
+> **Theorem 4 (The expectation of an infinite sum is the sum of the expectations when the expected absolute values have a finite sum)**
+>
+> Let $X_1, X_2, \ldots$ be [random variables](random-variables.llms.md#def-random-variable) on one [sample space](probability-basics.llms.md#def-sample-space). They can depend on each other in any way. Suppose that the [expectations](expectation.llms.md#def-expectation) of their [absolute values](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) have a [sum](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-infinite-sum) less than infinity:
+>
+> $$\sum_{i= 1}^{\infty} {\mathbb{E}\mathopen{}\left[\mathopen{}\left|X_i\right|\mathclose{}\right]\mathclose{}} < \infty
+> \tag{41}$$
+>
+> Then the sum $Y \stackrel{\text{def}}{=}\sum_{i= 1}^{\infty} X_i$ of the variables [converges absolutely](https://morrison-lab.github.io/mds/algebra-series.html#def-absolutely-convergent) with [probability](probability-basics.llms.md#def-probability) $1$. Its [expectation](expectation.llms.md#def-expectation) ${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$ is the sum of the expectations ${\mathbb{E}\mathopen{}\left[X_i\right]\mathclose{}}$ [\[1, Theorem 16.7, Corollary\]](#ref-billingsley1995probability):
+>
+> $${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = \sum_{i= 1}^{\infty} {\mathbb{E}\mathopen{}\left[X_i\right]\mathclose{}}
+> \tag{42}$$
+
+> **NOTE:**
+>
+> *Proof*. Let $f(i, \omega) \stackrel{\text{def}}{=}X_i(\omega)$ for each [positive integer](https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer) $i$ and each [outcome](probability-basics.llms.md#def-experiment-outcome) $\omega$ in the [sample space](probability-basics.llms.md#def-sample-space) $\Omega$. This [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) is [measurable](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function), because each $X_i$ is.
+>
+> Two [integrals](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of $f$ have a meaning here:
+>
+> - The integral over $i$ against [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) is a [sum](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-infinite-sum) over $i$.
+> - The integral over $\omega$ against the [probability measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-probability-measure) is an [expectation](expectation.llms.md#def-expectation) [\[1, Sec. 21\]](#ref-billingsley1995probability).
+>
+> Both [measures](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) are $\sigma$-finite, because the positive integers are [countable](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countable-set) and $\Omega$ has [probability](probability-basics.llms.md#def-probability) $1$. So [Theorem 1](#thm-fubini-tonelli-measure) applies. Case (a), for the function $\mathopen{}\left|f\right|\mathclose{}$, gives its integral over both variables:
+>
+> $$\begin{aligned}
+> &\int \mathopen{}\left|f(i, \omega)\right|\mathclose{}\, d(\text{counting measure} \otimes \Pr)
+> \\&= \sum_{i= 1}^{\infty} {\mathbb{E}\mathopen{}\left[\mathopen{}\left|X_i\right|\mathclose{}\right]\mathclose{}}
+> && \text{(Tonelli)}
+> \\&< \infty
+> && \text{(}\href{#eq-expectation-infinite-sum-condition}{\text{Equation~41}}\text{)}
+> \end{aligned}
+> \tag{43}$$
+>
+> This integral is the same in the other order. So the sum of all $\mathopen{}\left|X_i\right|\mathclose{}$ has an expectation less than infinity. The sum itself is then less than infinity with probability $1$. The sum $Y$ therefore [converges absolutely](https://morrison-lab.github.io/mds/algebra-series.html#def-absolutely-convergent) with probability $1$. Its [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) $\mathopen{}\left|Y\right|\mathclose{}$ is at most the sum of all $\mathopen{}\left|X_i\right|\mathclose{}$, so ${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$ is defined.
+>
+> Case (b) of [Theorem 1](#thm-fubini-tonelli-measure) holds for $f$ itself. It says that the two orders of [integration](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) agree, which is [Equation 42](#eq-expectation-infinite-sum).
+
+> **NOTE:**
+>
+> **Example 7 (The expected number of weeks in which a password is forgotten)**
+>
+> In each week $i= 1, 2, \ldots$, without end, a person forgets a password with [probability](probability-basics.llms.md#def-probability) $2^{-i}$. The weeks can depend on each other: a person who forgets in one week may write the password down for the next. Let $X_i$ be $1$ if the person forgets in week $i$, and $0$ if not. The [sum](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-infinite-sum) of all $X_i$ is the number of weeks in which the person forgets.
+>
+> No $X_i$ is negative, so each one is its own [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value). [Theorem: Expectation of the Bernoulli distribution](expectation.llms.md#thm-bernoulli-mean) says that its [expectation](expectation.llms.md#def-expectation) is $2^{-i}$. These numbers add up to $1$, so [Theorem 4](#thm-expectation-infinite-sum) applies:
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[\sum_{i= 1}^{\infty} X_i\right]\mathclose{}}
+> &= \sum_{i= 1}^{\infty} {\mathbb{E}\mathopen{}\left[X_i\right]\mathclose{}}
+> && \text{(}\href{#thm-expectation-infinite-sum}{\text{Theorem~4}}\text{)} \\
+> &= \sum_{i= 1}^{\infty} 2^{-i}
+> && \text{(Bernoulli variables)} \\
+> &= 1
+> && \text{(geometric series)}
+> \end{aligned}
+> \tag{44}$$
+>
+> The person is [expected](expectation.llms.md#def-expectation) to forget the password in one week in total. The calculation did not need to say how the weeks depend on each other.
+
+> **NOTE:**
+>
+> **Example 8 (The two sides can differ when the expected absolute values have an infinite sum)**
+>
+> A player bets on [independent](independence.llms.md#def-indpt) flips of a fair coin. The first stake is $1$ dollar. After each loss the player doubles the stake, and after the first win the player stops. Let $X_i$ be the amount won in round $i$, which is negative for a loss, and $0$ if the player stopped before round $i$.
+>
+> The player reaches round $i$ only by losing all $i- 1$ earlier rounds, with [probability](probability-basics.llms.md#def-probability) $2^{-(i- 1)}$. The stake is then $2^{i- 1}$ dollars. A win and a loss of this stake have the same probability, so ${\mathbb{E}\mathopen{}\left[X_i\right]\mathclose{}} = 0$. The [expectation of](expectation.llms.md#def-expectation) the [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) is $1$ in every round:
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[\mathopen{}\left|X_i\right|\mathclose{}\right]\mathclose{}}
+> &= 2^{-(i- 1)} \cdot 2^{i- 1}
+> && \text{(probability times stake)} \\
+> &= 1
+> && \text{(multiply)}
+> \end{aligned}
+> \tag{45}$$
+>
+> These [expectations](expectation.llms.md#def-expectation) have the [infinite sum](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-infinite-sum) $\infty$, so [Theorem 4](#thm-expectation-infinite-sum) does not apply.
+>
+> The probability that no win ever comes is at most the probability $2^{-n}$ of $n$ losses, [for every](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) $n$, so it is $0$. A win therefore comes at some time with probability $1$. If it comes in round $i$, the player has lost $1 + 2 + \cdots + 2^{i- 2} = 2^{i- 1} - 1$ dollars before it, and wins $2^{i- 1}$ dollars. So the total is $1$ dollar with probability $1$, and its expectation is $1$. The [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the expectations is $0$:
+>
+> $${\mathbb{E}\mathopen{}\left[\sum_{i= 1}^{\infty} X_i\right]\mathclose{}}
+> \ne \sum_{i= 1}^{\infty} {\mathbb{E}\mathopen{}\left[X_i\right]\mathclose{}}
+> \tag{46}$$
+
+# 3 Expectation of time-to-event variables
+
+> **NOTE:**
+>
+> **Theorem 5 (Expectation of time-to-event variables)**
 >
 > If $T$ is a non-negative [random variable](random-variables.llms.md#def-random-variable) with [survival function](survival-hazard.llms.md#def-surv-fn) $\mathbb{S}(t)$ and a defined [expectation](expectation.llms.md#def-expectation), then the [expectation of](expectation.llms.md#def-expectation) $T$ is the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of its survival function over the positive times:
 >
 > $${\mathbb{E}\mathopen{}\left[T\right]\mathclose{}} = \int_{t=0}^{\infty} \mathbb{S}(t)\,dt
-> \tag{39}$$
+> \tag{47}$$
 
 > **NOTE:**
 >
@@ -970,7 +1088,7 @@ Last modified: 2027-01-01 22:25:59 (PST)
 > &= \int_{t=0}^{\infty}\mathbb{S}(t)\,dt
 > && \text{(survival function)}
 > \end{aligned}
-> \tag{40}$$
+> \tag{48}$$
 >
 > Every equality also holds when $\int_{u=0}^{\infty} u\,\mathbb{f}(u)\,du$ is infinite, because Tonelli’s theorem needs only a non-negative integrand. Therefore $\int_{t=0}^{\infty} \mathbb{S}(t)\,dt$ is a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) ${\mathbb{E}\mathopen{}\left[T\right]\mathclose{}}$ is defined.
 >
@@ -978,9 +1096,9 @@ Last modified: 2027-01-01 22:25:59 (PST)
 
 > **NOTE:**
 >
-> **Example 7 (Mean of an exponential random variable via survival function)**
+> **Example 9 (Mean of an exponential random variable via survival function)**
 >
-> Let $T$ be [exponential with rate](random-variables.llms.md#def-exponential) ${\lambda}> 0$, so $\mathbb{S}(t) = \text{e}^{-{\lambda}t}$ for $t \ge 0$, as computed on the [random variables page](survival-hazard.llms.md#exm-exp-survfn). By [Theorem 4](#thm-surv-mean):
+> Let $T$ be [exponential with rate](random-variables.llms.md#def-exponential) ${\lambda}> 0$, so $\mathbb{S}(t) = \text{e}^{-{\lambda}t}$ for $t \ge 0$, as computed on the [random variables page](survival-hazard.llms.md#exm-exp-survfn). By [Theorem 5](#thm-surv-mean):
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[T\right]\mathclose{}}
@@ -995,7 +1113,141 @@ Last modified: 2027-01-01 22:25:59 (PST)
 > &= \frac{1}{{\lambda}}
 > && \text{(simplify)}
 > \end{aligned}
-> \tag{41}$$
+> \tag{49}$$
+
+# 4 The expectation of a count
+
+> **NOTE:**
+>
+> **Exercise 6 (Adding the probabilities of at least one and at least two heads)**
+>
+> Flip a fair coin twice, where the flips are [independent](independence.llms.md#def-indpt). Let $N$ be the number of heads.
+>
+> What is ${\Pr\mathopen{}\left(N \ge 1\right)\mathclose{}} + {\Pr\mathopen{}\left(N \ge 2\right)\mathclose{}}$?
+
+> **NOTE:**
+>
+> *Solution 4*.
+>
+> Both flips are tails with [probability](probability-basics.llms.md#def-probability) $\tfrac{1}{4}$, and both are heads with probability $\tfrac{1}{4}$:
+>
+> $$\begin{aligned}
+> {\Pr\mathopen{}\left(N \ge 1\right)\mathclose{}} + {\Pr\mathopen{}\left(N \ge 2\right)\mathclose{}}
+> &= \mathopen{}\left(1 - \tfrac{1}{4}\right)\mathclose{} + \tfrac{1}{4}
+> && \text{(complement rule)} \\
+> &= 1
+> && \text{(add)}
+> \end{aligned}
+> \tag{50}$$
+>
+> The [expected](expectation.llms.md#def-expectation) number of heads is $\tfrac{1}{2} + \tfrac{1}{2} = 1$ too. An [outcome](probability-basics.llms.md#def-experiment-outcome) with two heads is in both [events](probability-basics.llms.md#def-event), so the two probabilities count it twice. An outcome with one head is only in the first event, so they count it once.
+
+> **NOTE:**
+>
+> **Theorem 6 (The expectation of a count is the sum of the probabilities that it is at least 1, at least 2, and so on)**
+>
+> Let $N$ be a [random variable](random-variables.llms.md#def-random-variable) whose values are [nonnegative integers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-nonnegative-integers). $N$ has a defined [expectation](expectation.llms.md#def-expectation) [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) the [probabilities](probability-basics.llms.md#def-probability) ${\Pr\mathopen{}\left(N \ge k\right)\mathclose{}}$ for $k = 1, 2, \ldots$ have a [sum](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-infinite-sum) less than infinity. The expectation ${\mathbb{E}\mathopen{}\left[N\right]\mathclose{}}$ is then the sum of the probabilities ${\Pr\mathopen{}\left(N \ge k\right)\mathclose{}}$:
+>
+> $${\mathbb{E}\mathopen{}\left[N\right]\mathclose{}} = \sum_{k = 1}^{\infty} {\Pr\mathopen{}\left(N \ge k\right)\mathclose{}}
+> \tag{51}$$
+
+> **NOTE:**
+>
+> *Proof*. The number $N$ is how many [positive integers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer) $k$ are at most $N$:
+>
+> $$N = \sum_{k = 1}^{\infty} {\mathbb{1}\mathopen{}\left(N \ge k\right)\mathclose{}}
+> \tag{52}$$
+>
+> [Theorem: Expectation of the Bernoulli distribution](expectation.llms.md#thm-bernoulli-mean) says that the [expectation of](expectation.llms.md#def-expectation) ${\mathbb{1}\mathopen{}\left(N \ge k\right)\mathclose{}}$ is ${\Pr\mathopen{}\left(N \ge k\right)\mathclose{}}$.
+>
+> **Suppose that the [sum](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-infinite-sum) of the [probabilities](probability-basics.llms.md#def-probability) is less than infinity.** The [indicators](https://morrison-lab.github.io/mds/indicator-functions.html#def-predicate-indicator) are never negative, so each is its own [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value). Their [expectations](expectation.llms.md#def-expectation) are the probabilities ${\Pr\mathopen{}\left(N \ge k\right)\mathclose{}}$, so [Theorem 4](#thm-expectation-infinite-sum) applies:
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[N\right]\mathclose{}}
+> &= {\mathbb{E}\mathopen{}\left[\sum_{k = 1}^{\infty} {\mathbb{1}\mathopen{}\left(N \ge k\right)\mathclose{}}\right]\mathclose{}}
+> && \text{(}\href{#eq-mean-tail-sum-count}{\text{Equation~52}}\text{)} \\
+> &= \sum_{k = 1}^{\infty} {\mathbb{E}\mathopen{}\left[{\mathbb{1}\mathopen{}\left(N \ge k\right)\mathclose{}}\right]\mathclose{}}
+> && \text{(}\href{#thm-expectation-infinite-sum}{\text{Theorem~4}}\text{)} \\
+> &= \sum_{k = 1}^{\infty} {\Pr\mathopen{}\left(N \ge k\right)\mathclose{}}
+> && \text{(mean of an indicator)}
+> \end{aligned}
+> \tag{53}$$
+>
+> **Suppose that** $N$ has a defined [expectation](expectation.llms.md#def-expectation). Let $n$ be a positive integer. The first $n$ terms of the sum in [Equation 52](#eq-mean-tail-sum-count) add up to at most $N$. So [Theorem: The expectation of a random variable is at most the expectation of any variable that is never smaller](expectation.llms.md#thm-expectation-monotone) compares their expectations:
+>
+> $$\begin{aligned}
+> \sum_{k = 1}^{n} {\Pr\mathopen{}\left(N \ge k\right)\mathclose{}}
+> &= {\mathbb{E}\mathopen{}\left[\sum_{k = 1}^{n} {\mathbb{1}\mathopen{}\left(N \ge k\right)\mathclose{}}\right]\mathclose{}}
+> && \text{(linearity)} \\
+> &\le {\mathbb{E}\mathopen{}\left[N\right]\mathclose{}}
+> && \text{(compare the expectations)}
+> \end{aligned}
+> \tag{54}$$
+>
+> The right side is the same [for every](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) $n$, so the sum of all the probabilities is at most ${\mathbb{E}\mathopen{}\left[N\right]\mathclose{}}$, and the first case gives [Equation 51](#eq-mean-tail-sum).
+
+> **NOTE:**
+>
+> **Example 10 (The expectation of the smaller of two dice)**
+>
+> Roll two fair dice, where the rolls are [independent](independence.llms.md#def-indpt). Let $N$ be the smaller of the two numbers, or the number that both dice show if they agree. $N$ is at least $k$ [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) both dice show at least $k$. Each die does so with [probability](probability-basics.llms.md#def-probability) $\tfrac{7 - k}{6}$, because $7 - k$ of its six faces show at least $k$. The rolls are independent, so the two probabilities multiply:
+>
+> $${\Pr\mathopen{}\left(N \ge k\right)\mathclose{}} = \mathopen{}\left(\frac{7 - k}{6}\right)\mathclose{}^2, \quad k \in {\mathopen{}\left\{1, \ldots, 6\right\}\mathclose{}}
+> \tag{55}$$
+>
+> $N$ is never more than $6$, so the other probabilities are $0$. [Theorem 6](#thm-mean-tail-sum) gives the [expectation](expectation.llms.md#def-expectation) with no need for the [PMF](random-variables.llms.md#def-pmf) of $N$:
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[N\right]\mathclose{}}
+> &= \sum_{k = 1}^{6} \mathopen{}\left(\frac{7 - k}{6}\right)\mathclose{}^2
+> && \text{(}\href{#thm-mean-tail-sum}{\text{Theorem~6}}\text{)} \\
+> &= \frac{36 + 25 + 16 + 9 + 4 + 1}{36}
+> && \text{(square)} \\
+> &= \frac{91}{36}
+> && \text{(add)} \\
+> &\approx 2.53
+> && \text{(divide)}
+> \end{aligned}
+> \tag{56}$$
+>
+> In [Figure 5](#fig-smaller-die) the heights of the bars add up to ${\mathbb{E}\mathopen{}\left[N\right]\mathclose{}}$.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > faces <- 1:6
+> > both_at_least <- ((7 - faces) / 6)^2
+> > face_names <- as.character(faces)
+> > smaller_die <- tibble::tibble(
+> >   face = face_names,
+> >   at_least = both_at_least
+> > )
+> > face_label <- "Value"
+> > tail_label <- "Probability of at least this value"
+> >
+> > smaller_die |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = face,
+> >     y = at_least
+> >   ) +
+> >   ggplot2::geom_col(
+> >     width = 1,
+> >     fill = "#56B4E9",
+> >     color = "white"
+> >   ) +
+> >   ggplot2::labs(
+> >     x = face_label,
+> >     y = tail_label
+> >   ) +
+> >   ggplot2::theme_minimal()
+> > ```
+> >
+> > [![Six touching bars for the values 1 to 6. The height of each bar is the probability that the smaller of two dice is at least that value. The heights fall from 1 through 0.69, 0.44, 0.25, and 0.11 to 0.03.](fubini-tonelli_files/figure-html/unnamed-chunk-12-1.png)](fubini-tonelli_files/figure-html/unnamed-chunk-12-1.png "Figure 5: The probability that the smaller of two dice is at least each value. The heights of the bars add up to the expectation, \tfrac{91}{36}.")
+> >
+> > Figure 5: The [probability](probability-basics.llms.md#def-probability) that the smaller of two dice is at least each value. The heights of the bars add up to the [expectation](expectation.llms.md#def-expectation), $\tfrac{91}{36}$.
 
 # References
 

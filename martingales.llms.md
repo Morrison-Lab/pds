@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 22:25:59 (PST)
+Last modified: 2027-01-01 23:10:01 (PST)
 
 In a fair game, your mean winnings after the next round are what you have now, no matter how the earlier rounds went. A [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of [random variables](random-variables.llms.md#def-random-variable) with this property is a [martingale](#def-martingale). Shares, forecasts, and fair bets can all be martingales.
 
@@ -793,7 +793,7 @@ In a fair game, your mean winnings after the next round are what you have now, n
 > $${\mathbb{E}\mathopen{}\left[M_{T}\right]\mathclose{}} = 1 > M_{0}
 > \tag{36}$$
 >
-> [Theorem 5](#thm-optional-stopping) does not apply, because no number $n$ is at least as large as every value of $T$. No player has enough money for this strategy: after 20 losses the next stake is $2^{20}$ dollars, more than a million.
+> [Theorem 5](#thm-optional-stopping) does not apply, because no number $n$ is at least as large as every value of $T$. No player has enough money for this strategy: after 20 losses the next stake is $2^{20}$ dollars, more than a million. [Example: The two sides can differ when the expected absolute values have an infinite sum](fubini-tonelli.llms.md#exm-doubling-sum) adds up the same player’s winnings round by round.
 
 # 6 Reaching a high value in a fair game
 

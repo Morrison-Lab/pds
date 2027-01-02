@@ -1671,6 +1671,16 @@
    "url": "https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope"
   },
   {
+   "id": "mds/algebra-series#def-absolutely-convergent",
+   "site": "mds",
+   "page": "algebra-series",
+   "div": "def-absolutely-convergent",
+   "kind": "def",
+   "title": "Absolutely convergent series",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-series.html#def-absolutely-convergent"
+  },
+  {
    "id": "mds/algebra-sums#def-denominator",
    "site": "mds",
    "page": "algebra-sums",
@@ -4001,6 +4011,16 @@
    "position": 3
   },
   {
+   "id": "pds/fubini-tonelli#thm-expectation-infinite-sum",
+   "site": "pds",
+   "page": "fubini-tonelli",
+   "div": "thm-expectation-infinite-sum",
+   "kind": "thm",
+   "title": "The expectation of an infinite sum is the sum of the expectations when the expected absolute values have a finite sum",
+   "external": false,
+   "position": 5
+  },
+  {
    "id": "pds/fubini-tonelli#thm-fubini-tonelli-measure",
    "site": "pds",
    "page": "fubini-tonelli",
@@ -4021,6 +4041,16 @@
    "position": 2
   },
   {
+   "id": "pds/fubini-tonelli#thm-mean-tail-sum",
+   "site": "pds",
+   "page": "fubini-tonelli",
+   "div": "thm-mean-tail-sum",
+   "kind": "thm",
+   "title": "The expectation of a count is the sum of the probabilities that it is at least 1, at least 2, and so on",
+   "external": false,
+   "position": 7
+  },
+  {
    "id": "pds/fubini-tonelli#thm-surv-mean",
    "site": "pds",
    "page": "fubini-tonelli",
@@ -4028,7 +4058,7 @@
    "kind": "thm",
    "title": "Expectation of time-to-event variables",
    "external": false,
-   "position": 5
+   "position": 6
   },
   {
    "id": "pds/gaussian-concentration#cor-normal-density-precision",
@@ -12747,6 +12777,34 @@
    "pds/random-variables#def-discrete-rv"
   ],
   [
+   "pds/fubini-tonelli#thm-expectation-infinite-sum",
+   "mds/algebra-basics#def-absolute-value"
+  ],
+  [
+   "pds/fubini-tonelli#thm-expectation-infinite-sum",
+   "mds/algebra-polynomials#def-infinite-sum"
+  ],
+  [
+   "pds/fubini-tonelli#thm-expectation-infinite-sum",
+   "mds/algebra-series#def-absolutely-convergent"
+  ],
+  [
+   "pds/fubini-tonelli#thm-expectation-infinite-sum",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/fubini-tonelli#thm-expectation-infinite-sum",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/fubini-tonelli#thm-expectation-infinite-sum",
+   "pds/probability-basics#def-sample-space"
+  ],
+  [
+   "pds/fubini-tonelli#thm-expectation-infinite-sum",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
    "pds/fubini-tonelli#thm-fubini-tonelli-measure",
    "mcs/sets#def-real-numbers"
   ],
@@ -12821,6 +12879,30 @@
   [
    "pds/fubini-tonelli#thm-lie",
    "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "pds/fubini-tonelli#thm-mean-tail-sum",
+   "mcs/propositional-logic#def-iff"
+  ],
+  [
+   "pds/fubini-tonelli#thm-mean-tail-sum",
+   "mcs/sets#def-nonnegative-integers"
+  ],
+  [
+   "pds/fubini-tonelli#thm-mean-tail-sum",
+   "mds/algebra-polynomials#def-infinite-sum"
+  ],
+  [
+   "pds/fubini-tonelli#thm-mean-tail-sum",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/fubini-tonelli#thm-mean-tail-sum",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/fubini-tonelli#thm-mean-tail-sum",
+   "pds/random-variables#def-random-variable"
   ],
   [
    "pds/fubini-tonelli#thm-surv-mean",
@@ -13304,23 +13386,19 @@
   ],
   [
    "pds/geometric-distribution#thm-geometric-mean",
-   "mcs/sets#def-integers"
+   "mcs/propositional-logic#def-iff"
   ],
   [
    "pds/geometric-distribution#thm-geometric-mean",
-   "mcs/sets#def-positive-integer"
-  ],
-  [
-   "pds/geometric-distribution#thm-geometric-mean",
-   "mds/algebra-sums#def-summation"
-  ],
-  [
-   "pds/geometric-distribution#thm-geometric-mean",
-   "mds/calculus-double-integrals#thm-tonelli-measure"
+   "mds/algebra-polynomials#def-infinite-sum"
   ],
   [
    "pds/geometric-distribution#thm-geometric-mean",
    "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/geometric-distribution#thm-geometric-mean",
+   "pds/fubini-tonelli#thm-mean-tail-sum"
   ],
   [
    "pds/geometric-distribution#thm-geometric-mean",
