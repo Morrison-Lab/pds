@@ -1,0 +1,103 @@
+::: {#thm-time-to-level}
+#### The expected number of terms until a sum reaches a level is close to the level over the expectation of one term when no term is large compared with the level
+<!-- check-literal-math-letters: ignore-file -->
+<!-- a is the level, b is an upper limit for a term, T is the time when the sum reaches the level, S with an index is a sum, and n is a number of terms. -->
+
+Let $\Rvar_1, \Rvar_2, \ldots$ be [random variables](#def-random-variable) as in @thm-wald.
+Let each variable have a positive [expectation](#def-expectation) $\mean$,
+and let $b$ be a number that none of their values exceeds.
+Let $S_n \eqdef \Rvar_1 + \cdots + \Rvar_n$ be the [sum](@mds:def-summation) of the first $n$ variables.
+Let $a$ be a positive number.
+Let $T$ be the number of variables in the first sum that is at least $a$,
+or $\infty$ if no sum is that large.
+Then $T$ is less than infinity with [probability](#def-probability) $1$.
+Its [expectation](#def-expectation) $\E{T}$ is at least $a / \mean$ and at most $(a + b) / \mean$:
+
+$$
+\E{T} \in \sb{\frac{a}{\mean},\; \frac{a + b}{\mean}}
+$$ {#eq-time-to-level}
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+**Stopping at time $n$ at the latest.**
+Let $n$ be a [positive integer](@mcs:def-positive-integer),
+and let $T_n$ be the smaller of $T$ and $n$.
+The variables up to a time decide whether $T_n$ is that time,
+so $T_n$ is a [stopping time](#def-stopping-time).
+Its values are at most $n$,
+so @thm-wald applies to it.
+
+The [sum](@mds:def-summation) $S_{T_n}$ is at most $a + b$:
+
+- If $T \le n$,
+  the sum was less than $a$ before the last variable was added,
+  and this variable is at most $b$.
+- If $T > n$,
+  the sum is still less than $a$,
+  and $b$ is positive because $\mean$ is.
+
+@thm-expectation-monotone says that the [expectation of](#def-expectation) $S_{T_n}$ is at most $a + b$ too:
+
+$$
+\ba
+\E{T_n} \cd \mean
+&= \E{S_{T_n}}
+&& \text{(@thm-wald)} \\
+&\le a + b
+&& \text{(} S_{T_n} \text{ is at most } a + b \text{)}
+\ea
+$$ {#eq-time-to-level-stopped}
+
+**The larger end.**
+For $\iobs$ from $1$ to $n$,
+$T_n \ge \iobs$ [exactly when](@mcs:def-iff) $T \ge \iobs$.
+$T_n$ is never more than $n$,
+so the [probabilities](#def-probability) that it is at least $n + 1$, $n + 2$, and so on are $0$.
+@thm-mean-tail-sum adds up the others:
+
+$$
+\ba
+\sumover{\iobs = 1}^{n} \Prf{T \ge \iobs}
+&= \E{T_n}
+&& \text{(add the probabilities)} \\
+&\le \frac{a + b}{\mean}
+&& \text{(@eq-time-to-level-stopped)}
+\ea
+$$ {#eq-time-to-level-partial}
+
+Each of the $n$ probabilities is at least $\Prf{T = \infty}$:
+
+$$
+n \cd \Prf{T = \infty} \le \frac{a + b}{\mean}
+$$ {#eq-time-to-level-never}
+
+The right side is the same [for every](@mcs:def-universal-quantifier) $n$,
+so $\Prf{T = \infty}$ is $0$.
+The [infinite sum](@mds:def-infinite-sum) of the probabilities $\Prf{T \ge \iobs}$ is at most $(a + b) / \mean$ as well.
+@thm-mean-tail-sum says that this infinite sum is $\E{T}$.
+
+**The smaller end.**
+The first $\iobs$ variables decide whether $T = \iobs$,
+so $T$ is a [stopping time](#def-stopping-time).
+$\E{T}$ is less than infinity,
+so @thm-wald applies to $T$ itself.
+The sum $S_T$ is at least $a$ with probability $1$,
+and @thm-expectation-monotone says that its [expectation](#def-expectation) is too:
+
+$$
+\ba
+\E{T} \cd \mean
+&= \E{S_T}
+&& \text{(@thm-wald)} \\
+&\ge a
+&& \text{(} S_T \text{ is at least } a \text{)}
+\ea
+$$ {#eq-time-to-level-lower}
+
+So $\E{T}$ is at least $a / \mean$.
+
+:::

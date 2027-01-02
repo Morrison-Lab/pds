@@ -1,0 +1,33 @@
+::: {#sol-rolls-until-six}
+<!-- check-literal-math-letters: ignore-file -->
+<!-- a is the expected total. -->
+
+Let $a$ be the [expectation of](#def-expectation) the total.
+The first roll adds $3.5$ on average.
+With [probability](#def-probability) $\tfrac{5}{6}$ it is not a six.
+The rolling then starts again,
+and the later rolls have the same [expected](#def-expectation) total $a$.
+So they add $\tfrac{5}{6} \cd a$ on average:
+
+$$
+a = 3.5 + \frac{5}{6} \cd a
+$$ {#eq-sol-rolls-until-six-first}
+
+Subtract $\tfrac{5}{6} \cd a$ from both sides, and multiply by $6$:
+
+$$
+\ba
+a
+&= 6 \cd 3.5
+&& \text{(multiply by } 6 \text{)} \\
+&= 21
+&& \text{(multiply)}
+\ea
+$$ {#eq-sol-rolls-until-six}
+
+The expected total is $21$.
+The number of rolls is a total in which every roll counts as $1$.
+With $1$ in place of $3.5$ above, the expected number of rolls is $6 \cd 1 = 6$.
+The expected total is the expected number of rolls times the expectation of one roll.
+
+:::

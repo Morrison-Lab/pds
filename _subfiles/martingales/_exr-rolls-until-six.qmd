@@ -1,0 +1,12 @@
+::: {#exr-rolls-until-six}
+#### The total of all rolls up to the first six
+<!-- no-figure: the answer is one number -->
+
+Roll a fair die until it shows a six.
+The rolls are [independent](#def-indpt).
+The total counts all the numbers rolled, the six included,
+and it has a defined [expectation](#def-expectation).
+
+What is the [expectation of](#def-expectation) the total?
+
+:::

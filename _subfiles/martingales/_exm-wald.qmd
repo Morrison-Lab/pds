@@ -1,0 +1,36 @@
+::: {#exm-wald}
+#### The roll of the first six is a stopping time, and the roll before it is not
+<!-- no-figure: the example compares four numbers -->
+<!-- check-literal-math-letters: ignore-file -->
+<!-- T is the roll of the first six, and S with an index is a total. -->
+
+In @exr-rolls-until-six,
+let $T$ be the number of the roll that shows the first six.
+The rolls up to now decide whether to stop now,
+so $T$ is a [stopping time](#def-stopping-time).
+@sol-rolls-until-six found that $\E{T} = 6$.
+@thm-wald gives the [expectation of](#def-expectation) the total $S_T$ again:
+
+$$
+\ba
+\E{S_T}
+&= \E{T} \cd 3.5
+&& \text{(@thm-wald)} \\
+&= 21
+&& \text{(multiply)}
+\ea
+$$ {#eq-exm-wald}
+
+Now leave the six out,
+and add only the $T - 1$ rolls before it.
+Their total is $S_T - 6$,
+with the [expectation](#def-expectation) $21 - 6 = 15$.
+The [expected](#def-expectation) number of these rolls is $6 - 1 = 5$,
+and $5 \cd 3.5$ is $17.5$, not $15$.
+@thm-wald does not apply,
+because $T - 1$ is not a stopping time:
+only the next roll shows that it is time to stop.
+None of the rolls before the first six is a six,
+so each of them has the expectation $3$ and not $3.5$.
+
+:::

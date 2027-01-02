@@ -1,0 +1,124 @@
+::: {#exm-time-to-level}
+#### The expected number of flips until the data favor the true coin by a factor of 20
+<!-- check-literal-math-letters: ignore-file -->
+<!-- a is the level, b is the largest term, and T is the number of flips. -->
+
+In @exm-ville a friend said that a coin shows heads with [probability](#def-probability) $0.6$.
+Now let the friend be right.
+The flips are [independent](#def-indpt).
+A person again compares the friend's claim with a fair coin after every flip,
+and stops when the friend's claim gives the flips a probability at least $20$ times as large.
+Let $T$ be the number of flips at which the person stops.
+
+Each flip multiplies this [ratio](@mds:def-ratio) by $1.2$ for heads and by $0.8$ for tails.
+So it adds $\log(1.2) \approx 0.182$ or $\log(0.8) \approx -0.223$ to the [natural logarithm](@mds:def-natural-log) of the ratio.
+The [expectation of](#def-expectation) the number added is positive:
+
+$$
+\ba
+\mean
+&= 0.6 \cd \log(1.2) + 0.4 \cd \log(0.8)
+&& \text{(two outcomes)} \\
+&\approx 0.0201
+&& \text{(calculate)}
+\ea
+$$ {#eq-exm-time-to-level-drift}
+
+The level is $a = \log(20) \approx 3.00$,
+and the largest number added is $b = \log(1.2)$.
+@thm-time-to-level gives an [interval](@mcs:def-interval) for the [expected](#def-expectation) number of flips $\E{T}$:
+
+$$
+\E{T} \in \sb{\frac{\log(20)}{\mean},\; \frac{\log(20) + \log(1.2)}{\mean}}
+$$ {#eq-exm-time-to-level}
+
+Its two ends are about $148.8$ and $157.8$, which are close together.
+
+@fig-time-to-level shows the probability that the person needs at least a given number of flips.
+@thm-mean-tail-sum says that all these probabilities add up to $\E{T}$,
+which is about $152.9$.
+The person often stops much earlier, and sometimes much later:
+the probability of more than $300$ flips is about $0.10$.
+
+::: {#fig-time-to-level}
+
+```{r}
+#| fig-height: 3.5
+#| fig-width: 6
+#| fig-alt: >-
+#|   A falling curve of the probability that at least a given number of flips
+#|   is needed, for 1 to 600 flips. It stays at 1 for the first 17 flips,
+#|   falls to about one half near flip 117, and is close to 0 at flip 600. A
+#|   dashed vertical line marks the expected number of flips, about 153.
+most_flips <- 3000
+heads <- 0:most_flips
+log_up <- log(1.2)
+log_down <- log(0.8)
+log_level <- log(20)
+# Probability of each count of heads, ratio below 20 so far
+below <- as.numeric(heads == 0)
+still_below <- numeric(most_flips)
+for (flip in seq_len(most_flips)) {
+  still_below[flip] <- sum(below)
+  one_less_head <- dplyr::lag(below, default = 0)
+  below <- 0.4 * below + 0.6 * one_less_head
+  log_ratio <- heads * log_up + (flip - heads) * log_down
+  is_reached <- log_ratio >= log_level
+  below[is_reached] <- 0
+}
+flip_numbers <- seq_len(most_flips)
+flips_needed <- tibble::tibble(
+  flips = flip_numbers,
+  at_least = still_below
+)
+expected_flips <- sum(still_below)
+flips_label <- "Number of flips"
+tail_label <- "Probability of needing at least this many"
+
+flips_needed |>
+  dplyr::filter(flips <= 600) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = flips,
+    y = at_least
+  ) +
+  ggplot2::geom_step(color = "#0072B2") +
+  ggplot2::geom_vline(
+    xintercept = expected_flips,
+    linetype = "dashed"
+  ) +
+  ggplot2::labs(
+    x = flips_label,
+    y = tail_label
+  ) +
+  ggplot2::theme_minimal()
+```
+
+The [probability](#def-probability) that at least a given number of flips is needed.
+The dashes mark the [expected](#def-expectation) number of flips.
+
+:::
+
+```{r}
+#| include: false
+# The numbers in the text and the alt text.
+drift <- 0.6 * log_up + 0.4 * log_down
+lower_end <- log_level / drift
+upper_end <- (log_level + log_up) / drift
+late <- still_below[301]
+half_flip <- sum(still_below >= 0.5)
+stopifnot(
+  round(drift, 4) == 0.0201,
+  round(lower_end, 1) == 148.8,
+  round(upper_end, 1) == 157.8,
+  round(expected_flips, 1) == 152.9,
+  round(late, 2) == 0.10,
+  still_below[17] == 1,
+  still_below[18] < 1,
+  half_flip == 117,
+  still_below[600] < 0.02,
+  still_below[most_flips] < 1e-6
+)
+```
+
+:::

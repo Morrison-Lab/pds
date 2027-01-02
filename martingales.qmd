@@ -95,7 +95,13 @@ This section extends them to any number of given variables.
 
 {{< include pds/_subfiles/martingales/_exm-doob-check.qmd >}}
 
-# Quitting a fair game {#sec-optional-stopping}
+# Stopping at a random time {#sec-random-stopping}
+
+A gambler quits at some time,
+and a person who watches data stops when the data are clear enough.
+In both cases the numbers seen so far decide when to stop.
+
+## Quitting a fair game {#sec-optional-stopping}
 
 {{< include pds/_subfiles/martingales/_exr-doubling-stake.qmd >}}
 
@@ -123,7 +129,7 @@ This section extends them to any number of given variables.
 
 {{< include pds/_subfiles/martingales/_exm-unbounded-stopping.qmd >}}
 
-# Reaching a high value in a fair game {#sec-ville}
+## Reaching a high value in a fair game {#sec-ville}
 
 {{< include pds/_subfiles/martingales/_exr-ten-times-money.qmd >}}
 
@@ -138,6 +144,34 @@ This section extends them to any number of given variables.
 {{< slidebreak >}}
 
 {{< include pds/_subfiles/martingales/_exm-ville.qmd >}}
+
+## A sum with a random number of terms {#sec-wald}
+
+{{< include pds/_subfiles/martingales/_exr-rolls-until-six.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/martingales/_sol-rolls-until-six.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/martingales/_thm-wald.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/martingales/_exm-wald.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/martingales/_rem-wald-martingale.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/martingales/_thm-time-to-level.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/martingales/_exm-time-to-level.qmd >}}
 
 # Further reading
 

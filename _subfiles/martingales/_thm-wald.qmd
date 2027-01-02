@@ -1,0 +1,102 @@
+::: {#thm-wald}
+#### Wald's identity: the expectation of a randomly stopped sum is the expected number of terms times the expectation of one term
+<!-- check-literal-math-letters: ignore-file -->
+<!-- T is the stopping time, S with an index is a sum, and n is a number of variables. -->
+
+Let $\Rvar_1, \Rvar_2, \ldots$ be a [sequence](@mcs:def-sequence) of [random variables](#def-random-variable),
+where the first $n$ of them are [independent and identically distributed](#def-iid) [for every](@mcs:def-universal-quantifier) $n$.
+They are all [discrete](#def-discrete-rv), or they all have a [density](#def-pdf) $\pdf$.
+Their [expectation](#def-expectation) is $\mean$.
+Let $T$ be a [stopping time](#def-stopping-time) for them
+with an expectation $\E{T}$ less than infinity.
+Let $S_T \eqdef \Rvar_1 + \cdots + \Rvar_T$ be the [sum](@mds:def-summation) of the variables up to the time $T$,
+which is $0$ when $T = 0$.
+Its [expectation](#def-expectation) $\E{S_T}$ is $\E{T}$ times $\mean$
+[@wikipedia_walds_equation]:
+
+$$
+\E{S_T} = \E{T} \cd \mean
+$$ {#eq-wald}
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+The [expectation](#def-expectation) $\E{T}$ is less than infinity,
+so $T$ is less than infinity with [probability](#def-probability) $1$.
+The other [outcomes](#def-experiment-outcome) have probability $0$ and add nothing to any expectation below.
+The [sum](@mds:def-infinite-sum) $S_T$ has the term $\Rvar_\iobs$ [exactly when](@mcs:def-iff) $T \ge \iobs$:
+
+$$
+S_T = \sumover{\iobs = 1}^{\infty} \indicp{T \ge \iobs} \cd \Rvar_\iobs
+$$ {#eq-wald-sum}
+
+**The [expectation of](#def-expectation) one term.**
+Let $g$ be a [function](@mcs:def-function) for which $g(\Rvar_1)$ has a defined [expectation](#def-expectation).
+The first $\iobs - 1$ variables decide whether $T \ge \iobs$:
+
+$$
+\indicp{T \ge \iobs} = 1 - \indicp{T = 0} - \cdots - \indicp{T = \iobs - 1}
+$$ {#eq-wald-played}
+
+Let $\iobs \ge 2$.
+The variable $\Rvar_\iobs$ is [independent](#def-indpt) of the variables before it,
+so its [conditional density](#def-cond-density) or [conditional PMF](#def-cond-pmf) given them is its own [density](#def-pdf) or [PMF](#def-pmf).
+The [conditional expectation](#def-cond-expectation-general) of $g(\Rvar_\iobs)$ is therefore its own expectation.
+@thm-cond-pull-out takes the known factor $\indicp{T \ge \iobs}$ out:
+
+$$
+\ba
+&\condE{\indicp{T \ge \iobs} \cd g(\Rvar_\iobs)}{\Rvar_1, \ldots, \Rvar_{\iobs - 1}}
+\\&= \indicp{T \ge \iobs} \cd \condE{g(\Rvar_\iobs)}{\Rvar_1, \ldots, \Rvar_{\iobs - 1}}
+&& \text{(factor out)}
+\\&= \indicp{T \ge \iobs} \cd \E{g(\Rvar_1)}
+&& \text{(independent, same distribution)}
+\ea
+$$ {#eq-wald-conditional}
+
+The [absolute value](@mds:def-absolute-value) of $\indicp{T \ge \iobs} \cd g(\Rvar_\iobs)$ is at most $\abs{g(\Rvar_\iobs)}$,
+so its expectation is less than infinity.
+@thm-lie-list then says that the conditional expectation in @eq-wald-conditional has the same expectation as $\indicp{T \ge \iobs} \cd g(\Rvar_\iobs)$:
+
+$$
+\E{\indicp{T \ge \iobs} \cd g(\Rvar_\iobs)} = \Prf{T \ge \iobs} \cd \E{g(\Rvar_1)}
+$$ {#eq-wald-term}
+
+For $\iobs = 1$, nothing has been seen and $\indicp{T \ge 1}$ is a number,
+so @eq-wald-term holds too.
+
+**The sum of the terms.**
+Use @eq-wald-term with the [absolute value](@mds:def-absolute-value) for $g$.
+@thm-mean-tail-sum adds up the [probabilities](#def-probability):
+
+$$
+\ba
+&\sumover{\iobs = 1}^{\infty} \E{\abs{\indicp{T \ge \iobs} \cd \Rvar_\iobs}} \\
+&= \sumover{\iobs = 1}^{\infty} \Prf{T \ge \iobs} \cd \E{\abs{\Rvar_1}}
+&& \text{(@eq-wald-term)} \\
+&= \E{T} \cd \E{\abs{\Rvar_1}}
+&& \text{(add the probabilities)} \\
+&< \infty
+&& \text{(both are less than infinity)}
+\ea
+$$ {#eq-wald-absolute}
+
+So @thm-expectation-infinite-sum exchanges the expectation and the sum in @eq-wald-sum.
+Use @eq-wald-term again, now with $g(\Rvar_\iobs) = \Rvar_\iobs$:
+
+$$
+\ba
+\E{S_T}
+&= \sumover{\iobs = 1}^{\infty} \E{\indicp{T \ge \iobs} \cd \Rvar_\iobs}
+&& \text{(exchange)} \\
+&= \sumover{\iobs = 1}^{\infty} \Prf{T \ge \iobs} \cd \mean
+&& \text{(@eq-wald-term)} \\
+&= \E{T} \cd \mean
+&& \text{(add the probabilities)}
+\ea
+$$ {#eq-wald-proof}
+
+:::
