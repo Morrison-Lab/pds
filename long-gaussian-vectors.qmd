@@ -1,0 +1,85 @@
+---
+title: "Gaussian vectors with many entries"
+format:
+  html: default
+  revealjs:
+    output-file: long-gaussian-vectors-slides.html
+  pdf:
+    output-file: long-gaussian-vectors-handout.pdf
+  docx:
+    output-file: long-gaussian-vectors.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+The [noise](#rem-conditional-marginal-noise) in a long message is a [random vector](#def-random-vector) with many [Gaussian](#def-normal) entries.
+One entry varies a lot,
+but the [length](@lads:def-euclidean-norm) of the whole [vector](@lads:def-real-coordinate-space) is nearly always close to one value.
+This page finds the [distribution](#def-distribution) of the length,
+and it shows that the [angle between](@lads:def-angle) two [independent](#def-indpt) long vectors is nearly $90^\circ$.
+<!-- no-figure: @fig-gaussian-dot-product shows the angles -->
+
+# The squared length {#sec-gaussian-length}
+
+{{< include pds/_subfiles/long-gaussian-vectors/_exr-noise-length.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/long-gaussian-vectors/_sol-noise-length.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/long-gaussian-vectors/_thm-gaussian-square-gamma.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/long-gaussian-vectors/_exm-gaussian-square-gamma.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/long-gaussian-vectors/_thm-gaussian-length.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/long-gaussian-vectors/_exm-gaussian-length-dart.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/long-gaussian-vectors/_cor-gaussian-length-moments.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/long-gaussian-vectors/_exm-gaussian-length.qmd >}}
+
+# Lengths close to the mean {#sec-gaussian-shell}
+
+{{< include pds/_subfiles/long-gaussian-vectors/_thm-gaussian-shell.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/long-gaussian-vectors/_exm-gaussian-shell.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/long-gaussian-vectors/_thm-density-at-typical-length.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/long-gaussian-vectors/_exm-density-at-typical-length.qmd >}}
+
+# Two independent vectors {#sec-gaussian-dot-product}
+
+{{< include pds/_subfiles/long-gaussian-vectors/_thm-gaussian-dot-product.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/long-gaussian-vectors/_exm-gaussian-dot-product.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/long-gaussian-vectors/_exm-noise-sphere.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

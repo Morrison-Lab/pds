@@ -1,0 +1,26 @@
+::: {#thm-gaussian-length}
+#### The squared length of a vector of independent Gaussian variables has a gamma distribution
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is the random vector, and n is the number of entries. -->
+
+Let $\vX$ be a [random vector](#def-random-vector) with $n$ [independent](#def-indpt) entries $X_\iobs \sim \ndist{0, \ss}$.
+Its squared [length](@lads:def-euclidean-norm) $\normsq{\vX}$ has the [gamma distribution](#def-gamma) with shape $\tfrac{n}{2}$ and [rate](#def-event-rate) $\tfrac{1}{2 \ss}$:
+
+$$
+\normsq{\vX} \sim \dGamf{\frac{n}{2}, \frac{1}{2 \ss}}
+$$ {#eq-gaussian-length}
+
+:::
+
+::: proof
+
+The squared [length](@lads:def-euclidean-norm) $\normsq{\vX}$ is $X_1^2 + \cdots + X_n^2$.
+@thm-gaussian-square-gamma gives each [square](@mds:def-square) the [distribution](#def-distribution) $\dGamf{\tfrac{1}{2}, \tfrac{1}{2 \ss}}$.
+[Functions of independent variables are independent](#thm-indpt-functions),
+so the squares are [independent](#def-indpt).
+Add them one at a time.
+Each new square is [independent of the sum so far](#rem-indpt-groups).
+The [sum rule for gamma variables](#thm-gamma-sum) then adds $\tfrac{1}{2}$ to the shape and keeps the [rate](#def-event-rate).
+After $n$ squares the shape is $\tfrac{n}{2}$.
+
+:::

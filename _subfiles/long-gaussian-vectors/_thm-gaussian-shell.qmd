@@ -1,0 +1,35 @@
+::: {#thm-gaussian-shell}
+#### The squared length of a long Gaussian vector is close to its mean with high probability
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is the random vector, n is the number of entries, and k counts standard deviations. -->
+
+Let $\vX$ be a [random vector](#def-random-vector) with $n$ [independent](#def-indpt) entries $X_\iobs \sim \ndist{0, \ss}$.
+Let $\epsilon$ be a positive number.
+The [probability](#def-probability) $\Prf{\abs{\normsq{\vX} / (n \ss) - 1} \ge \epsilon}$ that $\normsq{\vX} / (n \ss)$ is at least $\epsilon$ away from $1$ is at most $2 / (n \epsilon^2)$:
+
+$$
+\Prf{\abs{\frac{\normsq{\vX}}{n \ss} - 1} \ge \epsilon} \le \frac{2}{n \epsilon^2}
+$$ {#eq-gaussian-shell} <!-- check-ball-neighborhoods: allow: the display bounds a relative error, and no point has a neighborhood -->
+
+:::
+
+::: proof
+
+@cor-gaussian-length-moments gives the squared [length](@lads:def-euclidean-norm) the [mean](#def-expectation) $n \ss$ and the [standard deviation](#def-sd) $\ss \sqrt{2 n}$.
+A number that is $\epsilon \, n \ss$ away from the mean is $k$ standard deviations away,
+with:
+
+$$
+\ba
+k
+&= \frac{\epsilon \, n \ss}{\ss \sqrt{2 n}}
+&& \text{(gap over standard deviation)} \\
+&= \epsilon \sqrt{\frac{n}{2}}
+&& \text{(cancel)}
+\ea
+$$ {#eq-gaussian-shell-proof}
+
+[Chebyshev's inequality](#thm-chebyshev) says that the [probability](#def-probability) is at most $1 / k^2$,
+which is $2 / (n \epsilon^2)$.
+
+:::

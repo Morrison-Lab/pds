@@ -1,0 +1,112 @@
+::: {#exm-gaussian-dot-product}
+#### Two long random vectors are nearly perpendicular
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X and Y are the two random vectors, and n is the number of entries. -->
+
+Let $\vX$ and $\vY$ be [random vectors](#def-random-vector) with $n$ entries each.
+Let all $2 n$ entries be [independent](#def-indpt) with the [standard Gaussian distribution](#def-normal) $\ndist{0, 1}$.
+@thm-gaussian-shell says that for large $n$ both nearly always have a [length](@lads:def-euclidean-norm) close to $\sqrt{n}$.
+@thm-gaussian-dot-product gives their [dot product](@lads:def-dot-product) the [standard deviation](#def-sd) $\sqrt{n}$.
+
+The [cosine](@lads:def-cosine-similarity) of the [angle between](@lads:def-angle) them is the dot product divided by both [lengths](@lads:def-euclidean-norm).
+For large $n$ its typical size is about $\tfrac{\sqrt{n}}{\sqrt{n} \cd \sqrt{n}} = \tfrac{1}{\sqrt{n}}$.
+For $n = 1000$ this size is about $0.03$,
+so the [angle](@lads:def-angle) is typically within about $2^\circ$ of $90^\circ$.
+@fig-gaussian-dot-product shows simulated angles,
+which move closer to $90^\circ$
+as the number of entries grows.
+Its axis has a mark at every $45^\circ$,
+and its bins are $3^\circ$ wide
+because the angles with 1000 entries differ by less than $16^\circ$.
+
+::: {#fig-gaussian-dot-product}
+
+```{r}
+#| fig-height: 3.5
+#| fig-width: 6
+#| fig-alt: >-
+#|   Three histograms of angles between 0 and 180 degrees, one above the
+#|   other. With 3 entries the angles spread over the whole range. With 30
+#|   entries most are between 65 and 115 degrees. With 1000 entries all are
+#|   close to 90 degrees.
+set.seed(1)
+pair_count <- 2000
+entry_counts <- c(3, 30, 1000)
+panel_order <- paste(entry_counts, "entries")
+angle_tables <- list()
+for (index in seq_along(entry_counts)) {
+  entries <- entry_counts[[index]]
+  value_count <- pair_count * entries
+  x_values <- rnorm(value_count)
+  y_values <- rnorm(value_count)
+  x_vectors <- matrix(x_values, nrow = pair_count)
+  y_vectors <- matrix(y_values, nrow = pair_count)
+  dot_products <- rowSums(x_vectors * y_vectors)
+  x_squared <- rowSums(x_vectors^2)
+  y_squared <- rowSums(y_vectors^2)
+  cosines <- dot_products / sqrt(x_squared * y_squared)
+  angle_tables[[index]] <- tibble::tibble(
+    entries = entries,
+    angle = acos(cosines) * 180 / pi
+  )
+}
+angle_rows <- angle_tables |>
+  dplyr::bind_rows() |>
+  dplyr::mutate(
+    panel_name = paste(entries, "entries"),
+    panel = factor(
+      panel_name,
+      levels = panel_order
+    )
+  )
+angle_ticks <- c(0, 45, 90, 135, 180)
+angle_label <- "Angle (degrees)"
+count_label <- "Number of pairs"
+
+angle_rows |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = angle) +
+  ggplot2::geom_histogram(
+    binwidth = 3,
+    boundary = 0,
+    fill = "#0072B2"
+  ) +
+  ggplot2::facet_wrap(
+    ggplot2::vars(panel),
+    ncol = 1,
+    scales = "free_y"
+  ) +
+  ggplot2::scale_x_continuous(breaks = angle_ticks) +
+  ggplot2::labs(
+    x = angle_label,
+    y = count_label
+  ) +
+  ggplot2::theme_minimal()
+```
+
+The [angle between](@lads:def-angle) two [independent](#def-indpt) [Gaussian vectors](#def-mvn),
+for 2000 simulated cases with each number of entries.
+
+:::
+
+```{r}
+#| include: false
+# The numbers in the text and the alt text.
+long_degrees <- acos(1 / sqrt(1000)) * 180 / pi
+degree_error <- abs(long_degrees - 88)
+middle_share <- angle_rows |>
+  dplyr::filter(entries == 30) |>
+  dplyr::summarize(share = mean(abs(angle - 90) < 25)) |>
+  dplyr::pull(share)
+long_gap <- angle_rows |>
+  dplyr::filter(entries == 1000) |>
+  dplyr::summarize(gap = max(abs(angle - 90))) |>
+  dplyr::pull(gap)
+stopifnot(
+  degree_error < 0.5,
+  middle_share > 0.95,
+  long_gap < 8
+)
+```
+
+:::

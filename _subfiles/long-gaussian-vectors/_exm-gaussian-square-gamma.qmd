@@ -1,0 +1,16 @@
+::: {#exm-gaussian-square-gamma}
+#### One squared noise value varies a lot
+<!-- no-figure: the example finds two numbers -->
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is a noise value. -->
+
+Let $X \sim \ndist{0, 4}$ be one of the [noise](#rem-conditional-marginal-noise) values in @exr-noise-length.
+@thm-gaussian-square-gamma says that $X^2 \sim \dGamf{\tfrac{1}{2}, \tfrac{1}{8}}$.
+The [mean](#def-expectation) of $X^2$ is [the shape divided by the rate](#cor-gamma-mean),
+which is $4$.
+Its [variance](#def-variance) is [the shape divided by the squared rate](#cor-gamma-variance),
+which is $32$.
+The [standard deviation](#def-sd) $\sqrt{32} \approx 5.7$ is larger than the mean,
+so a squared value is often far from its mean.
+
+:::

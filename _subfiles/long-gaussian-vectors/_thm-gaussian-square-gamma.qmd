@@ -1,0 +1,47 @@
+::: {#thm-gaussian-square-gamma}
+#### The square of a Gaussian variable with mean 0 has a gamma distribution
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is a Gaussian variable, Z is a standard Gaussian variable, and y is a value of a square. -->
+
+Let $X \sim \ndist{0, \ss}$.
+Its [square](@mds:def-square) $X^2$ has the [gamma distribution](#def-gamma) with shape $\tfrac{1}{2}$ and [rate](#def-event-rate) $\tfrac{1}{2 \ss}$:
+
+$$
+X^2 \sim \dGamf{\frac{1}{2}, \frac{1}{2 \ss}}
+$$ {#eq-gaussian-square-gamma}
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+Let $Z \eqdef X / \sdpar$.
+The [rule for a multiple of a variable](#cor-density-linear-function) gives it the [density](#def-pdf) $\tfrac{1}{\sqrt{2 \pi}} \ef{-z^2 / 2}$,
+so $Z \sim \ndist{0, 1}$.
+For $y > 0$ the [CDF](#def-cdf) of $X^2$ is the one of $Z^2$ at $y / \ss$:
+
+$$
+\Prf{X^2 \le y} = \Prf{Z^2 \le \frac{y}{\ss}}
+$$ {#eq-gaussian-square-cdf}
+
+The [density of $Z^2$](#exm-density-square) at $y$ is $\tfrac{1}{\sqrt{2 \pi y}} \ef{-y / 2}$.
+The [chain rule](@mds:thm-chain-rule) multiplies its value at $y / \ss$ by $\tfrac{1}{\ss}$:
+
+$$
+\ba
+\pdf_{X^2}(y)
+&= \frac{1}{\ss} \cd \frac{1}{\sqrt{2 \pi y / \ss}} \ef{-\frac{y}{2 \ss}}
+&& \text{(chain rule)} \\
+&= \frac{1}{\sqrt{2 \pi \ss}} \, y^{-1/2} \ef{-\frac{y}{2 \ss}}
+&& \text{(collect factors)}
+\ea
+$$ {#eq-gaussian-square-density}
+
+The [gamma density](#def-gamma) with shape $\tfrac{1}{2}$ and [rate](#def-event-rate) $\tfrac{1}{2 \ss}$ is also a fixed number times $y^{-1/2} \ef{-y / (2 \ss)}$.
+Both densities are $0$ on the negative numbers,
+and [both integrate to 1](#thm-density-sums-to-one).
+So the two fixed numbers are equal,
+and the densities are the same.
+
+:::

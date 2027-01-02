@@ -1,0 +1,113 @@
+::: {#exm-gaussian-shell}
+#### Gaussian vectors with a thousand entries nearly all have nearly the same length
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n is the number of entries. -->
+
+Take $n = 1000$ entries.
+@thm-gaussian-shell with $\epsilon = 0.1$ says that the squared [length](@lads:def-euclidean-norm) is at least $10\%$ away from its [mean](#def-expectation) with [probability](#def-probability) at most $\tfrac{2}{1000 \cd 0.01} = 0.2$.
+The exact probability from the [gamma distribution](#def-gamma) is only about $0.025$.
+
+@fig-gaussian-shell [divides](@mds:def-quotient) the length by $\sdpar \sqrt{n}$,
+the length of a [vector](@lads:def-real-coordinate-space) with the mean squared length.
+With 4 entries the length varies a lot.
+With 1000 entries it is nearly always within $5\%$ of $\sdpar \sqrt{n}$.
+
+::: {#fig-gaussian-shell}
+
+```{r}
+#| fig-height: 3.5
+#| fig-width: 6
+#| fig-alt: >-
+#|   Three densities of the relative length. For 4 entries the curve is low,
+#|   peaks near 0.9 and reaches from 0 to 2. For 50 entries it peaks near 1,
+#|   about 4 high. For 1000 entries it is a narrow spike at 1, about 18 high.
+entry_counts <- c(4, 50, 1000)
+relative_lengths <- seq(
+  from = 0.001,
+  to = 2,
+  by = 0.001
+)
+length_grid <- tidyr::expand_grid(
+  entries = entry_counts,
+  relative = relative_lengths
+)
+# For variance 1 the squared length is entries * relative^2
+length_rows <- length_grid |>
+  dplyr::mutate(
+    squared = entries * relative^2,
+    gamma_density = stats::dgamma(
+      squared,
+      shape = entries / 2,
+      rate = 0.5
+    ),
+    density = gamma_density * 2 * entries * relative,
+    entries = factor(entries)
+  )
+curve_colors <- c("#D55E00", "#009E73", "#0072B2")
+length_label <- "Length divided by the square root of its mean square"
+density_label <- "Density"
+entries_label <- "Number of entries"
+
+length_rows |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = relative,
+    y = density,
+    color = entries,
+    linetype = entries
+  ) +
+  ggplot2::geom_line(linewidth = 0.9) +
+  ggplot2::scale_color_manual(
+    name = entries_label,
+    values = curve_colors
+  ) +
+  ggplot2::scale_linetype_discrete(name = entries_label) +
+  ggplot2::labs(
+    x = length_label,
+    y = density_label
+  ) +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+The [density of](#def-pdf) the [length](@lads:def-euclidean-norm) of a [Gaussian vector](#def-mvn),
+divided by $\sdpar \sqrt{n}$.
+
+:::
+
+```{r}
+#| include: false
+# The numbers in the text and the alt text.
+long_count <- 1000
+squared_ends <- long_count * c(0.9, 1.1)
+length_ends <- long_count * c(0.95, 1.05)^2
+squared_chances <- stats::pgamma(
+  squared_ends,
+  shape = long_count / 2,
+  rate = 0.5
+)
+length_chances <- stats::pgamma(
+  length_ends,
+  shape = long_count / 2,
+  rate = 0.5
+)
+outside <- 1 - diff(squared_chances)
+inside <- diff(length_chances)
+peaks <- length_rows |>
+  dplyr::summarize(
+    peak = max(density),
+    .by = entries
+  )
+peak_heights <- peaks$peak
+long_error <- abs(peak_heights[[3]] - 18)
+middle_error <- abs(peak_heights[[2]] - 4)
+outside_error <- abs(outside - 0.025)
+stopifnot(
+  outside_error < 1e-3,
+  inside > 0.97,
+  long_error < 0.5,
+  middle_error < 0.1
+)
+```
+
+:::

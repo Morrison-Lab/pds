@@ -1,0 +1,24 @@
+::: {#sol-noise-length}
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X with an index is a noise value. -->
+
+Let $X_1, \ldots, X_{100}$ be the [noise](#rem-conditional-marginal-noise) values.
+Each [mean](#def-expectation) is 0,
+so the mean of each [square](@mds:def-square) [is the variance](#lem-second-moment-variance).
+The squared [length](@lads:def-euclidean-norm) is the [sum](@mds:def-summation) of the squares:
+
+$$
+\ba
+\E{\sumto{\iobs}{100} X_\iobs^2}
+&= \sumto{\iobs}{100} \E{X_\iobs^2}
+&& \text{(linearity)} \\
+&= \sumto{\iobs}{100} 4
+&& \text{(mean 0, variance 4)} \\
+&= 400
+&& \text{(add 100 equal terms)}
+\ea
+$$ {#eq-sol-noise-length}
+
+A [vector](@lads:def-real-coordinate-space) with a squared length of 400 has length 20.
+
+:::

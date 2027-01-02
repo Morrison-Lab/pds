@@ -1,0 +1,18 @@
+::: {#exm-density-at-typical-length}
+#### A long Gaussian vector is almost never near the place with the highest density
+<!-- no-figure: the example compares two numbers -->
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n is the number of entries. -->
+
+Take $n = 1000$ entries.
+@thm-density-at-typical-length says that the [density](#def-pdf) at the center is $\ef{500}$ times the density at [length](@lads:def-euclidean-norm) $\sdpar \sqrt{1000}$.
+
+Even so, a [vector](@lads:def-real-coordinate-space) is almost never near the center.
+@thm-gaussian-shell with $\epsilon = \tfrac{1}{2}$ says that the squared length is less than half of its [mean](#def-expectation) with [probability](#def-probability) at most $\tfrac{2}{1000 \cd 0.25} = 0.008$.
+A probability is a density multiplied by a volume,
+added up over a region.
+In 1000 dimensions the region near the center is a tiny part of the volume,
+and its high density does not make up for it.
+@mackay2003information [{Exercise 6.14}] asks for this comparison.
+
+:::

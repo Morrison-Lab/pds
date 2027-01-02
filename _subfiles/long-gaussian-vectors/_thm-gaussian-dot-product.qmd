@@ -1,0 +1,49 @@
+::: {#thm-gaussian-dot-product}
+#### The dot product of two independent Gaussian vectors has mean 0 and a variance that is $n$ times the product of their variances
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X and Y are the two random vectors, and n is the number of entries. -->
+
+Let $\vX$ and $\vY$ be [random vectors](#def-random-vector) with $n$ entries each.
+Let all $2 n$ entries be [independent](#def-indpt),
+with $X_\iobs \sim \ndist{0, \ss_X}$ and $Y_\iobs \sim \ndist{0, \ss_Y}$.
+The [dot product](@lads:def-dot-product) $\vX \cdot \vY$ has [mean](#def-expectation) $0$ and [variance](#def-variance) $n \ss_X \ss_Y$:
+
+$$
+\ba
+\E{\vX \cdot \vY} &= 0 \\
+\Var{\vX \cdot \vY} &= n \ss_X \ss_Y
+\ea
+$$ {#eq-gaussian-dot-product}
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+The factors of each product $X_\iobs Y_\iobs$ are [independent](#def-indpt),
+so its [mean](#def-expectation) is [the product of their means](#thm-indpt-uncorrelated),
+which is $0$.
+[Linearity](#lem-linearity-finite-sum) gives the [dot product](@lads:def-dot-product) the mean $0$.
+
+The [variance](#def-variance) of one product is the mean of its [square](@mds:def-square).
+The squares of the two factors are [independent too](#thm-indpt-functions):
+
+$$
+\ba
+\Var{X_\iobs Y_\iobs}
+&= \E{X_\iobs^2 \, Y_\iobs^2}
+&& \text{(the mean is 0)} \\
+&= \E{X_\iobs^2} \cd \E{Y_\iobs^2}
+&& \text{(independent squares)} \\
+&= \ss_X \ss_Y
+&& \text{(both means are 0)}
+\ea
+$$ {#eq-gaussian-dot-product-term}
+
+The $n$ products use separate entries,
+so they are [independent](#rem-indpt-groups).
+Add them one at a time.
+Their variances [add up](#cor-var-sum-indpt) to $n \ss_X \ss_Y$.
+
+:::

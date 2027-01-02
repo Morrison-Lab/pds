@@ -160,6 +160,10 @@ Some key results are listed here, organized by topic:
 - [At least one of many events](at-least-one.qmd): <!-- check-title-references: allow: this list names pages -->
   the [inclusion-exclusion principle](#thm-probability-inclusion-exclusion),
   and [lower bounds](#thm-pairwise-union) that go with the [union bound](#thm-countable-union-bound)
+- [Gaussian vectors with many entries](long-gaussian-vectors.qmd): <!-- check-title-references: allow: this list names pages -->
+  the [distribution of the squared length](#thm-gaussian-length),
+  which is [close to its mean](#thm-gaussian-shell),
+  and the [dot product](#thm-gaussian-dot-product) of two such [vectors](@lads:def-real-coordinate-space)
 - [Markov chains in the long run](markov-long-run.qmd): <!-- check-title-references: allow: this list names pages -->
   the [approach to the stationary distribution](#cor-markov-limit),
   and the [share of time at each value](#cor-markov-share)

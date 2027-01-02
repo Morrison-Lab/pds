@@ -1,0 +1,25 @@
+::: {#exm-gaussian-length-dart}
+#### The squared distance of a dart from the middle of the board is exponential
+<!-- no-figure: the example finds one number -->
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is the vector of the two errors. -->
+
+A dart misses the middle of the board by $X_1$ centimeters to the side and $X_2$ centimeters up.
+The two errors are [independent](#def-indpt) and have the [Gaussian distribution](#def-normal) $\ndist{0, 4}$.
+@thm-gaussian-length with $n = 2$ and $\ss = 4$ says that the squared [distance](@lads:def-euclidean-distance) $\normsq{\vX}$ from the middle has the [distribution](#def-distribution) $\dGamf{1, \tfrac{1}{8}}$.
+A [gamma distribution](#def-gamma) with shape 1 is [an exponential distribution](#cor-gamma-exponential) with the same [rate](#def-event-rate).
+
+The dart is within $3$ centimeters of the middle
+when the squared distance is at most $9$:
+
+$$
+\ba
+\Prf{\normsq{\vX} \le 9}
+&= 1 - \ef{-9 / 8}
+&& \text{(exponential with rate } 1 / 8 \text{)} \\
+&\approx 0.68
+&& \text{(evaluate)}
+\ea
+$$ {#eq-exm-gaussian-length-dart}
+
+:::

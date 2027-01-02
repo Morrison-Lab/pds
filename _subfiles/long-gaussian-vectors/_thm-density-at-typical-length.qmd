@@ -1,0 +1,35 @@
+::: {#thm-density-at-typical-length}
+#### The density at length $\sdpar \sqrt{n}$ is $\ef{-n / 2}$ times the density at the center
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is the random vector, x is a value of it, n is the number of entries, and 0 is the zero vector. -->
+
+Let $\vX \sim \Normal_n\paren{\vecf{0}, \ss \idmat}$ be a [Gaussian vector](#def-mvn) with $\ss$ times the [identity matrix](@lads:def-identity-matrix) as its [variance](#def-variance) parameter,
+and let $\vx$ be a [vector](@lads:def-real-coordinate-space) with squared [length](@lads:def-euclidean-norm) $\normsq{\vx} = n \ss$.
+The [joint density](#def-joint-pdf) at $\vx$ is the joint density at the [zero vector](@lads:def-zero-vector) $\vecf{0}$ times $\ef{-n / 2}$:
+
+$$
+\pdf_{\vX}(\vx) = \ef{-\frac{n}{2}} \pdf_{\vX}(\vecf{0})
+$$ {#eq-density-at-typical-length}
+
+:::
+
+::: proof
+
+The [variance](#def-variance) parameter is a [diagonal matrix](@lads:def-diagonal-matrix),
+so the entries are [independent](#def-indpt) $\ndist{0, \ss}$ variables
+and the [joint density](#def-joint-pdf) is [the product of their densities](#thm-mvn-diagonal-indpt):
+
+$$
+\ba
+\pdf_{\vX}(\vx)
+&= \prodin{\frac{1}{\sqrt{2 \pi \ss}} \ef{-\frac{x_\iobs^2}{2 \ss}}}
+&& \text{(independent entries)} \\
+&= \paren{2 \pi \ss}^{-n / 2} \ef{-\frac{\normsq{\vx}}{2 \ss}}
+&& \text{(multiply the powers)}
+\ea
+$$ {#eq-density-at-typical-length-proof}
+
+At the [zero vector](@lads:def-zero-vector) the last factor is $1$.
+At a [vector](@lads:def-real-coordinate-space) with $\normsq{\vx} = n \ss$ it is $\ef{-n / 2}$.
+
+:::

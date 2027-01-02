@@ -112,6 +112,7 @@ website:
           - poisson-approximation.qmd
           - without-replacement.qmd
           - at-least-one.qmd
+          - long-gaussian-vectors.qmd
           - markov-long-run.qmd
           - simulation.qmd
           - delta-method.qmd
@@ -196,6 +197,7 @@ website:
           - poisson-approximation.qmd
           - without-replacement.qmd
           - at-least-one.qmd
+          - long-gaussian-vectors.qmd
           - markov-long-run.qmd
           - simulation.qmd
           - delta-method.qmd
