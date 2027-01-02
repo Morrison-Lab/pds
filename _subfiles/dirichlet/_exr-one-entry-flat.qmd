@@ -1,0 +1,11 @@
+::: {#exr-one-entry-flat}
+#### The density of one of three flat probabilities
+<!-- no-figure: the answer is one formula -->
+<!-- check-literal-math-letters: ignore-file -->
+<!-- Q with an index is a random variable. -->
+
+Let $Q_1$, $Q_2$, and $Q_3$ have the [Dirichlet distribution](#def-dirichlet-dist) with all three shapes equal to $1$.
+
+What is the [density of](#def-pdf) $Q_1$?
+
+:::

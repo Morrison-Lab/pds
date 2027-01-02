@@ -97,6 +97,7 @@ website:
           - categorical-multinomial.qmd
           - geometric-distribution.qmd
           - beta-distribution.qmd
+          - dirichlet-distribution.qmd
           - sums.qmd
           - largest-smallest.qmd
           - chaos.qmd
@@ -177,6 +178,7 @@ website:
           - categorical-multinomial.qmd
           - geometric-distribution.qmd
           - beta-distribution.qmd
+          - dirichlet-distribution.qmd
           - sums.qmd
           - largest-smallest.qmd
           - chaos.qmd

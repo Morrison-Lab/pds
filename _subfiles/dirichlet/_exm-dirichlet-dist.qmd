@@ -1,0 +1,107 @@
+::: {#exm-dirichlet-dist}
+#### The three shapes decide where a Dirichlet density is high
+<!-- check-literal-math-letters: ignore-file -->
+<!-- Q with an index is a random variable, and q with an index is its value. -->
+
+A machine prints the letters a, b, and c.
+Their [probabilities](#def-probability) $Q_1$, $Q_2$, and $Q_3$ are unknown,
+and a [Dirichlet distribution](#def-dirichlet-dist) describes them.
+For the shapes $2$, $3$, and $5$,
+the factor in front is $\gammafn(10) / (\gammafn(2) \, \gammafn(3) \, \gammafn(5)) = 7560$.
+The [joint density of](#def-joint-pdf) $Q_1$ and $Q_2$ is:
+
+$$
+\pdf(q_1, q_2) = 7560 \, q_1 \, q_2^2 \, (1 - q_1 - q_2)^4, \quad (q_1, q_2) \in D_3
+$$ {#eq-exm-dirichlet-dist}
+
+@fig-dirichlet-dist shows this [density](#def-joint-pdf),
+and the densities for two more choices of the shapes.
+With all shapes equal to $1$,
+the [joint density](#def-joint-pdf) is $2$ everywhere in the triangle $D_3$,
+so no values of the three probabilities are favored.
+
+::: {#fig-dirichlet-dist}
+
+```{r}
+#| fig-height: 3.4
+#| fig-width: 7
+#| fig-alt: >-
+#|   Three panels, each a right triangle with the probability of a on the
+#|   horizontal axis and the probability of b on the vertical axis. With
+#|   shapes 1, 1, 1 the whole triangle has one color. With 2, 2, 2 the color
+#|   is brightest in the middle, where all three probabilities are one third.
+#|   With 2, 3, 5 it is brightest near 0.14 for a and 0.29 for b.
+shape_table <- dplyr::tribble(
+  ~shape_1, ~shape_2, ~shape_3,
+  1, 1, 1,
+  2, 2, 2,
+  2, 3, 5
+)
+# Middles of cells of width 0.02
+cell_middles <- seq(0.01, 0.99, by = 0.02)
+cells <- tidyr::expand_grid(
+  q_1 = cell_middles,
+  q_2 = cell_middles
+)
+dirichlet_cells <-
+  shape_table |>
+  tidyr::expand_grid(cells) |>
+  dplyr::mutate(q_3 = 1 - q_1 - q_2) |>
+  dplyr::filter(q_3 > 1e-9) |>
+  dplyr::mutate(
+    log_factor = lgamma(shape_1 + shape_2 + shape_3) -
+      lgamma(shape_1) - lgamma(shape_2) - lgamma(shape_3),
+    height = exp(log_factor) * q_1^(shape_1 - 1) *
+      q_2^(shape_2 - 1) * q_3^(shape_3 - 1),
+    shape_list = paste(shape_1, shape_2, shape_3, sep = ", "),
+    shapes = paste("Shapes", shape_list)
+  )
+a_label <- "Probability of a"
+b_label <- "Probability of b"
+fill_label <- "Density"
+panel_gap <- ggplot2::unit(1.5, "lines")
+
+dirichlet_cells |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = q_1,
+    y = q_2,
+    fill = height
+  ) +
+  ggplot2::geom_raster() +
+  ggplot2::facet_wrap(ggplot2::vars(shapes)) +
+  ggplot2::coord_fixed() +
+  ggplot2::scale_fill_viridis_c(name = fill_label) +
+  ggplot2::labs(
+    x = a_label,
+    y = b_label
+  ) +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(
+    legend.position = "bottom",
+    panel.spacing = panel_gap
+  )
+```
+
+The [joint density of](#def-joint-pdf) the first two [probabilities](#def-probability) for three choices of the shapes.
+The probability of c is what is left,
+so it is large near the corner where the other two are $0$.
+
+:::
+
+```{r}
+#| include: false
+# The numbers in the text and the alt text.
+front_factor <- gamma(10) / (gamma(2) * gamma(3) * gamma(5))
+highest_cell <-
+  dirichlet_cells |>
+  dplyr::filter(shape_3 == 5) |>
+  dplyr::slice_max(height)
+stopifnot(
+  abs(front_factor - 7560) < 1e-6,
+  abs(highest_cell$q_1 - 1 / 7) < 0.02,
+  abs(highest_cell$q_2 - 2 / 7) < 0.02
+)
+```
+
+:::

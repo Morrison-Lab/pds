@@ -1,0 +1,30 @@
+::: {#thm-dirichlet-marginal}
+#### One variable of a Dirichlet distribution has a beta distribution
+<!-- check-literal-math-letters: ignore-file -->
+<!-- K is the number of variables, k is one of their indices, Q with an index is a random variable, and q is its value. -->
+
+Let $Q_1, \ldots, Q_K$ have the [Dirichlet distribution](#def-dirichlet-dist) with shapes $\shape_1, \ldots, \shape_K$,
+whose [sum](@mds:def-summation) is $\shape_0$.
+Each $Q_k$ has the [beta distribution](#def-beta-dist) with shapes $\shape_k$ and $\shape_0 - \shape_k$.
+In symbols, $Q_k$ has this [density](#def-pdf) for $q \in (0, 1)$:
+
+$$
+\pdf(q) = \frac{\gammafn(\shape_0)}{\gammafn(\shape_k) \, \gammafn(\shape_0 - \shape_k)} \, q^{\shape_k - 1} (1 - q)^{\shape_0 - \shape_k - 1}
+$$ {#eq-dirichlet-marginal}
+
+:::
+
+::: proof
+
+@thm-dirichlet-order lets us put $Q_k$ first.
+@thm-dirichlet-merge then adds the last two variables again and again,
+until only two variables are left:
+$Q_k$, and the [sum](@mds:def-summation) $1 - Q_k$ of all the others.
+The shape of $1 - Q_k$ is the sum $\shape_0 - \shape_k$ of the other shapes.
+
+With two variables, @eq-def-dirichlet-dist is @eq-dirichlet-marginal.
+@thm-beta-function-gamma says that its first factor is $1 / B(\shape_k, \shape_0 - \shape_k)$,
+where $B$ is the [beta function](#def-beta-function).
+So it is the [density of](#def-pdf) the [beta distribution](#def-beta-dist) with these shapes.
+
+:::

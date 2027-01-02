@@ -1,0 +1,22 @@
+::: {#sol-one-entry-flat}
+<!-- check-literal-math-letters: ignore-file -->
+<!-- Q with an index is a random variable, and q with an index is its value. -->
+
+The [joint density of](#def-joint-pdf) $Q_1$ and $Q_2$ is $2$ on the triangle $D_3$ of @exr-triangle-integral.
+For $q_1 \in (0, 1)$,
+@thm-marginal-density gives the [density of](#def-pdf) $Q_1$:
+
+$$
+\ba
+\pdf(q_1)
+&= \int_0^{1 - q_1} 2 \, \diffl q_2
+&& \text{(@thm-marginal-density)} \\
+&= 2 (1 - q_1)
+&& \text{(integrate)}
+\ea
+$$ {#eq-sol-one-entry-flat}
+
+It is largest near $0$,
+although no values of the three variables together are favored.
+
+:::

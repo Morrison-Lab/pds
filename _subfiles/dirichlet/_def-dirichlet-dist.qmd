@@ -1,0 +1,27 @@
+::: {#def-dirichlet-dist}
+#### Dirichlet distribution
+<!-- check-literal-math-letters: ignore-file -->
+<!-- K is the number of variables, k is one of their indices, Q with an index is a random variable, q with an index is its value, and D_K is a region. -->
+
+Let $K$ be an [integer](@mcs:def-integers) that is at least $2$,
+and let $\shape_1, \ldots, \shape_K$ be positive numbers with the [sum](@mds:def-summation) $\shape_0$.
+Let $Q_1, \ldots, Q_K$ be [jointly distributed random variables](#def-jointly-distributed) that always add up to $1$.
+They have the **Dirichlet [distribution](#def-distribution)** with shapes $\shape_1, \ldots, \shape_K$
+if the first $K - 1$ of them have this [joint density](#def-joint-pdf)
+[@wikipedia_dirichlet_distribution;
+@wiktionary_dirichlet_distribution;
+@mackay2003information, {sec. 23.5}]:
+
+$$
+\pdf(q_1, \ldots, q_{K - 1}) \eqdef
+\begin{cases}
+\dfrac{\gammafn(\shape_0)}{\gammafn(\shape_1) \cdots \gammafn(\shape_K)} \, \prodto{k}{K} q_k^{\shape_k - 1}, & (q_1, \ldots, q_{K - 1}) \in D_K \\
+0, & \text{otherwise}
+\end{cases}
+$$ {#eq-def-dirichlet-dist}
+
+Here $\gammafn$ is the [gamma function](@mds:def-gamma-function).
+The region $D_K$ and the number $q_K = 1 - q_1 - \cdots - q_{K - 1}$ are as in @thm-dirichlet-integral,
+which shows that the [integral](@mds:def-integral) of $\pdf$ is $1$.
+
+:::

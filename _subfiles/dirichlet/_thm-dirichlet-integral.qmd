@@ -1,0 +1,68 @@
+::: {#thm-dirichlet-integral}
+#### The gamma function gives the integral of a product of powers of numbers that add up to 1
+<!-- check-literal-math-letters: ignore-file -->
+<!-- K is how many numbers there are, k is one of their indices, q with an index is a number, D with an index is a region, r is the rest, and t is a variable of integration. -->
+
+Let $K$ be an [integer](@mcs:def-integers) that is at least $2$,
+and let $\shape_1, \ldots, \shape_K$ be positive numbers, called the shapes,
+with the [sum](@mds:def-summation) $\shape_0$.
+Let $D_K$ be the [set](@mcs:def-set) of all $(q_1, \ldots, q_{K - 1})$ with positive entries that add up to less than $1$.
+For each of them, let $q_K \eqdef 1 - q_1 - \cdots - q_{K - 1}$.
+The [integral](@mds:def-integral) over $D_K$ of the product of the [powers](@mds:def-power-exponent) $q_k^{\shape_k - 1}$ is a [ratio](@mds:def-ratio) of values of the [gamma function](@mds:def-gamma-function) $\gammafn$:
+
+$$
+\int_{D_K} \prodto{k}{K} q_k^{\shape_k - 1} \, \diffl q_1 \cdots \diffl q_{K - 1}
+= \frac{\gammafn(\shape_1) \cdots \gammafn(\shape_K)}{\gammafn(\shape_0)}
+$$ {#eq-dirichlet-integral}
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+Use [induction](@mcs:def-proof-by-induction) on $K$.
+
+**The case $K = 2$.**
+Here $q_1$ runs over $(0, 1)$,
+and $q_2$ is $1 - q_1$.
+So the left side is the value $B(\shape_1, \shape_2)$ of the [beta function](#def-beta-function),
+and @thm-beta-function-gamma gives @eq-dirichlet-integral.
+
+**From $K - 1$ to $K$.**
+Let $K$ be at least $3$.
+Suppose that @eq-dirichlet-integral holds for $K - 1$ numbers.
+The [integrand](@mds:def-integrand) is never negative,
+so [Tonelli's theorem](@mds:thm-tonelli-measure) lets us take the [integral](@mds:def-integral) over $q_{K - 1}$ first.
+Hold $q_1, \ldots, q_{K - 2}$ fixed,
+and let $r \eqdef 1 - q_1 - \cdots - q_{K - 2}$ be the rest.
+The number $q_{K - 1}$ runs from $0$ to $r$,
+and $q_K$ is $r - q_{K - 1}$.
+Put $q_{K - 1} = r t$:
+
+$$
+\ba
+&\int_0^r q_{K - 1}^{\shape_{K - 1} - 1} (r - q_{K - 1})^{\shape_K - 1} \, \diffl q_{K - 1} \\
+&= r^{\shape_{K - 1} + \shape_K - 1} \int_0^1 t^{\shape_{K - 1} - 1} (1 - t)^{\shape_K - 1} \, \diffl t
+&& \text{(} q_{K - 1} = r t \text{)} \\
+&= r^{\shape_{K - 1} + \shape_K - 1} \, \frac{\gammafn(\shape_{K - 1}) \, \gammafn(\shape_K)}{\gammafn(\shape_{K - 1} + \shape_K)}
+&& \text{(the case } K = 2 \text{)}
+\ea
+$$ {#eq-dirichlet-integral-inner}
+
+What is left is an integral over $D_{K - 1}$.
+Its $K - 1$ numbers are $q_1, \ldots, q_{K - 2}$ together with $r$.
+The shape that belongs to $r$ is $\shape_{K - 1} + \shape_K$.
+The shapes still add up to $\shape_0$.
+@eq-dirichlet-integral for $K - 1$ numbers gives this integral:
+
+$$
+\int_{D_{K - 1}} r^{\shape_{K - 1} + \shape_K - 1} \prodto{k}{K - 2} q_k^{\shape_k - 1} \, \diffl q_1 \cdots \diffl q_{K - 2}
+= \frac{\gammafn(\shape_1) \cdots \gammafn(\shape_{K - 2}) \, \gammafn(\shape_{K - 1} + \shape_K)}{\gammafn(\shape_0)}
+$$ {#eq-dirichlet-integral-outer}
+
+Multiply by the factors at the end of @eq-dirichlet-integral-inner.
+The factor $\gammafn(\shape_{K - 1} + \shape_K)$ cancels,
+which leaves @eq-dirichlet-integral.
+
+:::

@@ -1,0 +1,62 @@
+::: {#thm-dirichlet-order}
+#### Variables with a Dirichlet distribution have a Dirichlet distribution in any other order
+<!-- check-literal-math-letters: ignore-file -->
+<!-- K is the number of variables, j and k are places, Q with an index is a random variable, q with an index is its value, A is a region, r is the rest, and t is a variable of integration. -->
+
+Let $Q_1, \ldots, Q_K$ have the [Dirichlet distribution](#def-dirichlet-dist) with shapes $\shape_1, \ldots, \shape_K$,
+whose [sum](@mds:def-summation) is $\shape_0$.
+Put the variables in another order, $Q_{j_1}, \ldots, Q_{j_K}$.
+They have the Dirichlet distribution with shapes $\shape_{j_1}, \ldots, \shape_{j_K}$:
+each variable keeps its own shape.
+In symbols, the first $K - 1$ of them have this [joint density](#def-joint-pdf)
+when their values are in $D_K$:
+
+$$
+\pdf(q_{j_1}, \ldots, q_{j_{K - 1}}) = \frac{\gammafn(\shape_0)}{\gammafn(\shape_1) \cdots \gammafn(\shape_K)} \, \prodto{k}{K} q_{j_k}^{\shape_{j_k} - 1}
+$$ {#eq-dirichlet-order}
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+Swapping two variables at a time leads to every order,
+so it is enough to swap two.
+
+**Swapping two of the first $K - 1$ places.**
+The product in @eq-def-dirichlet-dist has the same factors after the swap,
+and the region $D_K$ stays the same.
+So the swap only gives the variables of [integration](@mds:def-integral) other names.
+
+**Swapping the first and the last place.**
+Let $A$ be a region of $\reals^{K - 1}$.
+Hold $q_2, \ldots, q_{K - 1}$ fixed,
+and let $r \eqdef 1 - q_2 - \cdots - q_{K - 1}$.
+For $K = 2$ there is nothing to hold fixed,
+and $r$ is $1$.
+The value of $Q_K$ is $r - q_1$.
+The substitution $q_1 = r - t$ turns the [integral](@mds:def-integral) over $q_1$ into one over $t$:
+
+$$
+\ba
+&\int_0^r \indicp{(r - q_1, q_2, \ldots, q_{K - 1}) \in A} \; q_1^{\shape_1 - 1} (r - q_1)^{\shape_K - 1} \, \diffl q_1 \\
+&= \int_0^r \indicp{(t, q_2, \ldots, q_{K - 1}) \in A} \; t^{\shape_K - 1} (r - t)^{\shape_1 - 1} \, \diffl t
+\ea
+$$ {#eq-dirichlet-order-swap}
+
+Multiply both sides by the other factors of the [joint density](#def-joint-pdf),
+and take the integral over $q_2, \ldots, q_{K - 1}$.
+The left side becomes the [probability](#def-probability) that $(Q_K, Q_2, \ldots, Q_{K - 1})$ is in $A$.
+The right side becomes the integral over $A$ of the joint density in @eq-dirichlet-order,
+with $t$ as the value of $Q_K$ and $r - t$ as the value of $Q_1$.
+So $(Q_K, Q_2, \ldots, Q_{K - 1})$ has this joint density.
+
+**Swapping place $j$ and the last place.**
+Swap the variables in places $1$ and $j$.
+Then swap those in places $1$ and $K$,
+and then those in places $1$ and $j$ again.
+The cases above cover each of these three swaps.
+Together they swap only places $j$ and $K$.
+
+:::

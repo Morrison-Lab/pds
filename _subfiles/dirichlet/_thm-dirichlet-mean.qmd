@@ -1,0 +1,21 @@
+::: {#thm-dirichlet-mean}
+#### The mean of one variable of a Dirichlet distribution is its share of the sum of the shapes
+<!-- check-literal-math-letters: ignore-file -->
+<!-- K is the number of variables, k is one of their indices, and Q with an index is a random variable. -->
+
+Let $Q_1, \ldots, Q_K$ have the [Dirichlet distribution](#def-dirichlet-dist) with shapes $\shape_1, \ldots, \shape_K$.
+For each variable, the [expectation](#def-expectation) $\E{Q_k}$ is its shape $\shape_k$ divided by the [sum](@mds:def-summation) $\shape_0$ of all the shapes:
+
+$$
+\E{Q_k} = \frac{\shape_k}{\shape_0}
+$$ {#eq-dirichlet-mean}
+
+:::
+
+::: proof
+
+@thm-dirichlet-marginal says that $Q_k$ has the [beta distribution](#def-beta-dist) with shapes $\shape_k$ and $\shape_0 - \shape_k$.
+@thm-beta-mean says that its [expectation](#def-expectation) is the first shape divided by the [sum](@mds:def-summation) of the two,
+which is $\shape_k / \shape_0$.
+
+:::
