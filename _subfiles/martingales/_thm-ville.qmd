@@ -1,0 +1,96 @@
+::: {#thm-ville}
+#### Ville's inequality: a nonnegative martingale is at or above a level at some time with probability at most its first value over the level
+<!-- check-literal-math-letters: ignore-file -->
+<!-- c is the level, n is a number of variables, T is a stopping time, and B and A with an index are events. -->
+
+Let $\martingale{0}, \martingale{1}, \ldots$ be a [martingale](#def-martingale) whose values are never negative,
+where [for every](@mcs:def-universal-quantifier) $n$
+the variables $\dsn{\Rvar}$ have a [density](#def-density-measure) $\pdf$ as in @thm-lie-list.
+Let $c$ be a positive number ($c > 0$).
+Let $B$ be the [event](#def-event) that the martingale is at least $c$ at one or more times.
+The [probability](#def-probability) $\Pr(B)$ of this event is at most the first value $\martingale{0}$ over the level $c$
+[@wikipedia_villes_inequality]:
+
+$$
+\Pr(B) \le \frac{\martingale{0}}{c}
+$$ {#eq-ville}
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+If $\martingale{0} \ge c$,
+then $\martingale{0} / c$ is at least $1$,
+and no [probability](#def-probability) is larger than $1$.
+So let $\martingale{0} < c$.
+
+**The first $n$ times.**
+Let $n$ be a [positive integer](@mcs:def-positive-integer).
+Let $T$ be the first time up to $n$ at which the [martingale](#def-martingale) is at least $c$.
+If there is no such time, let $T$ be $n$.
+The time $T$ is never $0$.
+[For every](@mcs:def-universal-quantifier) $\iobs$ from $1$ to $n - 1$,
+the first $\iobs$ variables decide whether $T = \iobs$:
+
+$$
+\indicp{T = \iobs}
+= \indicp{\martingale{1} < c} \cdots \indicp{\martingale{\iobs - 1} < c} \cd \indicp{\martingale{\iobs} \ge c}
+$$ {#eq-ville-stopping-time}
+
+The first $n - 1$ variables decide whether $T = n$,
+because $T = n$ when none of the times before $n$ is $T$.
+So $T$ is a [stopping time](#def-stopping-time) with $T \le n$.
+
+If $\martingale{T} \ge c$,
+then $c \cd \indicp{\martingale{T} \ge c}$ is $c$,
+which is at most $\martingale{T}$.
+If not, it is $0$,
+which is at most $\martingale{T}$ too.
+So @thm-expectation-monotone says that its [mean](#def-expectation) is at most the mean of $\martingale{T}$:
+
+$$
+\ba
+c \cd \Pr(\martingale{T} \ge c)
+&= \E{c \cd \indicp{\martingale{T} \ge c}}
+&& \text{(mean of an indicator)} \\
+&\le \E{\martingale{T}}
+&& \text{(compare the means)} \\
+&= \martingale{0}
+&& \text{(@thm-optional-stopping)}
+\ea
+$$ {#eq-ville-finite}
+
+**All times.**
+For each $\iobs \ge 1$,
+let $A_\iobs$ be the [event](#def-event) that $\iobs$ is the first time with $\martingale{\iobs} \ge c$.
+No two of these events can happen together,
+and @cor-probability-finitely-additive adds the probabilities of such events.
+The event $B$ happens [exactly when](@mcs:def-iff) one of them does.
+One of $\dsn{A}$ happens exactly when $\martingale{T} \ge c$:
+
+$$
+\ba
+\sumover{\iobs = 1}^{n} \Pr(A_\iobs)
+&= \Pr(\martingale{T} \ge c)
+&& \text{(no two happen together)} \\
+&\le \frac{\martingale{0}}{c}
+&& \text{(@eq-ville-finite, divided by } c \text{)}
+\ea
+$$ {#eq-ville-partial}
+
+The right side is the same [for every](@mcs:def-universal-quantifier) $n$,
+so the [infinite sum](@mds:def-infinite-sum) is at most $\martingale{0} / c$ too:
+
+$$
+\ba
+\Pr(B)
+&= \sumover{\iobs = 1}^{\infty} \Pr(A_\iobs)
+&& \text{(@thm-kolmogorov-axioms)} \\
+&\le \frac{\martingale{0}}{c}
+&& \text{(@eq-ville-partial for every } n \text{)}
+\ea
+$$ {#eq-ville-proof}
+
+:::

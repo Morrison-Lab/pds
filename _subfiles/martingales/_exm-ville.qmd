@@ -1,0 +1,118 @@
+::: {#exm-ville}
+#### Checking a fair coin after every flip
+<!-- check-literal-math-letters: ignore-file -->
+<!-- c is the level in the theorem. -->
+
+A friend says that the flips of a coin are [independent](#def-indpt),
+and that each flip is heads with [probability](#def-probability) $0.6$.
+In fact the flips are independent,
+but the coin is fair.
+Let $\Rvar_\iobs$ be $1$ if flip $\iobs$ is heads, and $0$ if it is tails.
+
+The friend's claim gives a probability to the first $\iobs$ flips,
+and so does a fair coin.
+Let $\martingale{\iobs}$ be the [ratio](@mds:def-ratio) of the first probability to the second,
+with $\martingale{0} = 1$.
+Heads multiplies the ratio by $0.6 / 0.5 = 1.2$,
+and tails multiplies it by $0.4 / 0.5 = 0.8$.
+The first $\iobs$ flips decide $\martingale{\iobs}$,
+which is a product of positive numbers and is at most $1.2^\iobs$.
+Its [mean](#def-expectation) given the earlier flips is the ratio before the flip:
+
+$$
+\ba
+&\condE{\martingale{\iobs}}{\Rvar_1, \ldots, \Rvar_{\iobs - 1}} \\
+&= \tfrac{1}{2} \cd 1.2 \, \martingale{\iobs - 1} + \tfrac{1}{2} \cd 0.8 \, \martingale{\iobs - 1}
+&& \text{(fair coin, independent flips)} \\
+&= \martingale{\iobs - 1}
+&& \text{(add)}
+\ea
+$$ {#eq-exm-ville-martingale}
+
+So the ratio is a [martingale](#def-martingale),
+and it is never negative.
+
+A person checks the ratio after every flip,
+and stops to agree with the friend as soon as it is at least $20$.
+@thm-ville with $c = 20$ says that this mistake has probability at most $\frac{1}{20} = 0.05$,
+however long the person goes on.
+@fig-ville shows the probability that the person has made the mistake by each flip.
+It never goes down as the person looks again,
+but it stays below $0.05$.
+
+::: {#fig-ville}
+
+```{r}
+#| fig-height: 3.5
+#| fig-width: 6
+#| fig-alt: >-
+#|   The probability that the ratio has reached 20, against the number of
+#|   flips from 1 to 1000. It is 0 for the first 16 flips, rises quickly
+#|   to 0.035 at flip 200 and more slowly to 0.045 at flip 500, and then
+#|   stays near 0.046. A dashed horizontal line marks the upper limit
+#|   0.05.
+n_flips <- 1000
+heads <- 0:n_flips
+log_up <- log(1.2)
+log_down <- log(0.8)
+log_level <- log(20)
+# Probability of each count of heads, ratio below 20 so far
+below <- as.numeric(heads == 0)
+first_reach <- numeric(n_flips)
+for (flip in seq_len(n_flips)) {
+  one_less_head <- dplyr::lag(below, default = 0)
+  below <- (below + one_less_head) / 2
+  log_ratio <- heads * log_up + (flip - heads) * log_down
+  is_reached <- log_ratio >= log_level
+  first_reach[flip] <- sum(below[is_reached])
+  below[is_reached] <- 0
+}
+flip_numbers <- seq_len(n_flips)
+mistake_so_far <- cumsum(first_reach)
+mistakes <- tibble::tibble(
+  flips = flip_numbers,
+  mistake = mistake_so_far
+)
+upper_limit <- 0.05
+flips_label <- "Number of flips"
+mistake_label <- "Probability of a mistake so far"
+
+mistakes |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = flips,
+    y = mistake
+  ) +
+  ggplot2::geom_step(color = "#0072B2") +
+  ggplot2::geom_hline(
+    yintercept = upper_limit,
+    linetype = "dashed"
+  ) +
+  ggplot2::expand_limits(y = 0) +
+  ggplot2::labs(
+    x = flips_label,
+    y = mistake_label
+  ) +
+  ggplot2::theme_minimal()
+```
+
+The [probability](#def-probability) that the [ratio](@mds:def-ratio) has been at least $20$ by each flip of a fair coin.
+The dashes mark $0.05$, the largest value that @thm-ville allows.
+
+:::
+
+```{r}
+#| include: false
+# The numbers in the text and the alt text.
+last_mistake <- mistakes$mistake[n_flips]
+zero_flips <- sum(mistakes$mistake == 0)
+stopifnot(
+  zero_flips == 16,
+  round(last_mistake, 3) == 0.046,
+  round(mistakes$mistake[200], 3) == 0.035,
+  round(mistakes$mistake[500], 3) == 0.045,
+  last_mistake < upper_limit
+)
+```
+
+:::

@@ -123,6 +123,22 @@ This section extends them to any number of given variables.
 
 {{< include pds/_subfiles/martingales/_exm-unbounded-stopping.qmd >}}
 
+# Reaching a high value in a fair game {#sec-ville}
+
+{{< include pds/_subfiles/martingales/_exr-ten-times-money.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/martingales/_sol-ten-times-money.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/martingales/_thm-ville.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/martingales/_exm-ville.qmd >}}
+
 # Further reading
 
 - Section 35 of @billingsley1995probability defines [martingales](#def-martingale),
