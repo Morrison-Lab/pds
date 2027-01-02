@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-02 02:29:23 (PST)
+Last modified: 2027-01-02 07:19:36 (PST)
 
 # 1 Independent random variables
 
@@ -171,7 +171,77 @@ Last modified: 2027-01-02 02:29:23 (PST)
 > \end{aligned}
 > \tag{6}$$
 
-# 2 Functions and groups of independent random variables
+# 2 Associated random variables
+
+> **NOTE:**
+>
+> **Definition 2 (Statistical association, association)**
+>
+> Two [random variables](random-variables.llms.md#def-random-variable) $X$ and $Y$ have a **statistical association**, or **association** for short, if they are not [independent](#def-indpt) [\[4, Sec. 1.5\]](#ref-hernan2020causal) [\[5\]](#ref-wikipedia_correlation), [\[6\]](#ref-wiktionary_association). That is, [there are](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-existential-quantifier) [sets](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) $A$ and $B$ of [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) with
+>
+> $${\Pr\mathopen{}\left(X \in A, Y \in B\right)\mathclose{}} \ne {\Pr\mathopen{}\left(X \in A\right)\mathclose{}} \cdot{\Pr\mathopen{}\left(Y \in B\right)\mathclose{}}. \tag{7}$$
+
+> **NOTE:**
+>
+> **Example 4 (Weight and mileage in the Auto data)**
+>
+> Pick a car model [at random](probability-basics.llms.md#def-random-choice) from the Auto data of the [random experiment](probability-basics.llms.md#exm-random-experiment), and let $X$ be its weight in pounds and $Y$ its miles per gallon. Take the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of weights above $3000$ and the set of mileages above $25$. The two sides of [Equation 7](#eq-def-association) are
+>
+> Show code
+>
+> ``` downlit
+> auto <- readr::read_csv(
+>   "data/auto.csv",
+>   show_col_types = FALSE
+> )
+> is_heavy <- auto$weight > 3000
+> is_thrifty <- auto$mpg > 25
+> p_both <- mean(is_heavy & is_thrifty)
+> p_product <- mean(is_heavy) * mean(is_thrifty)
+> c(
+>   left_side = p_both,
+>   right_side = p_product
+> )
+> #>  left_side right_side 
+> #> 0.01785714 0.16953873
+> ```
+>
+> The left side is smaller than the right side, so weight and mileage have an [association](#def-association). [Figure 2](#fig-association-weight-mpg) shows it: few car models are both heavy and thrifty.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > attr(auto$weight, "label") <- "Weight (pounds)"
+> > attr(auto$mpg, "label") <- "Miles per gallon"
+> > auto |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = weight,
+> >     y = mpg
+> >   ) +
+> >   ggplot2::geom_point(alpha = 0.5) +
+> >   ggplot2::geom_vline(
+> >     xintercept = 3000,
+> >     linetype = "dashed"
+> >   ) +
+> >   ggplot2::geom_hline(
+> >     yintercept = 25,
+> >     linetype = "dashed"
+> >   ) +
+> >   ggplot2::theme_bw()
+> > ```
+> >
+> > [![Scatterplot of miles per gallon against weight for the car models in the Auto data. Mileage falls as weight rises. Dashed lines at 3000 pounds and 25 miles per gallon cut the plot into four parts, and the upper right part is almost empty.](independence_files/figure-html/association-weight-mpg-1.png)](independence_files/figure-html/association-weight-mpg-1.png "Figure 2: Weight and mileage of the car models in the Auto data. The dashed lines mark 3000 pounds and 25 miles per gallon.")
+> >
+> > Figure 2: Weight and mileage of the car models in the Auto data. The dashed [lines](https://morrison-lab.github.io/lads/linear-algebra-affine-maps.html#def-hyperplane) mark $3000$ pounds and $25$ miles per gallon.
+
+> **NOTE:**
+>
+> *Remark 1* (An association is not a causal effect). An [association](#def-association) compares different car models, or different people, as they are. It does not say what would happen to one of them if we changed it [\[4, Sec. 1.5\]](#ref-hernan2020causal). In [Example 4](#exm-association-weight-mpg), the heavy car models also have larger engines: their [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) engine size is 297 cubic inches, against 118 for the others. So the figure alone does not say what the mileage of one car would be if we made it heavier. Asked about one person, that is the question of the [individual causal effect](https://morrison-lab.github.io/win/chapters/01-introduction.html#def-individual-causal-effect).
+
+# 3 Functions and groups of independent random variables
 
 > **NOTE:**
 >
@@ -196,9 +266,9 @@ Last modified: 2027-01-02 02:29:23 (PST)
 > &= \tfrac{1}{6}
 > && \text{(multiply)}
 > \end{aligned}
-> \tag{7}$$
+> \tag{8}$$
 >
-> This [event](probability-basics.llms.md#def-event) holds $6$ of the $36$ [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) of rolls ([Figure 2](#fig-indpt-functions)). The first three equalities hold for the other three pairs of values too, with the set ${\mathopen{}\left\{1, 3, 5\right\}\mathclose{}}$ for $Y_1 = 0$ and the set ${\mathopen{}\left\{1, 2, 3, 4\right\}\mathclose{}}$ for $Y_2 = 0$. So the [joint PMF](joint-conditional.llms.md#def-joint-pmf) factors at every pair of values, and $Y_1 \perp\!\!\!\perp Y_2$ by [Theorem 1](#thm-indpt-pmf).
+> This [event](probability-basics.llms.md#def-event) holds $6$ of the $36$ [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) of rolls ([Figure 3](#fig-indpt-functions)). The first three equalities hold for the other three pairs of values too, with the set ${\mathopen{}\left\{1, 3, 5\right\}\mathclose{}}$ for $Y_1 = 0$ and the set ${\mathopen{}\left\{1, 2, 3, 4\right\}\mathclose{}}$ for $Y_2 = 0$. So the [joint PMF](joint-conditional.llms.md#def-joint-pmf) factors at every pair of values, and $Y_1 \perp\!\!\!\perp Y_2$ by [Theorem 1](#thm-indpt-pmf).
 >
 > > **NOTE:**
 > >
@@ -257,20 +327,20 @@ Last modified: 2027-01-02 02:29:23 (PST)
 > >
 > > ## Python
 > >
-> > [![A six by six grid of the pairs of rolls, with the first roll on the horizontal axis and the second roll on the vertical axis. The six pairs with a first roll of 2, 4 or 6 and a second roll of 5 or 6 are filled vermilion squares. The other thirty pairs are open gray circles.](independence_files/figure-html/indpt-functions-py-1.png)](independence_files/figure-html/indpt-functions-py-1.png "Figure 2: The pairs of rolls of two fair dice. The vermilion marks are the pairs with an even first roll and a second roll of at least 5: every one of the 3 even first rolls goes with every one of the 2 high second rolls.")
+> > [![A six by six grid of the pairs of rolls, with the first roll on the horizontal axis and the second roll on the vertical axis. The six pairs with a first roll of 2, 4 or 6 and a second roll of 5 or 6 are filled vermilion squares. The other thirty pairs are open gray circles.](independence_files/figure-html/indpt-functions-py-1.png)](independence_files/figure-html/indpt-functions-py-1.png "Figure 3: The pairs of rolls of two fair dice. The vermilion marks are the pairs with an even first roll and a second roll of at least 5: every one of the 3 even first rolls goes with every one of the 2 high second rolls.")
 > >
 > > ## R
 > >
-> > [![A six by six grid of the pairs of rolls, with the first roll on the horizontal axis and the second roll on the vertical axis. The six pairs with a first roll of 2, 4 or 6 and a second roll of 5 or 6 are filled vermilion squares. The other thirty pairs are open gray circles.](independence_files/figure-html/indpt-functions-r-3.png)](independence_files/figure-html/indpt-functions-r-3.png "Figure 2: The pairs of rolls of two fair dice. The vermilion marks are the pairs with an even first roll and a second roll of at least 5: every one of the 3 even first rolls goes with every one of the 2 high second rolls.")
+> > [![A six by six grid of the pairs of rolls, with the first roll on the horizontal axis and the second roll on the vertical axis. The six pairs with a first roll of 2, 4 or 6 and a second roll of 5 or 6 are filled vermilion squares. The other thirty pairs are open gray circles.](independence_files/figure-html/indpt-functions-r-3.png)](independence_files/figure-html/indpt-functions-r-3.png "Figure 3: The pairs of rolls of two fair dice. The vermilion marks are the pairs with an even first roll and a second roll of at least 5: every one of the 3 even first rolls goes with every one of the 2 high second rolls.")
 > >
-> > Figure 2: The [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) of rolls of two fair dice. The vermilion marks are the pairs with an even first roll and a second roll of at least $5$: every one of the $3$ even first rolls goes with every one of the $2$ high second rolls.
+> > Figure 3: The [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) of rolls of two fair dice. The vermilion marks are the pairs with an even first roll and a second roll of at least $5$: every one of the $3$ even first rolls goes with every one of the $2$ high second rolls.
 
 > **NOTE:**
 >
 > **Theorem 3 (Functions of separate independent random variables are independent)** Let $X_1, \ldots, X_n$ be [independent](#def-indpt) [random variables](random-variables.llms.md#def-random-variable), and let $g_1, \ldots, g_n$ be [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) from $\mathbb{R}$ to $\mathbb{R}$. Then the random variables $g_1(X_1), \ldots, g_{n}(X_{n})$ are independent: [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) [sets](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $A_1, \ldots, A_n$,
 >
 > $$\Pr(g_1(X_1) \in A_1, \ldots, g_{n}(X_{n}) \in A_{n}) = \prod_{i=1}^n{\Pr(g_{i}(X_{i}) \in A_{i})}
-> \tag{8}$$
+> \tag{9}$$
 
 > **NOTE:**
 >
@@ -285,11 +355,11 @@ Last modified: 2027-01-02 02:29:23 (PST)
 > &= \prod_{i=1}^n{\Pr(g_{i}(X_{i}) \in A_{i})}
 > && \text{(definition of a preimage)}
 > \end{aligned}
-> \tag{9}$$
+> \tag{10}$$
 
 > **NOTE:**
 >
-> **Example 4 (Fuel use of two randomly chosen cars)** Pick two car models from the Auto data of [the random experiment](probability-basics.llms.md#exm-random-experiment), each [at random](probability-basics.llms.md#def-random-choice) from all the models, so that the two picks are [independent](#def-indpt). Let $X_1$ and $X_2$ be their fuel economies in miles per gallon. Their fuel use, in gallons per 100 miles, is $100 / X_1$ and $100 / X_2$.
+> **Example 5 (Fuel use of two randomly chosen cars)** Pick two car models from the Auto data of [the random experiment](probability-basics.llms.md#exm-random-experiment), each [at random](probability-basics.llms.md#def-random-choice) from all the models, so that the two picks are [independent](#def-indpt). Let $X_1$ and $X_2$ be their fuel economies in miles per gallon. Their fuel use, in gallons per 100 miles, is $100 / X_1$ and $100 / X_2$.
 >
 > Each is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of one pick only, so $100 / X_1 \perp\!\!\!\perp 100 / X_2$ by [Theorem 3](#thm-indpt-functions). That [theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) says nothing about two quantities computed from the same pick: $X_1$ and $100 / X_1$ are not independent, because the first determines the second.
 
@@ -317,19 +387,19 @@ Last modified: 2027-01-02 02:29:23 (PST)
 > Y_1 &\stackrel{\text{def}}{=}g_1(X_1, \ldots, X_{m}) \\
 > Y_2 &\stackrel{\text{def}}{=}g_2(X_{m+1}, \ldots, X_{n})
 > \end{aligned}
-> \tag{10}$$
+> \tag{11}$$
 >
 > Then $Y_1$ and $Y_2$ are independent: [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $y_1$ and $y_2$,
 >
 > $$\mathbb{P}(Y_1 = y_1, Y_2 = y_2) = \mathbb{P}(Y_1 = y_1)\,\mathbb{P}(Y_2 = y_2)
-> \tag{11}$$
+> \tag{12}$$
 
 > **NOTE:**
 >
 > *Proof*. **Each group is [independent](#def-indpt) on its own.** Let $A_1, \ldots, A_n$ be [sets](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers), with $A_{i} = \mathbb{R}$ for every $i> m$. Then $\Pr(X_{i} \in A_{i}) = 1$ for every $i> m$, so [Definition 1](#def-indpt) gives
 >
 > $$\Pr(X_1 \in A_1, \ldots, X_{m} \in A_{m}) = \prod_{i=1}^{m} \Pr(X_{i} \in A_{i})
-> \tag{12}$$
+> \tag{13}$$
 >
 > So $X_1, \ldots, X_{m}$ are independent, and the same reasoning with $A_{i} = \mathbb{R}$ for every $i\le m$ shows that $X_{m+1}, \ldots, X_{n}$ are independent.
 >
@@ -339,7 +409,7 @@ Last modified: 2027-01-02 02:29:23 (PST)
 > C_1 &\stackrel{\text{def}}{=}{\mathopen{}\left\{(x_1, \ldots, x_{m}) : x_{i} \in \mathcal{R}(X_{i}) \text{ for each } i, \; g_1(x_1, \ldots, x_{m}) = y_1\right\}\mathclose{}} \\
 > C_2 &\stackrel{\text{def}}{=}{\mathopen{}\left\{(x_{m+1}, \ldots, x_{n}) : x_{i} \in \mathcal{R}(X_{i}) \text{ for each } i, \; g_2(x_{m+1}, \ldots, x_{n}) = y_2\right\}\mathclose{}}
 > \end{aligned}
-> \tag{13}$$
+> \tag{14}$$
 >
 > Each [range](random-variables.llms.md#def-range) $\mathcal{R}(X_{i})$ is [countable](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countable-set), so $C_1$ and $C_2$ are countable. The [event](probability-basics.llms.md#def-event) ${\mathopen{}\left\{Y_1 = y_1, Y_2 = y_2\right\}\mathclose{}}$ is the [union](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union) of the [disjoint](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-disjoint-sets) events ${\mathopen{}\left\{X_1=x_1, \ldots, X_n = x_n\right\}\mathclose{}}$ with $(x_1, \ldots, x_{m}) \in C_1$ and $(x_{m+1}, \ldots, x_{n}) \in C_2$, so [countable additivity](https://morrison-lab.github.io/mds/measures-additivity.html#def-countable-additivity) turns its [probability](probability-basics.llms.md#def-probability) into a [sum](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-infinite-sum):
 >
@@ -352,7 +422,7 @@ Last modified: 2027-01-02 02:29:23 (PST)
 > &= \mathopen{}\left(\sum_{C_1} \prod_{i=1}^{m} \mathbb{P}(X_{i} = x_{i})\right)\mathclose{} \mathopen{}\left(\sum_{C_2} \prod_{i=m+1}^{n} \mathbb{P}(X_{i} = x_{i})\right)\mathclose{}
 > && \text{(factor)}
 > \end{aligned}
-> \tag{14}$$
+> \tag{15}$$
 >
 > The second equality is [Theorem 1](#thm-indpt-pmf) applied to $X_1, \ldots, X_n$. In the last step, the first $m$ probabilities do not depend on $(x_{m+1}, \ldots, x_{n})$, so they come out of the sum over $C_2$.
 >
@@ -365,21 +435,21 @@ Last modified: 2027-01-02 02:29:23 (PST)
 > &= \mathbb{P}(Y_1 = y_1)
 > && \text{(add over the events)}
 > \end{aligned}
-> \tag{15}$$
+> \tag{16}$$
 >
-> The first step is [Theorem 1](#thm-indpt-pmf) for the first group. The same two steps for the second group show that the second factor is $\mathbb{P}(Y_2 = y_2)$, which proves [Equation 11](#eq-indpt-groups).
+> The first step is [Theorem 1](#thm-indpt-pmf) for the first group. The same two steps for the second group show that the second factor is $\mathbb{P}(Y_2 = y_2)$, which proves [Equation 12](#eq-indpt-groups).
 >
-> $Y_1$ and $Y_2$ are [discrete](random-variables.llms.md#def-discrete-rv), because each takes at most one value for each [tuple](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-tuple) of a [countable set](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countable-set). So [Theorem 1](#thm-indpt-pmf) applies to the [pair](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) $Y_1$, $Y_2$, and $Y_1 \perp\!\!\!\perp Y_2$ by [Equation 11](#eq-indpt-groups).
+> $Y_1$ and $Y_2$ are [discrete](random-variables.llms.md#def-discrete-rv), because each takes at most one value for each [tuple](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-tuple) of a [countable set](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countable-set). So [Theorem 1](#thm-indpt-pmf) applies to the [pair](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) $Y_1$, $Y_2$, and $Y_1 \perp\!\!\!\perp Y_2$ by [Equation 12](#eq-indpt-groups).
 
 > **NOTE:**
 >
-> *Remark 1* (The result also holds for continuous variables and more groups). [Theorem 4](#thm-indpt-groups) holds for every kind of [random variable](random-variables.llms.md#def-random-variable), not only [discrete](random-variables.llms.md#def-discrete-rv) ones [\[2\]](#ref-CaseBerg01), theorem 4.6.12. Its [proof](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-proof) covers the discrete case, because the general case needs [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) theory that these notes do not develop. With more than two groups, split off one group at a time.
+> *Remark 2* (The result also holds for continuous variables and more groups). [Theorem 4](#thm-indpt-groups) holds for every kind of [random variable](random-variables.llms.md#def-random-variable), not only [discrete](random-variables.llms.md#def-discrete-rv) ones [\[2\]](#ref-CaseBerg01), theorem 4.6.12. Its [proof](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-proof) covers the discrete case, because the general case needs [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) theory that these notes do not develop. With more than two groups, split off one group at a time.
 
 > **NOTE:**
 >
-> **Example 5 (Means of the first five rolls and the next five)** Roll a fair die ten times, with [independent](#def-indpt) rolls $X_1, \ldots, X_{10}$. Let $Y_1$ be the [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of the first five rolls and $Y_2$ the mean of the last five. $Y_1$ is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of $X_1, \ldots, X_5$, and $Y_2$ is a function of $X_6, \ldots, X_{10}$. The two groups share no roll, so $Y_1 \perp\!\!\!\perp Y_2$ by [Theorem 4](#thm-indpt-groups): learning that the first five rolls were low says nothing about the next five.
+> **Example 6 (Means of the first five rolls and the next five)** Roll a fair die ten times, with [independent](#def-indpt) rolls $X_1, \ldots, X_{10}$. Let $Y_1$ be the [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of the first five rolls and $Y_2$ the mean of the last five. $Y_1$ is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of $X_1, \ldots, X_5$, and $Y_2$ is a function of $X_6, \ldots, X_{10}$. The two groups share no roll, so $Y_1 \perp\!\!\!\perp Y_2$ by [Theorem 4](#thm-indpt-groups): learning that the first five rolls were low says nothing about the next five.
 >
-> The groups must be separate. Let $Y_3$ be the mean of rolls $4$ to $8$, which shares rolls $4$ and $5$ with $Y_1$. Low values of $Y_1$ make low values of rolls $4$ and $5$ more likely, so $Y_1$ and $Y_3$ are not independent. [Figure 3](#fig-indpt-groups) compares the two cases.
+> The groups must be separate. Let $Y_3$ be the mean of rolls $4$ to $8$, which shares rolls $4$ and $5$ with $Y_1$. Low values of $Y_1$ make low values of rolls $4$ and $5$ more likely, so $Y_1$ and $Y_3$ are not independent. [Figure 4](#fig-indpt-groups) compares the two cases.
 >
 > > **NOTE:**
 > >
@@ -474,30 +544,30 @@ Last modified: 2027-01-02 02:29:23 (PST)
 > >
 > > ## Python
 > >
-> > [![Six bar charts in three rows and two columns. The rows are for a mean of 2, 3.6 and 5 for the first five rolls. The left column shows the probabilities of each mean of the last five rolls, and its three charts are the same, centered at 3.5. The right column shows the probabilities of each mean of rolls 4 to 8, and its three charts shift to the right from the first row to the third, from a center of 2.9 to a center of 4.1.](independence_files/figure-html/indpt-groups-py-1.png)](independence_files/figure-html/indpt-groups-py-1.png "Figure 3: The probabilities of the mean of a second group of five rolls, given that the mean of rolls 1 to 5 is 2, 3.6, or 5. Rolls 6 to 10 share no roll with the first group, and their probabilities are the same whatever the first mean is. Rolls 4 to 8 share two rolls with it, and their probabilities change with the first mean.")
+> > [![Six bar charts in three rows and two columns. The rows are for a mean of 2, 3.6 and 5 for the first five rolls. The left column shows the probabilities of each mean of the last five rolls, and its three charts are the same, centered at 3.5. The right column shows the probabilities of each mean of rolls 4 to 8, and its three charts shift to the right from the first row to the third, from a center of 2.9 to a center of 4.1.](independence_files/figure-html/indpt-groups-py-1.png)](independence_files/figure-html/indpt-groups-py-1.png "Figure 4: The probabilities of the mean of a second group of five rolls, given that the mean of rolls 1 to 5 is 2, 3.6, or 5. Rolls 6 to 10 share no roll with the first group, and their probabilities are the same whatever the first mean is. Rolls 4 to 8 share two rolls with it, and their probabilities change with the first mean.")
 > >
 > > ## R
 > >
-> > [![Six bar charts in three rows and two columns. The rows are for a mean of 2, 3.6 and 5 for the first five rolls. The left column shows the probabilities of each mean of the last five rolls, and its three charts are the same, centered at 3.5. The right column shows the probabilities of each mean of rolls 4 to 8, and its three charts shift to the right from the first row to the third, from a center of 2.9 to a center of 4.1.](independence_files/figure-html/indpt-groups-r-3.png)](independence_files/figure-html/indpt-groups-r-3.png "Figure 3: The probabilities of the mean of a second group of five rolls, given that the mean of rolls 1 to 5 is 2, 3.6, or 5. Rolls 6 to 10 share no roll with the first group, and their probabilities are the same whatever the first mean is. Rolls 4 to 8 share two rolls with it, and their probabilities change with the first mean.")
+> > [![Six bar charts in three rows and two columns. The rows are for a mean of 2, 3.6 and 5 for the first five rolls. The left column shows the probabilities of each mean of the last five rolls, and its three charts are the same, centered at 3.5. The right column shows the probabilities of each mean of rolls 4 to 8, and its three charts shift to the right from the first row to the third, from a center of 2.9 to a center of 4.1.](independence_files/figure-html/indpt-groups-r-3.png)](independence_files/figure-html/indpt-groups-r-3.png "Figure 4: The probabilities of the mean of a second group of five rolls, given that the mean of rolls 1 to 5 is 2, 3.6, or 5. Rolls 6 to 10 share no roll with the first group, and their probabilities are the same whatever the first mean is. Rolls 4 to 8 share two rolls with it, and their probabilities change with the first mean.")
 > >
-> > Figure 3: The [probabilities](probability-basics.llms.md#def-probability) of the mean of a second group of five rolls, given that the mean of rolls $1$ to $5$ is $2$, $3.6$, or $5$. Rolls $6$ to $10$ share no roll with the first group, and their probabilities are the same whatever the first mean is. Rolls $4$ to $8$ share two rolls with it, and their probabilities change with the first mean.
+> > Figure 4: The [probabilities](probability-basics.llms.md#def-probability) of the mean of a second group of five rolls, given that the mean of rolls $1$ to $5$ is $2$, $3.6$, or $5$. Rolls $6$ to $10$ share no roll with the first group, and their probabilities are the same whatever the first mean is. Rolls $4$ to $8$ share two rolls with it, and their probabilities change with the first mean.
 
-# 3 Conditional independence
+# 4 Conditional independence
 
 > **NOTE:**
 >
-> **Definition 2 (Conditional independence)**
+> **Definition 3 (Conditional independence)**
 >
-> [Random variables](random-variables.llms.md#def-random-variable) $Y_1, \ldots, Y_n$ are **conditionally independent** given a [discrete random variable](random-variables.llms.md#def-discrete-rv) or a [random vector](random-vectors.llms.md#def-random-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ of discrete random variables if the [conditional probability](probability-basics.llms.md#def-conditional-prob) that every $Y_i$ falls in its [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) $A_i$ is the product of their separate conditional probabilities [\[4\]](#ref-wikipedia_conditional_independence):
+> [Random variables](random-variables.llms.md#def-random-variable) $Y_1, \ldots, Y_n$ are **conditionally independent** given a [discrete random variable](random-variables.llms.md#def-discrete-rv) or a [random vector](random-vectors.llms.md#def-random-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ of discrete random variables if the [conditional probability](probability-basics.llms.md#def-conditional-prob) that every $Y_i$ falls in its [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) $A_i$ is the product of their separate conditional probabilities [\[7\]](#ref-wikipedia_conditional_independence):
 >
 > $${{\Pr\mathopen{}\left(Y_1 \in A_1, \ldots, Y_n \in A_n \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}} = \prod_{i=1}^n{{{\Pr\mathopen{}\left(Y_i \in A_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}}
-> \tag{16}$$
+> \tag{17}$$
 >
-> [Equation 16](#eq-def-cind) must hold [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) sets $A_1, \ldots, A_n$ of [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers), and for every value $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ that has positive [probability](probability-basics.llms.md#def-probability).
+> [Equation 17](#eq-def-cind) must hold [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) sets $A_1, \ldots, A_n$ of [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers), and for every value $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ that has positive [probability](probability-basics.llms.md#def-probability).
 
 > **NOTE:**
 >
-> **Definition 3 (Conditional independence given a continuous random vector)** [Random variables](random-variables.llms.md#def-random-variable) $Y_1, \ldots, Y_n$ are **conditionally independent given a continuous random vector** $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ (compare [conditional independence given a discrete random vector](#def-cind)) if, for every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ with $\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) > 0$ and all $y_1, \ldots, y_n$:
+> **Definition 4 (Conditional independence given a continuous random vector)** [Random variables](random-variables.llms.md#def-random-variable) $Y_1, \ldots, Y_n$ are **conditionally independent given a continuous random vector** $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ (compare [conditional independence given a discrete random vector](#def-cind)) if, for every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ with $\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) > 0$ and all $y_1, \ldots, y_n$:
 >
 > $$\frac{\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, Y_1 = y_1, \ldots, Y_n = y_n)}{\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})} = \prod_{i=1}^n{\frac{\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, Y_i = y_i)}{\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}}$$
 >
@@ -505,7 +575,7 @@ Last modified: 2027-01-02 02:29:23 (PST)
 
 > **NOTE:**
 >
-> **Example 6 (Two measurements of the same continuous quantity)**
+> **Example 7 (Two measurements of the same continuous quantity)**
 >
 > Let $X$ be a [continuous random variable](random-variables.llms.md#def-continuous-rv) with [density](random-variables.llms.md#def-pdf) ${\mathbb{p}\mathopen{}\left(X = x\right)\mathclose{}}$. Let $Y_1$ and $Y_2$ be two measurements of $X$ that are [independent](#def-indpt) once $X = x$ is given, each with [conditional density](joint-conditional.llms.md#def-cond-pdf) ${{\mathbb{p}\mathopen{}\left(Y_i = y_i \mid X = x\right)\mathclose{}}}$. Then $Y_1$ and $Y_2$ are [conditionally independent given a continuous random vector](#def-cind-continuous) $X$:
 >
@@ -518,7 +588,7 @@ Last modified: 2027-01-02 02:29:23 (PST)
 > \\&= \frac{{\mathbb{p}\mathopen{}\left(X = x,\, Y_1 = y_1\right)\mathclose{}}}{{\mathbb{p}\mathopen{}\left(X = x\right)\mathclose{}}} \cdot\frac{{\mathbb{p}\mathopen{}\left(X = x,\, Y_2 = y_2\right)\mathclose{}}}{{\mathbb{p}\mathopen{}\left(X = x\right)\mathclose{}}}
 > && \text{(conditional density)}
 > \end{aligned}
-> \tag{17}$$
+> \tag{18}$$
 
 > **NOTE:**
 >
@@ -528,7 +598,7 @@ Last modified: 2027-01-02 02:29:23 (PST)
 
 > **NOTE:**
 >
-> **Example 7 (Two tests of the same patient)**
+> **Example 8 (Two tests of the same patient)**
 >
 > Let $X$ indicate whether a patient has a disease, and let $Y_1$ and $Y_2$ indicate whether each of two tests is positive. The errors of the two tests are unrelated, so $Y_1$ and $Y_2$ are [conditionally independent given](#def-cind) $X$. Suppose $\Pr(X = 1) = 0.1$, and each test is positive with [probability](probability-basics.llms.md#def-probability) $0.9$ if $X = 1$ and with probability $0.1$ if $X = 0$. Then, by the [law of total probability](probability-basics.llms.md#thm-total-prob-conditional):
 >
@@ -553,7 +623,7 @@ Last modified: 2027-01-02 02:29:23 (PST)
 
 > **NOTE:**
 >
-> **Example 8 (Two coins, given their total)**
+> **Example 9 (Two coins, given their total)**
 >
 > Flip two fair coins. Let $Y_1$ be $1$ if the first coin lands heads and $0$ otherwise, and let $Y_2$ be the same for the second coin. They are [independent](#def-indpt), as [Example 1](#exm-indpt) shows. Let $X = Y_1 + Y_2$ be the number of heads. If $X = 1$, then exactly one coin lands heads, and the [probability](probability-basics.llms.md#def-probability) of $X = 1$ is $1/2$.
 >
@@ -568,7 +638,7 @@ Last modified: 2027-01-02 02:29:23 (PST)
 > \\&= 0
 > && \text{(divide)}
 > \end{aligned}
-> \tag{18}$$
+> \tag{19}$$
 >
 > The first coin alone lands heads half of the time given $X = 1$:
 >
@@ -583,7 +653,7 @@ Last modified: 2027-01-02 02:29:23 (PST)
 > \\&= \tfrac{1}{2}
 > && \text{(divide)}
 > \end{aligned}
-> \tag{19}$$
+> \tag{20}$$
 >
 > The second coin is the same, so ${{\Pr\mathopen{}\left(Y_2 = 1 \mid X = 1\right)\mathclose{}}} = 1/2$. The product of the two [conditional probabilities](probability-basics.llms.md#def-conditional-prob) is $1/4$, not $0$. Therefore $Y_1$ and $Y_2$ are independent, but not [conditionally independent given](#def-cind) $X$.
 
@@ -594,22 +664,22 @@ Last modified: 2027-01-02 02:29:23 (PST)
 > Two [random variables](random-variables.llms.md#def-random-variable) can be [conditionally independent given](#def-cind) a third one without being [independent](#def-indpt), and they can be independent without being conditionally independent given the third one. There are $Y_1$, $Y_2$, and $X$ such that:
 >
 > $$Y_1 \perp\!\!\!\perp Y_2 \mid X \text{ holds, and } Y_1 \perp\!\!\!\perp Y_2 \text{ does not}
-> \tag{20}$$
+> \tag{21}$$
 >
 > There are other $Y_1$, $Y_2$, and $X$ such that:
 >
 > $$Y_1 \perp\!\!\!\perp Y_2 \text{ holds, and } Y_1 \perp\!\!\!\perp Y_2 \mid X \text{ does not}
-> \tag{21}$$
+> \tag{22}$$
 
 > **NOTE:**
 >
-> *Proof*. [Example 7](#exm-cind) gives the first case, and [Example 8](#exm-indpt-not-cind) gives the second.
+> *Proof*. [Example 8](#exm-cind) gives the first case, and [Example 9](#exm-indpt-not-cind) gives the second.
 
 > **NOTE:**
 >
-> **Example 9 (Wet roads, umbrellas, and rain)**
+> **Example 10 (Wet roads, umbrellas, and rain)**
 >
-> Rain explains why wet roads and open umbrellas appear together [\[5\]](#ref-hutchinson2024data471). Look out of a window at one moment, and let three [random variables](random-variables.llms.md#def-random-variable) describe the view:
+> Rain explains why wet roads and open umbrellas appear together [\[8\]](#ref-hutchinson2024data471). Look out of a window at one moment, and let three [random variables](random-variables.llms.md#def-random-variable) describe the view:
 >
 > - $W$ is $1$ if the roads are wet and $0$ otherwise.
 > - $U$ is $1$ if people carry open umbrellas and $0$ otherwise.
@@ -618,12 +688,12 @@ Last modified: 2027-01-02 02:29:23 (PST)
 > Suppose that rain makes both wet roads and open umbrellas more probable. Suppose also that wet roads and umbrellas are [conditionally independent given](#def-cind) rain, or $W \perp\!\!\!\perp U \mid R$ in symbols:
 >
 > $${{\Pr\mathopen{}\left(W = w, U = u \mid R = r\right)\mathclose{}}} = {{\Pr\mathopen{}\left(W = w \mid R = r\right)\mathclose{}}} \cdot{{\Pr\mathopen{}\left(U = u \mid R = r\right)\mathclose{}}}
-> \tag{22}$$
+> \tag{23}$$
 >
 > Dividing both sides by ${{\Pr\mathopen{}\left(U = u \mid R = r\right)\mathclose{}}}$, where it is positive, says the same in another way:
 >
 > $${{\Pr\mathopen{}\left(W = w \mid U = u, R = r\right)\mathclose{}}} = {{\Pr\mathopen{}\left(W = w \mid R = r\right)\mathclose{}}}
-> \tag{23}$$
+> \tag{24}$$
 >
 > Once you know whether it is raining, the umbrellas tell you nothing more about the roads.
 >
@@ -636,12 +706,12 @@ Last modified: 2027-01-02 02:29:23 (PST)
 > Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= (X_1, \ldots, X_n)$ be a [discrete](random-variables.llms.md#def-discrete-rv) [random vector](random-vectors.llms.md#def-random-vector), and let $Y_1, \ldots, Y_n$ be [conditionally independent](#def-cind) given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$. Suppose also that each $Y_i$ depends on $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ only through $X_i$:
 >
 > $${{\Pr\mathopen{}\left(Y_i \in A_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}} = {{\Pr\mathopen{}\left(Y_i \in A_i \mid X_i = x_i\right)\mathclose{}}}
-> \tag{24}$$
+> \tag{25}$$
 >
 > for every value $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (x_1, \ldots, x_n)$ of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ that has positive [probability](probability-basics.llms.md#def-probability) and every [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $A_i$. Then, for every such $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and all sets of real numbers $A_1, \ldots, A_n$, the [conditional probability](probability-basics.llms.md#def-conditional-prob) that every $Y_i$ falls in its set $A_i$ is a product whose factor $i$ is conditioned on $X_i$ alone:
 >
 > $${{\Pr\mathopen{}\left(Y_1 \in A_1, \ldots, Y_n \in A_n \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}} = \prod_{i=1}^n{{{\Pr\mathopen{}\left(Y_i \in A_i \mid X_i = x_i\right)\mathclose{}}}}
-> \tag{25}$$
+> \tag{26}$$
 
 > **NOTE:**
 >
@@ -650,21 +720,21 @@ Last modified: 2027-01-02 02:29:23 (PST)
 > $$\begin{aligned}
 > &{{\Pr\mathopen{}\left(Y_1 \in A_1, \ldots, Y_n \in A_n \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}
 > \\&= \prod_{i=1}^n{{{\Pr\mathopen{}\left(Y_i \in A_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}}
-> && \text{(}\href{#eq-def-cind}{\text{Equation~16}}\text{)}
+> && \text{(}\href{#eq-def-cind}{\text{Equation~17}}\text{)}
 > \\&= \prod_{i=1}^n{{{\Pr\mathopen{}\left(Y_i \in A_i \mid X_i = x_i\right)\mathclose{}}}}
-> && \text{(}\href{#eq-cind-own-covariate-given}{\text{Equation~24}}\text{)}
+> && \text{(}\href{#eq-cind-own-covariate-given}{\text{Equation~25}}\text{)}
 > \end{aligned}
-> \tag{26}$$
+> \tag{27}$$
 
 > **NOTE:**
 >
 > *Remark*. In regression, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ is usually the full [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of covariates $(X_1, \ldots, X_n)$, and a model usually also assumes, as [Proposition 2](#prp-cind-own-covariate) does, that each $Y_i$ depends on the covariates only through its own $X_i$. That second assumption is a separate one, not part of [conditional independence](#def-cind).
 
-# 4 Identically distributed random variables
+# 5 Identically distributed random variables
 
 > **NOTE:**
 >
-> **Definition 4 (Identically distributed)** [Random variables](random-variables.llms.md#def-random-variable) $X_1, \ldots, X_n$ are **identically distributed** if they all have the same [CDF](cumulative-distributions.llms.md#def-cdf):
+> **Definition 5 (Identically distributed)** [Random variables](random-variables.llms.md#def-random-variable) $X_1, \ldots, X_n$ are **identically distributed** if they all have the same [CDF](cumulative-distributions.llms.md#def-cdf):
 >
 > $$\forall i\in {\mathopen{}\left\{1, \ldots, n\right\}\mathclose{}}, \forall x \in \mathbb{R}: \Pr(X_i \le x) = \Pr(X_1 \le x)$$
 
@@ -693,7 +763,7 @@ Last modified: 2027-01-02 02:29:23 (PST)
 > &= \lim_{K \to \infty} \mathbb{F}_i\mathopen{}\left(x - \tfrac{1}{K}\right)\mathclose{}
 > && \text{(definition of the CDF)}
 > \end{aligned}
-> \tag{27}$$
+> \tag{28}$$
 >
 > The event ${\mathopen{}\left\{X_i \le x\right\}\mathclose{}}$ is the disjoint union of ${\mathopen{}\left\{X_i < x\right\}\mathclose{}}$ and ${\mathopen{}\left\{X_i = x\right\}\mathclose{}}$, so:
 >
@@ -704,13 +774,13 @@ Last modified: 2027-01-02 02:29:23 (PST)
 > &= \mathbb{F}_i\mathopen{}\left(x\right)\mathclose{} - \Pr(X_i < x)
 > && \text{(definition of the CDF)} \\
 > &= \mathbb{F}_i\mathopen{}\left(x\right)\mathclose{} - \lim_{K \to \infty} \mathbb{F}_i\mathopen{}\left(x - \tfrac{1}{K}\right)\mathclose{}
-> && \text{(}\href{#eq-prf-ident-pmf-below}{\text{Equation~27}}\text{)} \\
+> && \text{(}\href{#eq-prf-ident-pmf-below}{\text{Equation~28}}\text{)} \\
 > &= \mathbb{F}_1\mathopen{}\left(x\right)\mathclose{} - \lim_{K \to \infty} \mathbb{F}_1\mathopen{}\left(x - \tfrac{1}{K}\right)\mathclose{}
 > && \text{(} \mathbb{F}_i = \mathbb{F}_1 \text{)} \\
 > &= \mathbb{P}(X_1 = x)
 > && \text{(the same two steps, for } X_1 \text{)}
 > \end{aligned}
-> \tag{28}$$
+> \tag{29}$$
 >
 > **If: the PMF determines the CDF through [sums](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation).** Let $S$ be the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of values $u$ with $\mathbb{P}(X_1 = u) > 0$. Since the PMFs are equal, $S$ is also the set of $u$ with $\mathbb{P}(X_i = u) > 0$, so $S \subseteq \mathcal{R}(X_i)$ and $S \subseteq \mathcal{R}(X_1)$. For every [real](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $t$, the event ${\mathopen{}\left\{X_i \le t\right\}\mathclose{}}$ is the disjoint union of the events ${\mathopen{}\left\{X_i = u\right\}\mathclose{}}$ over the [countably many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countable-set) $u \in \mathcal{R}(X_i)$ with $u \le t$, so:
 >
@@ -727,7 +797,7 @@ Last modified: 2027-01-02 02:29:23 (PST)
 > &= \mathbb{F}_1\mathopen{}\left(t\right)\mathclose{}
 > && \text{(countable additivity)}
 > \end{aligned}
-> \tag{29}$$
+> \tag{30}$$
 
 > **NOTE:**
 >
@@ -735,24 +805,24 @@ Last modified: 2027-01-02 02:29:23 (PST)
 
 > **NOTE:**
 >
-> **Example 10 (Identically distributed but not independent)**
+> **Example 11 (Identically distributed but not independent)**
 >
 > In [Example 1](#exm-indpt), $X_1$ and $1 - X_1$ (the [indicator](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) of tails on the first flip) both take the values $0$ and $1$ with [probability](probability-basics.llms.md#def-probability) $1/2$ each, so they are [identically distributed](#def-ident) ([Theorem 5](#thm-ident-pmf)). They are not [independent](#def-indpt): knowing one determines the other.
 
 > **NOTE:**
 >
-> **Definition 5 (Conditionally identically distributed)**
+> **Definition 6 (Conditionally identically distributed)**
 >
 > [Random variables](random-variables.llms.md#def-random-variable) $Y_1, \ldots, Y_n$ are **conditionally identically distributed** given random variables $X_1, \ldots, X_n$ if one shared [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $G(y \mid x)$ is the [conditional](joint-conditional.llms.md#def-cond-distribution) [CDF](cumulative-distributions.llms.md#def-cdf) of every $Y_i$ given $X_i = x$:
 >
 > $${{\Pr\mathopen{}\left(Y_i \le y \mid X_i = x\right)\mathclose{}}} = G(y \mid x)
-> \tag{30}$$
+> \tag{31}$$
 >
-> [Equation 30](#eq-def-cident) must hold for every $i \in {\mathopen{}\left\{1, \ldots, n\right\}\mathclose{}}$, every $y$, and every $x$ with $\Pr(X_i = x) > 0$. When $X_i$ is [continuous](random-variables.llms.md#def-continuous-rv), it must hold at every $x$ with ${\mathbb{p}\mathopen{}\left(X_i = x\right)\mathclose{}} > 0$, and the left side is computed from the [conditional distribution](joint-conditional.llms.md#def-cond-distribution) of $Y_i$ given $X_i = x$.
+> [Equation 31](#eq-def-cident) must hold for every $i \in {\mathopen{}\left\{1, \ldots, n\right\}\mathclose{}}$, every $y$, and every $x$ with $\Pr(X_i = x) > 0$. When $X_i$ is [continuous](random-variables.llms.md#def-continuous-rv), it must hold at every $x$ with ${\mathbb{p}\mathopen{}\left(X_i = x\right)\mathclose{}} > 0$, and the left side is computed from the [conditional distribution](joint-conditional.llms.md#def-cond-distribution) of $Y_i$ given $X_i = x$.
 
 > **NOTE:**
 >
-> **Example 11 (A shared regression model)**
+> **Example 12 (A shared regression model)**
 >
 > Participant $i$ of a study receives a dose $X_i \in {\mathopen{}\left\{0, 1, 2\right\}\mathclose{}}$ of a drug. Let $Y_i$ be $1$ if the participant responds and $0$ otherwise, where one [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $\pi$ gives the [conditional probability](probability-basics.llms.md#def-conditional-prob) of a response for every participant and every dose $x$ that the participant can receive:
 >
@@ -760,7 +830,7 @@ Last modified: 2027-01-02 02:29:23 (PST)
 > {{\Pr\mathopen{}\left(Y_i = 1 \mid X_i = x\right)\mathclose{}}} &= \pi(x) \\
 > \pi(x) &\stackrel{\text{def}}{=}\frac{x}{1 + x}
 > \end{aligned}
-> \tag{31}$$
+> \tag{32}$$
 >
 > Then $Y_1, \ldots, Y_n$ are [conditionally identically distributed](#def-cident) given $X_1, \ldots, X_n$. Their shared function is:
 >
@@ -770,15 +840,15 @@ Last modified: 2027-01-02 02:29:23 (PST)
 > 1 - \pi(x) & \text{if } y \in [0, 1) \\
 > 1 & \text{if } y \ge 1
 > \end{cases}
-> \tag{32}$$
+> \tag{33}$$
 >
 > Their [marginal distributions](joint-conditional.llms.md#def-marginal) can still differ. If participant 1 always receives dose $0$ and participant 2 always receives dose $1$, then $\Pr(Y_1 = 1) = 0$ but $\Pr(Y_2 = 1) = 1/2$.
 
-# 5 Independent and identically distributed random variables
+# 6 Independent and identically distributed random variables
 
 > **NOTE:**
 >
-> **Definition 6 (Independent and identically distributed)** [Random variables](random-variables.llms.md#def-random-variable) $X_1, \ldots, X_n$ are **independent and identically distributed** (shorthand: “$X_i\ \operatorname{iid}$”) [\[6\]](#ref-wikipedia_iid) if they are:
+> **Definition 7 (Independent and identically distributed)** [Random variables](random-variables.llms.md#def-random-variable) $X_1, \ldots, X_n$ are **independent and identically distributed** (shorthand: “$X_i\ \operatorname{iid}$”) [\[9\]](#ref-wikipedia_iid) if they are:
 >
 > - [statistically independent](#def-indpt), and
 > - [identically distributed](#def-ident).
@@ -786,7 +856,7 @@ Last modified: 2027-01-02 02:29:23 (PST)
 > Together, the two [conditions](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-predicate) say that, [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) [sets](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $A_1, \ldots, A_n$:
 >
 > $${\Pr\mathopen{}\left(X_1 \in A_1, \ldots, X_n \in A_n\right)\mathclose{}} = \prod_{i=1}^n{{\Pr\mathopen{}\left(X_1 \in A_i\right)\mathclose{}}}.
-> \tag{33}$$
+> \tag{34}$$
 
 > **NOTE:**
 >
@@ -794,30 +864,30 @@ Last modified: 2027-01-02 02:29:23 (PST)
 
 > **NOTE:**
 >
-> **Example 12 (Repeated die rolls)**
+> **Example 13 (Repeated die rolls)**
 >
 > The numbers that $n$ rolls of the same fair die show are [IID](#def-iid): the rolls are [independent](#def-indpt), and each is uniform on ${\mathopen{}\left\{1, \ldots, 6\right\}\mathclose{}}$.
 
 > **NOTE:**
 >
-> **Definition 7 (Conditionally independent and identically distributed)** [Random variables](random-variables.llms.md#def-random-variable) $Y_1, \ldots, Y_n$ are **conditionally independent and identically distributed** given $X_1, \ldots, X_n$ (shorthand: “$Y_i \mid X_i\ \operatorname{ciid}$” or “$Y_i \mid X_i\ \operatorname{iid}$”) if:
+> **Definition 8 (Conditionally independent and identically distributed)** [Random variables](random-variables.llms.md#def-random-variable) $Y_1, \ldots, Y_n$ are **conditionally independent and identically distributed** given $X_1, \ldots, X_n$ (shorthand: “$Y_i \mid X_i\ \operatorname{ciid}$” or “$Y_i \mid X_i\ \operatorname{iid}$”) if:
 >
 > - $Y_1, \ldots, Y_n$ are [conditionally independent](#def-cind) given $(X_1, \ldots, X_n)$,
 > - each $Y_i$ depends on $(X_1, \ldots, X_n)$ only through $X_i$, and
 > - $Y_1, \ldots, Y_n$ are [conditionally identically distributed](#def-cident) given $X_1, \ldots, X_n$.
 >
-> Let $G$ be the shared [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) in [Definition 5](#def-cident). Together, the three [conditions](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-predicate) say that, [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $y_1, \ldots, y_n$ and all values $x_1, \ldots, x_n$ with ${\Pr\mathopen{}\left(X_1=x_1, \ldots, X_n = x_n\right)\mathclose{}} > 0$:
+> Let $G$ be the shared [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) in [Definition 6](#def-cident). Together, the three [conditions](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-predicate) say that, [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $y_1, \ldots, y_n$ and all values $x_1, \ldots, x_n$ with ${\Pr\mathopen{}\left(X_1=x_1, \ldots, X_n = x_n\right)\mathclose{}} > 0$:
 >
 > $${{\Pr\mathopen{}\left(Y_1 \le y_1, \ldots, Y_n \le y_n \mid X_1=x_1, \ldots, X_n = x_n\right)\mathclose{}}} = \prod_{i=1}^n{G(y_i \mid x_i)}.
-> \tag{34}$$
+> \tag{35}$$
 >
 > When $X_1, \ldots, X_n$ are [continuous](random-variables.llms.md#def-continuous-rv), the equation applies at all values with $\mathbb{p}(X_1=x_1, \ldots, X_n = x_n) > 0$, with its left side computed from the [conditional distribution](joint-conditional.llms.md#def-cond-distribution) of $(Y_1, \ldots, Y_n)$ given $X_1=x_1, \ldots, X_n = x_n$.
 
 > **NOTE:**
 >
-> **Example 13 (The usual regression assumption)**
+> **Example 14 (The usual regression assumption)**
 >
-> In [Example 11](#exm-cident), suppose also that the responses $Y_1, \ldots, Y_n$ are [conditionally independent given](#def-cind) all the doses, and that each $Y_i$ depends on the doses only through its own dose $X_i$. Then the responses are [conditionally independent and identically distributed](#def-ciid) given the doses. Their [joint](joint-conditional.llms.md#def-joint-pmf) [conditional probability](probability-basics.llms.md#def-conditional-prob) uses one shared [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $\pi$ for every participant. For responses $y_i \in {\mathopen{}\left\{0, 1\right\}\mathclose{}}$ and doses that have positive [probability](probability-basics.llms.md#def-probability):
+> In [Example 12](#exm-cident), suppose also that the responses $Y_1, \ldots, Y_n$ are [conditionally independent given](#def-cind) all the doses, and that each $Y_i$ depends on the doses only through its own dose $X_i$. Then the responses are [conditionally independent and identically distributed](#def-ciid) given the doses. Their [joint](joint-conditional.llms.md#def-joint-pmf) [conditional probability](probability-basics.llms.md#def-conditional-prob) uses one shared [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $\pi$ for every participant. For responses $y_i \in {\mathopen{}\left\{0, 1\right\}\mathclose{}}$ and doses that have positive [probability](probability-basics.llms.md#def-probability):
 >
 > $$\begin{aligned}
 > &{{\Pr\mathopen{}\left(Y_1=y_1, \ldots, Y_n = y_n \mid X_1=x_1, \ldots, X_n = x_n\right)\mathclose{}}}
@@ -826,27 +896,28 @@ Last modified: 2027-01-02 02:29:23 (PST)
 > \\&= \prod_{i=1}^n{\pi(x_i)^{y_i} \cdot\mathopen{}\left(1 - \pi(x_i)\right)\mathclose{}^{1 - y_i}}
 > && \text{(} y_i \text{ is } 0 \text{ or } 1 \text{)}
 > \end{aligned}
-> \tag{35}$$
+> \tag{36}$$
 >
 > Here $0^0 = 1$, which matters only for a dose $x_i = 0$, where $\pi(x_i) = 0$.
 
 > **TIP:**
 >
-> Hutchinson’s [Probability Refresher](https://facultyweb.cs.wwu.edu/~hutchib2/video_lectures/data371/#probability_refresher) (27 min) covers [independence](#def-indpt) [\[7\]](#ref-hutchinson_wwu_ml_videos). The login for the video site is posted [on Canvas](https://wwu.instructure.com/courses/1906010/modules#module_3922392).
+> Hutchinson’s [Probability Refresher](https://facultyweb.cs.wwu.edu/~hutchib2/video_lectures/data371/#probability_refresher) (27 min) covers [independence](#def-indpt) [\[10\]](#ref-hutchinson_wwu_ml_videos). The login for the video site is posted [on Canvas](https://wwu.instructure.com/courses/1906010/modules#module_3922392).
 
 > **NOTE:**
 >
-> 5MinuteAI explains [independence](https://www.youtube.com/watch?v=9t7u6pfgw0k) in five minutes, following the University of Washington’s CSE 312 [\[8\]](#ref-fiveminuteai_probstat).
+> 5MinuteAI explains [independence](https://www.youtube.com/watch?v=9t7u6pfgw0k) in five minutes, following the University of Washington’s CSE 312 [\[11\]](#ref-fiveminuteai_probstat).
 
 # Definitions on this page
 
 - [Definition 1 (Statistical independence)](#def-indpt)
-- [Definition 2 (Conditional independence)](#def-cind)
-- [Definition 3 (Conditional independence given a continuous random vector)](#def-cind-continuous)
-- [Definition 4 (Identically distributed)](#def-ident)
-- [Definition 5 (Conditionally identically distributed)](#def-cident)
-- [Definition 6 (Independent and identically distributed)](#def-iid)
-- [Definition 7 (Conditionally independent and identically distributed)](#def-ciid)
+- [Definition 2 (Statistical association, association)](#def-association)
+- [Definition 3 (Conditional independence)](#def-cind)
+- [Definition 4 (Conditional independence given a continuous random vector)](#def-cind-continuous)
+- [Definition 5 (Identically distributed)](#def-ident)
+- [Definition 6 (Conditionally identically distributed)](#def-cident)
+- [Definition 7 (Independent and identically distributed)](#def-iid)
+- [Definition 8 (Conditionally independent and identically distributed)](#def-ciid)
 
 # References
 
@@ -864,21 +935,33 @@ P. Billingsley, *Probability and measure*, 3rd ed. in Wiley series in probabilit
 
 \[4\]
 
-Wikipedia contributors, “Conditional independence — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Conditional_independence>
+M. A. Hernán and J. M. Robins, “Causal inference: What if.” Chapman & Hall/CRC, 2020. Available: <https://www.hsph.harvard.edu/miguel-hernan/causal-inference-book/>
 
 \[5\]
 
-B. Hutchinson, “DATA 471/571: Machine learning.” Western Washington University, 2024.
+Wikipedia contributors, “Correlation — Wikipedia, the free encyclopedia.” 2027. Available: <https://en.wikipedia.org/wiki/Correlation>
 
 \[6\]
 
-Wikipedia contributors, “Independent and identically distributed random variables — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Independent_and_identically_distributed_random_variables>
+Wiktionary contributors, “Association — Wiktionary, the free dictionary.” 2027. Available: <https://en.wiktionary.org/wiki/association>
 
 \[7\]
 
-B. Hutchinson, “DATA 471/571 (machine learning) and CSCI 481/581 (deep learning) video lectures.” Western Washington University. Accessed: Sep. 28, 2026. \[Online\]. Available: <https://facultyweb.cs.wwu.edu/~hutchib2/video_lectures/data371/>
+Wikipedia contributors, “Conditional independence — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Conditional_independence>
 
 \[8\]
+
+B. Hutchinson, “DATA 471/571: Machine learning.” Western Washington University, 2024.
+
+\[9\]
+
+Wikipedia contributors, “Independent and identically distributed random variables — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Independent_and_identically_distributed_random_variables>
+
+\[10\]
+
+B. Hutchinson, “DATA 471/571 (machine learning) and CSCI 481/581 (deep learning) video lectures.” Western Washington University. Accessed: Sep. 28, 2026. \[Online\]. Available: <https://facultyweb.cs.wwu.edu/~hutchib2/video_lectures/data371/>
+
+\[11\]
 
 5MinuteAI, “Probability & statistics.” Video playlist on YouTube. Accessed: Oct. 12, 2026. \[Online\]. Available: <https://www.youtube.com/playlist?list=PLeB45KifGiuHesi4PALNZSYZFhViVGQJK>
 

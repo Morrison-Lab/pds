@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-02 02:29:23 (PST)
+Last modified: 2027-01-02 07:19:36 (PST)
 
 The [beta distribution](beta-distribution.llms.md#def-beta-dist) describes an unknown [probability](probability-basics.llms.md#def-probability) of heads. A text has more than two symbols, and one unknown probability for each of them. These probabilities add up to $1$, and one [joint density](joint-conditional.llms.md#def-joint-pdf) describes them together. The same [density](joint-conditional.llms.md#def-joint-pdf) gives a forecast of the next symbol that is never $0$.
 

@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-02 02:29:23 (PST)
+Last modified: 2027-01-02 07:19:36 (PST)
 
 # Welcome
 
@@ -20,7 +20,7 @@ These notes collect the probability that data science courses assume. Some key r
 - [Absolute continuity](absolute-continuity.llms.md): the [fundamental theorem of Lebesgue integral calculus](absolute-continuity.llms.md#thm-lebesgue-ftc), and [densities from absolutely continuous CDFs](absolute-continuity.llms.md#cor-cdf-absolutely-continuous)
 - [Joint and conditional distributions](joint-conditional.llms.md): [joint](joint-conditional.llms.md#def-joint-distribution), [marginal](joint-conditional.llms.md#def-marginal), and [conditional](joint-conditional.llms.md#def-cond-distribution) distributions
 - [Survival and hazard functions](survival-hazard.llms.md): [survival](survival-hazard.llms.md#def-surv-fn), [hazard](survival-hazard.llms.md#def-hazard), and [cumulative hazard functions](survival-hazard.llms.md#def-cuhaz)
-- [Independence](independence.llms.md): independence, [conditional independence](independence.llms.md#def-cind), and (conditionally) [IID](independence.llms.md#def-iid) random variables
+- [Independence](independence.llms.md): independence, [association](independence.llms.md#def-association), [conditional independence](independence.llms.md#def-cind), and (conditionally) [IID](independence.llms.md#def-iid) random variables
 - [Markov chains](markov-chains.llms.md): the [definition](markov-chains.llms.md#def-markov-chain), the [transition matrix](markov-chains.llms.md#def-transition-matrix), and [stationary distributions](markov-chains.llms.md#def-stationary-distribution)
 - [Expectation](expectation.llms.md): expectation, LOTUS, and linearity, with the [comparison of two expectations](expectation.llms.md#thm-expectation-monotone) and an [outcome at or below the mean](expectation.llms.md#thm-outcome-at-most-mean)
 - [Jensen’s inequality](jensens-inequality.llms.md): the [inequality](jensens-inequality.llms.md#thm-jensen-expectation) for a [convex function](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function) of a random variable, and [when its two sides are equal](jensens-inequality.llms.md#thm-jensen-equality)
@@ -55,6 +55,9 @@ These notes collect the probability that data science courses assume. Some key r
 - [The Chernoff bound](chernoff-bound.llms.md): the [bound for a mean](chernoff-bound.llms.md#thm-chernoff-mean), and the [KL divergence as its rate](chernoff-bound.llms.md#thm-chernoff-kl) for a share of successes
 - [Almost sure convergence](almost-sure-convergence.llms.md): the [first Borel-Cantelli lemma](almost-sure-convergence.llms.md#thm-borel-cantelli), and the [strong law of large numbers](almost-sure-convergence.llms.md#thm-strong-law-bounded)
 - [Counting rare events](poisson-approximation.llms.md): [Le Cam’s theorem](poisson-approximation.llms.md#thm-poisson-approximation) on the number of independent rare events, and the [Poisson limit of the binomial distribution](poisson-approximation.llms.md#thm-binomial-poisson-limit)
+- [Drawing without replacement](without-replacement.llms.md): the [hypergeometric distribution](without-replacement.llms.md#def-hypergeometric) of the [number of marked items](without-replacement.llms.md#thm-marked-count), with its [mean and variance](without-replacement.llms.md#thm-hypergeometric-moments), and [how much the replacement matters](without-replacement.llms.md#thm-with-or-without)
+- [At least one of many events](at-least-one.llms.md): the [inclusion-exclusion principle](at-least-one.llms.md#thm-probability-inclusion-exclusion), and [lower bounds](at-least-one.llms.md#thm-pairwise-union) that go with the [union bound](almost-sure-convergence.llms.md#thm-countable-union-bound)
+- [Gaussian vectors with many entries](long-gaussian-vectors.llms.md): the [distribution of the squared length](long-gaussian-vectors.llms.md#thm-gaussian-length), which is [close to its mean](long-gaussian-vectors.llms.md#thm-gaussian-shell), and the [dot product](long-gaussian-vectors.llms.md#thm-gaussian-dot-product) of two such [vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space)
 - [Markov chains in the long run](markov-long-run.llms.md): the [approach to the stationary distribution](markov-long-run.llms.md#cor-markov-limit), and the [share of time at each value](markov-long-run.llms.md#cor-markov-share)
 - [Simulating random variables](simulation.llms.md): draws from any distribution [from uniform numbers](simulation.llms.md#thm-quantile-transform), the [uniform value of a CDF](simulation.llms.md#thm-cdf-uniform), and [importance sampling](simulation.llms.md#def-importance-sampling)
 - [The delta method](delta-method.llms.md): the [continuous mapping theorem](delta-method.llms.md#thm-continuous-mapping), and the [limit in distribution](limit-theorems.llms.md#def-convergence-in-distribution) of a function of an estimate

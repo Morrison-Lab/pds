@@ -213,6 +213,18 @@
      "title": "Counting rare events with the Poisson distribution"
     },
     {
+     "page": "without-replacement",
+     "title": "Drawing without replacement"
+    },
+    {
+     "page": "at-least-one",
+     "title": "At least one of many events"
+    },
+    {
+     "page": "long-gaussian-vectors",
+     "title": "Gaussian vectors with many entries"
+    },
+    {
      "page": "markov-long-run",
      "title": "Markov chains in the long run"
     },
@@ -489,6 +501,16 @@
    "url": "https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-distance"
   },
   {
+   "id": "lads/linear-algebra-orthogonality#def-euclidean-norm",
+   "site": "lads",
+   "page": "linear-algebra-orthogonality",
+   "div": "def-euclidean-norm",
+   "kind": "def",
+   "title": "euclidean norm",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-norm"
+  },
+  {
    "id": "lads/linear-algebra-orthonormal-bases#def-kronecker-product",
    "site": "lads",
    "page": "linear-algebra-orthonormal-bases",
@@ -579,6 +601,16 @@
    "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector"
   },
   {
+   "id": "lads/linear-algebra-vectors#def-dot-product",
+   "site": "lads",
+   "page": "linear-algebra-vectors",
+   "div": "def-dot-product",
+   "kind": "def",
+   "title": "Dot product",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product"
+  },
+  {
    "id": "lads/linear-algebra-vectors#def-linear-combination",
    "site": "lads",
    "page": "linear-algebra-vectors",
@@ -649,6 +681,16 @@
    "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-sum"
   },
   {
+   "id": "lads/linear-algebra-vectors#def-zero-vector",
+   "site": "lads",
+   "page": "linear-algebra-vectors",
+   "div": "def-zero-vector",
+   "kind": "def",
+   "title": "Zero vector",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-zero-vector"
+  },
+  {
    "id": "mcs/cardinality#def-countable-set",
    "site": "mcs",
    "page": "cardinality",
@@ -707,6 +749,16 @@
    "title": "permutations count",
    "external": true,
    "url": "https://morrison-lab.github.io/mcs/chapters/counting.html#thm-permutations-count"
+  },
+  {
+   "id": "mcs/counting#thm-product-principle",
+   "site": "mcs",
+   "page": "counting",
+   "div": "thm-product-principle",
+   "kind": "thm",
+   "title": "Product principle: the size of a Cartesian product of two finite sets is the product of their sizes",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/counting.html#thm-product-principle"
   },
   {
    "id": "mcs/direct-proof#def-axiom",
@@ -929,6 +981,16 @@
    "url": "https://morrison-lab.github.io/mcs/chapters/induction.html#def-proof-by-induction"
   },
   {
+   "id": "mcs/predicates-quantifiers#def-existential-quantifier",
+   "site": "mcs",
+   "page": "predicates-quantifiers",
+   "div": "def-existential-quantifier",
+   "kind": "def",
+   "title": "Existential quantifier",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-existential-quantifier"
+  },
+  {
    "id": "mcs/predicates-quantifiers#def-universal-quantifier",
    "site": "mcs",
    "page": "predicates-quantifiers",
@@ -1119,6 +1181,16 @@
    "url": "https://morrison-lab.github.io/mcs/chapters/sets.html#def-empty-set"
   },
   {
+   "id": "mcs/sets#def-even-odd",
+   "site": "mcs",
+   "page": "sets",
+   "div": "def-even-odd",
+   "kind": "def",
+   "title": "Even integer",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/sets.html#def-even-odd"
+  },
+  {
    "id": "mcs/sets#def-integers",
    "site": "mcs",
    "page": "sets",
@@ -1137,6 +1209,16 @@
    "title": "Non-negative integers, natural numbers",
    "external": true,
    "url": "https://morrison-lab.github.io/mcs/chapters/sets.html#def-nonnegative-integers"
+  },
+  {
+   "id": "mcs/sets#def-odd",
+   "site": "mcs",
+   "page": "sets",
+   "div": "def-odd",
+   "kind": "def",
+   "title": "Odd integer",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/sets.html#def-odd"
   },
   {
    "id": "mcs/sets#def-positive-integer",
@@ -1177,6 +1259,16 @@
    "title": "Set",
    "external": true,
    "url": "https://morrison-lab.github.io/mcs/chapters/sets.html#def-set"
+  },
+  {
+   "id": "mcs/subsets#def-binomial-coefficient",
+   "site": "mcs",
+   "page": "subsets",
+   "div": "def-binomial-coefficient",
+   "kind": "def",
+   "title": "Binomial coefficient",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/subsets.html#def-binomial-coefficient"
   },
   {
    "id": "mcs/subsets#def-bound",
@@ -2397,6 +2489,56 @@
    "title": "The strong law of large numbers: sample means of bounded variables converge almost surely to the population mean",
    "external": false,
    "position": 7
+  },
+  {
+   "id": "pds/at-least-one#thm-count-mean",
+   "site": "pds",
+   "page": "at-least-one",
+   "div": "thm-count-mean",
+   "kind": "thm",
+   "title": "The expected count of events is the sum of their probabilities",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "pds/at-least-one#thm-pairwise-union",
+   "site": "pds",
+   "page": "at-least-one",
+   "div": "thm-pairwise-union",
+   "kind": "thm",
+   "title": "If every two events are independent, the probability of at least one is at least the expected count divided by one plus the expected count",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "pds/at-least-one#thm-probability-inclusion-exclusion",
+   "site": "pds",
+   "page": "at-least-one",
+   "div": "thm-probability-inclusion-exclusion",
+   "kind": "thm",
+   "title": "Inclusion-exclusion principle: the probability of at least one event is the sum for single events, minus the sum for pairs, plus the sum for triples, and so on",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "pds/at-least-one#thm-second-moment",
+   "site": "pds",
+   "page": "at-least-one",
+   "div": "thm-second-moment",
+   "kind": "thm",
+   "title": "The probability of at least one event is at least the squared mean of the count divided by the mean of its square",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "pds/at-least-one#thm-union-pairs",
+   "site": "pds",
+   "page": "at-least-one",
+   "div": "thm-union-pairs",
+   "kind": "thm",
+   "title": "The probability of at least one event is at least the sum of the probabilities minus the sum for all pairs",
+   "external": false,
+   "position": 1
   },
   {
    "id": "pds/beta-distribution#cor-rule-of-succession-uniform",
@@ -4389,6 +4531,16 @@
    "position": 7
   },
   {
+   "id": "pds/independence#def-association",
+   "site": "pds",
+   "page": "independence",
+   "div": "def-association",
+   "kind": "def",
+   "title": "Statistical association, association",
+   "external": false,
+   "position": 3
+  },
+  {
    "id": "pds/independence#def-cident",
    "site": "pds",
    "page": "independence",
@@ -4396,7 +4548,7 @@
    "kind": "def",
    "title": "Conditionally identically distributed",
    "external": false,
-   "position": 11
+   "position": 12
   },
   {
    "id": "pds/independence#def-ciid",
@@ -4406,7 +4558,7 @@
    "kind": "def",
    "title": "Conditionally independent and identically distributed",
    "external": false,
-   "position": 13
+   "position": 14
   },
   {
    "id": "pds/independence#def-cind",
@@ -4416,7 +4568,7 @@
    "kind": "def",
    "title": "Conditional independence",
    "external": false,
-   "position": 5
+   "position": 6
   },
   {
    "id": "pds/independence#def-cind-continuous",
@@ -4426,7 +4578,7 @@
    "kind": "def",
    "title": "Conditional independence given a continuous random vector",
    "external": false,
-   "position": 6
+   "position": 7
   },
   {
    "id": "pds/independence#def-ident",
@@ -4436,7 +4588,7 @@
    "kind": "def",
    "title": "Identically distributed",
    "external": false,
-   "position": 9
+   "position": 10
   },
   {
    "id": "pds/independence#def-iid",
@@ -4446,7 +4598,7 @@
    "kind": "def",
    "title": "Independent and identically distributed",
    "external": false,
-   "position": 12
+   "position": 13
   },
   {
    "id": "pds/independence#def-indpt",
@@ -4466,7 +4618,7 @@
    "kind": "prp",
    "title": "Neither independence nor conditional independence implies the other",
    "external": false,
-   "position": 7
+   "position": 8
   },
   {
    "id": "pds/independence#prp-cind-own-covariate",
@@ -4476,7 +4628,7 @@
    "kind": "prp",
    "title": "Conditional independence when each $Y_i$ depends only on its own $X_i$",
    "external": false,
-   "position": 8
+   "position": 9
   },
   {
    "id": "pds/independence#thm-ident-pmf",
@@ -4486,7 +4638,7 @@
    "kind": "thm",
    "title": "Identically distributed discrete random variables have the same PMF",
    "external": false,
-   "position": 10
+   "position": 11
   },
   {
    "id": "pds/independence#thm-indpt-density",
@@ -4506,7 +4658,7 @@
    "kind": "thm",
    "title": "Functions of separate independent random variables are independent",
    "external": false,
-   "position": 3
+   "position": 4
   },
   {
    "id": "pds/independence#thm-indpt-groups",
@@ -4516,7 +4668,7 @@
    "kind": "thm",
    "title": "Functions of separate groups of independent random variables are independent",
    "external": false,
-   "position": 4
+   "position": 5
   },
   {
    "id": "pds/independence#thm-indpt-pmf",
@@ -4947,6 +5099,66 @@
    "title": "Weak law of large numbers",
    "external": false,
    "position": 13
+  },
+  {
+   "id": "pds/long-gaussian-vectors#cor-gaussian-length-moments",
+   "site": "pds",
+   "page": "long-gaussian-vectors",
+   "div": "cor-gaussian-length-moments",
+   "kind": "cor",
+   "title": "The squared length has mean $n \\ss$ and variance $2 n \\sigma^4$",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "pds/long-gaussian-vectors#thm-density-at-typical-length",
+   "site": "pds",
+   "page": "long-gaussian-vectors",
+   "div": "thm-density-at-typical-length",
+   "kind": "thm",
+   "title": "The density at length $\\sdpar \\sqrt{n}$ is $\\ef{-n / 2}$ times the density at the center",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "pds/long-gaussian-vectors#thm-gaussian-dot-product",
+   "site": "pds",
+   "page": "long-gaussian-vectors",
+   "div": "thm-gaussian-dot-product",
+   "kind": "thm",
+   "title": "The dot product of two independent Gaussian vectors has mean 0 and a variance that is $n$ times the product of their variances",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "pds/long-gaussian-vectors#thm-gaussian-length",
+   "site": "pds",
+   "page": "long-gaussian-vectors",
+   "div": "thm-gaussian-length",
+   "kind": "thm",
+   "title": "The squared length of a vector of independent Gaussian variables has a gamma distribution",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "pds/long-gaussian-vectors#thm-gaussian-shell",
+   "site": "pds",
+   "page": "long-gaussian-vectors",
+   "div": "thm-gaussian-shell",
+   "kind": "thm",
+   "title": "The squared length of a long Gaussian vector is close to its mean with high probability",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "pds/long-gaussian-vectors#thm-gaussian-square-gamma",
+   "site": "pds",
+   "page": "long-gaussian-vectors",
+   "div": "thm-gaussian-square-gamma",
+   "kind": "thm",
+   "title": "The square of a Gaussian variable with mean 0 has a gamma distribution",
+   "external": false,
+   "position": 0
   },
   {
    "id": "pds/loss-risk#cor-best-constant",
@@ -7119,6 +7331,86 @@
    "position": 4
   },
   {
+   "id": "pds/without-replacement#def-draw-without-replacement",
+   "site": "pds",
+   "page": "without-replacement",
+   "div": "def-draw-without-replacement",
+   "kind": "def",
+   "title": "Drawing without replacement",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "pds/without-replacement#def-hypergeometric",
+   "site": "pds",
+   "page": "without-replacement",
+   "div": "def-hypergeometric",
+   "kind": "def",
+   "title": "Hypergeometric distribution",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "pds/without-replacement#thm-each-draw",
+   "site": "pds",
+   "page": "without-replacement",
+   "div": "thm-each-draw",
+   "kind": "thm",
+   "title": "Each draw without replacement is marked with the same probability, whatever its place in the order",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "pds/without-replacement#thm-hypergeometric-moments",
+   "site": "pds",
+   "page": "without-replacement",
+   "div": "thm-hypergeometric-moments",
+   "kind": "thm",
+   "title": "Draws without replacement have the mean of a binomial count, and a variance that is never larger",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "pds/without-replacement#thm-marked-count",
+   "site": "pds",
+   "page": "without-replacement",
+   "div": "thm-marked-count",
+   "kind": "thm",
+   "title": "The number of marked items among draws without replacement has a hypergeometric distribution",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "pds/without-replacement#thm-repeat",
+   "site": "pds",
+   "page": "without-replacement",
+   "div": "thm-repeat",
+   "kind": "thm",
+   "title": "The probability of a repeat in draws with replacement is at most the number of pairs of draws divided by the number of items",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "pds/without-replacement#thm-two-draws",
+   "site": "pds",
+   "page": "without-replacement",
+   "div": "thm-two-draws",
+   "kind": "thm",
+   "title": "Any two draws without replacement are both marked with the same probability",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "pds/without-replacement#thm-with-or-without",
+   "site": "pds",
+   "page": "without-replacement",
+   "div": "thm-with-or-without",
+   "kind": "thm",
+   "title": "Putting the items back changes no probability by more than the probability of a repeat",
+   "external": false,
+   "position": 7
+  },
+  {
    "id": "pds/zero-one-loss#def-zero-one-loss",
    "site": "pds",
    "page": "zero-one-loss",
@@ -7645,6 +7937,118 @@
   [
    "pds/almost-sure-convergence#thm-strong-law-bounded",
    "pds/random-variables#def-random-variable"
+  ],
+  [
+   "pds/at-least-one#thm-count-mean",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "pds/at-least-one#thm-count-mean",
+   "mds/indicator-functions#def-indicator-function"
+  ],
+  [
+   "pds/at-least-one#thm-count-mean",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/at-least-one#thm-count-mean",
+   "pds/expectation#lem-linearity-finite-sum"
+  ],
+  [
+   "pds/at-least-one#thm-count-mean",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "pds/at-least-one#thm-count-mean",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/at-least-one#thm-pairwise-union",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "pds/at-least-one#thm-pairwise-union",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/at-least-one#thm-pairwise-union",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "pds/at-least-one#thm-pairwise-union",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/at-least-one#thm-probability-inclusion-exclusion",
+   "mcs/sets#def-even-odd"
+  ],
+  [
+   "pds/at-least-one#thm-probability-inclusion-exclusion",
+   "mcs/sets#def-odd"
+  ],
+  [
+   "pds/at-least-one#thm-probability-inclusion-exclusion",
+   "mcs/sets#def-set"
+  ],
+  [
+   "pds/at-least-one#thm-probability-inclusion-exclusion",
+   "mcs/subsets#def-index-set"
+  ],
+  [
+   "pds/at-least-one#thm-probability-inclusion-exclusion",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "pds/at-least-one#thm-probability-inclusion-exclusion",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "pds/at-least-one#thm-probability-inclusion-exclusion",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/at-least-one#thm-second-moment",
+   "mds/algebra-basics#def-square"
+  ],
+  [
+   "pds/at-least-one#thm-second-moment",
+   "mds/algebra-sums#def-quotient"
+  ],
+  [
+   "pds/at-least-one#thm-second-moment",
+   "mds/indicator-functions#def-predicate-indicator"
+  ],
+  [
+   "pds/at-least-one#thm-second-moment",
+   "pds/at-least-one#thm-count-mean"
+  ],
+  [
+   "pds/at-least-one#thm-second-moment",
+   "pds/covariance-matrix#thm-cauchy-schwarz-expectation"
+  ],
+  [
+   "pds/at-least-one#thm-second-moment",
+   "pds/expectation#thm-expectation-monotone"
+  ],
+  [
+   "pds/at-least-one#thm-second-moment",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "pds/at-least-one#thm-second-moment",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/at-least-one#thm-union-pairs",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "pds/at-least-one#thm-union-pairs",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "pds/at-least-one#thm-union-pairs",
+   "pds/probability-basics#def-probability"
   ],
   [
    "pds/beta-distribution#cor-rule-of-succession-uniform",
@@ -14019,6 +14423,26 @@
    "pds/variance-covariance#thm-variance"
   ],
   [
+   "pds/independence#def-association",
+   "mcs/predicates-quantifiers#def-existential-quantifier"
+  ],
+  [
+   "pds/independence#def-association",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "pds/independence#def-association",
+   "mcs/sets#def-set"
+  ],
+  [
+   "pds/independence#def-association",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "pds/independence#def-association",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
    "pds/independence#def-cident",
    "mcs/functions#def-function"
   ],
@@ -15913,6 +16337,186 @@
   [
    "pds/limit-theorems#thm-wlln",
    "pds/variance-covariance#def-variance"
+  ],
+  [
+   "pds/long-gaussian-vectors#cor-gaussian-length-moments",
+   "lads/linear-algebra-orthogonality#def-euclidean-norm"
+  ],
+  [
+   "pds/long-gaussian-vectors#cor-gaussian-length-moments",
+   "pds/distributions#cor-gamma-mean"
+  ],
+  [
+   "pds/long-gaussian-vectors#cor-gaussian-length-moments",
+   "pds/distributions#cor-gamma-variance"
+  ],
+  [
+   "pds/long-gaussian-vectors#cor-gaussian-length-moments",
+   "pds/distributions#def-event-rate"
+  ],
+  [
+   "pds/long-gaussian-vectors#cor-gaussian-length-moments",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/long-gaussian-vectors#cor-gaussian-length-moments",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "pds/long-gaussian-vectors#cor-gaussian-length-moments",
+   "pds/long-gaussian-vectors#thm-gaussian-length"
+  ],
+  [
+   "pds/long-gaussian-vectors#cor-gaussian-length-moments",
+   "pds/random-vectors#def-random-vector"
+  ],
+  [
+   "pds/long-gaussian-vectors#cor-gaussian-length-moments",
+   "pds/variance-covariance#def-variance"
+  ],
+  [
+   "pds/long-gaussian-vectors#thm-density-at-typical-length",
+   "lads/linear-algebra-matrix-multiplication#def-identity-matrix"
+  ],
+  [
+   "pds/long-gaussian-vectors#thm-density-at-typical-length",
+   "lads/linear-algebra-orthogonality#def-euclidean-norm"
+  ],
+  [
+   "pds/long-gaussian-vectors#thm-density-at-typical-length",
+   "lads/linear-algebra-special-matrices#def-diagonal-matrix"
+  ],
+  [
+   "pds/long-gaussian-vectors#thm-density-at-typical-length",
+   "lads/linear-algebra-vectors#def-real-coordinate-space"
+  ],
+  [
+   "pds/long-gaussian-vectors#thm-density-at-typical-length",
+   "lads/linear-algebra-vectors#def-zero-vector"
+  ],
+  [
+   "pds/long-gaussian-vectors#thm-density-at-typical-length",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "pds/long-gaussian-vectors#thm-density-at-typical-length",
+   "pds/joint-conditional#def-joint-pdf"
+  ],
+  [
+   "pds/long-gaussian-vectors#thm-density-at-typical-length",
+   "pds/multivariate-gaussian#def-mvn"
+  ],
+  [
+   "pds/long-gaussian-vectors#thm-density-at-typical-length",
+   "pds/multivariate-gaussian#thm-mvn-diagonal-indpt"
+  ],
+  [
+   "pds/long-gaussian-vectors#thm-density-at-typical-length",
+   "pds/variance-covariance#def-variance"
+  ],
+  [
+   "pds/long-gaussian-vectors#thm-gaussian-dot-product",
+   "lads/linear-algebra-vectors#def-dot-product"
+  ],
+  [
+   "pds/long-gaussian-vectors#thm-gaussian-dot-product",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/long-gaussian-vectors#thm-gaussian-dot-product",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "pds/long-gaussian-vectors#thm-gaussian-dot-product",
+   "pds/random-vectors#def-random-vector"
+  ],
+  [
+   "pds/long-gaussian-vectors#thm-gaussian-dot-product",
+   "pds/variance-covariance#def-variance"
+  ],
+  [
+   "pds/long-gaussian-vectors#thm-gaussian-length",
+   "lads/linear-algebra-orthogonality#def-euclidean-norm"
+  ],
+  [
+   "pds/long-gaussian-vectors#thm-gaussian-length",
+   "mds/algebra-basics#def-square"
+  ],
+  [
+   "pds/long-gaussian-vectors#thm-gaussian-length",
+   "pds/distributions#def-event-rate"
+  ],
+  [
+   "pds/long-gaussian-vectors#thm-gaussian-length",
+   "pds/distributions#def-gamma"
+  ],
+  [
+   "pds/long-gaussian-vectors#thm-gaussian-length",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "pds/long-gaussian-vectors#thm-gaussian-length",
+   "pds/independence#thm-indpt-functions"
+  ],
+  [
+   "pds/long-gaussian-vectors#thm-gaussian-length",
+   "pds/long-gaussian-vectors#thm-gaussian-square-gamma"
+  ],
+  [
+   "pds/long-gaussian-vectors#thm-gaussian-length",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "pds/long-gaussian-vectors#thm-gaussian-length",
+   "pds/random-vectors#def-random-vector"
+  ],
+  [
+   "pds/long-gaussian-vectors#thm-gaussian-length",
+   "pds/sums#thm-gamma-sum"
+  ],
+  [
+   "pds/long-gaussian-vectors#thm-gaussian-shell",
+   "lads/linear-algebra-orthogonality#def-euclidean-norm"
+  ],
+  [
+   "pds/long-gaussian-vectors#thm-gaussian-shell",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/long-gaussian-vectors#thm-gaussian-shell",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "pds/long-gaussian-vectors#thm-gaussian-shell",
+   "pds/limit-theorems#thm-chebyshev"
+  ],
+  [
+   "pds/long-gaussian-vectors#thm-gaussian-shell",
+   "pds/long-gaussian-vectors#cor-gaussian-length-moments"
+  ],
+  [
+   "pds/long-gaussian-vectors#thm-gaussian-shell",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/long-gaussian-vectors#thm-gaussian-shell",
+   "pds/random-vectors#def-random-vector"
+  ],
+  [
+   "pds/long-gaussian-vectors#thm-gaussian-shell",
+   "pds/variance-covariance#def-sd"
+  ],
+  [
+   "pds/long-gaussian-vectors#thm-gaussian-square-gamma",
+   "mds/algebra-basics#def-square"
+  ],
+  [
+   "pds/long-gaussian-vectors#thm-gaussian-square-gamma",
+   "pds/distributions#def-event-rate"
+  ],
+  [
+   "pds/long-gaussian-vectors#thm-gaussian-square-gamma",
+   "pds/distributions#def-gamma"
   ],
   [
    "pds/loss-risk#cor-best-constant",
@@ -21821,6 +22425,142 @@
   [
    "pds/wasserstein-distance#thm-wasserstein-distance-shift",
    "pds/wasserstein-distance#def-wasserstein-distance"
+  ],
+  [
+   "pds/without-replacement#def-draw-without-replacement",
+   "mcs/functions#def-finite-sequence"
+  ],
+  [
+   "pds/without-replacement#def-draw-without-replacement",
+   "mcs/sets#def-positive-integer"
+  ],
+  [
+   "pds/without-replacement#def-draw-without-replacement",
+   "mds/algebra-sums#def-denominator"
+  ],
+  [
+   "pds/without-replacement#def-hypergeometric",
+   "mcs/sets#def-positive-integer"
+  ],
+  [
+   "pds/without-replacement#def-hypergeometric",
+   "mcs/subsets#def-binomial-coefficient"
+  ],
+  [
+   "pds/without-replacement#def-hypergeometric",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "pds/without-replacement#def-hypergeometric",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "pds/without-replacement#def-hypergeometric",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "pds/without-replacement#thm-each-draw",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/without-replacement#thm-each-draw",
+   "pds/without-replacement#def-draw-without-replacement"
+  ],
+  [
+   "pds/without-replacement#thm-hypergeometric-moments",
+   "pds/distributions#def-binomial"
+  ],
+  [
+   "pds/without-replacement#thm-hypergeometric-moments",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/without-replacement#thm-hypergeometric-moments",
+   "pds/variance-covariance#def-variance"
+  ],
+  [
+   "pds/without-replacement#thm-hypergeometric-moments",
+   "pds/without-replacement#def-hypergeometric"
+  ],
+  [
+   "pds/without-replacement#thm-marked-count",
+   "mcs/counting#thm-product-principle"
+  ],
+  [
+   "pds/without-replacement#thm-marked-count",
+   "mcs/functions#def-finite-sequence"
+  ],
+  [
+   "pds/without-replacement#thm-marked-count",
+   "mcs/sets#def-set"
+  ],
+  [
+   "pds/without-replacement#thm-marked-count",
+   "mcs/subsets#def-subset"
+  ],
+  [
+   "pds/without-replacement#thm-marked-count",
+   "mds/algebra-sums#def-quotient"
+  ],
+  [
+   "pds/without-replacement#thm-marked-count",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/without-replacement#thm-marked-count",
+   "pds/without-replacement#def-draw-without-replacement"
+  ],
+  [
+   "pds/without-replacement#thm-marked-count",
+   "pds/without-replacement#def-hypergeometric"
+  ],
+  [
+   "pds/without-replacement#thm-repeat",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "pds/without-replacement#thm-repeat",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/without-replacement#thm-two-draws",
+   "mcs/functions#def-finite-sequence"
+  ],
+  [
+   "pds/without-replacement#thm-two-draws",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/without-replacement#thm-two-draws",
+   "pds/without-replacement#def-draw-without-replacement"
+  ],
+  [
+   "pds/without-replacement#thm-with-or-without",
+   "mcs/functions#def-finite-sequence"
+  ],
+  [
+   "pds/without-replacement#thm-with-or-without",
+   "mcs/predicates-quantifiers#def-universal-quantifier"
+  ],
+  [
+   "pds/without-replacement#thm-with-or-without",
+   "mcs/sets#def-set"
+  ],
+  [
+   "pds/without-replacement#thm-with-or-without",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "pds/without-replacement#thm-with-or-without",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/without-replacement#thm-with-or-without",
+   "pds/without-replacement#def-draw-without-replacement"
+  ],
+  [
+   "pds/without-replacement#thm-with-or-without",
+   "pds/without-replacement#thm-repeat"
   ],
   [
    "pds/zero-one-loss#def-zero-one-loss",

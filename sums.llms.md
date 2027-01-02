@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-02 02:29:23 (PST)
+Last modified: 2027-01-02 07:19:36 (PST)
 
 The total of two [independent](independence.llms.md#def-indpt) [random variables](random-variables.llms.md#def-random-variable) is a random variable too. This page finds its [distribution](random-variables.llms.md#def-distribution) from the distributions of the two parts.
 
