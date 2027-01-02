@@ -20,8 +20,8 @@ the [integrand](https://morrison-lab.github.io/mds/calculus-integration.html#def
 so the two [improper integrals](@mds:def-improper-integral-real-line) on either side of $0$ are opposite numbers.
 Both exist,
 because the integrand decays exponentially.
-So the [integral](@mds:def-improper-integral-real-line) over $\reals$ is $0$.
-Therefore $\E{U} = 0$, and
+So their [sum](@mds:def-improper-integral-real-line), $\E{U}$, is $0$.
+Then
 
 $$
 \begin{aligned}
