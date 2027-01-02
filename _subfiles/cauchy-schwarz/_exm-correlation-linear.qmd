@@ -1,0 +1,157 @@
+::: {#exm-correlation-linear}
+#### A variable that determines another can have a correlation with it below 1
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is a random variable with three values, and Y is a function of it. -->
+
+Let $X$ be $0$, $1$, or $2$, each with [probability](#def-probability) $\frac{1}{3}$.
+@fig-correlation-linear compares two variables $Y$ that $X$ determines.
+
+- If $Y = 1 + 2 X$, then the [correlation](#def-correlation) is $1$,
+  by @thm-correlation-linear with $b = 2$.
+- If $Y = X^2$, then the three [points](@lads:def-real-coordinate-space) are not on one [straight line](@mds:def-affine-function).
+  Each point has probability $\frac{1}{3}$,
+  so $Y$ is on no such [line](@mds:def-affine-function) with probability $1$.
+  The correlation is then neither $1$ nor $-1$,
+  by @thm-correlation-linear.
+
+To find the correlation of $X$ and $X^2$,
+compute the [covariance](#def-cov) and the two [variances](#def-variance).
+Each [expectation](#def-expectation) is the mean of three values:
+
+$$
+\ba
+\E{X} &= 1 \\
+\E{X^2} &= 5/3 \\
+\E{X^3} &= 3 \\
+\E{X^4} &= 17/3
+\ea
+$$ {#eq-exm-correlation-linear-means}
+
+The [covariance](#thm-alt-cov) is the [mean](#def-expectation) of $X \cd X^2 = X^3$ minus the product of the two expectations:
+
+$$
+\ba
+\Cov{X, X^2}
+&= 3 - 1 \cd \frac{5}{3}
+&& \text{(alternative formula for covariance)} \\
+&= \frac{4}{3}
+&& \text{(subtract)}
+\ea
+$$ {#eq-exm-correlation-linear-cov}
+
+Each [variance](#thm-variance) is the mean of the [square](@mds:def-square) minus the square of the mean:
+
+$$
+\ba
+\Var{X}
+&= \frac{5}{3} - 1^2
+&& \text{(simplified expression for variance)} \\
+&= \frac{2}{3}
+&& \text{(subtract)}
+\ea
+$$ {#eq-exm-correlation-linear-var}
+
+$$
+\ba
+\Var{X^2}
+&= \frac{17}{3} - \paren{\frac{5}{3}}^2
+&& \text{(simplified expression for variance)} \\
+&= \frac{26}{9}
+&& \text{(subtract)}
+\ea
+$$ {#eq-exm-correlation-linear-var-square}
+
+Put them into the [definition](@mcs:def-definition) of the [correlation](#def-correlation):
+
+$$
+\ba
+\Cor{X, X^2}
+&= \frac{4/3}{\sqrt{2/3} \cd \sqrt{26/9}}
+&& \text{(definition of correlation)} \\
+&\approx 0.961
+&& \text{(evaluate)}
+\ea
+$$ {#eq-exm-correlation-linear}
+
+::: {#fig-correlation-linear}
+
+```{r}
+#| fig-height: 3.5
+#| fig-width: 6.5
+#| fig-alt: >-
+#|   Two panels, each with three points at x equal to 0, 1 and 2, and a
+#|   straight line with slope 2. In the left panel, y is 1 plus 2x, and all
+#|   three points are on the line. In the right panel, y is x squared, and
+#|   the points at 0 and 2 are above the line while the point at 1 is below.
+panel_names <- c(
+  "Y = 1 + 2X, correlation 1",
+  "Y = X squared, correlation 0.961"
+)
+x_label <- "Value of X (x)"
+y_label <- "Value of Y (y)"
+linear_points <- tibble::tibble(
+  x = 0:2,
+  y = 1 + 2 * x,
+  panel = panel_names[[1]]
+)
+square_points <- tibble::tibble(
+  x = 0:2,
+  y = x^2,
+  panel = panel_names[[2]]
+)
+correlation_points <- dplyr::bind_rows(linear_points, square_points)
+# The slope is Cov(X, Y) / Var(X), and the line passes through the two means.
+correlation_lines <- correlation_points |>
+  dplyr::summarize(
+    slope = cov(x, y) / var(x),
+    intercept = mean(y) - slope * mean(x),
+    .by = panel
+  )
+
+correlation_points |>
+  ggplot2::ggplot() +
+  ggplot2::geom_abline(
+    data = correlation_lines,
+    mapping = ggplot2::aes(
+      slope = slope,
+      intercept = intercept
+    ),
+    linetype = "dashed"
+  ) +
+  ggplot2::geom_point(
+    mapping = ggplot2::aes(
+      x = x,
+      y = y
+    ),
+    size = 3
+  ) +
+  ggplot2::facet_wrap(ggplot2::vars(panel)) +
+  ggplot2::labs(
+    x = x_label,
+    y = y_label
+  ) +
+  ggplot2::theme_minimal()
+```
+
+Two variables that $X$ determines.
+Each dashed [line](@mds:def-affine-function) goes through the [point](@lads:def-real-coordinate-space) $(\E{X}, \E{Y})$ with [slope](@mds:def-slope) $\Cov{X,Y} / \Var{X}$.
+
+:::
+
+```{r}
+#| include: false
+# The numbers in the text, the panel titles and the alt text.
+square_correlation <- cor(square_points$x, square_points$y)
+square_gaps <- square_points$y - (5 / 3 + 2 * (square_points$x - 1))
+stopifnot(
+  abs(square_correlation - 0.961) < 0.0005,
+  abs(correlation_lines$slope - 2) < 1e-9,
+  sign(square_gaps) == c(1, -1, 1)
+)
+```
+
+The value of $X$ gives the exact value of $X^2$.
+Their correlation is still below $1$.
+So a correlation below $1$ does not show that $X$ leaves $Y$ uncertain.
+
+:::

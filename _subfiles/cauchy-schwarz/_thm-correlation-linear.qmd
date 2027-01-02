@@ -1,0 +1,92 @@
+::: {#thm-correlation-linear}
+#### A correlation is 1 or -1 exactly when one variable is an affine function of the other with probability 1
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X and Y are any two random variables, a and b are the intercept and the slope of a line, c is a constant, and s is the correlation, 1 or -1. -->
+
+Let $X$ and $Y$ be [random variables](#def-random-variable)
+whose [variances](#def-variance) are positive [real numbers](@mcs:def-real-numbers).
+Their [correlation](#def-correlation) $\Cor{X,Y}$ is one or minus one [exactly when](@mcs:def-biconditional)
+one variable is an [affine function](@mds:def-affine-function) of the other whose [slope](@mds:def-slope) is not zero,
+outside an [event](#def-event) of [probability](#def-probability) zero
+[@CaseBerg01]:
+
+$$
+\ba
+&\paren{\abs{\Cor{X,Y}} = 1} \\
+&\iff \paren{\exists\, a \in \reals,\, b \ne 0 : \Pr(Y = a + b X) = 1}
+\ea
+$$ {#eq-correlation-linear}
+
+The correlation is then $1$ for a positive slope $b$,
+and $-1$ for a negative slope $b$.
+
+:::
+
+::: proof
+
+*A [correlation](#def-correlation) of 1 or -1 gives an [affine function](@mds:def-affine-function).*
+Let $s \eqdef \Cor{X,Y}$ be $1$ or $-1$.
+Its [square](@mds:def-square) is then $1$.
+Compute a [variance](#def-variance) with @cor-var-lincom2:
+
+$$
+\ba
+&\Var{\frac{X}{\SD{X}} - s \cd \frac{Y}{\SD{Y}}} \\
+&= \frac{\Var{X}}{\SD{X}^2} + s^2 \cd \frac{\Var{Y}}{\SD{Y}^2} - 2 s \cd \frac{\Cov{X,Y}}{\SD{X} \, \SD{Y}}
+&& \text{(sum)} \\
+&= 1 + s^2 - 2 s \cd \frac{\Cov{X,Y}}{\SD{X} \, \SD{Y}}
+&& \text{(standard deviations)} \\
+&= 1 + s^2 - 2 s \cd s
+&& \text{(definition of } s \text{)} \\
+&= 0
+&& \text{(} s^2 = 1 \text{)}
+\ea
+$$ {#eq-correlation-linear-zero}
+
+The square of this combination has a mean less than $\infty$.
+It is a [sum](@mds:def-summation) of multiples of $X^2$, $XY$, and $Y^2$,
+and @thm-cauchy-schwarz-expectation covers $XY$.
+A variable with variance $0$ [equals its expectation with probability 1](#thm-variance-zero).
+Let $c$ be that [expectation](#def-expectation).
+So with probability $1$:
+
+$$
+\frac{X}{\SD{X}} - s \cd \frac{Y}{\SD{Y}} = c
+$$ {#eq-correlation-linear-constant}
+
+Multiply by $s \cd \SD{Y}$, replace $s^2$ by $1$, and leave $Y$ alone on the left side:
+
+$$
+Y = - s c \cd \SD{Y} + s \cd \frac{\SD{Y}}{\SD{X}} \cd X
+$$ {#eq-correlation-linear-solved}
+
+The [slope](@mds:def-slope) $b = s \cd \SD{Y} / \SD{X}$ is not $0$.
+
+*An affine function gives a correlation of 1 or -1.*
+Let $Y = a + b X$ with probability $1$, where $b \ne 0$.
+Two variables that are equal with probability $1$ have the same expectation,
+so $\E{Y}$ is $a + b \E{X}$.
+With probability $1$,
+the [deviation](#def-deviation) of $Y$ from its expectation is then $b$ times the deviation of $X$:
+
+$$
+Y - \E{Y} = b \paren{X - \E{X}}
+$$ {#eq-correlation-linear-deviation}
+
+So $\Cov{X,Y} = b \Var{X}$ and $\Var{Y} = b^2 \Var{X}$:
+
+$$
+\ba
+\Cor{X,Y}
+&= \frac{\Cov{X,Y}}{\SD{X} \, \SD{Y}}
+&& \text{(definition of correlation)} \\
+&= \frac{b \Var{X}}{\SD{X} \cd \abs{b} \SD{X}}
+&& \text{(substitute)} \\
+&= \frac{b}{\abs{b}}
+&& \text{(cancel } \Var{X} = \SD{X}^2 \text{)}
+\ea
+$$ {#eq-correlation-linear-sign}
+
+The last value is $1$ for a positive $b$ and $-1$ for a negative $b$.
+
+:::

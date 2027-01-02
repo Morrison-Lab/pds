@@ -82,11 +82,53 @@ reticulate::py_require(python_packages)
 
 {{< include pds/_subfiles/_rem-precision-concentration.qmd >}}
 
+# The Cauchy-Schwarz inequality {#sec-cauchy-schwarz-expectation}
+
+{{< include pds/_subfiles/cauchy-schwarz/_exr-mean-product.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/cauchy-schwarz/_sol-mean-product.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/cauchy-schwarz/_thm-cauchy-schwarz-expectation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/cauchy-schwarz/_exm-cauchy-schwarz-expectation.qmd >}}
+
+{{< include pds/_subfiles/cauchy-schwarz/_rem-cauchy-schwarz-expectation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/cauchy-schwarz/_thm-covariance-bound.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/cauchy-schwarz/_exm-covariance-bound.qmd >}}
+
 # Bounds on the correlation
 
 {{< include pds/_subfiles/_thm-cor-bounds.qmd >}}
 
 {{< include pds/_subfiles/_exm-cor-auto.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/cauchy-schwarz/_exr-correlation-units.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/cauchy-schwarz/_sol-correlation-units.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/cauchy-schwarz/_thm-correlation-linear.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/cauchy-schwarz/_exm-correlation-linear.qmd >}}
 
 # References {.unnumbered}
 

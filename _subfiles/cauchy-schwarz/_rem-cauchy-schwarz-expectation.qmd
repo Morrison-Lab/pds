@@ -1,0 +1,8 @@
+::: {#rem-cauchy-schwarz-expectation}
+#### The inequality for vectors
+
+The [Cauchy-Schwarz inequality for vectors](@lads:thm-cauchy-schwarz) has a similar form.
+It [bounds](@mcs:def-bound) the [absolute value](@mds:def-absolute-value) of a [dot product](@lads:def-dot-product).
+@thm-cauchy-schwarz-expectation bounds the [expectation of](#def-expectation) the absolute value of a product.
+
+:::

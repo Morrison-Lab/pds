@@ -1,0 +1,23 @@
+::: {#exm-covariance-bound}
+#### The covariance of two binary variables is inside its bound
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X and Y are two binary random variables. -->
+<!-- no-figure: the example compares two numbers -->
+
+The two variables in @exm-alt-cov have the [covariance](#def-cov) $0.05$.
+As @exm-correlation says, their [variances](#def-variance) are $0.25$ and $0.21$.
+@thm-covariance-bound allows a covariance with an [absolute value](@mds:def-absolute-value) up to:
+
+$$
+\ba
+\SD{X} \cd \SD{Y}
+&= \sqrt{0.25} \cd \sqrt{0.21}
+&& \text{(square roots of the variances)} \\
+&\approx 0.229
+&& \text{(multiply)}
+\ea
+$$ {#eq-exm-covariance-bound}
+
+The covariance $0.05$ is inside this [bound](@mcs:def-bound).
+
+:::
