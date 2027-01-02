@@ -10,7 +10,10 @@ The two sides of @eq-def-association are
 ```{r}
 #| label: exm-association-sides
 #| code-fold: show
-auto <- readr::read_csv("data/auto.csv", show_col_types = FALSE)
+auto <- readr::read_csv(
+  "data/auto.csv",
+  show_col_types = FALSE
+)
 is_heavy <- auto$weight > 3000
 is_thrifty <- auto$mpg > 25
 p_both <- mean(is_heavy & is_thrifty)
@@ -28,18 +31,27 @@ few car models are both heavy and thrifty.
 ```{r}
 #| label: association-weight-mpg
 #| fig-alt: "Scatterplot of miles per gallon against weight for the car models in the Auto data. Mileage falls as weight rises. Dashed lines at 3000 pounds and 25 miles per gallon cut the plot into four parts, and the upper right part is almost empty."
+attr(auto$weight, "label") <- "Weight (pounds)"
+attr(auto$mpg, "label") <- "Miles per gallon"
 auto |>
   ggplot2::ggplot() +
-  ggplot2::aes(x = weight, y = mpg) +
+  ggplot2::aes(
+    x = weight,
+    y = mpg
+  ) +
   ggplot2::geom_point(alpha = 0.5) +
-  ggplot2::geom_vline(xintercept = 3000, linetype = "dashed") +
-  ggplot2::geom_hline(yintercept = 25, linetype = "dashed") +
-  ggplot2::xlab("Weight (pounds)") +
-  ggplot2::ylab("Miles per gallon")
+  ggplot2::geom_vline(
+    xintercept = 3000,
+    linetype = "dashed"
+  ) +
+  ggplot2::geom_hline(
+    yintercept = 25,
+    linetype = "dashed"
+  )
 ```
 
 Weight and mileage of the car models in the Auto data.
-The dashed lines mark $3000$ pounds and $25$ miles per gallon.
+The dashed [lines](@lads:def-hyperplane) mark $3000$ pounds and $25$ miles per gallon.
 
 :::
 

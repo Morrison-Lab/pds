@@ -4,7 +4,7 @@
 
 Two [random variables](#def-random-variable) $X$ and $Y$ have a **statistical association**,
 or **association** for short,
-if they are not [independent](#def-indpt) [@hernan2020causal, Section 1.5; @wiktionary_association].
+if they are not [independent](#def-indpt) [@hernan2020causal, Section 1.5; @wikipedia_correlation; @wiktionary_association].
 That is, [there are](@mcs:def-existential-quantifier) [sets](@mcs:def-set) $A$ and $B$ of [real numbers](@mcs:def-real-numbers) with
 
 $$\Prf{X \in A, Y \in B} \ne \Prf{X \in A} \cd \Prf{Y \in B}.$$ {#eq-def-association}
