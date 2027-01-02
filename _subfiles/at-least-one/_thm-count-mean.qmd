@@ -1,0 +1,36 @@
+::: {#thm-count-mean}
+#### The expected count of events is the sum of their probabilities
+<!-- check-literal-math-letters: ignore-file -->
+<!-- A with an index is an event, n is the number of events, and K counts the ones that happen. -->
+
+Let $\dsn{A}$ be [events](#def-event),
+and let $K$ be the number of them that happen.
+The [expectation](#def-expectation) $\E{K}$ is the [sum](@mds:def-summation) of their [probabilities](#def-probability):
+
+$$
+\E{K} = \sumin \Prf{A_\iobs}
+$$ {#eq-count-mean}
+
+:::
+
+::: proof
+
+The [indicator](@mds:def-indicator-function) $\indicf{A_\iobs}$ is $1$
+if $A_\iobs$ happens,
+and $0$ otherwise.
+Its [expectation](#def-expectation) is the [probability](#def-probability) of $A_\iobs$.
+@lem-linearity-finite-sum adds the $n$ expectations:
+
+$$
+\ba
+\E{K}
+&= \E{\sumin \indicf{A_\iobs}}
+&& \text{(count with indicators)} \\
+&= \sumin \E{\indicf{A_\iobs}}
+&& \text{(linearity)} \\
+&= \sumin \Prf{A_\iobs}
+&& \text{(mean of an indicator)}
+\ea
+$$ {#eq-count-mean-proof}
+
+:::

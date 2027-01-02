@@ -1,0 +1,24 @@
+::: {#sol-own-hat}
+
+Count the 6 ways by the number of friends with their own hat:
+
+- In 1 way all three friends have their own hat.
+- In 3 ways exactly one friend does,
+  and the other two have each other's hats.
+- In 2 ways nobody does,
+  and each friend has the hat of the next one,
+  in one of two directions.
+
+At least one friend has the right hat in 4 of the 6 ways:
+
+$$
+\ba
+\Prf{\text{at least one own hat}}
+&= \frac{1 + 3}{6}
+&& \text{(count the ways)} \\
+&= \frac{2}{3}
+&& \text{(cancel)}
+\ea
+$$ {#eq-sol-own-hat}
+
+:::

@@ -1,0 +1,69 @@
+::: {#exm-union-pairs}
+#### The bound for a repeated code is close to the truth
+<!-- no-figure: the example finds one number -->
+<!-- check-literal-math-letters: ignore-file -->
+<!-- N is the number of codes. -->
+
+```{r}
+#| include: false
+code_count <- 2^16
+file_choices <- choose(
+  n = 100,
+  k = 2
+)
+choice_pairs <- choose(
+  n = file_choices,
+  k = 2
+)
+```
+
+In the [example of random codes](#exm-repeat),
+each of 100 files gets one of $N = `r format(code_count)`$ codes.
+The codes of the files are [independent](#def-indpt),
+and all codes are equally likely.
+Two given files have the same code with [probability](#def-probability) $\tfrac{1}{N}$.
+There are $`r file_choices`$ ways to choose two files,
+so the [union bound](#thm-countable-union-bound) for a repeat is $\tfrac{4950}{N} \approx 0.0755$.
+
+Now compare two different choices of two files.
+Both choices give a repeat with probability $\tfrac{1}{N^2}$:
+
+- If the two choices share a file,
+  three files have the same code.
+  The three files all get one given code with probability $\tfrac{1}{N^3}$,
+  and there are $N$ codes.
+- If they share no file,
+  the two repeats are independent.
+
+There are $`r format(choice_pairs)`$ ways to compare two such choices.
+@thm-union-pairs gives the [lower bound](@mds:def-lower-bound):
+
+$$
+\ba
+\Prf{\text{a repeated code}}
+&\ge \frac{`r file_choices`}{N} - \frac{`r format(choice_pairs)`}{N^2}
+&& \text{(@thm-union-pairs)} \\
+&\approx 0.0727
+&& \text{(divide, then subtract)}
+\ea
+$$ {#eq-exm-union-pairs}
+
+The true probability is between $0.0726$ and $0.0756$,
+so the union bound is at most $0.003$ too large.
+
+```{r}
+#| include: false
+# The numbers in the text.
+union_bound <- file_choices / code_count
+pairs_bound <- union_bound - choice_pairs / code_count^2
+calculated <- c(union_bound, pairs_bound)
+stated <- c(0.0755, 0.0727)
+errors <- abs(calculated - stated)
+bound_gap <- union_bound - pairs_bound
+stopifnot(
+  errors < 5e-5,
+  bound_gap < 0.003
+)
+```
+
+:::

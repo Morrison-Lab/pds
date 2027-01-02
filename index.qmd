@@ -157,6 +157,9 @@ Some key results are listed here, organized by topic:
   the [hypergeometric distribution](#def-hypergeometric) of the [number of marked items](#thm-marked-count),
   with its [mean and variance](#thm-hypergeometric-moments),
   and [how much the replacement matters](#thm-with-or-without)
+- [At least one of many events](at-least-one.qmd): <!-- check-title-references: allow: this list names pages -->
+  the [inclusion-exclusion principle](#thm-probability-inclusion-exclusion),
+  and [lower bounds](#thm-pairwise-union) that go with the [union bound](#thm-countable-union-bound)
 - [Markov chains in the long run](markov-long-run.qmd): <!-- check-title-references: allow: this list names pages -->
   the [approach to the stationary distribution](#cor-markov-limit),
   and the [share of time at each value](#cor-markov-share)

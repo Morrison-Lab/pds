@@ -1,0 +1,115 @@
+::: {#exm-pairwise-union}
+#### A union bound of at most 1 for repeated codes is at most twice the probability
+<!-- check-literal-math-letters: ignore-file -->
+<!-- N is the number of codes, and n is the number of files. -->
+
+Let each of $n$ files get one of $N$ codes,
+as in @exm-repeat.
+Take the [event](#def-event) of the same code for each choice of two files.
+@exm-union-pairs finds that two of these events both happen with [probability](#def-probability) $\tfrac{1}{N^2}$,
+which is the product of their probabilities.
+So @thm-pairwise-union applies with $\mean = \tfrac{n (n - 1)}{2 N}$.
+
+The [union bound](#thm-countable-union-bound) says that a repeat has a probability of at most $\mean$.
+@thm-pairwise-union says that it is at least $\tfrac{\mean}{1 + \mean}$.
+If $\mean$ is at most $1$,
+this [lower bound](@mds:def-lower-bound) is at least $\tfrac{\mean}{2}$.
+The union bound is then at most twice the true probability.
+
+@fig-pairwise-union compares both bounds with the exact probability.
+For 300 files the lower bound is $0.41$,
+the exact probability is $0.50$,
+and the union bound is $0.68$.
+
+::: {#fig-pairwise-union}
+
+```{r}
+#| fig-height: 3.7
+#| fig-width: 6
+#| fig-alt: >-
+#|   Three curves against the number of files from 1 to 800. All start at 0. The
+#|   union bound rises fastest and is cut off at 1 near 360 files. The exact
+#|   probability rises to 0.99. The lower bound rises to 0.83.
+code_count <- 2^16
+most_files <- 800
+file_counts <- seq_len(most_files)
+used_codes <- file_counts - 1
+fresh_chance <- 1 - used_codes / code_count
+no_repeat <- cumprod(fresh_chance)
+repeat_chance <- 1 - no_repeat
+mean_repeats <- file_counts * used_codes / (2 * code_count)
+union_bound <- pmin(mean_repeats, 1)
+lower_bound <- mean_repeats / (1 + mean_repeats)
+union_rows <- tibble::tibble(
+  files = file_counts,
+  probability = union_bound,
+  curve = "union bound"
+)
+exact_rows <- tibble::tibble(
+  files = file_counts,
+  probability = repeat_chance,
+  curve = "exact"
+)
+lower_rows <- tibble::tibble(
+  files = file_counts,
+  probability = lower_bound,
+  curve = "lower bound"
+)
+bound_rows <- dplyr::bind_rows(
+  union_rows,
+  exact_rows,
+  lower_rows
+)
+curve_colors <- c("#0072B2", "#009E73", "#D55E00")
+files_label <- "Number of files"
+repeat_label <- "Probability of a repeated code"
+
+bound_rows |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = files,
+    y = probability,
+    color = curve,
+    linetype = curve
+  ) +
+  ggplot2::geom_line(linewidth = 1) +
+  ggplot2::scale_color_manual(
+    name = NULL,
+    values = curve_colors
+  ) +
+  ggplot2::scale_linetype_discrete(name = NULL) +
+  ggplot2::labs(
+    x = files_label,
+    y = repeat_label
+  ) +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+The [probability](#def-probability) of a repeated code,
+with the [union bound](#thm-countable-union-bound) (not drawn above 1) and the [lower bound](@mds:def-lower-bound) of @thm-pairwise-union.
+
+:::
+
+```{r}
+#| include: false
+# The numbers in the text and the alt text.
+calculated <- c(
+  lower_bound[300],
+  repeat_chance[300],
+  union_bound[300],
+  repeat_chance[800],
+  lower_bound[800]
+)
+stated <- c(0.41, 0.5, 0.68, 0.99, 0.83)
+errors <- abs(calculated - stated)
+at_one <- file_counts[union_bound == 1]
+first_at_one <- min(at_one)
+cut_error <- abs(first_at_one - 360)
+stopifnot(
+  errors < 6e-3,
+  cut_error < 5
+)
+```
+
+:::
