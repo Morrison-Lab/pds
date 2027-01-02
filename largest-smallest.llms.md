@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-02 00:29:57 (PST)
+Last modified: 2027-01-02 01:07:24 (PST)
 
 The [largest](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) of several [independent](independence.llms.md#def-indpt) [random variables](random-variables.llms.md#def-random-variable) is a random variable too, and so is the [smallest](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum). This page finds their [distributions](random-variables.llms.md#def-distribution).
 

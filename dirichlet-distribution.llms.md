@@ -4,9 +4,9 @@ Code
 
 Published
 
-Last modified: 2027-01-02 00:29:57 (PST)
+Last modified: 2027-01-02 01:07:24 (PST)
 
-The [beta distribution](beta-distribution.llms.md#def-beta-dist) describes an unknown [probability](probability-basics.llms.md#def-probability) of heads. A text has more than two symbols, and one unknown probability for each of them. These probabilities add up to $1$, and one [joint density](joint-conditional.llms.md#def-joint-pdf) describes them together.
+The [beta distribution](beta-distribution.llms.md#def-beta-dist) describes an unknown [probability](probability-basics.llms.md#def-probability) of heads. A text has more than two symbols, and one unknown probability for each of them. These probabilities add up to $1$, and one [joint density](joint-conditional.llms.md#def-joint-pdf) describes them together. The same [density](joint-conditional.llms.md#def-joint-pdf) gives a forecast of the next symbol that is never $0$.
 
 # 1 An integral over numbers that add up to 1
 
@@ -395,9 +395,265 @@ The [beta distribution](beta-distribution.llms.md#def-beta-dist) describes an un
 >
 > So the shapes $20$, $30$, and $50$ describe more certainty about $Q_1$ than the shapes $2$, $3$, and $5$ do.
 
+# 5 Symbols with random probabilities
+
+The [rule of succession](beta-distribution.llms.md#thm-rule-of-succession) forecasts the next toss of a coin with an unknown [probability](probability-basics.llms.md#def-probability) of heads. This section forecasts the next symbol of a text in the same way. With two symbols, the two forecasts are the same.
+
+> **NOTE:**
+>
+> **Exercise 3 (Predicting the second letter of an unknown machine)**
+>
+> A machine prints the letters a, b, and c with the [probabilities](probability-basics.llms.md#def-probability) $Q_1$, $Q_2$, and $Q_3$. They have the [Dirichlet distribution](#def-dirichlet-dist) with all three shapes equal to $1$. The machine prints two letters. If $Q_1 = q$, then each letter is an a with probability $q$, and both are an a with probability $q^2$.
+>
+> Find the [conditional probability](probability-basics.llms.md#def-conditional-prob) that the second letter is an a, given that the first is an a.
+
+> **NOTE:**
+>
+> *Solution 3*.
+>
+> Let $A_1$ and $A_2$ be the [events](probability-basics.llms.md#def-event) that the first letter and the second letter are an a. By [Equation 14](#eq-sol-one-entry-flat), the [density of](random-variables.llms.md#def-pdf) $Q_1$ is $2 (1 - q)$ on $(0, 1)$. Multiply the [probability](probability-basics.llms.md#def-probability) of each event for $Q_1 = q$ by this [density](random-variables.llms.md#def-pdf), and [integrate](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) over $q$:
+>
+> $$\begin{aligned}
+> \Pr(A_1)
+> &= \int_0^1 q \cdot 2 (1 - q) \, dq
+> && \text{(one a)} \\
+> &= \frac{1}{3}
+> && \text{(integrate)}
+> \end{aligned}
+> \tag{20}$$
+>
+> $$\begin{aligned}
+> \Pr(A_1 \cap A_2)
+> &= \int_0^1 q^2 \cdot 2 (1 - q) \, dq
+> && \text{(two a's)} \\
+> &= \frac{1}{6}
+> && \text{(integrate)}
+> \end{aligned}
+> \tag{21}$$
+>
+> The [conditional probability](probability-basics.llms.md#def-conditional-prob) is their [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio):
+>
+> $$\begin{aligned}
+> {{\Pr\mathopen{}\left(A_2 \mid A_1\right)\mathclose{}}}
+> &= \frac{1/6}{1/3}
+> && \text{(definition of conditional probability)} \\
+> &= \frac{1}{2}
+> && \text{(divide)}
+> \end{aligned}
+> \tag{22}$$
+>
+> The first a raises the [probability](probability-basics.llms.md#def-probability) of the next a from $\frac{1}{3}$ to $\frac{1}{2}$.
+
+> **NOTE:**
+>
+> **Theorem 6 (Gamma functions of the counts give the probability of a sequence of symbols with random probabilities)**
+>
+> Let $Q_1, \ldots, Q_K$ have the [Dirichlet distribution](#def-dirichlet-dist) with shapes $\alpha_1, \ldots, \alpha_K$. Let $\alpha_0$ be the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the shapes, let $\mathbb{f}$ be the [joint density of](joint-conditional.llms.md#def-joint-pdf) $Q_1, \ldots, Q_{K - 1}$, and let the region $D_K$ and the number $q_K = 1 - q_1 - \cdots - q_{K - 1}$ be as in [Definition 1](#def-dirichlet-dist). Let each of the [random variables](random-variables.llms.md#def-random-variable) $X_1, X_2, \ldots$ be one of the symbols $1, \ldots, K$. Let them be [conditionally independent given](independence.llms.md#def-cind-continuous) $Q_1, \ldots, Q_{K - 1}$, and let each be the symbol $k$ with [probability](probability-basics.llms.md#def-probability) $q_k$ if $Q_k = q_k$. In symbols, let $x_1, \ldots, x_n$ be any [finite sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) of symbols, and let $c_k$ be the number of times that it has the symbol $k$. For each region $A \subseteq D_K$ over which $\mathbb{f}$ has an [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral), assume that:
+>
+> $$\begin{aligned}
+> &\Pr(X_1=x_1, \ldots, X_n = x_n, (Q_1, \ldots, Q_{K - 1}) \in A) \\
+> &= \int_A \mathbb{f}(q_1, \ldots, q_{K - 1}) \, \prod_{k=1}^{K} q_k^{c_k} \, dq_1 \cdots dq_{K - 1}
+> \end{aligned}
+> \tag{23}$$
+>
+> Then values of the [gamma function](https://morrison-lab.github.io/mds/calculus-improper-integrals.html#def-gamma-function) $\Gamma$ give the probability $\Pr(X_1=x_1, \ldots, X_n = x_n)$ of these symbols:
+>
+> $$\Pr(X_1=x_1, \ldots, X_n = x_n) = \frac{\Gamma(\alpha_0)}{\Gamma(\alpha_0 + n)} \prod_{k=1}^{K} \frac{\Gamma(\alpha_k + c_k)}{\Gamma(\alpha_k)}
+> \tag{24}$$
+
+> **NOTE:**
+>
+> *Proof*. The values of $Q_1, \ldots, Q_{K - 1}$ are in $D_K$ with [probability](probability-basics.llms.md#def-probability) $1$. So put $A = D_K$ in [Equation 23](#eq-random-symbol-joint). The [density](joint-conditional.llms.md#def-joint-pdf) in [Equation 6](#eq-def-dirichlet-dist) has the factor $q_k^{\alpha_k - 1}$ for each symbol, and the $n$ symbols add $c_k$ to its [exponent](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-exponent):
+>
+> $$\begin{aligned}
+> &\Pr(X_1=x_1, \ldots, X_n = x_n) \\
+> &= \frac{\Gamma(\alpha_0)}{\Gamma(\alpha_1) \cdots \Gamma(\alpha_K)} \int_{D_K} \prod_{k=1}^{K} q_k^{\alpha_k + c_k - 1} \, dq_1 \cdots dq_{K - 1}
+> && \text{(} A = D_K \text{)} \\
+> &= \frac{\Gamma(\alpha_0)}{\Gamma(\alpha_1) \cdots \Gamma(\alpha_K)} \cdot\frac{\Gamma(\alpha_1 + c_1) \cdots \Gamma(\alpha_K + c_K)}{\Gamma(\alpha_0 + n)}
+> && \text{(}\href{#eq-dirichlet-integral}{\text{Equation~2}}\text{)}
+> \end{aligned}
+> \tag{25}$$
+>
+> The last equality uses [Theorem 1](#thm-dirichlet-integral) with the shapes $\alpha_k + c_k$. The counts $c_1, \ldots, c_K$ add up to $n$, so the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of these shapes is $\alpha_0 + n$.
+
+> **NOTE:**
+>
+> **Example 7 (Four letters from a machine with flat probabilities)**
+>
+> A machine prints the letters a, b, and c. Their [probabilities](probability-basics.llms.md#def-probability) have the [Dirichlet distribution](#def-dirichlet-dist) with all three shapes equal to $1$. The four letters a, b, a, a have three a’s, one b, and no c. [Theorem 6](#thm-random-symbol-sequence) gives their probability. The values of the [gamma function](https://morrison-lab.github.io/mds/calculus-improper-integrals.html#def-gamma-function) $\Gamma$ in it are [factorials](https://morrison-lab.github.io/mds/calculus-improper-integrals.html#exm-gamma-factorial):
+>
+> $$\begin{aligned}
+> &\frac{\Gamma(3)}{\Gamma(3 + 4)} \cdot\Gamma(1 + 3) \cdot\Gamma(1 + 1) \cdot\Gamma(1 + 0) \\
+> &= \frac{2!}{6!} \cdot 3! \cdot 1! \cdot 0!
+> && \text{(factorials)} \\
+> &= \frac{2}{720} \cdot 6
+> && \text{(multiply out)} \\
+> &= \frac{1}{60}
+> && \text{(divide)}
+> \end{aligned}
+> \tag{26}$$
+>
+> Only the counts matter, so the letters a, a, a, b have the same probability. With three equal and known probabilities, each [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) of four letters has the probability $\frac{1}{81}$ instead.
+
+> **NOTE:**
+>
+> **Theorem 7 (Each copy of a symbol adds one to its shape in the forecast of the next symbol)**
+>
+> Let $X_1, X_2, \ldots$ be symbols as in [Theorem 6](#thm-random-symbol-sequence), with shapes $\alpha_1, \ldots, \alpha_K$ and their [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) $\alpha_0$. Let the first $n$ symbols be $x_1, \ldots, x_n$, and let $c_k$ be the number of times that $k$ is among them. The [conditional probability](probability-basics.llms.md#def-conditional-prob) ${{\Pr\mathopen{}\left(X_{n + 1} = k \mid X_1=x_1, \ldots, X_n = x_n\right)\mathclose{}}}$ that the next symbol is $k$ is $\alpha_k + c_k$ divided by $\alpha_0 + n$ [\[4\]](#ref-wikipedia_categorical_distribution):
+>
+> $${{\Pr\mathopen{}\left(X_{n + 1} = k \mid X_1=x_1, \ldots, X_n = x_n\right)\mathclose{}}} = \frac{\alpha_k + c_k}{\alpha_0 + n}
+> \tag{27}$$
+>
+> Before the first symbol, $n$ and $c_k$ are $0$. The left side is then $\Pr(X_1 = k)$.
+
+> **NOTE:**
+>
+> *Proof*. The first $n$ symbols followed by the symbol $k$ are a [finite sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) of $n + 1$ symbols. In it the count of $k$ is $c_k + 1$, and the other counts are as before. [Theorem 6](#thm-random-symbol-sequence) gives its [probability](probability-basics.llms.md#def-probability), and the probability of the first $n$ symbols alone. The second number is positive, because every value of the [gamma function](https://morrison-lab.github.io/mds/calculus-improper-integrals.html#def-gamma-function) $\Gamma$ at a positive number is positive. In the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the two numbers, only the factors with $n$ and the factors of the symbol $k$ remain:
+>
+> $$\begin{aligned}
+> &{{\Pr\mathopen{}\left(X_{n + 1} = k \mid X_1=x_1, \ldots, X_n = x_n\right)\mathclose{}}} \\
+> &= \frac{\Pr(X_1=x_1, \ldots, X_n = x_n, X_{n + 1} = k)}{\Pr(X_1=x_1, \ldots, X_n = x_n)}
+> && \text{(definition)} \\
+> &= \frac{\Gamma(\alpha_0 + n)}{\Gamma(\alpha_0 + n + 1)} \cdot\frac{\Gamma(\alpha_k + c_k + 1)}{\Gamma(\alpha_k + c_k)}
+> && \text{(}\href{#eq-random-symbol-sequence}{\text{Equation~24}}\text{, twice)} \\
+> &= \frac{\alpha_k + c_k}{\alpha_0 + n}
+> && \text{(recurrence)}
+> \end{aligned}
+> \tag{28}$$
+>
+> The last equality uses the [recurrence of the gamma function](https://morrison-lab.github.io/mds/calculus-improper-integrals.html#thm-gamma-recurrence) twice: $\Gamma(s + 1) = s \, \Gamma(s)$, once with $s = \alpha_0 + n$ and once with $s = \alpha_k + c_k$. If $n = 0$, the same equations hold, because [Equation 24](#eq-random-symbol-sequence) then has the value $1$.
+
+> **NOTE:**
+>
+> **Example 8 (A letter that is seen three times gains on a letter with a larger shape)**
+>
+> The [probabilities](probability-basics.llms.md#def-probability) of the letters a, b, and c have the [Dirichlet distribution](#def-dirichlet-dist) with shapes $2$, $3$, and $5$, as in [Example 2](#exm-dirichlet-dist). [Theorem 7](#thm-next-symbol) also covers the first letter:
+>
+> - an a has the probability $\frac{2}{10}$
+> - a b has the probability $\frac{3}{10}$
+> - a c has the probability $\frac{5}{10}$
+>
+> The machine then prints a, b, a, a. The counts are $3$, $1$, and $0$:
+>
+> $$\begin{aligned}
+> \text{a: } & \frac{2 + 3}{10 + 4} = \frac{5}{14} \\
+> \text{b: } & \frac{3 + 1}{10 + 4} = \frac{4}{14} \\
+> \text{c: } & \frac{5 + 0}{10 + 4} = \frac{5}{14}
+> \end{aligned}
+> \tag{29}$$
+>
+> The letters a and c are now equally likely to come next. The three copies of a raise its number from $2$ to $5$, which is the shape that c started with.
+
+> **NOTE:**
+>
+> **Definition 2 (Add-one smoothing, Laplace smoothing)**
+>
+> Let a text have $n$ symbols from an [alphabet](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-alphabet) of $K$ symbols, and let $c_k$ be the number of times that the symbol $k$ is in it. **Add-one smoothing**, also called **Laplace smoothing**, is the forecast $\widehat{p}_k$ that adds one to the count of every symbol [\[5, Sec. 3.6.1\]](#ref-jurafsky2026speech), [\[6\]](#ref-wikipedia_additive_smoothing). It gives the next symbol these [probabilities](probability-basics.llms.md#def-probability):
+>
+> $$\widehat{p}_k \stackrel{\text{def}}{=}\frac{c_k + 1}{n + K}, \quad k = 1, \ldots, K
+> \tag{30}$$
+
+> **NOTE:**
+>
+> **Example 9 (The next letter after “information theory”)**
+>
+> Take the words “information theory” as a text. It has $n = 18$ symbols from an [alphabet](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-alphabet) of $K = 27$: the $26$ letters and the blank. The letter o is there three times, and $15$ of the $27$ symbols are not in the text. [Add-one smoothing](#def-add-one-smoothing) gives these forecasts of the next symbol:
+>
+> - the letter o has the [probability](probability-basics.llms.md#def-probability) $\frac{3 + 1}{18 + 27} = \frac{4}{45}$
+> - the letter s, which is not in the text, has the probability $\frac{0 + 1}{18 + 27} = \frac{1}{45}$
+> - the $15$ symbols that are not in the text have the probability $\frac{15}{45} = \frac{1}{3}$ together
+>
+> The counts add up to $18$, so the $27$ forecasts add up to $\frac{18 + 27}{18 + 27} = 1$.
+>
+> [Figure 3](#fig-add-one-smoothing) compares these forecasts with the share of each symbol in the text. The share of the letter s is $0$. If the next symbol is an s, its [surprisal under](cross-entropy.llms.md#def-surprisal-under) the forecast $0$ is $\infty$. Under add-one smoothing it is $\log 45$.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > text_symbols <- strsplit("information theory", split = "")[[1]]
+> > alphabet <- c(" ", letters)
+> > symbol_names <- c("_", letters)
+> > symbol_factor <- factor(text_symbols, levels = alphabet)
+> > symbol_table <- table(symbol_factor)
+> > symbol_counts <- as.vector(symbol_table)
+> > text_length <- length(text_symbols)
+> > alphabet_size <- length(alphabet)
+> > share_name <- "share in the text"
+> > smooth_name <- "add-one smoothing"
+> > symbol_order <- factor(symbol_names, levels = symbol_names)
+> > shares <- tibble::tibble(
+> >   symbol = symbol_order,
+> >   forecast = symbol_counts / text_length,
+> >   method = share_name
+> > )
+> > smoothed <- tibble::tibble(
+> >   symbol = symbol_order,
+> >   forecast = (symbol_counts + 1) / (text_length + alphabet_size),
+> >   method = smooth_name
+> > )
+> > symbol_forecasts <- dplyr::bind_rows(shares, smoothed)
+> > method_colors <- c("#0072B2", "#D55E00")
+> > symbol_label <- "Next symbol"
+> > forecast_label <- "Probability"
+> >
+> > symbol_forecasts |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = symbol,
+> >     y = forecast,
+> >     color = method,
+> >     shape = method
+> >   ) +
+> >   ggplot2::geom_point(size = 2.5) +
+> >   ggplot2::scale_color_manual(
+> >     name = NULL,
+> >     values = method_colors
+> >   ) +
+> >   ggplot2::scale_shape_discrete(name = NULL) +
+> >   ggplot2::labs(
+> >     x = symbol_label,
+> >     y = forecast_label
+> >   ) +
+> >   ggplot2::theme_minimal() +
+> >   ggplot2::theme(legend.position = "bottom")
+> > ```
+> >
+> > [![Two points for each of 27 symbols. The share in the text is highest for o, at 0.17, and is 0 for 15 symbols. With add-one smoothing, o has 0.09, and the symbols that are not in the text have 0.02. Smoothing lowers the forecast of each symbol in the text, and raises it for the others.](dirichlet-distribution_files/figure-html/unnamed-chunk-5-1.png)](dirichlet-distribution_files/figure-html/unnamed-chunk-5-1.png "Figure 3: Two forecasts of the symbol after “information theory”. The mark _ stands for the blank.")
+> >
+> > Figure 3: Two forecasts of the symbol after “information theory”. The mark \_ stands for the blank.
+
+> **NOTE:**
+>
+> **Corollary 1 (Shapes of 1 give add-one smoothing)**
+>
+> Let $X_1, X_2, \ldots$ be symbols as in [Theorem 6](#thm-random-symbol-sequence), with all $K$ shapes equal to $1$. Let the first $n$ symbols be $x_1, \ldots, x_n$, and let $c_k$ be the number of times that $k$ is among them. The [conditional probability](probability-basics.llms.md#def-conditional-prob) ${{\Pr\mathopen{}\left(X_{n + 1} = k \mid X_1=x_1, \ldots, X_n = x_n\right)\mathclose{}}}$ that the next symbol is $k$ is the forecast of [add-one smoothing](#def-add-one-smoothing), which is $c_k + 1$ divided by $n + K$:
+>
+> $${{\Pr\mathopen{}\left(X_{n + 1} = k \mid X_1=x_1, \ldots, X_n = x_n\right)\mathclose{}}} = \frac{c_k + 1}{n + K}
+> \tag{31}$$
+
+> **NOTE:**
+>
+> *Proof*. The [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of $K$ shapes of $1$ is $K$. Put $\alpha_k = 1$ and $\alpha_0 = K$ in [Equation 27](#eq-next-symbol).
+
+> **NOTE:**
+>
+> **Example 10 (Forecasting four letters one at a time)**
+>
+> The machine in [Example 7](#exm-random-symbol-sequence) has three letters with flat [probabilities](probability-basics.llms.md#def-probability), and it prints a, b, a, a. [Corollary 1](#cor-add-one-smoothing) forecasts each letter from the ones before it:
+>
+> - the first a has the probability $\frac{0 + 1}{0 + 3} = \frac{1}{3}$
+> - the b has the probability $\frac{0 + 1}{1 + 3} = \frac{1}{4}$
+> - the second a has the probability $\frac{1 + 1}{2 + 3} = \frac{2}{5}$
+> - the third a has the probability $\frac{2 + 1}{3 + 3} = \frac{1}{2}$
+>
+> [Theorem: Chain rule for several events: the probability of an intersection is a product of conditional probabilities](probability-basics.llms.md#thm-chain-rule-events) says that the probability of the four letters is the product of these [conditional probabilities](probability-basics.llms.md#def-conditional-prob). The product is $\frac{1}{3} \cdot\frac{1}{4} \cdot\frac{2}{5} \cdot\frac{1}{2} = \frac{1}{60}$, as in [Example 7](#exm-random-symbol-sequence).
+
 # Definitions on this page
 
 - [Definition 1 (Dirichlet distribution)](#def-dirichlet-dist)
+- [Definition 2 (Add-one smoothing, Laplace smoothing)](#def-add-one-smoothing)
 
 # References
 
@@ -412,5 +668,17 @@ Wiktionary contributors, “Dirichlet distribution — Wiktionary, the free dict
 \[3\]
 
 D. J. C. MacKay, *Information theory, inference, and learning algorithms*. Cambridge University Press, 2003.
+
+\[4\]
+
+Wikipedia contributors, “Categorical distribution — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Categorical_distribution>
+
+\[5\]
+
+D. Jurafsky and J. H. Martin, “Speech and language processing: An introduction to natural language processing, computational linguistics, and speech recognition with language models.” Online draft of the third edition, August 19, 2026. Available: <https://web.stanford.edu/~jurafsky/slp3/>
+
+\[6\]
+
+Wikipedia contributors, “Additive smoothing — Wikipedia, the free encyclopedia.” 2027. Available: <https://en.wikipedia.org/wiki/Additive_smoothing>
 
 Back to top

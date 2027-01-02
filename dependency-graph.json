@@ -995,6 +995,16 @@
    "url": "https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-proposition"
   },
   {
+   "id": "mcs/recursion#def-alphabet",
+   "site": "mcs",
+   "page": "recursion",
+   "div": "def-alphabet",
+   "kind": "def",
+   "title": "Alphabet",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/recursion.html#def-alphabet"
+  },
+  {
    "id": "mcs/recursion#def-list",
    "site": "mcs",
    "page": "recursion",
@@ -1933,6 +1943,16 @@
    "title": "Limit of a function at infinity",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/calculus-improper-integrals.html#def-limit-at-infinity"
+  },
+  {
+   "id": "mds/calculus-improper-integrals#thm-gamma-recurrence",
+   "site": "mds",
+   "page": "calculus-improper-integrals",
+   "div": "thm-gamma-recurrence",
+   "kind": "thm",
+   "title": "The gamma function at one more is its argument times its value",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/calculus-improper-integrals.html#thm-gamma-recurrence"
   },
   {
    "id": "mds/calculus-improper-integrals#thm-improper-by-parts",
@@ -3305,6 +3325,26 @@
    "position": 1
   },
   {
+   "id": "pds/dirichlet-distribution#cor-add-one-smoothing",
+   "site": "pds",
+   "page": "dirichlet-distribution",
+   "div": "cor-add-one-smoothing",
+   "kind": "cor",
+   "title": "Shapes of 1 give add-one smoothing",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "pds/dirichlet-distribution#def-add-one-smoothing",
+   "site": "pds",
+   "page": "dirichlet-distribution",
+   "div": "def-add-one-smoothing",
+   "kind": "def",
+   "title": "Add-one smoothing, Laplace smoothing",
+   "external": false,
+   "position": 8
+  },
+  {
    "id": "pds/dirichlet-distribution#def-dirichlet-dist",
    "site": "pds",
    "page": "dirichlet-distribution",
@@ -3363,6 +3403,26 @@
    "title": "Variables with a Dirichlet distribution have a Dirichlet distribution in any other order",
    "external": false,
    "position": 2
+  },
+  {
+   "id": "pds/dirichlet-distribution#thm-next-symbol",
+   "site": "pds",
+   "page": "dirichlet-distribution",
+   "div": "thm-next-symbol",
+   "kind": "thm",
+   "title": "Each copy of a symbol adds one to its shape in the forecast of the next symbol",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "pds/dirichlet-distribution#thm-random-symbol-sequence",
+   "site": "pds",
+   "page": "dirichlet-distribution",
+   "div": "thm-random-symbol-sequence",
+   "kind": "thm",
+   "title": "Gamma functions of the counts give the probability of a sequence of symbols with random probabilities",
+   "external": false,
+   "position": 6
   },
   {
    "id": "pds/distributions#cor-gamma-exponential",
@@ -10597,6 +10657,30 @@
    "pds/random-variables#def-random-variable"
   ],
   [
+   "pds/dirichlet-distribution#cor-add-one-smoothing",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "pds/dirichlet-distribution#cor-add-one-smoothing",
+   "pds/dirichlet-distribution#def-add-one-smoothing"
+  ],
+  [
+   "pds/dirichlet-distribution#cor-add-one-smoothing",
+   "pds/dirichlet-distribution#thm-random-symbol-sequence"
+  ],
+  [
+   "pds/dirichlet-distribution#cor-add-one-smoothing",
+   "pds/probability-basics#def-conditional-prob"
+  ],
+  [
+   "pds/dirichlet-distribution#def-add-one-smoothing",
+   "mcs/recursion#def-alphabet"
+  ],
+  [
+   "pds/dirichlet-distribution#def-add-one-smoothing",
+   "pds/probability-basics#def-probability"
+  ],
+  [
    "pds/dirichlet-distribution#def-dirichlet-dist",
    "mcs/sets#def-integers"
   ],
@@ -10739,6 +10823,74 @@
   [
    "pds/dirichlet-distribution#thm-dirichlet-order",
    "pds/joint-conditional#def-joint-pdf"
+  ],
+  [
+   "pds/dirichlet-distribution#thm-next-symbol",
+   "mcs/functions#def-finite-sequence"
+  ],
+  [
+   "pds/dirichlet-distribution#thm-next-symbol",
+   "mds/algebra-sums#def-ratio"
+  ],
+  [
+   "pds/dirichlet-distribution#thm-next-symbol",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "pds/dirichlet-distribution#thm-next-symbol",
+   "mds/calculus-improper-integrals#def-gamma-function"
+  ],
+  [
+   "pds/dirichlet-distribution#thm-next-symbol",
+   "mds/calculus-improper-integrals#thm-gamma-recurrence"
+  ],
+  [
+   "pds/dirichlet-distribution#thm-next-symbol",
+   "pds/dirichlet-distribution#thm-random-symbol-sequence"
+  ],
+  [
+   "pds/dirichlet-distribution#thm-next-symbol",
+   "pds/probability-basics#def-conditional-prob"
+  ],
+  [
+   "pds/dirichlet-distribution#thm-next-symbol",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/dirichlet-distribution#thm-random-symbol-sequence",
+   "mcs/functions#def-finite-sequence"
+  ],
+  [
+   "pds/dirichlet-distribution#thm-random-symbol-sequence",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "pds/dirichlet-distribution#thm-random-symbol-sequence",
+   "mds/calculus-improper-integrals#def-gamma-function"
+  ],
+  [
+   "pds/dirichlet-distribution#thm-random-symbol-sequence",
+   "mds/measures-integrals#def-integral"
+  ],
+  [
+   "pds/dirichlet-distribution#thm-random-symbol-sequence",
+   "pds/dirichlet-distribution#def-dirichlet-dist"
+  ],
+  [
+   "pds/dirichlet-distribution#thm-random-symbol-sequence",
+   "pds/independence#def-cind-continuous"
+  ],
+  [
+   "pds/dirichlet-distribution#thm-random-symbol-sequence",
+   "pds/joint-conditional#def-joint-pdf"
+  ],
+  [
+   "pds/dirichlet-distribution#thm-random-symbol-sequence",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/dirichlet-distribution#thm-random-symbol-sequence",
+   "pds/random-variables#def-random-variable"
   ],
   [
    "pds/distributions#cor-gamma-exponential",
