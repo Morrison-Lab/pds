@@ -1,0 +1,34 @@
+::: {#thm-survival-smallest}
+#### The survival function of the smallest of independent variables is the product of their survival functions
+<!-- check-literal-math-letters: ignore-file -->
+<!-- The numbered X are any random variables, L is the smallest of them, and t is a number. -->
+
+Let $\dsn{X}$ be [independent](#def-indpt) [random variables](#def-random-variable)
+with [survival functions](#def-surv-fn) $\dsn{\surv}$.
+Let $L$ be the [smallest](@mds:def-minimum) of them.
+[For every](@mcs:def-universal-quantifier) [real number](@mcs:def-real-numbers) $t$,
+the survival function of $L$ at $t$ is the product of the $n$ survival functions at $t$:
+
+$$
+\Prf{L > t} = \prodin{\surv_i(t)}
+$$ {#eq-survival-smallest}
+
+:::
+
+::: proof
+
+The smallest of the variables is greater than $t$ [exactly when](@mcs:def-iff) each of them is greater than $t$:
+
+$$
+\ba
+\Prf{L > t}
+&= \Prf{X_1 > t, \ldots, X_n > t}
+&& \text{(each one is greater than } t \text{)} \\
+&= \prodin{\Prf{X_i > t}}
+&& \text{(independence)} \\
+&= \prodin{\surv_i(t)}
+&& \text{(survival functions)}
+\ea
+$$ {#eq-prf-survival-smallest}
+
+:::

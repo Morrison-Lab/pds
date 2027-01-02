@@ -1,0 +1,87 @@
+::: {#exm-survival-smallest}
+#### With three friends, the first one often arrives within a quarter of an hour
+<!-- check-literal-math-letters: ignore-file -->
+<!-- L is the first arrival time, and t is a time. -->
+
+Let $L$ be the time at which the first friend of @exr-all-arrived arrives.
+One friend has the [survival function](#def-surv-fn) $1 - t$ for $t \in \sb{0, 1}$,
+so @thm-survival-smallest gives the survival function of $L$ there:
+
+$$
+\ba
+\Prf{L > t}
+&= (1 - t)(1 - t)(1 - t)
+&& \text{(@eq-survival-smallest)} \\
+&= (1 - t)^3
+&& \text{(multiply)}
+\ea
+$$ {#eq-exm-survival-smallest}
+
+At $t = 0.2$ the value is $0.512$,
+as in @sol-none-arrived.
+At $t = 0.25$ it is about $0.422$.
+So the first friend arrives within a quarter of an hour
+with [probability](#def-probability) about $0.578$.
+One friend alone does so with probability only $0.25$.
+@fig-survival-smallest shows both survival functions,
+with that of the last friend from @exm-cdf-largest.
+
+:::{#fig-survival-smallest}
+
+```{r}
+#| fig-alt: >-
+#|   Three falling curves from 1 at 0 hours to 0 at 1 hour. The curve for the
+#|   first friend falls fastest at the start and levels off near 1 hour. The
+#|   curve for one friend is straight. The curve for the last friend stays near
+#|   1 at the start and falls steeply near 1 hour.
+#| fig-width: 6.5
+#| fig-height: 4
+
+arrival_order <- c("Last of three", "One friend", "First of three")
+
+arrivals <-
+  tibble::tibble(time = 0:100 / 100) |>
+  dplyr::mutate(
+    `First of three` = (1 - time)^3,
+    `One friend` = 1 - time,
+    `Last of three` = 1 - time^3
+  ) |>
+  tidyr::pivot_longer(
+    cols = !time,
+    names_to = "Arrival",
+    values_to = "survival"
+  ) |>
+  dplyr::mutate(
+    Arrival = factor(
+      Arrival,
+      levels = arrival_order
+    )
+  )
+
+time_label <- "Time (hours)"
+survival_label <- "Probability of a later arrival"
+
+arrivals_plot <-
+  arrivals |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = time,
+    y = survival,
+    color = Arrival,
+    linetype = Arrival
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::labs(
+    x = time_label,
+    y = survival_label
+  ) +
+  ggplot2::theme(legend.position = "bottom")
+
+print(arrivals_plot)
+```
+
+[Survival functions](#def-surv-fn) of the first arrival, of the arrival of one given friend, and of the last arrival.
+
+:::
+
+:::

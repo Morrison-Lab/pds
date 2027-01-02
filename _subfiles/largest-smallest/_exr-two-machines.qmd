@@ -1,0 +1,11 @@
+::: {#exr-two-machines}
+#### Two machines that both still work
+
+Machine A runs until it fails,
+and the time to its failure has the [exponential distribution with rate](#def-exponential) $1$ per year.
+The time to the failure of machine B has the exponential distribution with rate $2$ per year.
+The two times are [independent](#def-indpt).
+
+What is the [probability](#def-probability) that both machines still work after half a year?
+
+:::

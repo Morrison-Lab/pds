@@ -29,7 +29,7 @@ Authoritative style guide: [UCD-SERG Lab Manual](https://ucd-serg.github.io/lab-
     `zero-one-loss.qmd`
   - Distributions: `distributions.qmd`, `categorical-multinomial.qmd`,
     `geometric-distribution.qmd`, `beta-distribution.qmd`, `sums.qmd`,
-    `chaos.qmd`,
+    `largest-smallest.qmd`, `chaos.qmd`,
     `mixture-distributions.qmd`, `multivariate-gaussian.qmd`,
     `gaussian-concentration.qmd`, `matrix-gaussian.qmd`, `limit-theorems.qmd`,
     `chernoff-bound.qmd`, `almost-sure-convergence.qmd`, `markov-long-run.qmd`,

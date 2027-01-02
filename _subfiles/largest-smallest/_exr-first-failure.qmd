@@ -1,0 +1,9 @@
+::: {#exr-first-failure}
+#### Machine A fails before machine B
+
+Take the two machines of @exr-two-machines,
+with [exponential](#def-exponential) failure times and [rates](#def-event-rate) $1$ and $2$ per year.
+
+What is the [probability](#def-probability) that machine A fails before machine B?
+
+:::

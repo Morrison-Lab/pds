@@ -1,0 +1,29 @@
+::: {#exm-first-exponential}
+#### The friend who writes more often is more likely to write first
+<!-- check-literal-math-letters: ignore-file -->
+<!-- The T with subscripts A and B are the times of two messages. -->
+<!-- no-figure: the answer is two numbers -->
+
+Ana and Ben each send you messages.
+The time until the next message from Ana has the [exponential distribution with rate](#def-exponential) $3$ per hour,
+and the time until the next message from Ben has the exponential distribution with rate $5$ per hour.
+Let $T_A$ and $T_B$ be these two times,
+which are [independent](#def-indpt).
+@thm-first-exponential gives the [probability](#def-probability) that Ana writes first:
+
+$$
+\ba
+\Prf{T_A < T_B}
+&= \frac{3}{3 + 5}
+&& \text{(@eq-first-exponential)} \\
+&= \frac{3}{8}
+&& \text{(add)}
+\ea
+$$ {#eq-exm-first-exponential}
+
+With the two friends swapped,
+@thm-first-exponential gives Ben the probability $\tfrac{5}{8}$.
+The two probabilities add up to $1$,
+so the two messages come at the same time with probability $0$.
+
+:::

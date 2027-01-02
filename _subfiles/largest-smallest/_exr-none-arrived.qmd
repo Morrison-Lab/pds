@@ -1,0 +1,8 @@
+::: {#exr-none-arrived}
+#### An empty table
+
+Three friends arrive for dinner at the [independent](#def-indpt) [uniform](#def-uniform) times of @exr-all-arrived.
+
+What is the [probability](#def-probability) that no friend has arrived by $0.2$ hours after the door opens?
+
+:::
