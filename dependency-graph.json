@@ -5002,6 +5002,26 @@
    "position": 2
   },
   {
+   "id": "pds/sums#thm-gamma-sum",
+   "site": "pds",
+   "page": "sums",
+   "div": "thm-gamma-sum",
+   "kind": "thm",
+   "title": "The sum of two independent gamma variables with the same rate is gamma",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "pds/sums#thm-gaussian-sum",
+   "site": "pds",
+   "page": "sums",
+   "div": "thm-gaussian-sum",
+   "kind": "thm",
+   "title": "The sum of two independent Gaussian variables is Gaussian",
+   "external": false,
+   "position": 3
+  },
+  {
    "id": "pds/sums#thm-pmf-sum",
    "site": "pds",
    "page": "sums",
