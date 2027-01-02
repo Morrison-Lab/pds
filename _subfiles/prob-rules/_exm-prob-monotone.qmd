@@ -1,0 +1,17 @@
+::: {#exm-prob-monotone}
+#### A roll above 2 is at least as probable as a roll above 4
+<!-- check-literal-math-letters: ignore-file -->
+<!-- A and B are events. -->
+<!-- no-figure: the example compares two fractions -->
+
+Roll the fair die of @exm-probability.
+Let $A \eqdef \set{5, 6}$ be the [event](#def-event) that the roll is above $4$,
+and let $B \eqdef \set{3, 4, 5, 6}$ be the event that it is above $2$.
+Every roll above $4$ is also above $2$,
+so $A$ is a [subset of](@mcs:def-subset) $B$.
+
+The [probabilities](#def-probability) are $\Prf{A} = \tfrac{2}{6}$ and $\Prf{B} = \tfrac{4}{6}$,
+in the order that @thm-prob-monotone gives.
+The gap between them is the probability $\tfrac{2}{6}$ of $B \setminus A = \set{3, 4}$.
+
+:::

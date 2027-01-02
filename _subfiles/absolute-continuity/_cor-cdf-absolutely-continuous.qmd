@@ -29,7 +29,8 @@ Fix a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-re
 Let $\delta$ be the number that @def-absolutely-continuous-function gives
 for $\smallconst$ and $\cdf$ on $\sb{\rvar - 1, \rvar}$.
 Choose $\change > 0$ less than both $\delta$ and 1.
-Then:
+The [interval](@mcs:def-interval) $(\rvar - \change, \rvar]$ contains $\rvar$,
+so @thm-prob-monotone gives:
 
 $$
 \ba

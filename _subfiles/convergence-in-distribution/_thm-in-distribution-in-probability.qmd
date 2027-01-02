@@ -20,7 +20,7 @@ $$ {#eq-in-distribution-in-probability}
 Let $\smallconst > 0$.
 The [interval](@mcs:def-interval) $(\masspt - \smallconst, \masspt + \smallconst)$ holds the numbers that are less than $\smallconst$ away from $\masspt$.
 It contains the smaller interval $(\masspt - \smallconst, \masspt + \frac{\smallconst}{2}]$.
-Therefore:
+So @thm-prob-monotone gives:
 
 $$
 \ba

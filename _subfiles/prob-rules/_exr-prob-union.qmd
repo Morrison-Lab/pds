@@ -1,0 +1,8 @@
+::: {#exr-prob-union}
+#### Count the rolls that are even or above 3
+
+Roll the fair die of @exm-probability.
+
+What is the [probability](#def-probability) that the roll is even, or above $3$, or both?
+
+:::

@@ -43,7 +43,8 @@ because it is [discrete](random-variables.qmd#def-discrete-rv).
 So the [law of total probability](probability-basics.qmd#thm-total-prob) applies to the event $\set{\vX \in B}$.
 In the [sum](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-infinite-sum) that it gives,
 a term with $\P(\Outvar = \outvar) = 0$ is $0$,
-because $\Pr(\vX \in B,\, \Outvar = \outvar) \le \P(\Outvar = \outvar)$.
+because $\Pr(\vX \in B,\, \Outvar = \outvar) \le \P(\Outvar = \outvar)$
+by @thm-prob-monotone.
 The [law of conditional probability](probability-basics.qmd#thm-law-conditional-prob) applies to each remaining term.
 The sum is an [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral)
 with respect to [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) on the values of $\Outvar$.

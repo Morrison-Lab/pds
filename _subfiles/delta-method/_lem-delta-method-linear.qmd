@@ -56,8 +56,8 @@ $$
 $$ {#eq-delta-method-slope-near}
 
 If $h(\Rvar_n)$ is at least $\smallconst$ away from $0$,
-then $\Rvar_n$ is therefore outside that [interval](@mcs:def-interval):
-
+then $\Rvar_n$ is therefore outside that [interval](@mcs:def-interval),
+so @thm-prob-monotone gives:
 
 $$
 \ba

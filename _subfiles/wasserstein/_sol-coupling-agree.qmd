@@ -9,7 +9,7 @@ The flips agree if both are heads or both are tails.
 Both are heads only if the fair coin is,
 and both are tails only if the biased coin is.
 An [event](#def-event) that contains another is at least as probable,
-by @cor-probability-finitely-additive:
+by @thm-prob-monotone:
 
 $$
 \ba

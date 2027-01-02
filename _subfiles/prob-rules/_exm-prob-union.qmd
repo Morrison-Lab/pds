@@ -1,0 +1,102 @@
+::: {#exm-prob-union}
+#### Rolling at least one six with two dice
+<!-- check-literal-math-letters: ignore-file -->
+<!-- A and B are events. -->
+
+Roll two fair dice.
+The $36$ [pairs](@mcs:def-ordered-pair) of rolls are equally [probable](#def-probability).
+Let $A$ be the [event](#def-event) that the first die shows a six,
+and let $B$ be the event that the second die does.
+@fig-prob-union shows the pairs in each event.
+By @thm-prob-union:
+
+$$
+\ba
+\Prf{A \cup B}
+&= \Prf{A} + \Prf{B} - \Prf{A \cap B}
+&& \text{(addition rule)} \\
+&= \tfrac{6}{36} + \tfrac{6}{36} - \tfrac{1}{36}
+&& \text{(count the pairs)} \\
+&= \tfrac{11}{36}
+&& \text{(subtract)}
+\ea
+$$ {#eq-exm-prob-union}
+
+:::{#fig-prob-union}
+
+```{r}
+#| fig-alt: >-
+#|   A grid of six columns for the first die and six rows for the second die.
+#|   The column of first-die sixes and the row of second-die sixes are colored,
+#|   with five cells each outside their shared cell. The shared cell, where
+#|   both dice show six, has a third color. The other 25 cells are grey.
+#| fig-width: 6
+#| fig-height: 5
+
+die_faces <- as.character(1:6)
+
+six_groups <- c(
+  "first die only",
+  "second die only",
+  "both dice",
+  "neither die"
+)
+
+die_pairs <-
+  tidyr::expand_grid(
+    first = die_faces,
+    second = die_faces
+  ) |>
+  dplyr::mutate(
+    sixes = dplyr::case_when(
+      first == "6" & second == "6" ~ "both dice",
+      first == "6" ~ "first die only",
+      second == "6" ~ "second die only",
+      .default = "neither die"
+    ),
+    sixes = factor(
+      sixes,
+      levels = six_groups
+    )
+  )
+
+six_colors <- c(
+  "skyblue3",
+  "orange",
+  "seagreen3",
+  "grey90"
+)
+first_label <- "First die"
+second_label <- "Second die"
+six_label <- "Dice that show six"
+
+die_plot <-
+  die_pairs |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = first,
+    y = second,
+    fill = sixes
+  ) +
+  ggplot2::geom_tile(
+    color = "white",
+    linewidth = 1
+  ) +
+  ggplot2::scale_fill_manual(values = six_colors) +
+  ggplot2::labs(
+    x = first_label,
+    y = second_label,
+    fill = six_label
+  ) +
+  ggplot2::theme(legend.position = "bottom")
+
+print(die_plot)
+```
+
+The 36 [pairs](@mcs:def-ordered-pair) of rolls.
+The pair with two sixes is in both [events](#def-event),
+so adding the two [probabilities](#def-probability) counts it twice.
+
+:::
+
+:::

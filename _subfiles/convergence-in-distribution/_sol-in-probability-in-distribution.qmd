@@ -12,7 +12,7 @@ which is positive.
 Let $\rvar < \masspt$,
 so that $\rvar = \masspt - \smallconst$.
 If $\Rvar_n \le \rvar$, then $\Rvar_n$ is at least $\smallconst$ away from $\masspt$.
-Therefore:
+So @thm-prob-monotone gives:
 
 $$
 \ba
@@ -28,7 +28,7 @@ $$ {#eq-in-probability-in-distribution-below}
 Let $\rvar > \masspt$,
 so that $\rvar = \masspt + \smallconst$.
 If $\Rvar_n > \rvar$, then $\Rvar_n$ is again at least $\smallconst$ away from $\masspt$.
-Therefore:
+So @thm-prob-monotone gives:
 
 $$
 \ba

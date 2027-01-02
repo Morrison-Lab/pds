@@ -1,0 +1,52 @@
+::: {#thm-prob-union}
+#### The addition rule: the probability of at least one of two events is the sum of their probabilities minus the probability of both
+<!-- check-literal-math-letters: ignore-file -->
+<!-- A and B are events. -->
+
+Let $A$ and $B$ be [events](#def-event).
+The [probability](#def-probability) $\Prf{A \cup B}$ that at least one of them happens
+is the [sum](@mds:def-summation) of their probabilities minus the probability $\Prf{A \cap B}$ that both happen
+[@wikipedia_probability_axioms]:
+
+$$
+\Prf{A \cup B} = \Prf{A} + \Prf{B} - \Prf{A \cap B}
+$$ {#eq-prob-union}
+
+:::
+
+::: proof
+
+The [set difference](@mcs:def-set-difference) $B \setminus A$ holds the [outcomes](#def-experiment-outcome) in $B$ that are not in $A$.
+It is the [intersection](@mcs:def-intersection) $B \cap \neg A$ of two [events](#def-event),
+so [it is an event too](@mds:thm-sigma-algebra-closure).
+For the same reason, $A \cap B$ is an event.
+The event $B \setminus A$ is [disjoint](@mcs:def-disjoint-sets) from $A$ and from $A \cap B$.
+The [union](@mcs:def-union) of $B \setminus A$ with $A \cap B$ is $B$:
+
+$$
+\ba
+\Prf{B}
+&= \Prf{(A \cap B) \cup (B \setminus A)}
+&& \text{(split } B \text{)} \\
+&= \Prf{A \cap B} + \Prf{B \setminus A}
+&& \text{(finite additivity)}
+\ea
+$$ {#eq-prf-prob-union-split}
+
+The union of $B \setminus A$ with $A$ is $A \cup B$:
+
+$$
+\ba
+\Prf{A \cup B}
+&= \Prf{A \cup (B \setminus A)}
+&& \text{(split } A \cup B \text{)} \\
+&= \Prf{A} + \Prf{B \setminus A}
+&& \text{(finite additivity)} \\
+&= \Prf{A} + \Prf{B} - \Prf{A \cap B}
+&& \text{(@eq-prf-prob-union-split)}
+\ea
+$$ {#eq-prf-prob-union}
+
+Both displays use the [finite additivity of probability](#cor-probability-finitely-additive).
+
+:::

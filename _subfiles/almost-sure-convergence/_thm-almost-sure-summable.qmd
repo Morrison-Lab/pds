@@ -33,7 +33,8 @@ So all the $X_n$ from some $n$ on are less than $\tolout$ away from $c$.
 The same is true [for every](@mcs:def-universal-quantifier) positive $\tolout$,
 so the $X_n$ [converge to](@mds:def-sequence-limit) $c$ for this outcome.
 
-The $X_n$ therefore fail to converge to $c$ only for outcomes in at least one $B_k$:
+The $X_n$ therefore fail to converge to $c$ only for outcomes in at least one $B_k$,
+so @thm-prob-monotone applies:
 
 $$
 \ba

@@ -1,0 +1,16 @@
+::: {#exr-prob-monotone}
+#### Compare one statement about Linda with two statements about her
+
+Linda is outspoken, and she studied philosophy.
+As a student, she cared deeply about social justice.
+Two descriptions of her present life are:
+
+- Linda is a bank teller.
+- Linda is a bank teller and is active in the feminist movement.
+
+Most people who were asked picked the second description as the more [probable](#def-probability) one
+[@wikipedia_conjunction_fallacy].
+
+Can they be right?
+
+:::

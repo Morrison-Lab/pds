@@ -10,7 +10,10 @@ Let $A_n$ be the [event](#def-event) that flip $n$ lands heads.
 Let $m$ be a positive whole number.
 If no flip from flip $m$ on lands heads,
 then the $k$ flips from flip $m$ on are all tails,
-[for every](@mcs:def-universal-quantifier) $k$:
+[for every](@mcs:def-universal-quantifier) $k$.
+The flips are [independent](#def-indpt),
+so these $k$ flips are all tails with [probability](#def-probability) $2^{-k}$.
+So @thm-prob-monotone gives:
 
 $$
 \Prf{\text{no heads from flip } m \text{ on}} \le 2^{-k}

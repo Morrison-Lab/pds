@@ -1,0 +1,38 @@
+::: {#thm-prob-monotone}
+#### An event has at least the probability of every event inside it
+<!-- check-literal-math-letters: ignore-file -->
+<!-- A and B are events. -->
+
+Let $A$ and $B$ be [events](#def-event),
+and let $A$ be a [subset of](@mcs:def-subset) $B$.
+The [probability](#def-probability) $\Prf{B}$ of the larger event is at least the probability $\Prf{A}$ of the smaller one
+[@wikipedia_probability_axioms]:
+
+$$
+\Prf{B} \ge \Prf{A}
+$$ {#eq-prob-monotone}
+
+:::
+
+::: proof
+
+The [set difference](@mcs:def-set-difference) $B \setminus A$ holds the [outcomes](#def-experiment-outcome) in $B$ that are not in $A$.
+It is the [intersection](@mcs:def-intersection) $B \cap \neg A$ of two [events](#def-event),
+so [it is an event too](@mds:thm-sigma-algebra-closure).
+It is [disjoint](@mcs:def-disjoint-sets) from $A$,
+and its [union](@mcs:def-union) with $A$ is $B$.
+The [finite additivity of probability](#cor-probability-finitely-additive) gives:
+
+$$
+\ba
+\Prf{B}
+&= \Prf{A \cup (B \setminus A)}
+&& \text{(split } B \text{)} \\
+&= \Prf{A} + \Prf{B \setminus A}
+&& \text{(finite additivity)} \\
+&\ge \Prf{A}
+&& \text{(no probability is negative)}
+\ea
+$$ {#eq-prf-prob-monotone}
+
+:::

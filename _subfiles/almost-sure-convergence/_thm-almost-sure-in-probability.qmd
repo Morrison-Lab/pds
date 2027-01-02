@@ -35,7 +35,8 @@ The events $A_n \setminus B$ also shrink as $n$ grows,
 and no outcome is in all of them.
 [Continuity of probability](#thm-continuity-probability) shows
 that the [probability](#def-probability) $\Prf{A_n \setminus B}$ [converges to](@mds:def-sequence-limit) $0$.
-Then:
+The event $\abs{X_n - c} \ge \tolout$ is a [subset of](@mcs:def-subset) $A_n$,
+so @thm-prob-monotone applies:
 
 $$
 \ba

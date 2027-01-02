@@ -16,11 +16,9 @@ $$ {#eq-cdf-derivative-density}
 
 ::: proof
 
-For [events](#def-event) $A \subseteq B$,
-$B$ is the [disjoint](@mcs:def-disjoint-sets) [union](@mcs:def-union) of $A$ and $B \setminus A$,
-so additivity gives $\Pr(A) \le \Pr(B)$.
 For any $x$ and $\change > 0$,
-$\{X = x\} \subseteq \{x - \change < X \le x\}$, so:
+the [event](#def-event) $\set{X = x}$ is a [subset of](@mcs:def-subset) the event $\set{X \in (x - \change, x]}$,
+so @thm-prob-monotone gives:
 
 $$
 \ba
