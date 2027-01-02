@@ -8,7 +8,9 @@ Draw cars [at random](#def-random-choice), with replacement, from the Auto data 
 and let $\Rvar_i$ be the fuel economy of car $i$.
 The draws are [IID](#def-iid).
 Let $\mean$ be their [mean](#def-expectation) and $\varpar$ their [variance](#def-variance).
-Estimate $\varpar$ by the average [square](@mds:def-square) minus the square of the average:
+The variance is $\E{\Rvar_1^2} - \mean^2$,
+as @thm-variance says.
+The plug-in estimate of $\varpar$ puts an [average](@lads:def-mean) over the draws in place of each of the two [expectations](#def-expectation):
 
 $$
 \avgin \Rvar_i^2 - \sqf{\samplemean{\Rvar}{n}}
@@ -19,7 +21,7 @@ and their fuel economies are not all equal.
 So $\Rvar_i$ and $\Rvar_i^2$ each have a [variance](#def-variance) in $(0, \infty)$.
 Each of the two terms of the estimate [converges in probability](#def-convergence-in-probability):
 
-- The squares $\Rvar_i^2$ are IID too,
+- The [squares](@mds:def-square) $\Rvar_i^2$ are IID too,
   so their average converges in probability to $\E{\Rvar_1^2}$,
   as @thm-wlln says.
 - The average $\samplemean{\Rvar}{n}$ converges in probability to $\mean$,
@@ -30,8 +32,7 @@ Each of the two terms of the estimate [converges in probability](#def-convergenc
   as @thm-continuous-mapping says.
 
 @thm-sum-in-probability shows
-that the estimate converges in probability to $\E{\Rvar_1^2} - \mean^2$.
-That number is $\varpar$,
-as @thm-variance says.
+that the estimate converges in probability to $\E{\Rvar_1^2} - \mean^2$,
+which is $\varpar$.
 
 :::

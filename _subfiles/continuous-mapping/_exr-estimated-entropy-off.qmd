@@ -14,6 +14,8 @@ the entropy of a fair coin.
 Toss a fair coin $1000$ times, [independently](#def-indpt),
 and let $\samplemean{\Rvar}{n}$ with $n = 1000$ be the share of heads.
 The estimated entropy is the entropy of a coin whose probability of heads is $\samplemean{\Rvar}{n}$.
+It is a plug-in estimate:
+it puts the share in the sample in place of the probability.
 
 Use [Chebyshev's inequality](#thm-chebyshev-sample-mean) to show that the estimated entropy is $0.021$ or more away from $\log 2$
 with probability at most $0.025$.

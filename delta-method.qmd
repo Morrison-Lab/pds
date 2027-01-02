@@ -58,7 +58,7 @@ The first two sections ask a simpler question: what value does such a function s
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/continuous-mapping/_cor-estimated-entropy-in-probability.qmd >}}
+{{< include pds/_subfiles/continuous-mapping/_thm-estimated-entropy-in-probability.qmd >}}
 
 {{< slidebreak >}}
 

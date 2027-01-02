@@ -10,7 +10,8 @@ as @thm-wlln says.
 
 Let $g(t)$ be the [entropy](#def-entropy) of a toss of a coin that lands heads with probability $t$,
 for $t \in (0, 1)$.
-Let $g(t) \eqdef 0$ if $t$ is any other [real number](@mcs:def-real-numbers).
+Let $g(t) \eqdef 0$
+if $t$ is any other [real number](@mcs:def-real-numbers).
 This [function](@mcs:def-function) is [continuous at](@mds:def-continuous) $\prob$,
 so the [continuous mapping theorem](#thm-continuous-mapping) gives:
 

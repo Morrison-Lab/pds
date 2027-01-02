@@ -1,4 +1,4 @@
-::: {#cor-estimated-entropy-in-probability}
+::: {#thm-estimated-entropy-in-probability}
 #### The estimated entropy of a variable with finitely many values converges in probability to its entropy
 <!-- check-literal-math-letters: ignore-file -->
 <!-- n is the number of draws, i numbers them, k is the number of values, j numbers them, g is a function of a real number, and t is its argument. -->
@@ -17,7 +17,8 @@ g(t) \eqdef
 \end{cases}
 $$ {#eq-entropy-term-function}
 
-Then the estimated [entropy](#def-entropy) $\sumto{j}{k} g(\eprob_{n,j})$ [converges in probability](#def-convergence-in-probability) to the entropy of $\Rvar$:
+The plug-in estimate $\sumto{j}{k} g(\eprob_{n,j})$ of the [entropy](#def-entropy) of $\Rvar$ puts the shares $\eprob_{n,j}$ in place of the [probabilities](#def-probability) $\prob_j$.
+This estimated entropy [converges in probability](#def-convergence-in-probability) to the entropy:
 
 $$
 \sumto{j}{k} g(\eprob_{n,j}) \inprob \entropyf{\Rvar}

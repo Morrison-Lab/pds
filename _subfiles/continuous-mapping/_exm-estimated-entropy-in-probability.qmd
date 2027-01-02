@@ -6,7 +6,7 @@
 Draw cars [at random](#def-random-choice), with replacement, from the Auto data of @exm-wlln-auto,
 and let $\Rvar$ be the number of cylinders of one draw.
 It has five possible values: $3$, $4$, $5$, $6$, and $8$.
-@cor-estimated-entropy-in-probability says that the [entropy](#def-entropy) estimated from the first $n$ draws [converges in probability](#def-convergence-in-probability) to $\entropyf{\Rvar}$.
+@thm-estimated-entropy-in-probability says that the [entropy](#def-entropy) estimated from the first $n$ draws [converges in probability](#def-convergence-in-probability) to $\entropyf{\Rvar}$.
 @fig-estimated-entropy-in-probability draws $5000$ cars in each of five simulations.
 
 :::{#fig-estimated-entropy-in-probability}
