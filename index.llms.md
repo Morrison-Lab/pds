@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 18:05:48 (PST)
+Last modified: 2027-01-01 18:39:14 (PST)
 
 # Welcome
 
@@ -30,7 +30,7 @@ These notes collect the probability that data science courses assume. Some key r
 - [Surprisal and entropy](entropy.llms.md): [surprisal](entropy.llms.md#def-surprisal) and [entropy](entropy.llms.md#def-entropy)
 - [Cross-entropy and Kullback-Leibler divergence](cross-entropy.llms.md): [cross-entropy](cross-entropy.llms.md#def-cross-entropy) and [KL divergence](cross-entropy.llms.md#def-kl-divergence)
 - [Divergences](divergences.llms.md): [Jensen-Shannon divergence](divergences.llms.md#def-js-divergence) and [total variation distance](divergences.llms.md#def-tv-distance)
-- [Couplings and the Wasserstein distance](wasserstein-distance.llms.md): [couplings](wasserstein-distance.llms.md#def-coupling) and the [Wasserstein distance](wasserstein-distance.llms.md#def-wasserstein-distance)
+- [Couplings and the Wasserstein distance](wasserstein-distance.llms.md): [couplings](wasserstein-distance.llms.md#def-coupling), [how often two linked variables must differ](wasserstein-distance.llms.md#thm-maximal-coupling), and the [Wasserstein distance](wasserstein-distance.llms.md#def-wasserstein-distance)
 - [Deviations and variance](variance-covariance.llms.md): [deviations](variance-covariance.llms.md#def-deviation), [variance](variance-covariance.llms.md#def-variance), and [conditional variance](variance-covariance.llms.md#def-cond-variance)
 - [Covariance and correlation](covariance.llms.md): [covariance](covariance.llms.md#def-cov), [correlation](covariance.llms.md#def-correlation), and [conditional covariance](covariance.llms.md#def-cond-cov)
 - [Covariance matrices](covariance-matrix.llms.md): the [covariance matrix](covariance-matrix.llms.md#def-cov-vec-x) of a [random vector](random-vectors.llms.md#def-random-vector) and its [inverse](covariance-matrix.llms.md#def-precision-matrix)

@@ -5346,6 +5346,16 @@
    "position": 7
   },
   {
+   "id": "pds/wasserstein-distance#cor-tv-wasserstein",
+   "site": "pds",
+   "page": "wasserstein-distance",
+   "div": "cor-tv-wasserstein",
+   "kind": "cor",
+   "title": "On the numbers 1 to K, the Wasserstein distance is between the total variation distance and K - 1 times it",
+   "external": false,
+   "position": 7
+  },
+  {
    "id": "pds/wasserstein-distance#cor-wasserstein-distance-ordered-cdfs",
    "site": "pds",
    "page": "wasserstein-distance",
@@ -5353,7 +5363,7 @@
    "kind": "cor",
    "title": "The Wasserstein distance is the difference of the means if one CDF is never below the other",
    "external": false,
-   "position": 4
+   "position": 6
   },
   {
    "id": "pds/wasserstein-distance#def-coupling",
@@ -5373,7 +5383,27 @@
    "kind": "def",
    "title": "Wasserstein distance of order 1, earth mover's distance",
    "external": false,
+   "position": 3
+  },
+  {
+   "id": "pds/wasserstein-distance#thm-coupling-inequality",
+   "site": "pds",
+   "page": "wasserstein-distance",
+   "div": "thm-coupling-inequality",
+   "kind": "thm",
+   "title": "The coupling inequality: two linked variables differ at least as often as the total variation distance",
+   "external": false,
    "position": 1
+  },
+  {
+   "id": "pds/wasserstein-distance#thm-maximal-coupling",
+   "site": "pds",
+   "page": "wasserstein-distance",
+   "div": "thm-maximal-coupling",
+   "kind": "thm",
+   "title": "The total variation distance is the smallest probability that two linked variables differ",
+   "external": false,
+   "position": 2
   },
   {
    "id": "pds/wasserstein-distance#thm-wasserstein-distance-cdf",
@@ -5383,7 +5413,7 @@
    "kind": "thm",
    "title": "The Wasserstein distance is the area between the two CDFs",
    "external": false,
-   "position": 3
+   "position": 5
   },
   {
    "id": "pds/wasserstein-distance#thm-wasserstein-distance-shift",
@@ -5393,7 +5423,7 @@
    "kind": "thm",
    "title": "Adding a constant to a random variable moves its distribution by the size of the constant",
    "external": false,
-   "position": 2
+   "position": 4
   },
   {
    "id": "pds/zero-one-loss#def-zero-one-loss",
@@ -9902,6 +9932,22 @@
    "pds/variance-covariance#def-variance"
   ],
   [
+   "pds/wasserstein-distance#cor-tv-wasserstein",
+   "pds/wasserstein-distance#def-coupling"
+  ],
+  [
+   "pds/wasserstein-distance#cor-tv-wasserstein",
+   "pds/wasserstein-distance#def-wasserstein-distance"
+  ],
+  [
+   "pds/wasserstein-distance#cor-tv-wasserstein",
+   "pds/wasserstein-distance#thm-coupling-inequality"
+  ],
+  [
+   "pds/wasserstein-distance#cor-tv-wasserstein",
+   "pds/wasserstein-distance#thm-maximal-coupling"
+  ],
+  [
    "pds/wasserstein-distance#cor-wasserstein-distance-ordered-cdfs",
    "pds/wasserstein-distance#def-coupling"
   ],
@@ -9916,6 +9962,18 @@
   [
    "pds/wasserstein-distance#def-wasserstein-distance",
    "pds/wasserstein-distance#def-coupling"
+  ],
+  [
+   "pds/wasserstein-distance#thm-coupling-inequality",
+   "pds/wasserstein-distance#def-coupling"
+  ],
+  [
+   "pds/wasserstein-distance#thm-maximal-coupling",
+   "pds/wasserstein-distance#def-coupling"
+  ],
+  [
+   "pds/wasserstein-distance#thm-maximal-coupling",
+   "pds/wasserstein-distance#thm-coupling-inequality"
   ],
   [
    "pds/wasserstein-distance#thm-wasserstein-distance-cdf",

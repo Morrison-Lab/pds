@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 18:05:48 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 18:39:14 (PST)</p>
 </section><section id="sec-couplings" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Couplings</h2>
 
@@ -424,19 +424,255 @@ Figure&nbsp;1: Two couplings of the fair coin and the biased coin. Each cell sho
 </div>
 </div>
 </div>
-</section><section id="sec-wasserstein-distance" class="slide level2" data-number="2"><h2>
-<span class="header-section-number">2</span> The Wasserstein distance of order 1</h2>
+</section><section id="sec-coupling-tv" class="slide level2" data-number="2"><h2>
+<span class="header-section-number">2</span> Couplings and the total variation distance</h2>
+</section><section class="slide level2"><p>The <a href="divergences.html#def-tv-distance">total variation distance</a> compares two <a href="random-variables.html#def-distribution">distributions</a> one <a href="probability-basics.html#def-event">event</a> at a time. <a href="#/def-coupling">Couplings</a> give it a second meaning: how often two linked variables must differ.</p>
+<div id="exr-coupling-agree" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 1 (Link two different coins so that they agree as often as possible)</strong></span> Take the fair coin and the biased coin of <a href="#/exm-coupling-coins" class="quarto-xref">Example&nbsp;1</a>. You may link the two flips in any way, as long as each coin keeps its own <a href="random-variables.html#def-distribution">distribution</a>.</p>
+<p>What is the largest <a href="probability-basics.html#def-probability">probability</a> that the two flips agree?</p>
+</div>
+</section><section class="slide level2"><div id="sol-coupling-agree" class="proof solution">
+<p><span class="proof-title"><em>Solution 1</em>. </span></p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is the flip of the fair coin, and Y is the flip of the biased coin. -->
+<p>Let <span class="math inline">\(X\)</span> be the flip of the fair coin, and let <span class="math inline">\(Y\)</span> be the flip of the biased coin, with heads as <span class="math inline">\(1\)</span> and tails as <span class="math inline">\(0\)</span>. The flips agree if both are heads or both are tails. Both are heads only if the fair coin is, and both are tails only if the biased coin is. An <a href="probability-basics.html#def-event">event</a> that contains another is at least as probable, by <a href="probability-basics.html#cor-probability-finitely-additive">Corollary: Probability measures are finitely additive</a>:</p>
+<p><span id="eq-sol-coupling-agree"><span class="math display">\[
+\begin{aligned}
+{\Pr\mathopen{}\left(X = Y\right)\mathclose{}}
+&amp;= {\Pr\mathopen{}\left(X = 1, \ Y = 1\right)\mathclose{}} + {\Pr\mathopen{}\left(X = 0, \ Y = 0\right)\mathclose{}}
+&amp;&amp; \text{(two ways to agree)} \\
+&amp;\le {\Pr\mathopen{}\left(X = 1\right)\mathclose{}} + {\Pr\mathopen{}\left(Y = 0\right)\mathclose{}}
+&amp;&amp; \text{(larger events)} \\
+&amp;= \tfrac{1}{2} + \tfrac{1}{10}
+&amp;&amp; \text{(the two coins)} \\
+&amp;= \tfrac{3}{5}
+&amp;&amp; \text{(add)}
+\end{aligned}
+\tag{2}\]</span></span></p>
+<p>In the <a href="#/def-coupling">coupling</a> with the most overlap in <a href="#/fig-coupling-coins" class="quarto-xref">Figure&nbsp;1</a>, the flips agree with <a href="probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.1 + 0.5 = 0.6\)</span>. So the largest probability is <span class="math inline">\(\tfrac{3}{5}\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="thm-coupling-inequality" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 1 (The coupling inequality: two linked variables differ at least as often as the total variation distance)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p and q are any two probability mass functions, and X and Y are any two linked variables. -->
+<p>Let <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> be <a href="random-variables.html#def-pmf">probability mass functions</a> on <span class="math inline">\({\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}\)</span>. Let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> be the two variables of any <a href="#/def-coupling">coupling</a> of <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span>. The <a href="probability-basics.html#def-probability">probability</a> <span class="math inline">\({\Pr\mathopen{}\left(X \ne Y\right)\mathclose{}}\)</span> that they differ is at least the <a href="divergences.html#def-tv-distance">total variation distance</a> between <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> <span class="citation" data-cites="wikipedia_total_variation"><a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>:</p>
+<p><span id="eq-coupling-inequality"><span class="math display">\[
+{\Pr\mathopen{}\left(X \ne Y\right)\mathclose{}} \ge {{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}}
+\tag{3}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(A\)</span> be any <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-subset" class="cross-site-xref">subset of</a> <span class="math inline">\({\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}\)</span>. If <span class="math inline">\(X\)</span> is in <span class="math inline">\(A\)</span> and <span class="math inline">\(Y\)</span> is not, then <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> differ. If one <a href="probability-basics.html#def-event">event</a> is inside another, the larger event is the smaller one plus a part that does not overlap it. <a href="probability-basics.html#cor-probability-finitely-additive">Corollary: Probability measures are finitely additive</a> then makes the larger event at least as probable:</p>
+<p><span id="eq-prf-coupling-inequality"><span class="math display">\[
+\begin{aligned}
+{\Pr\mathopen{}\left(X \in A\right)\mathclose{}}
+&amp;= {\Pr\mathopen{}\left(X \in A, \ Y \in A\right)\mathclose{}} + {\Pr\mathopen{}\left(X \in A, \ Y \notin A\right)\mathclose{}}
+&amp;&amp; \text{(split by } Y \text{)} \\
+&amp;\le {\Pr\mathopen{}\left(Y \in A\right)\mathclose{}} + {\Pr\mathopen{}\left(X \ne Y\right)\mathclose{}}
+&amp;&amp; \text{(larger events)}
+\end{aligned}
+\tag{4}\]</span></span></p>
+<p>So <span class="math inline">\({\Pr\mathopen{}\left(X \in A\right)\mathclose{}} - {\Pr\mathopen{}\left(Y \in A\right)\mathclose{}}\)</span> is at most <span class="math inline">\({\Pr\mathopen{}\left(X \ne Y\right)\mathclose{}}\)</span>. The same reasoning with <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> swapped shows that <span class="math inline">\({\Pr\mathopen{}\left(Y \in A\right)\mathclose{}} - {\Pr\mathopen{}\left(X \in A\right)\mathclose{}}\)</span> is at most <span class="math inline">\({\Pr\mathopen{}\left(X \ne Y\right)\mathclose{}}\)</span>. The larger of these two numbers is <span class="math inline">\(\mathopen{}\left|{\Pr\mathopen{}\left(X \in A\right)\mathclose{}} - {\Pr\mathopen{}\left(Y \in A\right)\mathclose{}}\right|\mathclose{}\)</span>, so it is also at most <span class="math inline">\({\Pr\mathopen{}\left(X \ne Y\right)\mathclose{}}\)</span>.</p>
+<p>The <a href="divergences.html#def-tv-distance">total variation distance</a> is the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum" class="cross-site-xref">largest</a> of these <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value" class="cross-site-xref">absolute values</a> over all <span class="math inline">\(A\)</span>, so it is at most <span class="math inline">\({\Pr\mathopen{}\left(X \ne Y\right)\mathclose{}}\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-coupling-inequality" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2 (Independent flips of the two coins differ more often than they must)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p and q are the distributions of the two coins, X and Y are the two flips. -->
+<!-- no-figure: the example adds two products, and there is nothing to plot -->
+<p>The <a href="divergences.html#def-tv-distance">total variation distance</a> between the two coins of <a href="#/exm-coupling-coins" class="quarto-xref">Example&nbsp;1</a> is <span class="math inline">\(\tfrac{2}{5}\)</span>, as <a href="divergences.html#exm-tv-distance-coins">Example: Total variation distance between two coins</a> shows. Flip the two coins <a href="independence.html#def-indpt">independently</a>:</p>
+<p><span id="eq-exm-coupling-inequality"><span class="math display">\[
+\begin{aligned}
+{\Pr\mathopen{}\left(X \ne Y\right)\mathclose{}}
+&amp;= {\Pr\mathopen{}\left(X = 1\right)\mathclose{}} \cdot{\Pr\mathopen{}\left(Y = 0\right)\mathclose{}} + {\Pr\mathopen{}\left(X = 0\right)\mathclose{}} \cdot{\Pr\mathopen{}\left(Y = 1\right)\mathclose{}}
+&amp;&amp; \text{(independence)} \\
+&amp;= \tfrac{1}{2} \cdot\tfrac{1}{10} + \tfrac{1}{2} \cdot\tfrac{9}{10}
+&amp;&amp; \text{(the two coins)} \\
+&amp;= \tfrac{1}{2}
+&amp;&amp; \text{(add)}
+\end{aligned}
+\tag{5}\]</span></span></p>
+<p><a href="#/thm-coupling-inequality" class="quarto-xref">Theorem&nbsp;1</a> names the values <span class="math inline">\(1\)</span> and <span class="math inline">\(2\)</span> instead of <span class="math inline">\(0\)</span> and <span class="math inline">\(1\)</span>. New names do not change how often the flips differ, so <a href="#/thm-coupling-inequality" class="quarto-xref">Theorem&nbsp;1</a> also covers the two coins. The <a href="probability-basics.html#def-probability">probability</a> <span class="math inline">\(\tfrac{1}{2}\)</span> is indeed at least <span class="math inline">\(\tfrac{2}{5}\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="exr-coupling-switch" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 2 (A coupling that changes a value as rarely as possible)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p and q are two probability mass functions, and X and Y are the two linked variables. -->
+<p>Let <span class="math inline">\(p = (\tfrac{1}{2}, \tfrac{1}{4}, \tfrac{1}{4})\)</span> and <span class="math inline">\(q = (\tfrac{1}{4}, \tfrac{1}{2}, \tfrac{1}{4})\)</span> be the <a href="random-variables.html#def-pmf">probability mass functions</a> of <a href="divergences.html#exm-tv-distance-three-outcomes">Example: Total variation distance between two mass functions on three outcomes</a>, whose <a href="divergences.html#def-tv-distance">total variation distance</a> is <span class="math inline">\(\tfrac{1}{4}\)</span>.</p>
+<p>Find a <a href="#/def-coupling">coupling</a> of <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> in which <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> differ with <a href="probability-basics.html#def-probability">probability</a> <span class="math inline">\(\tfrac{1}{4}\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="sol-coupling-switch" class="proof solution">
+<p><span class="proof-title"><em>Solution 2</em>. </span></p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p and q are two probability mass functions, and X and Y are the two linked variables. -->
+<p>The value <span class="math inline">\(1\)</span> has too much <a href="probability-basics.html#def-probability">probability</a> under <span class="math inline">\(p\)</span>, and the value <span class="math inline">\(2\)</span> has too little, by <span class="math inline">\(\tfrac{1}{4}\)</span> each. Draw <span class="math inline">\(X\)</span> from <span class="math inline">\(p\)</span>. If <span class="math inline">\(X = 1\)</span>, flip a fair coin: let <span class="math inline">\(Y = 2\)</span> for heads, and let <span class="math inline">\(Y = 1\)</span> for tails. If <span class="math inline">\(X\)</span> is <span class="math inline">\(2\)</span> or <span class="math inline">\(3\)</span>, let <span class="math inline">\(Y = X\)</span>.</p>
+<p>Then <span class="math inline">\(Y\)</span> has the <a href="random-variables.html#def-pmf">probability mass function</a> <span class="math inline">\(q\)</span>:</p>
+<p><span id="eq-sol-coupling-switch"><span class="math display">\[
+\begin{aligned}
+{\Pr\mathopen{}\left(Y = 1\right)\mathclose{}} &amp;= \tfrac{1}{2} \cdot\tfrac{1}{2}
+&amp;&amp; \text{(} X = 1 \text{ and tails)} \\
+&amp;= \tfrac{1}{4}
+&amp;&amp; \text{(multiply)} \\
+{\Pr\mathopen{}\left(Y = 2\right)\mathclose{}} &amp;= \tfrac{1}{4} + \tfrac{1}{2} \cdot\tfrac{1}{2}
+&amp;&amp; \text{(} X = 2 \text{, or } X = 1 \text{ and heads)} \\
+&amp;= \tfrac{1}{2}
+&amp;&amp; \text{(add)} \\
+{\Pr\mathopen{}\left(Y = 3\right)\mathclose{}} &amp;= \tfrac{1}{4}
+&amp;&amp; \text{(} X = 3 \text{)}
+\end{aligned}
+\tag{6}\]</span></span></p>
+<p>The two variables differ only for <span class="math inline">\(X = 1\)</span> and heads, which has probability <span class="math inline">\(\tfrac{1}{2} \cdot\tfrac{1}{2} = \tfrac{1}{4}\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="thm-maximal-coupling" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 2 (The total variation distance is the smallest probability that two linked variables differ)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p and q are any two probability mass functions, X and Y are two linked variables, i and j are values, m is the smaller of the two probabilities of a value, and d is the distance. -->
+<p>Let <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> be <a href="random-variables.html#def-pmf">probability mass functions</a> on <span class="math inline">\({\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}\)</span>. The <a href="divergences.html#def-tv-distance">total variation distance</a> between <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum" class="cross-site-xref">smallest</a> <a href="probability-basics.html#def-probability">probability</a> that <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> differ, over all <a href="#/def-coupling">couplings</a> of <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> <span class="citation" data-cites="wikipedia_total_variation"><a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>:</p>
+<p><span id="eq-maximal-coupling"><span class="math display">\[
+{{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}} = \min_{\mathbb{P}_{X, Y} \in {\Pi\mathopen{}\left(p, q\right)\mathclose{}}} {\Pr\mathopen{}\left(X \ne Y\right)\mathclose{}}
+\tag{7}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span><a href="#/thm-coupling-inequality" class="quarto-xref">Theorem&nbsp;1</a> shows that no <a href="#/def-coupling">coupling</a> has a smaller <a href="probability-basics.html#def-probability">probability</a> that <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> differ than the <a href="divergences.html#def-tv-distance">total variation distance</a>. So it is enough to find one coupling in which <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> differ with probability <span class="math inline">\(d \stackrel{\text{def}}{=}{{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}}\)</span>.</p>
+<p>If <span class="math inline">\(d = 0\)</span>, then <span class="math inline">\(p = q\)</span> by <a href="divergences.html#thm-tv-distance-half-sum">Theorem: Total variation distance is half the sum of absolute differences</a>. Draw <span class="math inline">\(X\)</span> from <span class="math inline">\(p\)</span>, and let <span class="math inline">\(Y = X\)</span>. These two variables are a coupling of <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span>, and they differ with probability <span class="math inline">\(0\)</span>.</p>
+<p>Now let <span class="math inline">\(d &gt; 0\)</span>. Let <span class="math inline">\(m_i \stackrel{\text{def}}{=}\min(p_i, q_i)\)</span> be the probability that <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> share at the value <span class="math inline">\(i\)</span>.</p>
+<p><strong>The shared probability.</strong> The smaller of two numbers is half of their <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> minus half of the <a href="https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-distance" class="cross-site-xref">distance</a> between them. Half of the sum of those distances is <span class="math inline">\(d\)</span>, by <a href="divergences.html#thm-tv-distance-half-sum">Theorem: Total variation distance is half the sum of absolute differences</a>:</p>
+<p><span id="eq-maximal-coupling-shared"><span class="math display">\[
+\begin{aligned}
+\sum_{i=1}^{K} m_i
+&amp;= \sum_{i=1}^{K} \tfrac{1}{2} \mathopen{}\left(p_i + q_i - \mathopen{}\left|p_i - q_i\right|\mathclose{}\right)\mathclose{}
+&amp;&amp; \text{(smaller of two numbers)} \\
+&amp;= \tfrac{1}{2} + \tfrac{1}{2} - \tfrac{1}{2} \sum_{i=1}^{K} \mathopen{}\left|p_i - q_i\right|\mathclose{}
+&amp;&amp; \text{(} p \text{ and } q \text{ add up to 1)} \\
+&amp;= 1 - d
+&amp;&amp; \text{(half the sum is } d \text{)}
+\end{aligned}
+\tag{8}\]</span></span></p>
+<p><strong>The coupling.</strong> Keep the shared probability where <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> agree, and spread the rest over the values that still lack probability:</p>
+<p><span id="eq-maximal-coupling-joint"><span class="math display">\[
+{\Pr\mathopen{}\left(X = i, \ Y = j\right)\mathclose{}} \stackrel{\text{def}}{=}
+\begin{cases}
+m_i &amp; \text{if } i = j \\
+\dfrac{(p_i - m_i)(q_j - m_j)}{d} &amp; \text{if } i \ne j
+\end{cases}
+\tag{9}\]</span></span></p>
+<p>None of these numbers is negative.</p>
+<p><strong>The <a href="random-variables.html#def-distribution">distributions</a> of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>.</strong> For each <span class="math inline">\(i\)</span>, one of <span class="math inline">\(p_i - m_i\)</span> and <span class="math inline">\(q_i - m_i\)</span> is <span class="math inline">\(0\)</span>, so the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction" class="cross-site-xref">fraction</a> in <a href="#/eq-maximal-coupling-joint" class="quarto-xref">Equation&nbsp;9</a> is <span class="math inline">\(0\)</span> at <span class="math inline">\(j = i\)</span>. The sum below can therefore run over every <span class="math inline">\(j\)</span>:</p>
+<p><span id="eq-maximal-coupling-marginal"><span class="math display">\[
+\begin{aligned}
+{\Pr\mathopen{}\left(X = i\right)\mathclose{}}
+&amp;= m_i + \frac{p_i - m_i}{d} \sum_{j=1}^{K} (q_j - m_j)
+&amp;&amp; \text{(add over } j \text{)} \\
+&amp;= m_i + \frac{p_i - m_i}{d} \cdot\mathopen{}\left(1 - (1 - d)\right)\mathclose{}
+&amp;&amp; \text{(}\href{#eq-maximal-coupling-shared}{\text{Equation~8}}\text{)} \\
+&amp;= p_i
+&amp;&amp; \text{(cancel } d \text{)}
+\end{aligned}
+\tag{10}\]</span></span></p>
+<p>The same reasoning with <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> swapped shows that <span class="math inline">\(Y\)</span> has the <a href="random-variables.html#def-pmf">probability mass function</a> <span class="math inline">\(q\)</span>. So the numbers in <a href="#/eq-maximal-coupling-joint" class="quarto-xref">Equation&nbsp;9</a> add up to <span class="math inline">\(1\)</span>, and they are a coupling of <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span>.</p>
+<p><strong>How often <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> differ.</strong> They agree with probability <span class="math inline">\(\sum_{i=1}^{K} m_i = 1 - d\)</span>, so they differ with probability <span class="math inline">\(d\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-maximal-coupling" class="theorem example">
+<p><span class="theorem-title"><strong>Example 3 (A fair die passes for a loaded die on five rolls out of six)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p and q are the distributions of the two dice, X and Y are the two rolls. -->
+<p>Let <span class="math inline">\(p\)</span> be the <a href="random-variables.html#def-distribution">distribution</a> of a roll of a fair die. Let <span class="math inline">\(q\)</span> be the distribution of a roll of a loaded die, which shows <span class="math inline">\(6\)</span> with <a href="probability-basics.html#def-probability">probability</a> <span class="math inline">\(\tfrac{1}{3}\)</span> and each other face with probability <span class="math inline">\(\tfrac{2}{15}\)</span>. <a href="divergences.html#thm-tv-distance-half-sum">Theorem: Total variation distance is half the sum of absolute differences</a> gives the <a href="divergences.html#def-tv-distance">total variation distance</a>:</p>
+<p><span id="eq-exm-maximal-coupling"><span class="math display">\[
+\begin{aligned}
+{{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}}
+&amp;= \tfrac{1}{2} \mathopen{}\left(5 \cdot\mathopen{}\left|\tfrac{1}{6} - \tfrac{2}{15}\right|\mathclose{} + \mathopen{}\left|\tfrac{1}{6} - \tfrac{1}{3}\right|\mathclose{}\right)\mathclose{}
+&amp;&amp; \text{(half the sum)} \\
+&amp;= \tfrac{1}{2} \mathopen{}\left(5 \cdot\tfrac{1}{30} + \tfrac{1}{6}\right)\mathclose{}
+&amp;&amp; \text{(subtract)} \\
+&amp;= \tfrac{1}{6}
+&amp;&amp; \text{(add)}
+\end{aligned}
+\tag{11}\]</span></span></p>
+<p><a href="#/thm-maximal-coupling" class="quarto-xref">Theorem&nbsp;2</a> says that the two rolls can be linked so that they differ on only one roll in six. <a href="#/fig-maximal-coupling" class="quarto-xref">Figure&nbsp;2</a> shows that <a href="#/def-coupling">coupling</a>. It has a short recipe: roll the fair die, keep a <span class="math inline">\(6\)</span>, and turn any other face into a <span class="math inline">\(6\)</span> with probability <span class="math inline">\(\tfrac{1}{5}\)</span>.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a>face_names <span class="ot">&lt;-</span> <span class="fu">as.character</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>)</span>
+<span id="cb2-2"><a aria-label="2"></a></span>
+<span id="cb2-3"><a aria-label="3"></a>dice <span class="ot">&lt;-</span></span>
+<span id="cb2-4"><a aria-label="4"></a>  tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(</span>
+<span id="cb2-5"><a aria-label="5"></a>    <span class="at">fair =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>,</span>
+<span id="cb2-6"><a aria-label="6"></a>    <span class="at">loaded =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">6</span></span>
+<span id="cb2-7"><a aria-label="7"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb2-8"><a aria-label="8"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb2-9"><a aria-label="9"></a>    <span class="at">thirtieths =</span> dplyr<span class="sc">::</span><span class="fu">case_when</span>(</span>
+<span id="cb2-10"><a aria-label="10"></a>      fair <span class="sc">==</span> <span class="dv">6</span> <span class="sc">&amp;</span> loaded <span class="sc">==</span> <span class="dv">6</span> <span class="sc">~</span> <span class="dv">5</span>,</span>
+<span id="cb2-11"><a aria-label="11"></a>      fair <span class="sc">==</span> loaded <span class="sc">~</span> <span class="dv">4</span>,</span>
+<span id="cb2-12"><a aria-label="12"></a>      loaded <span class="sc">==</span> <span class="dv">6</span> <span class="sc">~</span> <span class="dv">1</span>,</span>
+<span id="cb2-13"><a aria-label="13"></a>      <span class="at">.default =</span> <span class="dv">0</span></span>
+<span id="cb2-14"><a aria-label="14"></a>    ),</span>
+<span id="cb2-15"><a aria-label="15"></a>    <span class="at">cell =</span> dplyr<span class="sc">::</span><span class="fu">if_else</span>(</span>
+<span id="cb2-16"><a aria-label="16"></a>      thirtieths <span class="sc">==</span> <span class="dv">0</span>,</span>
+<span id="cb2-17"><a aria-label="17"></a>      <span class="st">"0"</span>,</span>
+<span id="cb2-18"><a aria-label="18"></a>      <span class="fu">paste0</span>(thirtieths, <span class="st">"/30"</span>)</span>
+<span id="cb2-19"><a aria-label="19"></a>    ),</span>
+<span id="cb2-20"><a aria-label="20"></a>    <span class="at">fair =</span> <span class="fu">factor</span>(</span>
+<span id="cb2-21"><a aria-label="21"></a>      fair,</span>
+<span id="cb2-22"><a aria-label="22"></a>      <span class="at">levels =</span> <span class="fu">rev</span>(face_names)</span>
+<span id="cb2-23"><a aria-label="23"></a>    ),</span>
+<span id="cb2-24"><a aria-label="24"></a>    <span class="at">loaded =</span> <span class="fu">factor</span>(</span>
+<span id="cb2-25"><a aria-label="25"></a>      loaded,</span>
+<span id="cb2-26"><a aria-label="26"></a>      <span class="at">levels =</span> face_names</span>
+<span id="cb2-27"><a aria-label="27"></a>    )</span>
+<span id="cb2-28"><a aria-label="28"></a>  )</span>
+<span id="cb2-29"><a aria-label="29"></a></span>
+<span id="cb2-30"><a aria-label="30"></a>loaded_label <span class="ot">&lt;-</span> <span class="st">"Loaded die (Y)"</span></span>
+<span id="cb2-31"><a aria-label="31"></a>fair_label <span class="ot">&lt;-</span> <span class="st">"Fair die (X)"</span></span>
+<span id="cb2-32"><a aria-label="32"></a></span>
+<span id="cb2-33"><a aria-label="33"></a>dice_plot <span class="ot">&lt;-</span></span>
+<span id="cb2-34"><a aria-label="34"></a>  dice <span class="sc">|&gt;</span></span>
+<span id="cb2-35"><a aria-label="35"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb2-36"><a aria-label="36"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb2-37"><a aria-label="37"></a>    <span class="at">x =</span> loaded,</span>
+<span id="cb2-38"><a aria-label="38"></a>    <span class="at">y =</span> fair</span>
+<span id="cb2-39"><a aria-label="39"></a>  ) <span class="sc">+</span></span>
+<span id="cb2-40"><a aria-label="40"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_tile</span>(</span>
+<span id="cb2-41"><a aria-label="41"></a>    <span class="at">mapping =</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">fill =</span> thirtieths),</span>
+<span id="cb2-42"><a aria-label="42"></a>    <span class="at">color =</span> <span class="st">"white"</span>,</span>
+<span id="cb2-43"><a aria-label="43"></a>    <span class="at">linewidth =</span> <span class="dv">1</span></span>
+<span id="cb2-44"><a aria-label="44"></a>  ) <span class="sc">+</span></span>
+<span id="cb2-45"><a aria-label="45"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_text</span>(<span class="at">mapping =</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">label =</span> cell)) <span class="sc">+</span></span>
+<span id="cb2-46"><a aria-label="46"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_fill_gradient</span>(</span>
+<span id="cb2-47"><a aria-label="47"></a>    <span class="at">low =</span> <span class="st">"grey95"</span>,</span>
+<span id="cb2-48"><a aria-label="48"></a>    <span class="at">high =</span> <span class="st">"skyblue3"</span></span>
+<span id="cb2-49"><a aria-label="49"></a>  ) <span class="sc">+</span></span>
+<span id="cb2-50"><a aria-label="50"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb2-51"><a aria-label="51"></a>    <span class="at">x =</span> loaded_label,</span>
+<span id="cb2-52"><a aria-label="52"></a>    <span class="at">y =</span> fair_label</span>
+<span id="cb2-53"><a aria-label="53"></a>  ) <span class="sc">+</span></span>
+<span id="cb2-54"><a aria-label="54"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span>
+<span id="cb2-55"><a aria-label="55"></a></span>
+<span id="cb2-56"><a aria-label="56"></a><span class="fu">print</span>(dice_plot)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-maximal-coupling" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-maximal-coupling-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: <a href="joint-conditional.html#def-joint-pmf">Joint probabilities</a> of the two rolls in the <a href="#/def-coupling">coupling</a> that makes them differ least often.
+</figcaption><div aria-describedby="fig-maximal-coupling-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="wasserstein-distance_files/figure-html/unnamed-chunk-2-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Joint probabilities of the two rolls in the coupling that makes them differ least often."><img data-src="wasserstein-distance_files/figure-html/unnamed-chunk-2-1.png" alt="A table of six rows for the fair die and six columns for the loaded die. The cells on the diagonal are dark, with 4/30 for the faces 1 to 5 and 5/30 for 6. In the last column, the rows 1 to 5 have 1/30 each. All other cells are 0." width="480"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section id="sec-wasserstein-distance" class="slide level2" data-number="3"><h2>
+<span class="header-section-number">3</span> The Wasserstein distance of order 1</h2>
 </section><section class="slide level2"><div id="def-wasserstein-distance" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 2 (Wasserstein distance of order 1, earth mover’s distance)</strong></span> &nbsp;</p>
 <!-- wiktionary-link: allow: the two cited Wikipedia articles define both names -->
 <!-- check-literal-math-letters: ignore-file: p and q are any two distributions, and x and y are any two numbers -->
-<p>Let <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> be the <a href="random-variables.html#def-distribution">distributions</a> of two <a href="random-variables.html#def-random-variable">random variables</a> <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> with <span class="math inline">\({\mathbb{E}\mathopen{}\left[\mathopen{}\left|X\right|\mathclose{}\right]\mathclose{}} &lt; \infty\)</span> and <span class="math inline">\({\mathbb{E}\mathopen{}\left[\mathopen{}\left|Y\right|\mathclose{}\right]\mathclose{}} &lt; \infty\)</span>. The <strong>Wasserstein distance of order 1</strong>, or <strong>earth mover’s distance</strong>, between <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-infimum" class="cross-site-xref">infimum</a>, over their <a href="#/def-coupling">couplings</a>, of the <a href="expectation.html#def-expectation">expected</a> <a href="https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-distance" class="cross-site-xref">distance</a> between <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> <span class="citation" data-cites="wikipedia_wasserstein_metric wikipedia_earth_movers_distance arjovsky2017wasserstein"><a href="#/references" role="doc-biblioref" onclick="">[2]</a>, <a href="#/references" role="doc-biblioref" onclick="">[3]</a>, <a href="#/references" role="doc-biblioref" onclick="">[4, Sec. 2]</a></span>:</p>
+<p>Let <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> be the <a href="random-variables.html#def-distribution">distributions</a> of two <a href="random-variables.html#def-random-variable">random variables</a> <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> with <span class="math inline">\({\mathbb{E}\mathopen{}\left[\mathopen{}\left|X\right|\mathclose{}\right]\mathclose{}} &lt; \infty\)</span> and <span class="math inline">\({\mathbb{E}\mathopen{}\left[\mathopen{}\left|Y\right|\mathclose{}\right]\mathclose{}} &lt; \infty\)</span>. The <strong>Wasserstein distance of order 1</strong>, or <strong>earth mover’s distance</strong>, between <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-infimum" class="cross-site-xref">infimum</a>, over their <a href="#/def-coupling">couplings</a>, of the <a href="expectation.html#def-expectation">expected</a> <a href="https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-distance" class="cross-site-xref">distance</a> between <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> <span class="citation" data-cites="wikipedia_wasserstein_metric wikipedia_earth_movers_distance arjovsky2017wasserstein"><a href="#/references" role="doc-biblioref" onclick="">[3]</a>, <a href="#/references" role="doc-biblioref" onclick="">[4]</a>, <a href="#/references" role="doc-biblioref" onclick="">[5, Sec. 2]</a></span>:</p>
 <p><span id="eq-wasserstein-distance"><span class="math display">\[
 {W_{1}\mathopen{}\left(p, q\right)\mathclose{}} \stackrel{\text{def}}{=}\inf_{\mathbb{P}_{X, Y} \in {\Pi\mathopen{}\left(p, q\right)\mathclose{}}} {\mathbb{E}\mathopen{}\left[\mathopen{}\left|X - Y\right|\mathclose{}\right]\mathclose{}}
-\tag{2}\]</span></span></p>
+\tag{12}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-wasserstein-distance-coins" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2 (Wasserstein distance between a fair coin and a biased coin)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 4 (Wasserstein distance between a fair coin and a biased coin)</strong></span> &nbsp;</p>
 <!-- no-figure: @fig-coupling-coins shows both couplings -->
 <!-- check-literal-math-letters: ignore-file: p and q are any two distributions, and x and y are any two numbers -->
 <p>Continue <a href="#/exm-coupling-coins" class="quarto-xref">Example&nbsp;1</a>. Both flips are 0 or 1, so <span class="math inline">\(\mathopen{}\left|X - Y\right|\mathclose{}\)</span> is 1 when the flips differ and 0 when they agree, and its <a href="expectation.html#def-expectation">expectation</a> is the <a href="probability-basics.html#def-probability">probability</a> that they differ. From <a href="#/fig-coupling-coins" class="quarto-xref">Figure&nbsp;1</a>, that probability is:</p>
@@ -448,28 +684,22 @@ Figure&nbsp;1: Two couplings of the fair coin and the biased coin. Each cell sho
 <strong>Most overlap:</strong> <span class="math inline">\(0.4 + 0 = 0.4\)</span>
 </li>
 </ul>
-<p>No <a href="#/def-coupling">coupling</a> does better:</p>
+<p>No <a href="#/def-coupling">coupling</a> does better, by <a href="#/thm-coupling-inequality" class="quarto-xref">Theorem&nbsp;1</a>. The <a href="divergences.html#def-tv-distance">total variation distance</a> between the two coins is <span class="math inline">\(0.4\)</span>, as <a href="divergences.html#exm-tv-distance-coins">Example: Total variation distance between two coins</a> shows:</p>
 <p><span id="eq-wasserstein-distance-coins"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[\mathopen{}\left|X - Y\right|\mathclose{}\right]\mathclose{}}
 &amp;= \mathbb{P}(X \ne Y)
 &amp;&amp; \text{(both are 0 or 1)} \\
-&amp;\ge \mathbb{P}(Y = 1, X = 0)
-&amp;&amp; \text{(one of the two ways to differ)} \\
-&amp;= \mathbb{P}(Y = 1) - \mathbb{P}(Y = 1, X = 1)
-&amp;&amp; \text{(additivity)} \\
-&amp;\ge \mathbb{P}(Y = 1) - \mathbb{P}(X = 1)
-&amp;&amp; \text{(} \mathbb{P}(Y = 1, X = 1) \le \mathbb{P}(X = 1) \text{)} \\
-&amp;= \tfrac{9}{10} - \tfrac{1}{2}
-&amp;&amp; \text{(the marginals are } q \text{ and } p \text{)} \\
-&amp;= \tfrac{4}{10}
-&amp;&amp; \text{(subtract)}
+&amp;\ge {{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}}
+&amp;&amp; \text{(coupling inequality)} \\
+&amp;= 0.4
+&amp;&amp; \text{(the two coins)}
 \end{aligned}
-\tag{3}\]</span></span></p>
-<p>So the <a href="#/def-wasserstein-distance">Wasserstein distance</a> is <span class="math inline">\({W_{1}\mathopen{}\left(p, q\right)\mathclose{}} = 0.4\)</span>.</p>
+\tag{13}\]</span></span></p>
+<p>The coupling with the most overlap has exactly this probability, so the <a href="#/def-wasserstein-distance">Wasserstein distance</a> is <span class="math inline">\({W_{1}\mathopen{}\left(p, q\right)\mathclose{}} = 0.4\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-wasserstein-distance-shift" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 1 (Wasserstein distance between a coin and the same coin moved by 3)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 3 (Wasserstein distance between a coin and the same coin moved by 3)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file: p and q are any two distributions, and x and y are any two numbers -->
 <p>Let <span class="math inline">\(p\)</span> be the <a href="random-variables.html#def-distribution">distribution</a> that gives <a href="probability-basics.html#def-probability">probability</a> <span class="math inline">\(\tfrac{1}{2}\)</span> to each of 0 and 1, and let <span class="math inline">\(q\)</span> be the distribution that gives probability <span class="math inline">\(\tfrac{1}{2}\)</span> to each of 3 and 4.</p>
 <div class="callout callout-tip callout-titled callout-style-default">
@@ -488,7 +718,7 @@ Figure&nbsp;1: Two couplings of the fair coin and the biased coin. Each cell sho
 <p>Find the <a href="#/def-wasserstein-distance">Wasserstein distance</a> <span class="math inline">\({W_{1}\mathopen{}\left(p, q\right)\mathclose{}}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-wasserstein-distance-shift" class="proof solution">
-<p><span class="proof-title"><em>Solution 1</em>. </span></p>
+<p><span class="proof-title"><em>Solution 3</em>. </span></p>
 <!-- check-literal-math-letters: ignore-file: p and q are any two distributions, and x and y are any two numbers -->
 <p>One <a href="#/def-coupling">coupling</a> moves each value of <span class="math inline">\(X\)</span> up by 3: <span class="math inline">\(Y = X + 3\)</span>. Its <a href="expectation.html#def-expectation">expected</a> <a href="https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-distance" class="cross-site-xref">distance</a> is <span class="math inline">\({\mathbb{E}\mathopen{}\left[\mathopen{}\left|X - Y\right|\mathclose{}\right]\mathclose{}} = 3\)</span>, so the <a href="#/def-wasserstein-distance">Wasserstein distance</a> is at most 3.</p>
 <p>The distance is also at least 3, because every coupling satisfies:</p>
@@ -504,16 +734,16 @@ Figure&nbsp;1: Two couplings of the fair coin and the biased coin. Each cell sho
 &amp;= 3
 &amp;&amp; \text{(subtract)}
 \end{aligned}
-\tag{4}\]</span></span></p>
+\tag{14}\]</span></span></p>
 <p>So <span class="math inline">\({W_{1}\mathopen{}\left(p, q\right)\mathclose{}} = 3\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="thm-wasserstein-distance-shift" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 1 (Adding a constant to a random variable moves its distribution by the size of the constant)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Theorem 3 (Adding a constant to a random variable moves its distribution by the size of the constant)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file: p and q are any two distributions, and x and y are any two numbers -->
 <p>Let <span class="math inline">\(X\)</span> be a <a href="random-variables.html#def-random-variable">random variable</a> whose <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value" class="cross-site-xref">absolute value</a> has a finite mean, <span class="math inline">\({\mathbb{E}\mathopen{}\left[\mathopen{}\left|X\right|\mathclose{}\right]\mathclose{}} &lt; \infty\)</span>. <!-- check-term-links: allow: "finite" here describes a number, not a set --> Let <span class="math inline">\(c\)</span> be a <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">real number</a>. The <a href="#/def-wasserstein-distance">Wasserstein distance</a> between the <a href="random-variables.html#def-distribution">distribution</a> of <span class="math inline">\(X\)</span> and the distribution of <span class="math inline">\(X + c\)</span> is the absolute value of <span class="math inline">\(c\)</span>:</p>
 <p><span id="eq-wasserstein-distance-shift"><span class="math display">\[
 {W_{1}\mathopen{}\left(\mathbb{P}_X, \mathbb{P}_{X + c}\right)\mathclose{}} = \mathopen{}\left|c\right|\mathclose{}
-\tag{5}\]</span></span></p>
+\tag{15}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><em>At most <span class="math inline">\(\mathopen{}\left|c\right|\mathclose{}\)</span>.</em> The <a href="joint-conditional.html#def-joint-distribution">joint distribution</a> of <span class="math inline">\(X\)</span> and <span class="math inline">\(X + c\)</span> is a <a href="#/def-coupling">coupling</a> of the two <a href="random-variables.html#def-distribution">distributions</a>, and its <a href="expectation.html#def-expectation">expected</a> <a href="https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-distance" class="cross-site-xref">distance</a> is <span class="math inline">\({\mathbb{E}\mathopen{}\left[\mathopen{}\left|X - (X + c)\right|\mathclose{}\right]\mathclose{}} = \mathopen{}\left|c\right|\mathclose{}\)</span>.</p>
@@ -532,67 +762,67 @@ Figure&nbsp;1: Two couplings of the fair coin and the biased coin. Each cell sho
 &amp;= \mathopen{}\left|c\right|\mathclose{}
 &amp;&amp; \text{(subtract)}
 \end{aligned}
-\tag{6}\]</span></span></p>
+\tag{16}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-wasserstein-distance-shift" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3 (Two point masses that move apart)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 5 (Two point masses that move apart)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file: p and q are any two distributions, and x and y are any two numbers -->
-<p>Let <span class="math inline">\(p\)</span> be the <a href="point-masses.html#def-point-mass">point mass</a> at 1, and let <span class="math inline">\(q\)</span> be the point mass at <span class="math inline">\(k\)</span>, for <span class="math inline">\(k\)</span> from 1 to 10. Since <span class="math inline">\(k = 1 + (k - 1)\)</span>, <a href="#/thm-wasserstein-distance-shift" class="quarto-xref">Theorem&nbsp;1</a> gives <span class="math inline">\({W_{1}\mathopen{}\left(p, q\right)\mathclose{}} = k - 1\)</span>, which grows as the point masses move apart.</p>
-<p>For every <span class="math inline">\(k \ne 1\)</span>, the <a href="probability-basics.html#def-event">event</a> <span class="math inline">\({\mathopen{}\left\{1\right\}\mathclose{}}\)</span> has <a href="probability-basics.html#def-probability">probability</a> 1 under <span class="math inline">\(p\)</span> and 0 under <span class="math inline">\(q\)</span>, so the <a href="divergences.html#def-tv-distance">total variation distance</a> is <span class="math inline">\({{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}} = 1\)</span>, however far apart the point masses are. <a href="#/fig-wasserstein-distance-shift" class="quarto-xref">Figure&nbsp;2</a> draws both.</p>
+<p>Let <span class="math inline">\(p\)</span> be the <a href="point-masses.html#def-point-mass">point mass</a> at 1, and let <span class="math inline">\(q\)</span> be the point mass at <span class="math inline">\(k\)</span>, for <span class="math inline">\(k\)</span> from 1 to 10. Since <span class="math inline">\(k = 1 + (k - 1)\)</span>, <a href="#/thm-wasserstein-distance-shift" class="quarto-xref">Theorem&nbsp;3</a> gives <span class="math inline">\({W_{1}\mathopen{}\left(p, q\right)\mathclose{}} = k - 1\)</span>, which grows as the point masses move apart.</p>
+<p>For every <span class="math inline">\(k \ne 1\)</span>, the <a href="probability-basics.html#def-event">event</a> <span class="math inline">\({\mathopen{}\left\{1\right\}\mathclose{}}\)</span> has <a href="probability-basics.html#def-probability">probability</a> 1 under <span class="math inline">\(p\)</span> and 0 under <span class="math inline">\(q\)</span>, so the <a href="divergences.html#def-tv-distance">total variation distance</a> is <span class="math inline">\({{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}} = 1\)</span>, however far apart the point masses are. <a href="#/fig-wasserstein-distance-shift" class="quarto-xref">Figure&nbsp;3</a> draws both.</p>
 <div class="cell">
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a>wd_places <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="st">`</span><span class="at">place of the second point mass, k</span><span class="st">`</span> <span class="ot">=</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>) <span class="sc">|&gt;</span></span>
-<span id="cb2-2"><a aria-label="2"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
-<span id="cb2-3"><a aria-label="3"></a>    <span class="at">Wasserstein =</span> <span class="st">`</span><span class="at">place of the second point mass, k</span><span class="st">`</span> <span class="sc">-</span> <span class="dv">1</span>,</span>
-<span id="cb2-4"><a aria-label="4"></a>    <span class="st">`</span><span class="at">total variation</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">pmin</span>(Wasserstein, <span class="dv">1</span>)</span>
-<span id="cb2-5"><a aria-label="5"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb2-6"><a aria-label="6"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(</span>
-<span id="cb2-7"><a aria-label="7"></a>    <span class="sc">-</span><span class="st">`</span><span class="at">place of the second point mass, k</span><span class="st">`</span>,</span>
-<span id="cb2-8"><a aria-label="8"></a>    <span class="at">names_to =</span> <span class="st">"Distance"</span>,</span>
-<span id="cb2-9"><a aria-label="9"></a>    <span class="at">values_to =</span> <span class="st">"distance"</span></span>
-<span id="cb2-10"><a aria-label="10"></a>  )</span>
-<span id="cb2-11"><a aria-label="11"></a></span>
-<span id="cb2-12"><a aria-label="12"></a>wd_places <span class="sc">|&gt;</span></span>
-<span id="cb2-13"><a aria-label="13"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb2-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
-<span id="cb2-15"><a aria-label="15"></a>    <span class="at">x =</span> <span class="st">`</span><span class="at">place of the second point mass, k</span><span class="st">`</span>,</span>
-<span id="cb2-16"><a aria-label="16"></a>    <span class="at">y =</span> distance,</span>
-<span id="cb2-17"><a aria-label="17"></a>    <span class="at">color =</span> Distance,</span>
-<span id="cb2-18"><a aria-label="18"></a>    <span class="at">shape =</span> Distance</span>
-<span id="cb2-19"><a aria-label="19"></a>  ) <span class="sc">+</span></span>
-<span id="cb2-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
-<span id="cb2-21"><a aria-label="21"></a>  <span class="co"># every k and every distance is a whole number, so are the ticks</span></span>
-<span id="cb2-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_x_continuous</span>(</span>
-<span id="cb2-23"><a aria-label="23"></a>    <span class="at">breaks =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span> <span class="co"># check-unexplained-choices: allow</span></span>
-<span id="cb2-24"><a aria-label="24"></a>  ) <span class="sc">+</span></span>
-<span id="cb2-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_y_continuous</span>(</span>
-<span id="cb2-26"><a aria-label="26"></a>    <span class="at">breaks =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">9</span> <span class="co"># check-unexplained-choices: allow</span></span>
-<span id="cb2-27"><a aria-label="27"></a>  ) <span class="sc">+</span></span>
-<span id="cb2-28"><a aria-label="28"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">color =</span> <span class="cn">NULL</span>, <span class="at">shape =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
-<span id="cb2-29"><a aria-label="29"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>wd_places <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="st">`</span><span class="at">place of the second point mass, k</span><span class="st">`</span> <span class="ot">=</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>) <span class="sc">|&gt;</span></span>
+<span id="cb3-2"><a aria-label="2"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb3-3"><a aria-label="3"></a>    <span class="at">Wasserstein =</span> <span class="st">`</span><span class="at">place of the second point mass, k</span><span class="st">`</span> <span class="sc">-</span> <span class="dv">1</span>,</span>
+<span id="cb3-4"><a aria-label="4"></a>    <span class="st">`</span><span class="at">total variation</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">pmin</span>(Wasserstein, <span class="dv">1</span>)</span>
+<span id="cb3-5"><a aria-label="5"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb3-6"><a aria-label="6"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(</span>
+<span id="cb3-7"><a aria-label="7"></a>    <span class="sc">-</span><span class="st">`</span><span class="at">place of the second point mass, k</span><span class="st">`</span>,</span>
+<span id="cb3-8"><a aria-label="8"></a>    <span class="at">names_to =</span> <span class="st">"Distance"</span>,</span>
+<span id="cb3-9"><a aria-label="9"></a>    <span class="at">values_to =</span> <span class="st">"distance"</span></span>
+<span id="cb3-10"><a aria-label="10"></a>  )</span>
+<span id="cb3-11"><a aria-label="11"></a></span>
+<span id="cb3-12"><a aria-label="12"></a>wd_places <span class="sc">|&gt;</span></span>
+<span id="cb3-13"><a aria-label="13"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb3-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb3-15"><a aria-label="15"></a>    <span class="at">x =</span> <span class="st">`</span><span class="at">place of the second point mass, k</span><span class="st">`</span>,</span>
+<span id="cb3-16"><a aria-label="16"></a>    <span class="at">y =</span> distance,</span>
+<span id="cb3-17"><a aria-label="17"></a>    <span class="at">color =</span> Distance,</span>
+<span id="cb3-18"><a aria-label="18"></a>    <span class="at">shape =</span> Distance</span>
+<span id="cb3-19"><a aria-label="19"></a>  ) <span class="sc">+</span></span>
+<span id="cb3-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb3-21"><a aria-label="21"></a>  <span class="co"># every k and every distance is a whole number, so are the ticks</span></span>
+<span id="cb3-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_x_continuous</span>(</span>
+<span id="cb3-23"><a aria-label="23"></a>    <span class="at">breaks =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span> <span class="co"># check-unexplained-choices: allow</span></span>
+<span id="cb3-24"><a aria-label="24"></a>  ) <span class="sc">+</span></span>
+<span id="cb3-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_y_continuous</span>(</span>
+<span id="cb3-26"><a aria-label="26"></a>    <span class="at">breaks =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">9</span> <span class="co"># check-unexplained-choices: allow</span></span>
+<span id="cb3-27"><a aria-label="27"></a>  ) <span class="sc">+</span></span>
+<span id="cb3-28"><a aria-label="28"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">color =</span> <span class="cn">NULL</span>, <span class="at">shape =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb3-29"><a aria-label="29"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div id="fig-wasserstein-distance-shift" class="quarto-float quarto-figure quarto-figure-center" alt="Two sets of points against k from 1 to 10, both 0 at k = 1. The Wasserstein distance rises along a straight line to 9. The total variation distance is 1 from k = 2 on.">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-wasserstein-distance-shift-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2: Two distances between a point mass at 1 and a point mass at k. The Wasserstein distance grows with the gap between the point masses. The total variation distance jumps to 1 and stays there.
+Figure&nbsp;3: Two distances between a point mass at 1 and a point mass at k. The Wasserstein distance grows with the gap between the point masses. The total variation distance jumps to 1 and stays there.
 </figcaption><div aria-describedby="fig-wasserstein-distance-shift-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="wasserstein-distance_files/figure-html/fig-wasserstein-distance-shift-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Two distances between a point mass at 1 and a point mass at k. The Wasserstein distance grows with the gap between the point masses. The total variation distance jumps to 1 and stays there."><img data-src="wasserstein-distance_files/figure-html/fig-wasserstein-distance-shift-1.png" alt="Two sets of points against k from 1 to 10, both 0 at k = 1. The Wasserstein distance rises along a straight line to 9. The total variation distance is 1 from k = 2 on." width="672"></a>
+<a href="wasserstein-distance_files/figure-html/fig-wasserstein-distance-shift-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Two distances between a point mass at 1 and a point mass at k. The Wasserstein distance grows with the gap between the point masses. The total variation distance jumps to 1 and stays there."><img data-src="wasserstein-distance_files/figure-html/fig-wasserstein-distance-shift-1.png" alt="Two sets of points against k from 1 to 10, both 0 at k = 1. The Wasserstein distance rises along a straight line to 9. The total variation distance is 1 from k = 2 on." width="672"></a>
 </div>
 </figure>
 </div>
 </div>
 </div>
 </div>
-</section><section id="sec-wasserstein-distance-cdf" class="slide level2" data-number="3"><h2>
-<span class="header-section-number">3</span> Computing the distance from the CDFs</h2>
+</section><section id="sec-wasserstein-distance-cdf" class="slide level2" data-number="4"><h2>
+<span class="header-section-number">4</span> Computing the distance from the CDFs</h2>
 </section><section class="slide level2"><p>The <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-infimum" class="cross-site-xref">infimum</a> over all <a href="#/def-coupling">couplings</a> is hard to compute from its <a href="https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition" class="cross-site-xref">definition</a>. For <a href="random-variables.html#def-distribution">distributions</a> on <span class="math inline">\(\mathbb{R}\)</span>, the two <a href="cumulative-distributions.html#def-cdf">CDFs</a> give it directly.</p>
 <div id="exr-wasserstein-distance-cdf" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 2 (Area between the CDFs of two coins)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 4 (Area between the CDFs of two coins)</strong></span> &nbsp;</p>
 <!-- no-figure: the CDFs of two coins are steps at 0 and 1, and the next example draws a pair of CDFs -->
 <!-- check-literal-math-letters: ignore-file: p and q are any two distributions, and x and y are any two numbers -->
 <p>Take the two coins of <a href="#/exm-coupling-coins" class="quarto-xref">Example&nbsp;1</a>, and let <span class="math inline">\(\mathbb{F}_p\)</span> and <span class="math inline">\(\mathbb{F}_q\)</span> be the <a href="cumulative-distributions.html#def-cdf">CDFs</a> of <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span>.</p>
 <p>Calculate the area between them, <span class="math inline">\(\int_{\mathbb{R}} \mathopen{}\left|\mathbb{F}_p(t) - \mathbb{F}_q(t)\right|\mathclose{} \, dt\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-wasserstein-distance-cdf" class="proof solution">
-<p><span class="proof-title"><em>Solution 2</em>. </span></p>
+<p><span class="proof-title"><em>Solution 4</em>. </span></p>
 <!-- check-literal-math-letters: ignore-file: p and q are any two distributions, and x and y are any two numbers -->
 <p>For <span class="math inline">\(t &lt; 0\)</span>, both <a href="cumulative-distributions.html#def-cdf">CDFs</a> are 0, and for <span class="math inline">\(t \ge 1\)</span>, both are 1. In between, each CDF is the <a href="probability-basics.html#def-probability">probability</a> of tails: <span class="math inline">\(\mathbb{F}_p(t) = \tfrac{1}{2}\)</span> and <span class="math inline">\(\mathbb{F}_q(t) = \tfrac{1}{10}\)</span>. So:</p>
 <p><span id="eq-wasserstein-distance-cdf-coins"><span class="math display">\[
@@ -603,16 +833,16 @@ Figure&nbsp;2: Two distances between a point mass at 1 and a point mass at k. Th
 &amp;= 0.4
 &amp;&amp; \text{(integral of a constant)}
 \end{aligned}
-\tag{7}\]</span></span></p>
-<p>This area equals the <a href="#/def-wasserstein-distance">Wasserstein distance</a> that <a href="#/exm-wasserstein-distance-coins" class="quarto-xref">Example&nbsp;2</a> found.</p>
+\tag{17}\]</span></span></p>
+<p>This area equals the <a href="#/def-wasserstein-distance">Wasserstein distance</a> that <a href="#/exm-wasserstein-distance-coins" class="quarto-xref">Example&nbsp;4</a> found.</p>
 </div>
 </section><section class="slide level2"><div id="thm-wasserstein-distance-cdf" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 2 (The Wasserstein distance is the area between the two CDFs)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Theorem 4 (The Wasserstein distance is the area between the two CDFs)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file: p and q are any two distributions, and x and y are any two numbers -->
-<p>Let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> be two <a href="random-variables.html#def-random-variable">random variables</a> whose <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value" class="cross-site-xref">absolute values</a> have finite means (<span class="math inline">\({\mathbb{E}\mathopen{}\left[\mathopen{}\left|X\right|\mathclose{}\right]\mathclose{}} &lt; \infty\)</span> and <span class="math inline">\({\mathbb{E}\mathopen{}\left[\mathopen{}\left|Y\right|\mathclose{}\right]\mathclose{}} &lt; \infty\)</span>). <!-- check-term-links: allow: "finite" here describes a number, not a set --> Let <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> be their <a href="random-variables.html#def-distribution">distributions</a>, and let <span class="math inline">\(\mathbb{F}_p\)</span> and <span class="math inline">\(\mathbb{F}_q\)</span> be their <a href="cumulative-distributions.html#def-cdf">CDFs</a>. The <a href="#/def-wasserstein-distance">Wasserstein distance</a> between <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> is the area between <span class="math inline">\(\mathbb{F}_p\)</span> and <span class="math inline">\(\mathbb{F}_q\)</span> <span class="citation" data-cites="peyre2019computational"><a href="#/references" role="doc-biblioref" onclick="">[5]</a>, Remark 2.30</span>:</p>
+<p>Let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> be two <a href="random-variables.html#def-random-variable">random variables</a> whose <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value" class="cross-site-xref">absolute values</a> have finite means (<span class="math inline">\({\mathbb{E}\mathopen{}\left[\mathopen{}\left|X\right|\mathclose{}\right]\mathclose{}} &lt; \infty\)</span> and <span class="math inline">\({\mathbb{E}\mathopen{}\left[\mathopen{}\left|Y\right|\mathclose{}\right]\mathclose{}} &lt; \infty\)</span>). <!-- check-term-links: allow: "finite" here describes a number, not a set --> Let <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> be their <a href="random-variables.html#def-distribution">distributions</a>, and let <span class="math inline">\(\mathbb{F}_p\)</span> and <span class="math inline">\(\mathbb{F}_q\)</span> be their <a href="cumulative-distributions.html#def-cdf">CDFs</a>. The <a href="#/def-wasserstein-distance">Wasserstein distance</a> between <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> is the area between <span class="math inline">\(\mathbb{F}_p\)</span> and <span class="math inline">\(\mathbb{F}_q\)</span> <span class="citation" data-cites="peyre2019computational"><a href="#/references" role="doc-biblioref" onclick="">[6]</a>, Remark 2.30</span>:</p>
 <p><span id="eq-wasserstein-distance-cdf"><span class="math display">\[
 {W_{1}\mathopen{}\left(p, q\right)\mathclose{}} = \int_{\mathbb{R}} \mathopen{}\left|\mathbb{F}_p(t) - \mathbb{F}_q(t)\right|\mathclose{} \, dt
-\tag{8}\]</span></span></p>
+\tag{18}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span></p>
@@ -621,13 +851,13 @@ Figure&nbsp;2: Two distances between a point mass at 1 and a point mass at k. Th
 <p><em>The <a href="https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-distance" class="cross-site-xref">distance</a> as an <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral" class="cross-site-xref">integral</a>.</em> The indicators of <span class="math inline">\(x \le t\)</span> and <span class="math inline">\(y \le t\)</span> differ <a href="https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff" class="cross-site-xref">exactly when</a> <span class="math inline">\(t\)</span> is at least the smaller of <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> and less than the larger, an <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval" class="cross-site-xref">interval</a> of length <span class="math inline">\(\mathopen{}\left|x - y\right|\mathclose{}\)</span>, so:</p>
 <p><span id="eq-wasserstein-distance-cdf-indicators"><span class="math display">\[
 \mathopen{}\left|x - y\right|\mathclose{} = \int_{\mathbb{R}} \mathopen{}\left|{\mathbb{1}\mathopen{}\left(x \le t\right)\mathclose{}} - {\mathbb{1}\mathopen{}\left(y \le t\right)\mathclose{}}\right|\mathclose{} \, dt
-\tag{9}\]</span></span></p>
+\tag{19}\]</span></span></p>
 <p><em>At least the area.</em> Take any <a href="#/def-coupling">coupling</a> of <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span>. The second line uses <a href="fubini-tonelli.html#thm-fubini-tonelli-measure">Theorem: Fubini–Tonelli theorem, measure-theoretic form</a>, and the third uses <a href="expectation.html#thm-abs-expectation">Theorem: The absolute value of an expectation is at most the expectation of the absolute value</a>:</p>
 <p><span id="eq-wasserstein-distance-cdf-lower"><span class="math display">\[
 \begin{aligned}
 &amp;{\mathbb{E}\mathopen{}\left[\mathopen{}\left|X - Y\right|\mathclose{}\right]\mathclose{}} \\
 &amp;= {\mathbb{E}\mathopen{}\left[\int_{\mathbb{R}} \mathopen{}\left|{\mathbb{1}\mathopen{}\left(X \le t\right)\mathclose{}} - {\mathbb{1}\mathopen{}\left(Y \le t\right)\mathclose{}}\right|\mathclose{} \, dt\right]\mathclose{}}
-&amp;&amp; \text{(}\href{#eq-wasserstein-distance-cdf-indicators}{\text{Equation~9}}\text{)} \\
+&amp;&amp; \text{(}\href{#eq-wasserstein-distance-cdf-indicators}{\text{Equation~19}}\text{)} \\
 &amp;= \int_{\mathbb{R}} {\mathbb{E}\mathopen{}\left[\mathopen{}\left|{\mathbb{1}\mathopen{}\left(X \le t\right)\mathclose{}} - {\mathbb{1}\mathopen{}\left(Y \le t\right)\mathclose{}}\right|\mathclose{}\right]\mathclose{}} \, dt
 &amp;&amp; \text{(Tonelli)} \\
 &amp;\ge \int_{\mathbb{R}} \mathopen{}\left|{\mathbb{E}\mathopen{}\left[{\mathbb{1}\mathopen{}\left(X \le t\right)\mathclose{}} - {\mathbb{1}\mathopen{}\left(Y \le t\right)\mathclose{}}\right]\mathclose{}}\right|\mathclose{} \, dt
@@ -637,7 +867,7 @@ Figure&nbsp;2: Two distances between a point mass at 1 and a point mass at k. Th
 &amp;= \int_{\mathbb{R}} \mathopen{}\left|\mathbb{F}_p(t) - \mathbb{F}_q(t)\right|\mathclose{} \, dt
 &amp;&amp; \text{(CDFs)}
 \end{aligned}
-\tag{10}\]</span></span></p>
+\tag{20}\]</span></span></p>
 <p><em>A coupling that attains the area.</em> Let <span class="math inline">\(U\)</span> be <a href="random-variables.html#def-uniform">uniform</a> on <span class="math inline">\((0, 1)\)</span>, and let <span class="math inline">\(X = \inf {{\mathopen{}\left\{s : \mathbb{F}_p(s) \ge U\right\}\mathclose{}}}\)</span> and <span class="math inline">\(Y = \inf {{\mathopen{}\left\{s : \mathbb{F}_q(s) \ge U\right\}\mathclose{}}}\)</span>, the <a href="cumulative-distributions.html#def-quantile-function">quantile functions</a> of <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> at the same <span class="math inline">\(U\)</span>.</p>
 <p>First, the <a href="probability-basics.html#def-event">event</a> <span class="math inline">\(X \le t\)</span> is the event <span class="math inline">\(U \le \mathbb{F}_p(t)\)</span>. The <a href="cumulative-distributions.html#def-cdf">CDF</a> <span class="math inline">\(\mathbb{F}_p\)</span> is <a href="cumulative-distributions.html#thm-cdf-properties">non-decreasing</a>, so <span class="math inline">\({{\mathopen{}\left\{s : \mathbb{F}_p(s) \ge U\right\}\mathclose{}}}\)</span> is an interval that extends to <span class="math inline">\(\infty\)</span>. It contains its left end <span class="math inline">\(X\)</span>, because <span class="math inline">\(\mathbb{F}_p(s + 1/n)\)</span> decreases to <span class="math inline">\(\mathbb{F}_p(s)\)</span> at every <span class="math inline">\(s\)</span> as <span class="math inline">\(n\)</span> grows: their <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference" class="cross-site-xref">difference</a> is the <a href="probability-basics.html#def-probability">probability</a> of <span class="math inline">\((s, s + 1/n]\)</span>, and these intervals decrease to the <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-empty-set" class="cross-site-xref">empty set</a>, so <a href="probability-basics.html#thm-continuity-probability">Theorem: Continuity of probability</a> applies. Hence <span class="math inline">\(t\)</span> is in the interval exactly when <span class="math inline">\(X \le t\)</span>.</p>
 <p>It follows that:</p>
@@ -649,14 +879,14 @@ Figure&nbsp;2: Two distances between a point mass at 1 and a point mass at k. Th
 &amp;= \mathbb{F}_p(t)
 &amp;&amp; \text{(} U \text{ is uniform)}
 \end{aligned}
-\tag{11}\]</span></span></p>
+\tag{21}\]</span></span></p>
 <p>So <span class="math inline">\(X\)</span> has the <a href="random-variables.html#def-distribution">distribution</a> <span class="math inline">\(p\)</span> by <a href="cumulative-distributions.html#thm-cdf-characterizes">Theorem: The CDF determines the distribution</a>. The same reasoning with <span class="math inline">\(\mathbb{F}_q\)</span> in place of <span class="math inline">\(\mathbb{F}_p\)</span> shows that <span class="math inline">\(Y\)</span> has the distribution <span class="math inline">\(q\)</span>. The <a href="https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair" class="cross-site-xref">pair</a> is therefore a <a href="#/def-coupling">coupling</a>.</p>
-<p>For a fixed <span class="math inline">\(t\)</span>, suppose <span class="math inline">\(\mathbb{F}_p(t) \ge \mathbb{F}_q(t)\)</span>. Then <span class="math inline">\(U \le \mathbb{F}_q(t)\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-implies" class="cross-site-xref">implies</a> <span class="math inline">\(U \le \mathbb{F}_p(t)\)</span>, so <span class="math inline">\({\mathbb{1}\mathopen{}\left(X \le t\right)\mathclose{}} - {\mathbb{1}\mathopen{}\left(Y \le t\right)\mathclose{}} \ge 0\)</span> for every value of <span class="math inline">\(U\)</span>. If <span class="math inline">\(\mathbb{F}_p(t) &lt; \mathbb{F}_q(t)\)</span>, the difference is <span class="math inline">\(\le 0\)</span> for every value of <span class="math inline">\(U\)</span>. Either way the difference never changes sign, so its mean <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value" class="cross-site-xref">absolute value</a> equals the absolute value of its mean, and the <a href="https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality" class="cross-site-xref">inequality</a> in <a href="#/eq-wasserstein-distance-cdf-lower" class="quarto-xref">Equation&nbsp;10</a> is an equality.</p>
+<p>For a fixed <span class="math inline">\(t\)</span>, suppose <span class="math inline">\(\mathbb{F}_p(t) \ge \mathbb{F}_q(t)\)</span>. Then <span class="math inline">\(U \le \mathbb{F}_q(t)\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-implies" class="cross-site-xref">implies</a> <span class="math inline">\(U \le \mathbb{F}_p(t)\)</span>, so <span class="math inline">\({\mathbb{1}\mathopen{}\left(X \le t\right)\mathclose{}} - {\mathbb{1}\mathopen{}\left(Y \le t\right)\mathclose{}} \ge 0\)</span> for every value of <span class="math inline">\(U\)</span>. If <span class="math inline">\(\mathbb{F}_p(t) &lt; \mathbb{F}_q(t)\)</span>, the difference is <span class="math inline">\(\le 0\)</span> for every value of <span class="math inline">\(U\)</span>. Either way the difference never changes sign, so its mean <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value" class="cross-site-xref">absolute value</a> equals the absolute value of its mean, and the <a href="https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality" class="cross-site-xref">inequality</a> in <a href="#/eq-wasserstein-distance-cdf-lower" class="quarto-xref">Equation&nbsp;20</a> is an equality.</p>
 </div>
 </section><section class="slide level2"><div id="exm-wasserstein-distance-cdf" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4 (Wasserstein distance between two distributions on three values)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 6 (Wasserstein distance between two distributions on three values)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file: p and q are any two distributions, and x and y are any two numbers -->
-<p>Let <span class="math inline">\(p\)</span> give the values 0, 1, and 2 the <a href="probability-basics.html#def-probability">probabilities</a> <span class="math inline">\(\tfrac{1}{2}\)</span>, <span class="math inline">\(\tfrac{1}{4}\)</span>, and <span class="math inline">\(\tfrac{1}{4}\)</span>, and let <span class="math inline">\(q\)</span> give them the probabilities <span class="math inline">\(\tfrac{1}{4}\)</span>, <span class="math inline">\(\tfrac{1}{4}\)</span>, and <span class="math inline">\(\tfrac{1}{2}\)</span>. <a href="#/fig-wasserstein-distance-cdf" class="quarto-xref">Figure&nbsp;3</a> shades the area between their <a href="cumulative-distributions.html#def-cdf">CDFs</a>. On <span class="math inline">\([0, 1)\)</span> the CDFs are <span class="math inline">\(\tfrac{1}{2}\)</span> and <span class="math inline">\(\tfrac{1}{4}\)</span>, and on <span class="math inline">\([1, 2)\)</span> they are <span class="math inline">\(\tfrac{3}{4}\)</span> and <span class="math inline">\(\tfrac{1}{2}\)</span>. By <a href="#/thm-wasserstein-distance-cdf" class="quarto-xref">Theorem&nbsp;2</a>:</p>
+<p>Let <span class="math inline">\(p\)</span> give the values 0, 1, and 2 the <a href="probability-basics.html#def-probability">probabilities</a> <span class="math inline">\(\tfrac{1}{2}\)</span>, <span class="math inline">\(\tfrac{1}{4}\)</span>, and <span class="math inline">\(\tfrac{1}{4}\)</span>, and let <span class="math inline">\(q\)</span> give them the probabilities <span class="math inline">\(\tfrac{1}{4}\)</span>, <span class="math inline">\(\tfrac{1}{4}\)</span>, and <span class="math inline">\(\tfrac{1}{2}\)</span>. <a href="#/fig-wasserstein-distance-cdf" class="quarto-xref">Figure&nbsp;4</a> shades the area between their <a href="cumulative-distributions.html#def-cdf">CDFs</a>. On <span class="math inline">\([0, 1)\)</span> the CDFs are <span class="math inline">\(\tfrac{1}{2}\)</span> and <span class="math inline">\(\tfrac{1}{4}\)</span>, and on <span class="math inline">\([1, 2)\)</span> they are <span class="math inline">\(\tfrac{3}{4}\)</span> and <span class="math inline">\(\tfrac{1}{2}\)</span>. By <a href="#/thm-wasserstein-distance-cdf" class="quarto-xref">Theorem&nbsp;4</a>:</p>
 <p><span id="eq-wasserstein-distance-cdf-three"><span class="math display">\[
 \begin{aligned}
 {W_{1}\mathopen{}\left(p, q\right)\mathclose{}}
@@ -665,58 +895,58 @@ Figure&nbsp;2: Two distances between a point mass at 1 and a point mass at k. Th
 &amp;= \tfrac{1}{2}
 &amp;&amp; \text{(add)}
 \end{aligned}
-\tag{12}\]</span></span></p>
+\tag{22}\]</span></span></p>
 <p>Moving probability <span class="math inline">\(\tfrac{1}{4}\)</span> from 0 to 2, a <a href="https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-distance" class="cross-site-xref">distance</a> of 2, turns <span class="math inline">\(p\)</span> into <span class="math inline">\(q\)</span>, and <span class="math inline">\(\tfrac{1}{4} \times 2 = \tfrac{1}{2}\)</span> too.</p>
 <div class="cell">
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>wa_steps <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
-<span id="cb3-2"><a aria-label="2"></a>  <span class="sc">~</span>distribution, <span class="sc">~</span><span class="st">`</span><span class="at">value, t</span><span class="st">`</span>, <span class="sc">~</span><span class="st">`</span><span class="at">probability of at most t</span><span class="st">`</span>,</span>
-<span id="cb3-3"><a aria-label="3"></a>  <span class="st">"p"</span>, <span class="sc">-</span><span class="dv">1</span>, <span class="dv">0</span>,</span>
-<span id="cb3-4"><a aria-label="4"></a>  <span class="st">"p"</span>, <span class="dv">0</span>, <span class="fl">0.5</span>,</span>
-<span id="cb3-5"><a aria-label="5"></a>  <span class="st">"p"</span>, <span class="dv">1</span>, <span class="fl">0.75</span>,</span>
-<span id="cb3-6"><a aria-label="6"></a>  <span class="st">"p"</span>, <span class="dv">2</span>, <span class="dv">1</span>,</span>
-<span id="cb3-7"><a aria-label="7"></a>  <span class="st">"p"</span>, <span class="dv">3</span>, <span class="dv">1</span>,</span>
-<span id="cb3-8"><a aria-label="8"></a>  <span class="st">"q"</span>, <span class="sc">-</span><span class="dv">1</span>, <span class="dv">0</span>,</span>
-<span id="cb3-9"><a aria-label="9"></a>  <span class="st">"q"</span>, <span class="dv">0</span>, <span class="fl">0.25</span>,</span>
-<span id="cb3-10"><a aria-label="10"></a>  <span class="st">"q"</span>, <span class="dv">1</span>, <span class="fl">0.5</span>,</span>
-<span id="cb3-11"><a aria-label="11"></a>  <span class="st">"q"</span>, <span class="dv">2</span>, <span class="dv">1</span>,</span>
-<span id="cb3-12"><a aria-label="12"></a>  <span class="st">"q"</span>, <span class="dv">3</span>, <span class="dv">1</span></span>
-<span id="cb3-13"><a aria-label="13"></a>)</span>
-<span id="cb3-14"><a aria-label="14"></a>wa_gaps <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
-<span id="cb3-15"><a aria-label="15"></a>  <span class="sc">~</span>left, <span class="sc">~</span>right, <span class="sc">~</span>low, <span class="sc">~</span>high,</span>
-<span id="cb3-16"><a aria-label="16"></a>  <span class="dv">0</span>, <span class="dv">1</span>, <span class="fl">0.25</span>, <span class="fl">0.5</span>,</span>
-<span id="cb3-17"><a aria-label="17"></a>  <span class="dv">1</span>, <span class="dv">2</span>, <span class="fl">0.5</span>, <span class="fl">0.75</span></span>
-<span id="cb3-18"><a aria-label="18"></a>)</span>
-<span id="cb3-19"><a aria-label="19"></a>wa_gap_aes <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
-<span id="cb3-20"><a aria-label="20"></a>  <span class="at">xmin =</span> left,</span>
-<span id="cb3-21"><a aria-label="21"></a>  <span class="at">xmax =</span> right,</span>
-<span id="cb3-22"><a aria-label="22"></a>  <span class="at">ymin =</span> low,</span>
-<span id="cb3-23"><a aria-label="23"></a>  <span class="at">ymax =</span> high</span>
-<span id="cb3-24"><a aria-label="24"></a>)</span>
-<span id="cb3-25"><a aria-label="25"></a>wa_line_aes <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
-<span id="cb3-26"><a aria-label="26"></a>  <span class="at">x =</span> <span class="st">`</span><span class="at">value, t</span><span class="st">`</span>,</span>
-<span id="cb3-27"><a aria-label="27"></a>  <span class="at">y =</span> <span class="st">`</span><span class="at">probability of at most t</span><span class="st">`</span>,</span>
-<span id="cb3-28"><a aria-label="28"></a>  <span class="at">color =</span> distribution,</span>
-<span id="cb3-29"><a aria-label="29"></a>  <span class="at">linetype =</span> distribution</span>
-<span id="cb3-30"><a aria-label="30"></a>)</span>
-<span id="cb3-31"><a aria-label="31"></a></span>
-<span id="cb3-32"><a aria-label="32"></a>wa_steps <span class="sc">|&gt;</span></span>
-<span id="cb3-33"><a aria-label="33"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb3-34"><a aria-label="34"></a>  wa_line_aes <span class="sc">+</span></span>
-<span id="cb3-35"><a aria-label="35"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_rect</span>(</span>
-<span id="cb3-36"><a aria-label="36"></a>    wa_gap_aes,</span>
-<span id="cb3-37"><a aria-label="37"></a>    <span class="at">data =</span> wa_gaps,</span>
-<span id="cb3-38"><a aria-label="38"></a>    <span class="at">fill =</span> <span class="st">"gray80"</span>,</span>
-<span id="cb3-39"><a aria-label="39"></a>    <span class="at">inherit.aes =</span> <span class="cn">FALSE</span></span>
-<span id="cb3-40"><a aria-label="40"></a>  ) <span class="sc">+</span></span>
-<span id="cb3-41"><a aria-label="41"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_step</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb3-42"><a aria-label="42"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">color =</span> <span class="cn">NULL</span>, <span class="at">linetype =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
-<span id="cb3-43"><a aria-label="43"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>wa_steps <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
+<span id="cb4-2"><a aria-label="2"></a>  <span class="sc">~</span>distribution, <span class="sc">~</span><span class="st">`</span><span class="at">value, t</span><span class="st">`</span>, <span class="sc">~</span><span class="st">`</span><span class="at">probability of at most t</span><span class="st">`</span>,</span>
+<span id="cb4-3"><a aria-label="3"></a>  <span class="st">"p"</span>, <span class="sc">-</span><span class="dv">1</span>, <span class="dv">0</span>,</span>
+<span id="cb4-4"><a aria-label="4"></a>  <span class="st">"p"</span>, <span class="dv">0</span>, <span class="fl">0.5</span>,</span>
+<span id="cb4-5"><a aria-label="5"></a>  <span class="st">"p"</span>, <span class="dv">1</span>, <span class="fl">0.75</span>,</span>
+<span id="cb4-6"><a aria-label="6"></a>  <span class="st">"p"</span>, <span class="dv">2</span>, <span class="dv">1</span>,</span>
+<span id="cb4-7"><a aria-label="7"></a>  <span class="st">"p"</span>, <span class="dv">3</span>, <span class="dv">1</span>,</span>
+<span id="cb4-8"><a aria-label="8"></a>  <span class="st">"q"</span>, <span class="sc">-</span><span class="dv">1</span>, <span class="dv">0</span>,</span>
+<span id="cb4-9"><a aria-label="9"></a>  <span class="st">"q"</span>, <span class="dv">0</span>, <span class="fl">0.25</span>,</span>
+<span id="cb4-10"><a aria-label="10"></a>  <span class="st">"q"</span>, <span class="dv">1</span>, <span class="fl">0.5</span>,</span>
+<span id="cb4-11"><a aria-label="11"></a>  <span class="st">"q"</span>, <span class="dv">2</span>, <span class="dv">1</span>,</span>
+<span id="cb4-12"><a aria-label="12"></a>  <span class="st">"q"</span>, <span class="dv">3</span>, <span class="dv">1</span></span>
+<span id="cb4-13"><a aria-label="13"></a>)</span>
+<span id="cb4-14"><a aria-label="14"></a>wa_gaps <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
+<span id="cb4-15"><a aria-label="15"></a>  <span class="sc">~</span>left, <span class="sc">~</span>right, <span class="sc">~</span>low, <span class="sc">~</span>high,</span>
+<span id="cb4-16"><a aria-label="16"></a>  <span class="dv">0</span>, <span class="dv">1</span>, <span class="fl">0.25</span>, <span class="fl">0.5</span>,</span>
+<span id="cb4-17"><a aria-label="17"></a>  <span class="dv">1</span>, <span class="dv">2</span>, <span class="fl">0.5</span>, <span class="fl">0.75</span></span>
+<span id="cb4-18"><a aria-label="18"></a>)</span>
+<span id="cb4-19"><a aria-label="19"></a>wa_gap_aes <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb4-20"><a aria-label="20"></a>  <span class="at">xmin =</span> left,</span>
+<span id="cb4-21"><a aria-label="21"></a>  <span class="at">xmax =</span> right,</span>
+<span id="cb4-22"><a aria-label="22"></a>  <span class="at">ymin =</span> low,</span>
+<span id="cb4-23"><a aria-label="23"></a>  <span class="at">ymax =</span> high</span>
+<span id="cb4-24"><a aria-label="24"></a>)</span>
+<span id="cb4-25"><a aria-label="25"></a>wa_line_aes <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb4-26"><a aria-label="26"></a>  <span class="at">x =</span> <span class="st">`</span><span class="at">value, t</span><span class="st">`</span>,</span>
+<span id="cb4-27"><a aria-label="27"></a>  <span class="at">y =</span> <span class="st">`</span><span class="at">probability of at most t</span><span class="st">`</span>,</span>
+<span id="cb4-28"><a aria-label="28"></a>  <span class="at">color =</span> distribution,</span>
+<span id="cb4-29"><a aria-label="29"></a>  <span class="at">linetype =</span> distribution</span>
+<span id="cb4-30"><a aria-label="30"></a>)</span>
+<span id="cb4-31"><a aria-label="31"></a></span>
+<span id="cb4-32"><a aria-label="32"></a>wa_steps <span class="sc">|&gt;</span></span>
+<span id="cb4-33"><a aria-label="33"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb4-34"><a aria-label="34"></a>  wa_line_aes <span class="sc">+</span></span>
+<span id="cb4-35"><a aria-label="35"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_rect</span>(</span>
+<span id="cb4-36"><a aria-label="36"></a>    wa_gap_aes,</span>
+<span id="cb4-37"><a aria-label="37"></a>    <span class="at">data =</span> wa_gaps,</span>
+<span id="cb4-38"><a aria-label="38"></a>    <span class="at">fill =</span> <span class="st">"gray80"</span>,</span>
+<span id="cb4-39"><a aria-label="39"></a>    <span class="at">inherit.aes =</span> <span class="cn">FALSE</span></span>
+<span id="cb4-40"><a aria-label="40"></a>  ) <span class="sc">+</span></span>
+<span id="cb4-41"><a aria-label="41"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_step</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb4-42"><a aria-label="42"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">color =</span> <span class="cn">NULL</span>, <span class="at">linetype =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb4-43"><a aria-label="43"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div id="fig-wasserstein-distance-cdf" class="quarto-float quarto-figure quarto-figure-center" alt="Two rising step functions against t. The CDF of p steps to 0.5 at 0, 0.75 at 1, and 1 at 2. The CDF of q steps to 0.25 at 0, 0.5 at 1, and 1 at 2. The gaps between them on 0 to 1 and on 1 to 2 are shaded.">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-wasserstein-distance-cdf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3: The CDFs of two distributions on 0, 1, and 2. The two shaded rectangles have area 1/4 each, and their total area, 1/2, is the Wasserstein distance.
+Figure&nbsp;4: The CDFs of two distributions on 0, 1, and 2. The two shaded rectangles have area 1/4 each, and their total area, 1/2, is the Wasserstein distance.
 </figcaption><div aria-describedby="fig-wasserstein-distance-cdf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="wasserstein-distance_files/figure-html/fig-wasserstein-distance-cdf-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: The CDFs of two distributions on 0, 1, and 2. The two shaded rectangles have area 1/4 each, and their total area, 1/2, is the Wasserstein distance."><img data-src="wasserstein-distance_files/figure-html/fig-wasserstein-distance-cdf-1.png" alt="Two rising step functions against t. The CDF of p steps to 0.5 at 0, 0.75 at 1, and 1 at 2. The CDF of q steps to 0.25 at 0, 0.5 at 1, and 1 at 2. The gaps between them on 0 to 1 and on 1 to 2 are shaded." width="672"></a>
+<a href="wasserstein-distance_files/figure-html/fig-wasserstein-distance-cdf-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: The CDFs of two distributions on 0, 1, and 2. The two shaded rectangles have area 1/4 each, and their total area, 1/2, is the Wasserstein distance."><img data-src="wasserstein-distance_files/figure-html/fig-wasserstein-distance-cdf-1.png" alt="Two rising step functions against t. The CDF of p steps to 0.5 at 0, 0.75 at 1, and 1 at 2. The CDF of q steps to 0.25 at 0, 0.5 at 1, and 1 at 2. The gaps between them on 0 to 1 and on 1 to 2 are shaded." width="672"></a>
 </div>
 </figure>
 </div>
@@ -724,24 +954,24 @@ Figure&nbsp;3: The CDFs of two distributions on 0, 1, and 2. The two shaded rect
 </div>
 </div>
 </section><section class="slide level2"><div id="exr-wasserstein-distance-ordered-cdfs" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 3 (Wasserstein distance when one CDF is never below the other)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 5 (Wasserstein distance when one CDF is never below the other)</strong></span> &nbsp;</p>
 <!-- no-figure: the example after the solution draws two CDFs of this kind -->
 <!-- check-literal-math-letters: ignore-file: p and q are any two distributions, and x and y are any two numbers -->
-<p>Let <span class="math inline">\(X\)</span>, <span class="math inline">\(Y\)</span>, <span class="math inline">\(p\)</span>, <span class="math inline">\(q\)</span>, <span class="math inline">\(\mathbb{F}_p\)</span>, and <span class="math inline">\(\mathbb{F}_q\)</span> be as in <a href="#/thm-wasserstein-distance-cdf" class="quarto-xref">Theorem&nbsp;2</a>. Let <span class="math inline">\(\mathbb{F}_p(t) \ge \mathbb{F}_q(t)\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier" class="cross-site-xref">for every</a> <span class="math inline">\(t\)</span>.</p>
+<p>Let <span class="math inline">\(X\)</span>, <span class="math inline">\(Y\)</span>, <span class="math inline">\(p\)</span>, <span class="math inline">\(q\)</span>, <span class="math inline">\(\mathbb{F}_p\)</span>, and <span class="math inline">\(\mathbb{F}_q\)</span> be as in <a href="#/thm-wasserstein-distance-cdf" class="quarto-xref">Theorem&nbsp;4</a>. Let <span class="math inline">\(\mathbb{F}_p(t) \ge \mathbb{F}_q(t)\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier" class="cross-site-xref">for every</a> <span class="math inline">\(t\)</span>.</p>
 <p>Show that the <a href="#/def-wasserstein-distance">Wasserstein distance</a> is the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference" class="cross-site-xref">difference</a> of the <a href="expectation.html#def-expectation">expectations</a>, <span class="math inline">\({W_{1}\mathopen{}\left(p, q\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-wasserstein-distance-ordered-cdfs" class="proof solution">
-<p><span class="proof-title"><em>Solution 3</em>. </span></p>
+<p><span class="proof-title"><em>Solution 5</em>. </span></p>
 <!-- check-literal-math-letters: ignore-file: p and q are any two distributions, x and y are any two numbers, and D is the difference this solution defines -->
 <p>Let <span class="math inline">\({\mathbb{1}\mathopen{}\left(X \le t\right)\mathclose{}}\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes" class="cross-site-xref">denote</a> the <a href="https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function" class="cross-site-xref">indicator</a> that <span class="math inline">\(X \le t\)</span>. For two numbers <span class="math inline">\(x \le y\)</span>, the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference" class="cross-site-xref">difference</a> <span class="math inline">\({\mathbb{1}\mathopen{}\left(x \le t\right)\mathclose{}} - {\mathbb{1}\mathopen{}\left(y \le t\right)\mathclose{}}\)</span> is 1 for <span class="math inline">\(t\)</span> in <span class="math inline">\([x, y)\)</span> and 0 elsewhere. For <span class="math inline">\(y &lt; x\)</span>, it is <span class="math inline">\(-1\)</span> for <span class="math inline">\(t\)</span> in <span class="math inline">\([y, x)\)</span> and 0 elsewhere. In both cases:</p>
 <p><span id="eq-wasserstein-distance-ordered-indicators"><span class="math display">\[
 \int_{\mathbb{R}} \mathopen{}\left({\mathbb{1}\mathopen{}\left(x \le t\right)\mathclose{}} - {\mathbb{1}\mathopen{}\left(y \le t\right)\mathclose{}}\right)\mathclose{} \, dt = y - x
-\tag{13}\]</span></span></p>
+\tag{23}\]</span></span></p>
 <p>Take any <a href="#/def-coupling">coupling</a> of <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span>, and let <span class="math inline">\(D_t = {\mathbb{1}\mathopen{}\left(X \le t\right)\mathclose{}} - {\mathbb{1}\mathopen{}\left(Y \le t\right)\mathclose{}}\)</span>. An indicator’s <a href="expectation.html#def-expectation">expectation</a> is a <a href="probability-basics.html#def-probability">probability</a>, so the <a href="cumulative-distributions.html#def-cdf">CDFs</a> satisfy:</p>
 <p><span id="eq-wasserstein-distance-ordered-difference"><span class="math display">\[
 \mathbb{F}_p(t) - \mathbb{F}_q(t) = {\mathbb{E}\mathopen{}\left[D_t\right]\mathclose{}}
-\tag{14}\]</span></span></p>
-<p>Since <span class="math inline">\(\mathopen{}\left|X - Y\right|\mathclose{} \le \mathopen{}\left|X\right|\mathclose{} + \mathopen{}\left|Y\right|\mathclose{}\)</span>, and <span class="math inline">\(\mathopen{}\left|X\right|\mathclose{}\)</span> and <span class="math inline">\(\mathopen{}\left|Y\right|\mathclose{}\)</span> have finite means, <!-- check-term-links: allow: "finite" here describes a number, not a set --> <span class="math inline">\({\mathbb{E}\mathopen{}\left[\mathopen{}\left|X - Y\right|\mathclose{}\right]\mathclose{}} &lt; \infty\)</span>. So <a href="fubini-tonelli.html#thm-fubini-tonelli-measure">Theorem: Fubini–Tonelli theorem, measure-theoretic form</a> lets the expectation and the <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral" class="cross-site-xref">integral</a> trade places. Start from <a href="#/thm-wasserstein-distance-cdf" class="quarto-xref">Theorem&nbsp;2</a>:</p>
+\tag{24}\]</span></span></p>
+<p>Since <span class="math inline">\(\mathopen{}\left|X - Y\right|\mathclose{} \le \mathopen{}\left|X\right|\mathclose{} + \mathopen{}\left|Y\right|\mathclose{}\)</span>, and <span class="math inline">\(\mathopen{}\left|X\right|\mathclose{}\)</span> and <span class="math inline">\(\mathopen{}\left|Y\right|\mathclose{}\)</span> have finite means, <!-- check-term-links: allow: "finite" here describes a number, not a set --> <span class="math inline">\({\mathbb{E}\mathopen{}\left[\mathopen{}\left|X - Y\right|\mathclose{}\right]\mathclose{}} &lt; \infty\)</span>. So <a href="fubini-tonelli.html#thm-fubini-tonelli-measure">Theorem: Fubini–Tonelli theorem, measure-theoretic form</a> lets the expectation and the <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral" class="cross-site-xref">integral</a> trade places. Start from <a href="#/thm-wasserstein-distance-cdf" class="quarto-xref">Theorem&nbsp;4</a>:</p>
 <p><span id="eq-wasserstein-distance-ordered-cdfs"><span class="math display">\[
 \begin{aligned}
 &amp;{W_{1}\mathopen{}\left(p, q\right)\mathclose{}} \\
@@ -750,26 +980,26 @@ Figure&nbsp;3: The CDFs of two distributions on 0, 1, and 2. The two shaded rect
 &amp;\;= \int_{\mathbb{R}} \mathopen{}\left(\mathbb{F}_p(t) - \mathbb{F}_q(t)\right)\mathclose{} \, dt
 &amp;&amp; \text{(} \mathbb{F}_p \ge \mathbb{F}_q \text{)} \\
 &amp;\;= \int_{\mathbb{R}} {\mathbb{E}\mathopen{}\left[D_t\right]\mathclose{}} \, dt
-&amp;&amp; \text{(}\href{#eq-wasserstein-distance-ordered-difference}{\text{Equation~14}}\text{)} \\
+&amp;&amp; \text{(}\href{#eq-wasserstein-distance-ordered-difference}{\text{Equation~24}}\text{)} \\
 &amp;\;= {\mathbb{E}\mathopen{}\left[\int_{\mathbb{R}} D_t \, dt\right]\mathclose{}}
 &amp;&amp; \text{(swap)} \\
 &amp;\;= {\mathbb{E}\mathopen{}\left[Y - X\right]\mathclose{}}
-&amp;&amp; \text{(}\href{#eq-wasserstein-distance-ordered-indicators}{\text{Equation~13}}\text{)} \\
+&amp;&amp; \text{(}\href{#eq-wasserstein-distance-ordered-indicators}{\text{Equation~23}}\text{)} \\
 &amp;\;= {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}
 &amp;&amp; \text{(linearity)}
 \end{aligned}
-\tag{15}\]</span></span></p>
+\tag{25}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="cor-wasserstein-distance-ordered-cdfs" class="theorem corollary">
 <p><span class="theorem-title"><strong>Corollary 1 (The Wasserstein distance is the difference of the means if one CDF is never below the other)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file: p and q are any two distributions, and x and y are any two numbers -->
-<p>Let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> be two <a href="random-variables.html#def-random-variable">random variables</a> whose <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value" class="cross-site-xref">absolute values</a> have finite means (<span class="math inline">\({\mathbb{E}\mathopen{}\left[\mathopen{}\left|X\right|\mathclose{}\right]\mathclose{}} &lt; \infty\)</span> and <span class="math inline">\({\mathbb{E}\mathopen{}\left[\mathopen{}\left|Y\right|\mathclose{}\right]\mathclose{}} &lt; \infty\)</span>). <!-- check-term-links: allow: "finite" here describes a number, not a set --> Let <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> be their <a href="random-variables.html#def-distribution">distributions</a>, and let <span class="math inline">\(\mathbb{F}_p\)</span> and <span class="math inline">\(\mathbb{F}_q\)</span> be their <a href="cumulative-distributions.html#def-cdf">CDFs</a>. Suppose the CDF <span class="math inline">\(\mathbb{F}_p\)</span> is never below the CDF <span class="math inline">\(\mathbb{F}_q\)</span>, so that <span class="math inline">\(\mathbb{F}_p(t) \ge \mathbb{F}_q(t)\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier" class="cross-site-xref">for every</a> <span class="math inline">\(t\)</span>. Then <a href="#/thm-wasserstein-distance-cdf" class="quarto-xref">Theorem&nbsp;2</a> gives:</p>
+<p>Let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> be two <a href="random-variables.html#def-random-variable">random variables</a> whose <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value" class="cross-site-xref">absolute values</a> have finite means (<span class="math inline">\({\mathbb{E}\mathopen{}\left[\mathopen{}\left|X\right|\mathclose{}\right]\mathclose{}} &lt; \infty\)</span> and <span class="math inline">\({\mathbb{E}\mathopen{}\left[\mathopen{}\left|Y\right|\mathclose{}\right]\mathclose{}} &lt; \infty\)</span>). <!-- check-term-links: allow: "finite" here describes a number, not a set --> Let <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> be their <a href="random-variables.html#def-distribution">distributions</a>, and let <span class="math inline">\(\mathbb{F}_p\)</span> and <span class="math inline">\(\mathbb{F}_q\)</span> be their <a href="cumulative-distributions.html#def-cdf">CDFs</a>. Suppose the CDF <span class="math inline">\(\mathbb{F}_p\)</span> is never below the CDF <span class="math inline">\(\mathbb{F}_q\)</span>, so that <span class="math inline">\(\mathbb{F}_p(t) \ge \mathbb{F}_q(t)\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier" class="cross-site-xref">for every</a> <span class="math inline">\(t\)</span>. Then <a href="#/thm-wasserstein-distance-cdf" class="quarto-xref">Theorem&nbsp;4</a> gives:</p>
 <p><span id="eq-wasserstein-distance-ordered-means"><span class="math display">\[
 {W_{1}\mathopen{}\left(p, q\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}
-\tag{16}\]</span></span></p>
+\tag{26}\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>The solution to <a href="#/exr-wasserstein-distance-ordered-cdfs" class="quarto-xref">Exercise&nbsp;3</a> calculates the area. A second way uses the <a href="#/def-coupling">coupling</a> in the <a href="https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-proof" class="cross-site-xref">proof</a> of <a href="#/thm-wasserstein-distance-cdf" class="quarto-xref">Theorem&nbsp;2</a>. There, <span class="math inline">\(X = \inf {{\mathopen{}\left\{s : \mathbb{F}_p(s) \ge U\right\}\mathclose{}}}\)</span> and <span class="math inline">\(Y = \inf {{\mathopen{}\left\{s : \mathbb{F}_q(s) \ge U\right\}\mathclose{}}}\)</span> for the same <span class="math inline">\(U\)</span>. Since <span class="math inline">\(\mathbb{F}_p(s) \ge \mathbb{F}_q(s)\)</span>, every <span class="math inline">\(s\)</span> with <span class="math inline">\(\mathbb{F}_q(s) \ge U\)</span> also has <span class="math inline">\(\mathbb{F}_p(s) \ge U\)</span>. The <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-set" class="cross-site-xref">set</a> for <span class="math inline">\(X\)</span> therefore contains the set for <span class="math inline">\(Y\)</span>, so its <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-infimum" class="cross-site-xref">infimum</a> is no larger: <span class="math inline">\(X \le Y\)</span>. This coupling attains the <a href="#/def-wasserstein-distance">Wasserstein distance</a>:</p>
+<p><span class="proof-title"><em>Proof</em>. </span>The solution to <a href="#/exr-wasserstein-distance-ordered-cdfs" class="quarto-xref">Exercise&nbsp;5</a> calculates the area. A second way uses the <a href="#/def-coupling">coupling</a> in the <a href="https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-proof" class="cross-site-xref">proof</a> of <a href="#/thm-wasserstein-distance-cdf" class="quarto-xref">Theorem&nbsp;4</a>. There, <span class="math inline">\(X = \inf {{\mathopen{}\left\{s : \mathbb{F}_p(s) \ge U\right\}\mathclose{}}}\)</span> and <span class="math inline">\(Y = \inf {{\mathopen{}\left\{s : \mathbb{F}_q(s) \ge U\right\}\mathclose{}}}\)</span> for the same <span class="math inline">\(U\)</span>. Since <span class="math inline">\(\mathbb{F}_p(s) \ge \mathbb{F}_q(s)\)</span>, every <span class="math inline">\(s\)</span> with <span class="math inline">\(\mathbb{F}_q(s) \ge U\)</span> also has <span class="math inline">\(\mathbb{F}_p(s) \ge U\)</span>. The <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-set" class="cross-site-xref">set</a> for <span class="math inline">\(X\)</span> therefore contains the set for <span class="math inline">\(Y\)</span>, so its <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-infimum" class="cross-site-xref">infimum</a> is no larger: <span class="math inline">\(X \le Y\)</span>. This coupling attains the <a href="#/def-wasserstein-distance">Wasserstein distance</a>:</p>
 <p><span id="eq-wasserstein-distance-ordered-coupling"><span class="math display">\[
 \begin{aligned}
 {W_{1}\mathopen{}\left(p, q\right)\mathclose{}}
@@ -780,10 +1010,10 @@ Figure&nbsp;3: The CDFs of two distributions on 0, 1, and 2. The two shaded rect
 &amp;= {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}
 &amp;&amp; \text{(linearity)}
 \end{aligned}
-\tag{17}\]</span></span></p>
+\tag{27}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-wasserstein-distance-auto" class="theorem example">
-<p><span class="theorem-title"><strong>Example 5 (Wasserstein distance between the fuel economies of American and Japanese car models)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 7 (Wasserstein distance between the fuel economies of American and Japanese car models)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file: p and q are any two distributions, and x and y are any two numbers -->
 <p>Take the models in <code>data/auto.csv</code>, the data of the <a href="probability-basics.html#exm-random-experiment">car model</a> example. Let <span class="math inline">\(p\)</span> be the <a href="random-variables.html#def-distribution">distribution</a> of the fuel economy <span class="math inline">\(X\)</span> of an American model picked <a href="probability-basics.html#def-random-choice">at random</a>, in miles per gallon, and let <span class="math inline">\(q\)</span> be the distribution of the fuel economy <span class="math inline">\(Y\)</span> of a Japanese model. The <a href="#/def-wasserstein-distance">Wasserstein distance</a> <span class="math inline">\({W_{1}\mathopen{}\left(p, q\right)\mathclose{}}\)</span> is the <a href="#/thm-wasserstein-distance-cdf">area between the two CDFs</a>. Both CDFs are constant between two neighboring values in the data, so the area is a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of rectangles:</p>
 <div class="panel-tabset" data-group="language">
@@ -794,121 +1024,121 @@ Figure&nbsp;3: The CDFs of two distributions on 0, 1, and 2. The two shaded rect
 <div class="tab-content" data-group="language">
 <div id="tabset-1-1">
 <div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb4-2"><a aria-label="2"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
-<span id="cb4-3"><a aria-label="3"></a></span>
-<span id="cb4-4"><a aria-label="4"></a>auto <span class="op">=</span> pd.read_csv(<span class="st">"data/auto.csv"</span>)</span>
-<span id="cb4-5"><a aria-label="5"></a>american <span class="op">=</span> auto.loc[auto[<span class="st">"origin"</span>] <span class="op">==</span> <span class="dv">1</span>, <span class="st">"mpg"</span>]</span>
-<span id="cb4-6"><a aria-label="6"></a>japanese <span class="op">=</span> auto.loc[auto[<span class="st">"origin"</span>] <span class="op">==</span> <span class="dv">3</span>, <span class="st">"mpg"</span>]</span>
-<span id="cb4-7"><a aria-label="7"></a></span>
-<span id="cb4-8"><a aria-label="8"></a>values <span class="op">=</span> np.unique(auto[<span class="st">"mpg"</span>])</span>
-<span id="cb4-9"><a aria-label="9"></a>american_cdf <span class="op">=</span> np.array([(american <span class="op">&lt;=</span> t).mean() <span class="cf">for</span> t <span class="kw">in</span> values])</span>
-<span id="cb4-10"><a aria-label="10"></a>japanese_cdf <span class="op">=</span> np.array([(japanese <span class="op">&lt;=</span> t).mean() <span class="cf">for</span> t <span class="kw">in</span> values])</span>
-<span id="cb4-11"><a aria-label="11"></a></span>
-<span id="cb4-12"><a aria-label="12"></a>widths <span class="op">=</span> np.diff(values)</span>
-<span id="cb4-13"><a aria-label="13"></a>heights <span class="op">=</span> american_cdf <span class="op">-</span> japanese_cdf</span>
-<span id="cb4-14"><a aria-label="14"></a>rectangles <span class="op">=</span> widths <span class="op">*</span> np.<span class="bu">abs</span>(heights[:<span class="op">-</span><span class="dv">1</span>])</span>
-<span id="cb4-15"><a aria-label="15"></a>area <span class="op">=</span> rectangles.<span class="bu">sum</span>()</span>
-<span id="cb4-16"><a aria-label="16"></a>mean_difference <span class="op">=</span> japanese.mean() <span class="op">-</span> american.mean()</span>
-<span id="cb4-17"><a aria-label="17"></a><span class="bu">print</span>(<span class="ss">f"area: </span><span class="sc">{</span>area<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
-<span id="cb4-18"><a aria-label="18"></a><span class="co">#&gt; area: 10.42</span></span>
-<span id="cb4-19"><a aria-label="19"></a><span class="bu">print</span>(<span class="ss">f"difference of the means: </span><span class="sc">{</span>mean_difference<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
-<span id="cb4-20"><a aria-label="20"></a><span class="co">#&gt; difference of the means: 10.42</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb5-2"><a aria-label="2"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb5-3"><a aria-label="3"></a></span>
+<span id="cb5-4"><a aria-label="4"></a>auto <span class="op">=</span> pd.read_csv(<span class="st">"data/auto.csv"</span>)</span>
+<span id="cb5-5"><a aria-label="5"></a>american <span class="op">=</span> auto.loc[auto[<span class="st">"origin"</span>] <span class="op">==</span> <span class="dv">1</span>, <span class="st">"mpg"</span>]</span>
+<span id="cb5-6"><a aria-label="6"></a>japanese <span class="op">=</span> auto.loc[auto[<span class="st">"origin"</span>] <span class="op">==</span> <span class="dv">3</span>, <span class="st">"mpg"</span>]</span>
+<span id="cb5-7"><a aria-label="7"></a></span>
+<span id="cb5-8"><a aria-label="8"></a>values <span class="op">=</span> np.unique(auto[<span class="st">"mpg"</span>])</span>
+<span id="cb5-9"><a aria-label="9"></a>american_cdf <span class="op">=</span> np.array([(american <span class="op">&lt;=</span> t).mean() <span class="cf">for</span> t <span class="kw">in</span> values])</span>
+<span id="cb5-10"><a aria-label="10"></a>japanese_cdf <span class="op">=</span> np.array([(japanese <span class="op">&lt;=</span> t).mean() <span class="cf">for</span> t <span class="kw">in</span> values])</span>
+<span id="cb5-11"><a aria-label="11"></a></span>
+<span id="cb5-12"><a aria-label="12"></a>widths <span class="op">=</span> np.diff(values)</span>
+<span id="cb5-13"><a aria-label="13"></a>heights <span class="op">=</span> american_cdf <span class="op">-</span> japanese_cdf</span>
+<span id="cb5-14"><a aria-label="14"></a>rectangles <span class="op">=</span> widths <span class="op">*</span> np.<span class="bu">abs</span>(heights[:<span class="op">-</span><span class="dv">1</span>])</span>
+<span id="cb5-15"><a aria-label="15"></a>area <span class="op">=</span> rectangles.<span class="bu">sum</span>()</span>
+<span id="cb5-16"><a aria-label="16"></a>mean_difference <span class="op">=</span> japanese.mean() <span class="op">-</span> american.mean()</span>
+<span id="cb5-17"><a aria-label="17"></a><span class="bu">print</span>(<span class="ss">f"area: </span><span class="sc">{</span>area<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb5-18"><a aria-label="18"></a><span class="co">#&gt; area: 10.42</span></span>
+<span id="cb5-19"><a aria-label="19"></a><span class="bu">print</span>(<span class="ss">f"difference of the means: </span><span class="sc">{</span>mean_difference<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb5-20"><a aria-label="20"></a><span class="co">#&gt; difference of the means: 10.42</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
 <div id="tabset-1-2">
 <div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a>auto <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_csv</span>(<span class="st">"data/auto.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb5-2"><a aria-label="2"></a>american <span class="ot">&lt;-</span> auto<span class="sc">$</span>mpg[auto<span class="sc">$</span>origin <span class="sc">==</span> <span class="dv">1</span>]</span>
-<span id="cb5-3"><a aria-label="3"></a>japanese <span class="ot">&lt;-</span> auto<span class="sc">$</span>mpg[auto<span class="sc">$</span>origin <span class="sc">==</span> <span class="dv">3</span>]</span>
-<span id="cb5-4"><a aria-label="4"></a></span>
-<span id="cb5-5"><a aria-label="5"></a>american_cdf <span class="ot">&lt;-</span> stats<span class="sc">::</span><span class="fu">ecdf</span>(american)</span>
-<span id="cb5-6"><a aria-label="6"></a>japanese_cdf <span class="ot">&lt;-</span> stats<span class="sc">::</span><span class="fu">ecdf</span>(japanese)</span>
-<span id="cb5-7"><a aria-label="7"></a>rectangles <span class="ot">&lt;-</span> auto <span class="sc">|&gt;</span></span>
-<span id="cb5-8"><a aria-label="8"></a>  dplyr<span class="sc">::</span><span class="fu">distinct</span>(mpg) <span class="sc">|&gt;</span></span>
-<span id="cb5-9"><a aria-label="9"></a>  dplyr<span class="sc">::</span><span class="fu">arrange</span>(mpg) <span class="sc">|&gt;</span></span>
-<span id="cb5-10"><a aria-label="10"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
-<span id="cb5-11"><a aria-label="11"></a>    <span class="at">next_mpg =</span> dplyr<span class="sc">::</span><span class="fu">lead</span>(mpg),</span>
-<span id="cb5-12"><a aria-label="12"></a>    <span class="at">american =</span> <span class="fu">american_cdf</span>(mpg),</span>
-<span id="cb5-13"><a aria-label="13"></a>    <span class="at">japanese =</span> <span class="fu">japanese_cdf</span>(mpg),</span>
-<span id="cb5-14"><a aria-label="14"></a>    <span class="at">height =</span> american <span class="sc">-</span> japanese</span>
-<span id="cb5-15"><a aria-label="15"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb5-16"><a aria-label="16"></a>  tidyr<span class="sc">::</span><span class="fu">drop_na</span>()</span>
-<span id="cb5-17"><a aria-label="17"></a>area <span class="ot">&lt;-</span> <span class="fu">with</span>(rectangles, <span class="fu">sum</span>((next_mpg <span class="sc">-</span> mpg) <span class="sc">*</span> <span class="fu">abs</span>(height)))</span>
-<span id="cb5-18"><a aria-label="18"></a>mean_difference <span class="ot">&lt;-</span> <span class="fu">mean</span>(japanese) <span class="sc">-</span> <span class="fu">mean</span>(american)</span>
-<span id="cb5-19"><a aria-label="19"></a><span class="fu">c</span>(<span class="at">area =</span> area, <span class="st">`</span><span class="at">difference of the means</span><span class="st">`</span> <span class="ot">=</span> mean_difference) <span class="sc">|&gt;</span></span>
-<span id="cb5-20"><a aria-label="20"></a>  <span class="fu">round</span>(<span class="dv">2</span>)</span>
-<span id="cb5-21"><a aria-label="21"></a><span class="co">#&gt;                    area difference of the means </span></span>
-<span id="cb5-22"><a aria-label="22"></a><span class="co">#&gt;                   10.42                   10.42</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a>auto <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_csv</span>(<span class="st">"data/auto.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb6-2"><a aria-label="2"></a>american <span class="ot">&lt;-</span> auto<span class="sc">$</span>mpg[auto<span class="sc">$</span>origin <span class="sc">==</span> <span class="dv">1</span>]</span>
+<span id="cb6-3"><a aria-label="3"></a>japanese <span class="ot">&lt;-</span> auto<span class="sc">$</span>mpg[auto<span class="sc">$</span>origin <span class="sc">==</span> <span class="dv">3</span>]</span>
+<span id="cb6-4"><a aria-label="4"></a></span>
+<span id="cb6-5"><a aria-label="5"></a>american_cdf <span class="ot">&lt;-</span> stats<span class="sc">::</span><span class="fu">ecdf</span>(american)</span>
+<span id="cb6-6"><a aria-label="6"></a>japanese_cdf <span class="ot">&lt;-</span> stats<span class="sc">::</span><span class="fu">ecdf</span>(japanese)</span>
+<span id="cb6-7"><a aria-label="7"></a>rectangles <span class="ot">&lt;-</span> auto <span class="sc">|&gt;</span></span>
+<span id="cb6-8"><a aria-label="8"></a>  dplyr<span class="sc">::</span><span class="fu">distinct</span>(mpg) <span class="sc">|&gt;</span></span>
+<span id="cb6-9"><a aria-label="9"></a>  dplyr<span class="sc">::</span><span class="fu">arrange</span>(mpg) <span class="sc">|&gt;</span></span>
+<span id="cb6-10"><a aria-label="10"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb6-11"><a aria-label="11"></a>    <span class="at">next_mpg =</span> dplyr<span class="sc">::</span><span class="fu">lead</span>(mpg),</span>
+<span id="cb6-12"><a aria-label="12"></a>    <span class="at">american =</span> <span class="fu">american_cdf</span>(mpg),</span>
+<span id="cb6-13"><a aria-label="13"></a>    <span class="at">japanese =</span> <span class="fu">japanese_cdf</span>(mpg),</span>
+<span id="cb6-14"><a aria-label="14"></a>    <span class="at">height =</span> american <span class="sc">-</span> japanese</span>
+<span id="cb6-15"><a aria-label="15"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb6-16"><a aria-label="16"></a>  tidyr<span class="sc">::</span><span class="fu">drop_na</span>()</span>
+<span id="cb6-17"><a aria-label="17"></a>area <span class="ot">&lt;-</span> <span class="fu">with</span>(rectangles, <span class="fu">sum</span>((next_mpg <span class="sc">-</span> mpg) <span class="sc">*</span> <span class="fu">abs</span>(height)))</span>
+<span id="cb6-18"><a aria-label="18"></a>mean_difference <span class="ot">&lt;-</span> <span class="fu">mean</span>(japanese) <span class="sc">-</span> <span class="fu">mean</span>(american)</span>
+<span id="cb6-19"><a aria-label="19"></a><span class="fu">c</span>(<span class="at">area =</span> area, <span class="st">`</span><span class="at">difference of the means</span><span class="st">`</span> <span class="ot">=</span> mean_difference) <span class="sc">|&gt;</span></span>
+<span id="cb6-20"><a aria-label="20"></a>  <span class="fu">round</span>(<span class="dv">2</span>)</span>
+<span id="cb6-21"><a aria-label="21"></a><span class="co">#&gt;                    area difference of the means </span></span>
+<span id="cb6-22"><a aria-label="22"></a><span class="co">#&gt;                   10.42                   10.42</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
 </div>
 </div>
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb6-2"><a aria-label="2"></a></span>
-<span id="cb6-3"><a aria-label="3"></a>starts <span class="op">=</span> values[:<span class="op">-</span><span class="dv">1</span>]</span>
-<span id="cb6-4"><a aria-label="4"></a>ends <span class="op">=</span> values[<span class="dv">1</span>:]</span>
-<span id="cb6-5"><a aria-label="5"></a>american_steps <span class="op">=</span> american_cdf[:<span class="op">-</span><span class="dv">1</span>]</span>
-<span id="cb6-6"><a aria-label="6"></a>japanese_steps <span class="op">=</span> japanese_cdf[:<span class="op">-</span><span class="dv">1</span>]</span>
-<span id="cb6-7"><a aria-label="7"></a></span>
-<span id="cb6-8"><a aria-label="8"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="fl">3.5</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
-<span id="cb6-9"><a aria-label="9"></a>shading <span class="op">=</span> ax.fill_between(</span>
-<span id="cb6-10"><a aria-label="10"></a>    values, japanese_cdf, american_cdf, step<span class="op">=</span><span class="st">"post"</span>, color<span class="op">=</span><span class="st">"0.85"</span></span>
-<span id="cb6-11"><a aria-label="11"></a>)</span>
-<span id="cb6-12"><a aria-label="12"></a>american_lines <span class="op">=</span> ax.hlines(</span>
-<span id="cb6-13"><a aria-label="13"></a>    american_steps, starts, ends, colors<span class="op">=</span><span class="st">"#0072B2"</span>, label<span class="op">=</span><span class="st">"American"</span></span>
-<span id="cb6-14"><a aria-label="14"></a>)</span>
-<span id="cb6-15"><a aria-label="15"></a>japanese_lines <span class="op">=</span> ax.hlines(</span>
-<span id="cb6-16"><a aria-label="16"></a>    japanese_steps, starts, ends, colors<span class="op">=</span><span class="st">"#D55E00"</span>, label<span class="op">=</span><span class="st">"Japanese"</span></span>
-<span id="cb6-17"><a aria-label="17"></a>)</span>
-<span id="cb6-18"><a aria-label="18"></a>ax.set_xlabel(<span class="st">"fuel economy t (miles per gallon)"</span>)</span>
-<span id="cb6-19"><a aria-label="19"></a>ax.set_ylabel(<span class="st">"fraction of models at or below t"</span>)</span>
-<span id="cb6-20"><a aria-label="20"></a>legend <span class="op">=</span> ax.legend(title<span class="op">=</span><span class="st">"origin"</span>)</span>
-<span id="cb6-21"><a aria-label="21"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>origin_colors <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">American =</span> <span class="st">"#0072B2"</span>, <span class="at">Japanese =</span> <span class="st">"#D55E00"</span>)</span>
-<span id="cb7-2"><a aria-label="2"></a>cdf_pieces <span class="ot">&lt;-</span> rectangles <span class="sc">|&gt;</span></span>
-<span id="cb7-3"><a aria-label="3"></a>  dplyr<span class="sc">::</span><span class="fu">rename</span>(</span>
-<span id="cb7-4"><a aria-label="4"></a>    <span class="st">`</span><span class="at">fuel economy t (miles per gallon)</span><span class="st">`</span> <span class="ot">=</span> mpg,</span>
-<span id="cb7-5"><a aria-label="5"></a>    <span class="at">American =</span> american,</span>
-<span id="cb7-6"><a aria-label="6"></a>    <span class="at">Japanese =</span> japanese</span>
-<span id="cb7-7"><a aria-label="7"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb7-8"><a aria-label="8"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(</span>
-<span id="cb7-9"><a aria-label="9"></a>    American<span class="sc">:</span>Japanese,</span>
-<span id="cb7-10"><a aria-label="10"></a>    <span class="at">names_to =</span> <span class="st">"origin"</span>,</span>
-<span id="cb7-11"><a aria-label="11"></a>    <span class="at">values_to =</span> <span class="st">"fraction of models at or below t"</span></span>
-<span id="cb7-12"><a aria-label="12"></a>  )</span>
-<span id="cb7-13"><a aria-label="13"></a>piece_aes <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
-<span id="cb7-14"><a aria-label="14"></a>  <span class="at">x =</span> <span class="st">`</span><span class="at">fuel economy t (miles per gallon)</span><span class="st">`</span>,</span>
-<span id="cb7-15"><a aria-label="15"></a>  <span class="at">xend =</span> next_mpg,</span>
-<span id="cb7-16"><a aria-label="16"></a>  <span class="at">y =</span> <span class="st">`</span><span class="at">fraction of models at or below t</span><span class="st">`</span>,</span>
-<span id="cb7-17"><a aria-label="17"></a>  <span class="at">yend =</span> <span class="st">`</span><span class="at">fraction of models at or below t</span><span class="st">`</span>,</span>
-<span id="cb7-18"><a aria-label="18"></a>  <span class="at">colour =</span> origin</span>
-<span id="cb7-19"><a aria-label="19"></a>)</span>
-<span id="cb7-20"><a aria-label="20"></a>gap_aes <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
-<span id="cb7-21"><a aria-label="21"></a>  <span class="at">xmin =</span> mpg,</span>
-<span id="cb7-22"><a aria-label="22"></a>  <span class="at">xmax =</span> next_mpg,</span>
-<span id="cb7-23"><a aria-label="23"></a>  <span class="at">ymin =</span> japanese,</span>
-<span id="cb7-24"><a aria-label="24"></a>  <span class="at">ymax =</span> american</span>
-<span id="cb7-25"><a aria-label="25"></a>)</span>
-<span id="cb7-26"><a aria-label="26"></a></span>
-<span id="cb7-27"><a aria-label="27"></a>cdf_pieces <span class="sc">|&gt;</span></span>
-<span id="cb7-28"><a aria-label="28"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb7-29"><a aria-label="29"></a>  piece_aes <span class="sc">+</span></span>
-<span id="cb7-30"><a aria-label="30"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_rect</span>(</span>
-<span id="cb7-31"><a aria-label="31"></a>    gap_aes,</span>
-<span id="cb7-32"><a aria-label="32"></a>    <span class="at">data =</span> rectangles,</span>
-<span id="cb7-33"><a aria-label="33"></a>    <span class="at">fill =</span> <span class="st">"gray85"</span>,</span>
-<span id="cb7-34"><a aria-label="34"></a>    <span class="at">colour =</span> <span class="st">"gray85"</span>,</span>
-<span id="cb7-35"><a aria-label="35"></a>    <span class="at">inherit.aes =</span> <span class="cn">FALSE</span></span>
-<span id="cb7-36"><a aria-label="36"></a>  ) <span class="sc">+</span></span>
-<span id="cb7-37"><a aria-label="37"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(<span class="at">linewidth =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
-<span id="cb7-38"><a aria-label="38"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_colour_manual</span>(<span class="at">values =</span> origin_colors) <span class="sc">+</span></span>
-<span id="cb7-39"><a aria-label="39"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb7-2"><a aria-label="2"></a></span>
+<span id="cb7-3"><a aria-label="3"></a>starts <span class="op">=</span> values[:<span class="op">-</span><span class="dv">1</span>]</span>
+<span id="cb7-4"><a aria-label="4"></a>ends <span class="op">=</span> values[<span class="dv">1</span>:]</span>
+<span id="cb7-5"><a aria-label="5"></a>american_steps <span class="op">=</span> american_cdf[:<span class="op">-</span><span class="dv">1</span>]</span>
+<span id="cb7-6"><a aria-label="6"></a>japanese_steps <span class="op">=</span> japanese_cdf[:<span class="op">-</span><span class="dv">1</span>]</span>
+<span id="cb7-7"><a aria-label="7"></a></span>
+<span id="cb7-8"><a aria-label="8"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="fl">3.5</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
+<span id="cb7-9"><a aria-label="9"></a>shading <span class="op">=</span> ax.fill_between(</span>
+<span id="cb7-10"><a aria-label="10"></a>    values, japanese_cdf, american_cdf, step<span class="op">=</span><span class="st">"post"</span>, color<span class="op">=</span><span class="st">"0.85"</span></span>
+<span id="cb7-11"><a aria-label="11"></a>)</span>
+<span id="cb7-12"><a aria-label="12"></a>american_lines <span class="op">=</span> ax.hlines(</span>
+<span id="cb7-13"><a aria-label="13"></a>    american_steps, starts, ends, colors<span class="op">=</span><span class="st">"#0072B2"</span>, label<span class="op">=</span><span class="st">"American"</span></span>
+<span id="cb7-14"><a aria-label="14"></a>)</span>
+<span id="cb7-15"><a aria-label="15"></a>japanese_lines <span class="op">=</span> ax.hlines(</span>
+<span id="cb7-16"><a aria-label="16"></a>    japanese_steps, starts, ends, colors<span class="op">=</span><span class="st">"#D55E00"</span>, label<span class="op">=</span><span class="st">"Japanese"</span></span>
+<span id="cb7-17"><a aria-label="17"></a>)</span>
+<span id="cb7-18"><a aria-label="18"></a>ax.set_xlabel(<span class="st">"fuel economy t (miles per gallon)"</span>)</span>
+<span id="cb7-19"><a aria-label="19"></a>ax.set_ylabel(<span class="st">"fraction of models at or below t"</span>)</span>
+<span id="cb7-20"><a aria-label="20"></a>legend <span class="op">=</span> ax.legend(title<span class="op">=</span><span class="st">"origin"</span>)</span>
+<span id="cb7-21"><a aria-label="21"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a>origin_colors <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">American =</span> <span class="st">"#0072B2"</span>, <span class="at">Japanese =</span> <span class="st">"#D55E00"</span>)</span>
+<span id="cb8-2"><a aria-label="2"></a>cdf_pieces <span class="ot">&lt;-</span> rectangles <span class="sc">|&gt;</span></span>
+<span id="cb8-3"><a aria-label="3"></a>  dplyr<span class="sc">::</span><span class="fu">rename</span>(</span>
+<span id="cb8-4"><a aria-label="4"></a>    <span class="st">`</span><span class="at">fuel economy t (miles per gallon)</span><span class="st">`</span> <span class="ot">=</span> mpg,</span>
+<span id="cb8-5"><a aria-label="5"></a>    <span class="at">American =</span> american,</span>
+<span id="cb8-6"><a aria-label="6"></a>    <span class="at">Japanese =</span> japanese</span>
+<span id="cb8-7"><a aria-label="7"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb8-8"><a aria-label="8"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(</span>
+<span id="cb8-9"><a aria-label="9"></a>    American<span class="sc">:</span>Japanese,</span>
+<span id="cb8-10"><a aria-label="10"></a>    <span class="at">names_to =</span> <span class="st">"origin"</span>,</span>
+<span id="cb8-11"><a aria-label="11"></a>    <span class="at">values_to =</span> <span class="st">"fraction of models at or below t"</span></span>
+<span id="cb8-12"><a aria-label="12"></a>  )</span>
+<span id="cb8-13"><a aria-label="13"></a>piece_aes <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb8-14"><a aria-label="14"></a>  <span class="at">x =</span> <span class="st">`</span><span class="at">fuel economy t (miles per gallon)</span><span class="st">`</span>,</span>
+<span id="cb8-15"><a aria-label="15"></a>  <span class="at">xend =</span> next_mpg,</span>
+<span id="cb8-16"><a aria-label="16"></a>  <span class="at">y =</span> <span class="st">`</span><span class="at">fraction of models at or below t</span><span class="st">`</span>,</span>
+<span id="cb8-17"><a aria-label="17"></a>  <span class="at">yend =</span> <span class="st">`</span><span class="at">fraction of models at or below t</span><span class="st">`</span>,</span>
+<span id="cb8-18"><a aria-label="18"></a>  <span class="at">colour =</span> origin</span>
+<span id="cb8-19"><a aria-label="19"></a>)</span>
+<span id="cb8-20"><a aria-label="20"></a>gap_aes <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb8-21"><a aria-label="21"></a>  <span class="at">xmin =</span> mpg,</span>
+<span id="cb8-22"><a aria-label="22"></a>  <span class="at">xmax =</span> next_mpg,</span>
+<span id="cb8-23"><a aria-label="23"></a>  <span class="at">ymin =</span> japanese,</span>
+<span id="cb8-24"><a aria-label="24"></a>  <span class="at">ymax =</span> american</span>
+<span id="cb8-25"><a aria-label="25"></a>)</span>
+<span id="cb8-26"><a aria-label="26"></a></span>
+<span id="cb8-27"><a aria-label="27"></a>cdf_pieces <span class="sc">|&gt;</span></span>
+<span id="cb8-28"><a aria-label="28"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb8-29"><a aria-label="29"></a>  piece_aes <span class="sc">+</span></span>
+<span id="cb8-30"><a aria-label="30"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_rect</span>(</span>
+<span id="cb8-31"><a aria-label="31"></a>    gap_aes,</span>
+<span id="cb8-32"><a aria-label="32"></a>    <span class="at">data =</span> rectangles,</span>
+<span id="cb8-33"><a aria-label="33"></a>    <span class="at">fill =</span> <span class="st">"gray85"</span>,</span>
+<span id="cb8-34"><a aria-label="34"></a>    <span class="at">colour =</span> <span class="st">"gray85"</span>,</span>
+<span id="cb8-35"><a aria-label="35"></a>    <span class="at">inherit.aes =</span> <span class="cn">FALSE</span></span>
+<span id="cb8-36"><a aria-label="36"></a>  ) <span class="sc">+</span></span>
+<span id="cb8-37"><a aria-label="37"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(<span class="at">linewidth =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb8-38"><a aria-label="38"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_colour_manual</span>(<span class="at">values =</span> origin_colors) <span class="sc">+</span></span>
+<span id="cb8-39"><a aria-label="39"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-wasserstein-distance-auto" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-wasserstein-distance-auto-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4: <a href="cumulative-distributions.html#def-cdf">CDFs</a> of the fuel economy of an American and of a Japanese model. The shaded area is the <a href="#/def-wasserstein-distance">Wasserstein distance</a>.
+Figure&nbsp;5: <a href="cumulative-distributions.html#def-cdf">CDFs</a> of the fuel economy of an American and of a Japanese model. The shaded area is the <a href="#/def-wasserstein-distance">Wasserstein distance</a>.
 </figcaption><div aria-describedby="fig-wasserstein-distance-auto-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="panel-tabset" data-group="language">
 <ul id="tabset-2" class="panel-tabset-tabby">
@@ -920,7 +1150,7 @@ Figure&nbsp;4: <a href="cumulative-distributions.html#def-cdf">CDFs</a> of the f
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="wasserstein-distance_files/figure-html/wasserstein-distance-auto-py-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: CDFs of the fuel economy of an American and of a Japanese model. The shaded area is the Wasserstein distance."><img data-src="wasserstein-distance_files/figure-html/wasserstein-distance-auto-py-1.png" alt="Two rising step functions against fuel economy, from 9 to about 47 miles per gallon. The American one is to the left of the Japanese one and never below it. The region between them is shaded." width="576"></a></p>
+<figure><p><a href="wasserstein-distance_files/figure-html/wasserstein-distance-auto-py-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;5: CDFs of the fuel economy of an American and of a Japanese model. The shaded area is the Wasserstein distance."><img data-src="wasserstein-distance_files/figure-html/wasserstein-distance-auto-py-1.png" alt="Two rising step functions against fuel economy, from 9 to about 47 miles per gallon. The American one is to the left of the Japanese one and never below it. The region between them is shaded." width="576"></a></p>
 </figure>
 </div>
 </div>
@@ -930,7 +1160,7 @@ Figure&nbsp;4: <a href="cumulative-distributions.html#def-cdf">CDFs</a> of the f
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="wasserstein-distance_files/figure-html/wasserstein-distance-auto-r-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;4: CDFs of the fuel economy of an American and of a Japanese model. The shaded area is the Wasserstein distance."><img data-src="wasserstein-distance_files/figure-html/wasserstein-distance-auto-r-3.png" alt="Two rising step functions against fuel economy, from 9 to about 47 miles per gallon. The American one is to the left of the Japanese one and never below it. The region between them is shaded." width="576"></a></p>
+<figure><p><a href="wasserstein-distance_files/figure-html/wasserstein-distance-auto-r-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;5: CDFs of the fuel economy of an American and of a Japanese model. The shaded area is the Wasserstein distance."><img data-src="wasserstein-distance_files/figure-html/wasserstein-distance-auto-r-3.png" alt="Two rising step functions against fuel economy, from 9 to about 47 miles per gallon. The American one is to the left of the Japanese one and never below it. The region between them is shaded." width="576"></a></p>
 </figure>
 </div>
 </div>
@@ -941,10 +1171,70 @@ Figure&nbsp;4: <a href="cumulative-distributions.html#def-cdf">CDFs</a> of the f
 </div>
 </figure>
 </div>
-<p><a href="#/fig-wasserstein-distance-auto" class="quarto-xref">Figure&nbsp;4</a> shows that the American <a href="cumulative-distributions.html#def-cdf">CDF</a> is never below the Japanese one. <a href="#/cor-wasserstein-distance-ordered-cdfs">The Wasserstein distance is therefore the difference of the means</a>. Every <a href="#/def-coupling">coupling</a> of an American and a Japanese model has the same <a href="expectation.html#def-expectation">expected</a> difference <span class="math inline">\({\mathbb{E}\mathopen{}\left[Y - X\right]\mathclose{}}\)</span>. The expected <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-unsigned-difference" class="cross-site-xref">absolute difference</a> <span class="math inline">\({\mathbb{E}\mathopen{}\left[\mathopen{}\left|X - Y\right|\mathclose{}\right]\mathclose{}}\)</span> depends on the coupling, and its smallest value is the Wasserstein distance, about 10.4 miles per gallon.</p>
+<p><a href="#/fig-wasserstein-distance-auto" class="quarto-xref">Figure&nbsp;5</a> shows that the American <a href="cumulative-distributions.html#def-cdf">CDF</a> is never below the Japanese one. <a href="#/cor-wasserstein-distance-ordered-cdfs">The Wasserstein distance is therefore the difference of the means</a>. Every <a href="#/def-coupling">coupling</a> of an American and a Japanese model has the same <a href="expectation.html#def-expectation">expected</a> difference <span class="math inline">\({\mathbb{E}\mathopen{}\left[Y - X\right]\mathclose{}}\)</span>. The expected <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-unsigned-difference" class="cross-site-xref">absolute difference</a> <span class="math inline">\({\mathbb{E}\mathopen{}\left[\mathopen{}\left|X - Y\right|\mathclose{}\right]\mathclose{}}\)</span> depends on the coupling, and its smallest value is the Wasserstein distance, about 10.4 miles per gallon.</p>
 </div>
 </section><section class="slide level2"><div id="rem-wasserstein-distance-uses" class="proof remark">
-<p><span class="proof-title"><em>Remark 1</em> (Uses of the Wasserstein distance). </span>The <a href="#/def-wasserstein-distance">Wasserstein distance</a> is a <a href="https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-distance-metric" class="cross-site-xref">metric</a> on the <a href="random-variables.html#def-distribution">distributions</a> with a finite mean <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value" class="cross-site-xref">absolute value</a> <!-- check-term-links: allow: "finite" here describes a number, not a set --> <span class="citation" data-cites="peyre2019computational"><a href="#/references" role="doc-biblioref" onclick="">[5]</a>, Proposition 2.3</span>. Some generative models are trained to make the Wasserstein distance between their output and the training data small, because it still changes when the two distributions share no values <span class="citation" data-cites="arjovsky2017wasserstein"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>. <span class="citation" data-cites="peyre2019computational">Peyré and Cuturi <a href="#/references" role="doc-biblioref" onclick="">[5]</a></span> cover higher dimensions, other orders, and <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-algorithm" class="cross-site-xref">algorithms</a>.</p>
+<p><span class="proof-title"><em>Remark 1</em> (Uses of the Wasserstein distance). </span>The <a href="#/def-wasserstein-distance">Wasserstein distance</a> is a <a href="https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-distance-metric" class="cross-site-xref">metric</a> on the <a href="random-variables.html#def-distribution">distributions</a> with a finite mean <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value" class="cross-site-xref">absolute value</a> <!-- check-term-links: allow: "finite" here describes a number, not a set --> <span class="citation" data-cites="peyre2019computational"><a href="#/references" role="doc-biblioref" onclick="">[6]</a>, Proposition 2.3</span>. Some generative models are trained to make the Wasserstein distance between their output and the training data small, because it still changes when the two distributions share no values <span class="citation" data-cites="arjovsky2017wasserstein"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>. <span class="citation" data-cites="peyre2019computational">Peyré and Cuturi <a href="#/references" role="doc-biblioref" onclick="">[6]</a></span> cover higher dimensions, other orders, and <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-algorithm" class="cross-site-xref">algorithms</a>.</p>
+</div>
+</section><section id="sec-tv-wasserstein" class="slide level2" data-number="5"><h2>
+<span class="header-section-number">5</span> Comparing the total variation and Wasserstein distances</h2>
+</section><section class="slide level2"><p>The <a href="divergences.html#def-tv-distance">total variation distance</a> ignores how far apart the values are, and the <a href="#/def-wasserstein-distance">Wasserstein distance</a> uses it. If the total variation distance between two dice is small, must the Wasserstein distance between them be small too?</p>
+<div id="exr-wasserstein-dice" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 6 (Find the Wasserstein distance between a fair die and a loaded die)</strong></span> Take the fair die and the loaded die of <a href="#/exm-maximal-coupling" class="quarto-xref">Example&nbsp;3</a>.</p>
+<p>What is the <a href="#/def-wasserstein-distance">Wasserstein distance</a> between the <a href="random-variables.html#def-distribution">distributions</a> of the two rolls?</p>
+</div>
+</section><section class="slide level2"><div id="sol-wasserstein-dice" class="proof solution">
+<p><span class="proof-title"><em>Solution 6</em>. </span></p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p and q are the distributions of the two dice, X and Y are the two rolls. -->
+<p>Let <span class="math inline">\(X\)</span> be the fair roll and <span class="math inline">\(Y\)</span> the loaded roll, with <a href="random-variables.html#def-distribution">distributions</a> <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span>. Every face below <span class="math inline">\(6\)</span> has less <a href="probability-basics.html#def-probability">probability</a> on the loaded die, so the <a href="cumulative-distributions.html#def-cdf">CDF</a> of the loaded die is never above the CDF of the fair die. <a href="#/cor-wasserstein-distance-ordered-cdfs" class="quarto-xref">Corollary&nbsp;1</a> then gives the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference" class="cross-site-xref">difference</a> of the <a href="expectation.html#def-expectation">means</a>:</p>
+<p><span id="eq-sol-wasserstein-dice"><span class="math display">\[
+\begin{aligned}
+{W_{1}\mathopen{}\left(p, q\right)\mathclose{}}
+&amp;= {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}
+&amp;&amp; \text{(ordered CDFs)} \\
+&amp;= \mathopen{}\left((1 + 2 + 3 + 4 + 5) \cdot\tfrac{2}{15} + 6 \cdot\tfrac{1}{3}\right)\mathclose{} - \tfrac{7}{2}
+&amp;&amp; \text{(two means)} \\
+&amp;= 4 - \tfrac{7}{2}
+&amp;&amp; \text{(add)} \\
+&amp;= \tfrac{1}{2}
+&amp;&amp; \text{(subtract)}
+\end{aligned}
+\tag{28}\]</span></span></p>
+<p>The <a href="#/def-wasserstein-distance">Wasserstein distance</a> is <span class="math inline">\(\tfrac{1}{2}\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="cor-tv-wasserstein" class="theorem corollary">
+<p><span class="theorem-title"><strong>Corollary 2 (On the numbers 1 to K, the Wasserstein distance is between the total variation distance and K - 1 times it)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p and q are any two probability mass functions, and X and Y are two linked variables. -->
+<p>Let <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> be <a href="random-variables.html#def-pmf">probability mass functions</a> on <span class="math inline">\({\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}\)</span>. The <a href="#/def-wasserstein-distance">Wasserstein distance</a> between <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> is at least their <a href="divergences.html#def-tv-distance">total variation distance</a> and at most <span class="math inline">\(K - 1\)</span> times it:</p>
+<p><span id="eq-tv-wasserstein"><span class="math display">\[
+{W_{1}\mathopen{}\left(p, q\right)\mathclose{}} \in \mathopen{}\left[{{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}}, \ (K - 1) \cdot{{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}}\right]\mathclose{}
+\tag{29}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Take any <a href="#/def-coupling">coupling</a> of <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span>. If <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are equal, then <span class="math inline">\(\mathopen{}\left|X - Y\right|\mathclose{}\)</span> is <span class="math inline">\(0\)</span>. If they differ, then <span class="math inline">\(\mathopen{}\left|X - Y\right|\mathclose{}\)</span> is at least <span class="math inline">\(1\)</span> and at most <span class="math inline">\(K - 1\)</span>. The <a href="https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function" class="cross-site-xref">indicator</a> <span class="math inline">\({\mathbb{1}\mathopen{}\left(X \ne Y\right)\mathclose{}}\)</span> states both cases at once:</p>
+<p><span id="eq-prf-tv-wasserstein-indicator"><span class="math display">\[
+\mathopen{}\left|X - Y\right|\mathclose{} \in \mathopen{}\left[{\mathbb{1}\mathopen{}\left(X \ne Y\right)\mathclose{}}, \ (K - 1) \cdot{\mathbb{1}\mathopen{}\left(X \ne Y\right)\mathclose{}}\right]\mathclose{}
+\tag{30}\]</span></span></p>
+<p>The <a href="expectation.html#def-expectation">mean</a> of the indicator is the <a href="probability-basics.html#def-probability">probability</a> that <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> differ, by <a href="expectation.html#thm-bernoulli-mean">Theorem: Expectation of the Bernoulli distribution</a>. An <a href="expectation.html#def-expectation">expectation</a> keeps the order of two variables, so the mean of <span class="math inline">\(\mathopen{}\left|X - Y\right|\mathclose{}\)</span> is between two multiples of that probability:</p>
+<p><span id="eq-prf-tv-wasserstein"><span class="math display">\[
+{\mathbb{E}\mathopen{}\left[\mathopen{}\left|X - Y\right|\mathclose{}\right]\mathclose{}} \in \mathopen{}\left[{\Pr\mathopen{}\left(X \ne Y\right)\mathclose{}}, \ (K - 1) \cdot{\Pr\mathopen{}\left(X \ne Y\right)\mathclose{}}\right]\mathclose{}
+\tag{31}\]</span></span></p>
+<p><strong>The <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound" class="cross-site-xref">lower bound</a>.</strong> The left end of the <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-closed-interval" class="cross-site-xref">interval</a> in <a href="#/eq-prf-tv-wasserstein" class="quarto-xref">Equation&nbsp;31</a> is at least <span class="math inline">\({{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}}\)</span> by <a href="#/thm-coupling-inequality" class="quarto-xref">Theorem&nbsp;1</a>. So <span class="math inline">\({\mathbb{E}\mathopen{}\left[\mathopen{}\left|X - Y\right|\mathclose{}\right]\mathclose{}}\)</span> is at least <span class="math inline">\({{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}}\)</span> in every coupling, and so is its <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-infimum" class="cross-site-xref">infimum</a>, the <a href="#/def-wasserstein-distance">Wasserstein distance</a>.</p>
+<p><strong>The <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound" class="cross-site-xref">upper bound</a>.</strong> Take the coupling of <a href="#/thm-maximal-coupling" class="quarto-xref">Theorem&nbsp;2</a>, in which <span class="math inline">\({\Pr\mathopen{}\left(X \ne Y\right)\mathclose{}} = {{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}}\)</span>. The right end of the interval in <a href="#/eq-prf-tv-wasserstein" class="quarto-xref">Equation&nbsp;31</a> is then <span class="math inline">\((K - 1) \cdot{{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}}\)</span>. The Wasserstein distance is at most <span class="math inline">\({\mathbb{E}\mathopen{}\left[\mathopen{}\left|X - Y\right|\mathclose{}\right]\mathclose{}}\)</span> in this coupling.</p>
+</div>
+</section><section class="slide level2"><div id="exm-tv-wasserstein" class="theorem example">
+<p><span class="theorem-title"><strong>Example 8 (Two sure numbers reach either end of the range)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q and r are three point masses, and K is the largest value. -->
+<!-- no-figure: the example compares a few numbers -->
+<p>Let <span class="math inline">\(K = 6\)</span>. Let <span class="math inline">\(p\)</span>, <span class="math inline">\(q\)</span>, and <span class="math inline">\(r\)</span> be the <a href="point-masses.html#def-point-mass">point masses</a> at <span class="math inline">\(1\)</span>, <span class="math inline">\(2\)</span>, and <span class="math inline">\(6\)</span>. Any two of them share no value, so each <a href="divergences.html#def-tv-distance">total variation distance</a> is <span class="math inline">\(1\)</span>. Two <a href="point-masses.html#def-point-mass">point masses</a> have only one <a href="#/def-coupling">coupling</a>, so the <a href="#/def-wasserstein-distance">Wasserstein distance</a> is the <a href="https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-distance" class="cross-site-xref">distance</a> between the two numbers:</p>
+<ul>
+<li>From <span class="math inline">\(p\)</span> to <span class="math inline">\(q\)</span> it is <span class="math inline">\({W_{1}\mathopen{}\left(p, q\right)\mathclose{}} = 1\)</span>, which is the smallest value that <a href="#/cor-tv-wasserstein" class="quarto-xref">Corollary&nbsp;2</a> allows.</li>
+<li>From <span class="math inline">\(p\)</span> to <span class="math inline">\(r\)</span> it is <span class="math inline">\({W_{1}\mathopen{}\left(p, r\right)\mathclose{}} = 5\)</span>, which is the largest.</li>
+</ul>
+<p>The dice of <a href="#/exr-wasserstein-dice" class="quarto-xref">Exercise&nbsp;6</a> are in between: <span class="math inline">\(\tfrac{1}{2}\)</span> is at least <span class="math inline">\(\tfrac{1}{6}\)</span> and at most <span class="math inline">\(5 \cdot\tfrac{1}{6}\)</span>. The <a href="divergences.html#def-tv-distance">total variation distance</a> depends only on how often a value must change, and the Wasserstein distance depends also on how far it moves.</p>
 </div>
 </section><section id="references" class="slide level2 unnumbered"><h2>References</h2>
 </section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
@@ -953,22 +1243,27 @@ Figure&nbsp;4: <a href="cumulative-distributions.html#def-cdf">CDFs</a> of the f
 <div class="csl-right-inline">Wikipedia contributors, <span>“Coupling (probability) — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Coupling_(probability)">https://en.wikipedia.org/wiki/Coupling_(probability)</a>
 </div>
 </div>
-<div id="ref-wikipedia_wasserstein_metric" class="csl-entry" role="listitem">
+<div id="ref-wikipedia_total_variation" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[2] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Total variation distance of probability measures — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Total_variation_distance_of_probability_measures">https://en.wikipedia.org/wiki/Total_variation_distance_of_probability_measures</a>
+</div>
+</div>
+<div id="ref-wikipedia_wasserstein_metric" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Wasserstein metric — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Wasserstein_metric">https://en.wikipedia.org/wiki/Wasserstein_metric</a>
 </div>
 </div>
 <div id="ref-wikipedia_earth_movers_distance" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[3] </div>
+<div class="csl-left-margin">[4] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Earth mover’s distance — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Earth_mover%27s_distance">https://en.wikipedia.org/wiki/Earth_mover%27s_distance</a>
 </div>
 </div>
 <div id="ref-arjovsky2017wasserstein" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[4] </div>
+<div class="csl-left-margin">[5] </div>
 <div class="csl-right-inline">M. Arjovsky, S. Chintala, and L. Bottou, <span>“Wasserstein <span>GAN</span>,”</span> <em>arXiv preprint arXiv:1701.07875</em>, 2017, doi: <a href="https://doi.org/10.48550/arXiv.1701.07875">10.48550/arXiv.1701.07875</a>.</div>
 </div>
 <div id="ref-peyre2019computational" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[5] </div>
+<div class="csl-left-margin">[6] </div>
 <div class="csl-right-inline">G. Peyré and M. Cuturi, <span>“Computational optimal transport: With applications to data science,”</span> <em>Foundations and Trends in Machine Learning</em>, vol. 11, no. 5–6, pp. 355–607, 2019, doi: <a href="https://doi.org/10.1561/2200000073">10.1561/2200000073</a>.</div>
 </div>
 </div>
