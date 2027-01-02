@@ -1,0 +1,47 @@
+::: {#sol-random-coin-two-tosses}
+<!-- check-literal-math-letters: ignore-file -->
+<!-- Q is the random probability of heads, q is a value of it, and H with an index is the event that a toss is heads. -->
+
+Let $H_1$ and $H_2$ be the [events](#def-event) that the first toss and the second toss are heads.
+The [density of](#def-pdf) $Q$ is $1$ on $[0, 1]$.
+Multiply the [probability](#def-probability) of each event for $Q = q$ by this [density](#def-pdf),
+and [integrate](@mds:def-integral) over $q$:
+
+$$
+\ba
+\Pr(H_1)
+&= \int_0^1 q \cd 1 \, \diffl q
+&& \text{(one head)} \\
+&= \frac{1}{2}
+&& \text{(integrate)}
+\ea
+$$ {#eq-sol-random-coin-first}
+
+$$
+\ba
+\Pr(H_1 \cap H_2)
+&= \int_0^1 q^2 \cd 1 \, \diffl q
+&& \text{(two heads)} \\
+&= \frac{1}{3}
+&& \text{(integrate)}
+\ea
+$$ {#eq-sol-random-coin-both}
+
+The [conditional probability](#def-conditional-prob) is their [ratio](@mds:def-ratio):
+
+$$
+\ba
+\condPr{H_2}{H_1}
+&= \frac{1/3}{1/2}
+&& \text{(definition of conditional probability)} \\
+&= \frac{2}{3}
+&& \text{(divide)}
+\ea
+$$ {#eq-sol-random-coin-second}
+
+The second toss alone is heads with the same probability as the first, $\frac{1}{2}$.
+The [conditional probability](#def-conditional-prob) $\frac{2}{3}$ is larger,
+so the two tosses are not [independent](#def-indpt).
+A first toss of heads moves [probability](#def-probability) toward large values of $Q$.
+
+:::

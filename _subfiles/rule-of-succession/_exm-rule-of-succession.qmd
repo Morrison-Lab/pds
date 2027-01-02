@@ -1,0 +1,105 @@
+::: {#exm-rule-of-succession}
+#### Forecasting four tosses without a probability of 0
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n and k are the numbers of tosses and heads. -->
+
+Let the [probability](#def-probability) of heads have the [uniform distribution](#def-uniform) on $[0, 1]$.
+@cor-rule-of-succession-uniform then gives heads the probability $\frac{k + 1}{n + 2}$ and tails the probability $\frac{n - k + 1}{n + 2}$.
+The numbers $k + 1$ and $n - k + 1$ are at least $1$,
+so neither side of the coin ever has the probability $0$.
+
+For the tosses $1, 1, 0, 1$,
+the probability of heads before each toss is $\frac{1}{2}$, $\frac{2}{3}$, $\frac{3}{4}$, and $\frac{3}{5}$.
+The third toss is tails,
+which had probability $1 - \frac{3}{4} = \frac{1}{4}$.
+The product of the probabilities of the four tosses is
+$\frac{1}{2} \cd \frac{2}{3} \cd \frac{1}{4} \cd \frac{3}{5} = \frac{1}{20}$,
+as in @exm-random-coin-sequence.
+
+@fig-rule-of-succession compares this rule with the share $k / n$ of heads so far.
+After two heads,
+the share is $1$.
+A forecast of $1$ gives the tails that came next the probability $0$.
+The [surprisal](#def-surprisal-under) of that toss under this forecast is $\infty$.
+Under the rule,
+the surprisal of the same toss is $-\log \frac{1}{4} = \log 4$.
+
+::: {#fig-rule-of-succession}
+
+```{r}
+#| fig-height: 3.5
+#| fig-width: 6
+#| fig-alt: >-
+#|   Two lines with points against the number of tosses seen, from 0 to 4.
+#|   The rule of succession goes 0.5, 0.67, 0.75, 0.6, 0.67. The share of
+#|   heads starts at 1 toss, and goes 1, 1, 0.67, 0.75. It is farther from
+#|   one half than the rule each time.
+tosses <- c(1, 1, 0, 1)
+seen <- 0:4
+running_heads <- cumsum(tosses)
+heads <- c(0, running_heads)
+tosses_seen <- seq_along(tosses)
+rule_name <- "rule of succession"
+share_name <- "share of heads so far"
+rule_forecasts <- tibble::tibble(
+  seen = seen,
+  forecast = (heads + 1) / (seen + 2),
+  method = rule_name
+)
+share_forecasts <- tibble::tibble(
+  seen = tosses_seen,
+  forecast = running_heads / tosses_seen,
+  method = share_name
+)
+forecasts <- dplyr::bind_rows(rule_forecasts, share_forecasts)
+method_colors <- c("#0072B2", "#D55E00")
+seen_label <- "Number of tosses seen (n)"
+forecast_label <- "Probability that the next toss is heads"
+
+forecasts |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = seen,
+    y = forecast,
+    color = method,
+    shape = method
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::geom_point(size = 3) +
+  ggplot2::expand_limits(y = 0) +
+  ggplot2::scale_color_manual(
+    name = NULL,
+    values = method_colors
+  ) +
+  ggplot2::scale_shape_discrete(name = NULL) +
+  ggplot2::labs(
+    x = seen_label,
+    y = forecast_label
+  ) +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+Two forecasts of the next toss, as the tosses $1, 1, 0, 1$ are seen.
+The share of heads has no value before the first toss.
+
+:::
+
+```{r}
+#| include: false
+# The numbers in the text and the alt text.
+rule_values <- rule_forecasts$forecast
+share_values <- share_forecasts$forecast
+rule_later <- rule_values[-1]
+rule_text <- c(1 / 2, 2 / 3, 3 / 4, 3 / 5, 2 / 3)
+share_text <- c(1, 1, 2 / 3, 3 / 4)
+rule_gaps <- abs(rule_values - rule_text)
+share_gaps <- abs(share_values - share_text)
+stopifnot(
+  rule_gaps < 1e-9,
+  share_gaps < 1e-9,
+  share_values - 0.5 > rule_later - 0.5
+)
+```
+
+:::

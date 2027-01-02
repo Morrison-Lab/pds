@@ -80,6 +80,42 @@ reticulate::py_require(python_packages)
 
 {{< include pds/_subfiles/beta-distribution/_exm-beta-swiss.qmd >}}
 
+# Tosses of a coin with a random probability of heads {#sec-rule-of-succession}
+
+A coin has an unknown [probability](#def-probability) of heads.
+This section models that probability as a [random variable](#def-random-variable) with a [beta distribution](#def-beta-dist).
+It then finds the probability that the next toss is heads, given the tosses so far.
+
+{{< include pds/_subfiles/rule-of-succession/_exr-random-coin-two-tosses.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/rule-of-succession/_sol-random-coin-two-tosses.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/rule-of-succession/_thm-random-coin-sequence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/rule-of-succession/_exm-random-coin-sequence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/rule-of-succession/_thm-rule-of-succession.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/rule-of-succession/_exm-rule-of-succession-shapes.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/rule-of-succession/_cor-rule-of-succession-uniform.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/rule-of-succession/_exm-rule-of-succession.qmd >}}
+
 # References {.unnumbered}
 
 ::: {#refs}

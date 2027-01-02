@@ -1,0 +1,48 @@
+::: {#thm-rule-of-succession}
+#### Rule of succession: each head adds one to the first shape, and each toss adds one to the sum of the shapes
+<!-- check-literal-math-letters: ignore-file -->
+<!-- Q is the random probability of heads, q is a value of it, X with an index is a toss, x with an index is its value, B is the beta function, n is the number of tosses, and k is the number of heads. -->
+
+Let $X_1, X_2, \ldots$ be tosses of a coin as in @thm-random-coin-sequence,
+with a [probability](#def-probability) of heads $Q$ that has the [beta distribution](#def-beta-dist) $\dBetaf{\shape, \shapeb}$.
+Let the first $n$ tosses be $\dsn{x}$, with $k$ heads.
+The [conditional probability](#def-conditional-prob) that the next toss is heads is $\shape + k$ divided by $\shape + \shapeb + n$:
+
+$$
+\condPr{X_{n + 1} = 1}{\dsvn{X}{x}} = \frac{\shape + k}{\shape + \shapeb + n}
+$$ {#eq-rule-of-succession}
+
+Before the first toss, $n$ and $k$ are $0$.
+The left side is then $\Pr(X_1 = 1)$.
+
+:::
+
+::: proof
+
+The first $n$ tosses followed by heads are a [finite sequence](@mcs:def-finite-sequence) of $n + 1$ tosses with $k + 1$ heads and $n - k$ tails.
+@thm-random-coin-sequence gives its [probability](#def-probability),
+and the probability of the first $n$ tosses alone.
+The second number is positive,
+because every value of the [beta function](#def-beta-function) $B$ is positive.
+So the [definition](@mcs:def-definition) of [conditional probability](#def-conditional-prob) gives a [ratio](@mds:def-ratio) of two such values:
+
+$$
+\ba
+&\condPr{X_{n + 1} = 1}{\dsvn{X}{x}} \\
+&= \frac{\Pr(\dsvn{X}{x}, X_{n + 1} = 1)}{\Pr(\dsvn{X}{x})}
+&& \text{(definition)} \\
+&= \frac{B(\shape + k + 1, \shapeb + n - k) / B(\shape, \shapeb)}{B(\shape + k, \shapeb + n - k) / B(\shape, \shapeb)}
+&& \text{(@eq-random-coin-sequence, twice)} \\
+&= \frac{B(\shape + k + 1, \shapeb + n - k)}{B(\shape + k, \shapeb + n - k)}
+&& \text{(cancel } B(\shape, \shapeb) \text{)} \\
+&= \frac{\shape + k}{\shape + \shapeb + n}
+&& \text{(@lem-beta-function-step)}
+\ea
+$$ {#eq-rule-of-succession-proof}
+
+The last equality uses @lem-beta-function-step with $\shape + k$ and $\shapeb + n - k$ in place of $\shape$ and $\shapeb$.
+Their [sum](@mds:def-summation) is $\shape + \shapeb + n$.
+If $n = 0$, the same equations hold,
+with $1 = B(\shape, \shapeb) / B(\shape, \shapeb)$ in place of the probability of the first $n$ tosses.
+
+:::
