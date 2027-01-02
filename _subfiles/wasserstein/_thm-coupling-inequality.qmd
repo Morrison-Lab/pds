@@ -19,9 +19,8 @@ $$ {#eq-coupling-inequality}
 Let $A$ be any [subset of](@mcs:def-subset) $\set{1, \ldots, K}$.
 If $X$ is in $A$ and $Y$ is not,
 then $X$ and $Y$ differ.
-If one [event](#def-event) is inside another,
-the larger event is the smaller one plus a part that does not overlap it.
-@cor-probability-finitely-additive then makes the larger event at least as probable:
+An [event](#def-event) that contains another is at least as probable,
+by @thm-prob-monotone:
 
 $$
 \ba

@@ -122,6 +122,38 @@ format:
 
 {{< slidebreak >}}
 
+{{< include pds/_subfiles/prob-rules/_exr-prob-monotone.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/prob-rules/_sol-prob-monotone.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/prob-rules/_thm-prob-monotone.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/prob-rules/_exm-prob-monotone.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/prob-rules/_exr-prob-union.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/prob-rules/_sol-prob-union.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/prob-rules/_thm-prob-union.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/prob-rules/_exm-prob-union.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include pds/_subfiles/_def-random-choice.qmd >}}
 
 {{< slidebreak >}}

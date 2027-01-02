@@ -22,7 +22,8 @@ Let $B_n$ be the [event](#def-event) that $A_n$ happens and none of $A_1, \ldots
   So the $B_n$ are [pairwise disjoint](@mcs:def-pairwise-disjoint),
   and they have the same [union](@mcs:def-indexed-union) as the $A_n$.
 - Each $B_n$ is a [subset of](@mcs:def-subset) $A_n$,
-  so its [probability](#def-probability) $\Prf{B_n}$ is at most $\Prf{A_n}$.
+  so its [probability](#def-probability) $\Prf{B_n}$ is at most $\Prf{A_n}$,
+  by @thm-prob-monotone.
 
 These facts and [countable additivity](#thm-kolmogorov-axioms) give:
 

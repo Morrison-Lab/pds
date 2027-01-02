@@ -1,0 +1,26 @@
+::: {#sol-prob-union}
+<!-- check-literal-math-letters: ignore-file -->
+<!-- A and B are events. -->
+
+Let $A \eqdef \set{2, 4, 6}$ be the [event](#def-event) that the roll is even,
+and let $B \eqdef \set{4, 5, 6}$ be the event that it is above $3$.
+At least one of them happens for the four rolls in $\set{2, 4, 5, 6}$,
+so the [probability](#def-probability) is $\tfrac{4}{6}$.
+
+The two probabilities add up to $\tfrac{3}{6} + \tfrac{3}{6} = 1$,
+which is too much.
+The rolls $4$ and $6$ are in both events,
+so that [sum](@mds:def-summation) counts them twice.
+Taking them away once gives the right answer:
+
+$$
+\ba
+\Prf{A} + \Prf{B} - \Prf{\set{4, 6}}
+&= \tfrac{3}{6} + \tfrac{3}{6} - \tfrac{2}{6}
+&& \text{(count the rolls)} \\
+&= \tfrac{4}{6}
+&& \text{(subtract)}
+\ea
+$$ {#eq-sol-prob-union}
+
+:::

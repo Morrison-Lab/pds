@@ -1,0 +1,30 @@
+::: {#sol-prob-monotone}
+<!-- check-literal-math-letters: ignore-file -->
+<!-- T and F are the two events of the exercise. -->
+
+No, they cannot be right.
+Let $T$ be the [event](#def-event) that Linda is a bank teller,
+and let $F$ be the event that she is active in the feminist movement.
+If the second description is true,
+then the first is true as well.
+The first also allows that Linda is a bank teller who is not active in the movement.
+The [events](#def-event) $T \cap F$ and $T \cap \neg F$ are [disjoint](@mcs:def-disjoint-sets),
+and their [union](@mcs:def-union) is $T$.
+The [finite additivity of probability](#cor-probability-finitely-additive) gives:
+
+$$
+\ba
+\Prf{T}
+&= \Prf{(T \cap F) \cup (T \cap \neg F)}
+&& \text{(split } T \text{)} \\
+&= \Prf{T \cap F} + \Prf{T \cap \neg F}
+&& \text{(finite additivity)} \\
+&\ge \Prf{T \cap F}
+&& \text{(no probability is negative)}
+\ea
+$$ {#eq-sol-prob-monotone}
+
+The second description fits Linda better,
+but its [probability](#def-probability) is no larger.
+
+:::
