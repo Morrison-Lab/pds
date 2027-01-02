@@ -14,7 +14,7 @@ $$
 \ba
 \sqrt{n}\,(\Rvar_n^2 - \th^2) - 2\th Z_n
 &= Z_n (\Rvar_n + \th) - 2\th Z_n
-&& \text{(difference of squares)} \\
+&& \text{(factor)} \\
 &= (\Rvar_n - \th) \, Z_n
 && \text{(collect terms)}
 \ea

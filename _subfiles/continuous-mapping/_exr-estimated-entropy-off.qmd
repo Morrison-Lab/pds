@@ -1,0 +1,21 @@
+::: {#exr-estimated-entropy-off}
+#### Bounding the error of the estimated entropy of a fair coin
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n is the number of tosses. -->
+<!-- no-figure: the answer is one number -->
+
+The [entropy](#def-entropy) of a coin toss, with [natural logarithms](@mds:def-natural-log),
+depends only on the [probability](#def-probability) of heads.
+For a probability in $[0.4, 0.6]$,
+the entropy is at least $0.673$.
+It is at most $\log 2 \approx 0.693$,
+the entropy of a fair coin.
+
+Toss a fair coin $1000$ times, [independently](#def-indpt),
+and let $\samplemean{\Rvar}{n}$ with $n = 1000$ be the share of heads.
+The estimated entropy is the entropy of a coin whose probability of heads is $\samplemean{\Rvar}{n}$.
+
+Use [Chebyshev's inequality](#thm-chebyshev-sample-mean) to show that the estimated entropy is $0.021$ or more away from $\log 2$
+with probability at most $0.025$.
+
+:::

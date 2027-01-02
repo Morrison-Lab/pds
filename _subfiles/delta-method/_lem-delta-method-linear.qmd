@@ -45,28 +45,17 @@ The first factor approaches $0$,
 so $\Rvar_n - \th$ converges in probability to $0$,
 as @lem-indist-times-small says.
 
-*The difference quotient approaches the derivative.*
-Take any $\smallconst > 0$.
+*The [difference quotient](@mds:def-difference-quotient) approaches the derivative.*
 The derivative is the [limit](@mds:def-limit) of the difference quotient,
-so there is a number $\delta > 0$ with:
+so $h$ is [continuous at](@mds:def-continuous) $\th$.
+Its value there is $0$.
+The variables $\Rvar_n$ [converge in probability](#def-convergence-in-probability) to $\th$,
+so @thm-continuous-mapping gives:
 
 $$
-\abs{h(t)} < \smallconst
-\quad \text{for every } t \in (\th - \delta, \th + \delta)
-$$ {#eq-delta-method-slope-near}
-
-If $h(\Rvar_n)$ is at least $\smallconst$ away from $0$,
-then $\Rvar_n$ is therefore outside that [interval](@mcs:def-interval),
-so @thm-prob-monotone gives:
-
-$$
-\ba
-\Prf{\abs{h(\Rvar_n)} \ge \smallconst}
-&\le \Prf{\abs{\Rvar_n - \th} \ge \delta}
-&& \text{(larger event)} \\
-&\to 0
-&& \text{(convergence)}
-\ea
+h(\Rvar_n) \inprob h(\th)
 $$ {#eq-delta-method-slope-error-limit}
+
+The right side is $0$.
 
 :::

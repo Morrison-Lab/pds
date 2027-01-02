@@ -1,0 +1,37 @@
+::: {#exm-sum-in-probability}
+#### The variance estimated from a sample converges in probability to the variance
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n is the number of draws, i numbers them, g is a function of a real number, and t is its argument. -->
+<!-- no-figure: the example is a short argument with no numbers -->
+
+Draw cars [at random](#def-random-choice), with replacement, from the Auto data of @exm-wlln-auto,
+and let $\Rvar_i$ be the fuel economy of car $i$.
+The draws are [IID](#def-iid).
+Let $\mean$ be their [mean](#def-expectation) and $\varpar$ their [variance](#def-variance).
+Estimate $\varpar$ by the average [square](@mds:def-square) minus the square of the average:
+
+$$
+\avgin \Rvar_i^2 - \sqf{\samplemean{\Rvar}{n}}
+$$ {#eq-exm-sum-in-probability}
+
+The data hold $392$ cars,
+and their fuel economies are not all equal.
+So $\Rvar_i$ and $\Rvar_i^2$ each have a [variance](#def-variance) in $(0, \infty)$.
+Each of the two terms of the estimate [converges in probability](#def-convergence-in-probability):
+
+- The squares $\Rvar_i^2$ are IID too,
+  so their average converges in probability to $\E{\Rvar_1^2}$,
+  as @thm-wlln says.
+- The average $\samplemean{\Rvar}{n}$ converges in probability to $\mean$,
+  again by @thm-wlln.
+  Let $g(t) \eqdef -t^2$.
+  This [function](@mcs:def-function) is [continuous](@mds:def-continuous),
+  so $-\sqf{\samplemean{\Rvar}{n}}$ converges in probability to $-\mean^2$,
+  as @thm-continuous-mapping says.
+
+@thm-sum-in-probability shows
+that the estimate converges in probability to $\E{\Rvar_1^2} - \mean^2$.
+That number is $\varpar$,
+as @thm-variance says.
+
+:::

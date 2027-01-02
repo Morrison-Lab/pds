@@ -1,0 +1,10 @@
+::: {#exr-two-estimates}
+#### Two estimates that are rarely far off
+<!-- no-figure: the answer is one number -->
+
+Each of two estimates is $\tfrac{1}{2}$ or more away from its target with [probability](#def-probability) at most $\tfrac{1}{100}$.
+
+Show that the [sum](@mds:def-summation) of the two estimates is $1$ or more away from the sum of the two targets
+with probability at most $\tfrac{2}{100}$.
+
+:::
