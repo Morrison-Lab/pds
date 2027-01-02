@@ -1,0 +1,40 @@
+::: {#sol-halving-payments}
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n is a number of flips, and Y is the total payment. -->
+
+Let $\Rvar_\iobs$ be the payment of flip $\iobs$ in dollars.
+It is $2^{-\iobs}$ with [probability](#def-probability) $\tfrac{1}{2}$, and $0$ if not,
+so its [expectation](#def-expectation) $\E{\Rvar_\iobs}$ is $2^{-\iobs} / 2$.
+@lem-linearity-finite-sum adds the expectations of the first $n$ payments:
+
+$$
+\ba
+\E{\sumover{\iobs = 1}^{n} \Rvar_\iobs}
+&= \sumover{\iobs = 1}^{n} \frac{2^{-\iobs}}{2}
+&& \text{(linearity)} \\
+&= \frac{1}{2} \cd \sumover{\iobs = 1}^{n} 2^{-\iobs}
+&& \text{(factor out)} \\
+&= \frac{1}{2} \cd \paren{1 - 2^{-n}}
+&& \text{(geometric sum)}
+\ea
+$$ {#eq-sol-halving-payments}
+
+The later flips together pay at least $0$.
+They pay at most $2^{-n}$,
+which is what they pay if every one of them is heads.
+Let $Y$ be the total payment.
+It is never less than $0$ or more than $1$,
+so $\E{Y}$ is defined.
+@thm-expectation-monotone says that $\E{Y}$ is at least the [expected](#def-expectation) payment of the first $n$ flips,
+and at most $2^{-n}$ dollars more:
+
+$$
+\E{Y} \in \sb{\frac{1}{2} \cd \paren{1 - 2^{-n}},\; \frac{1}{2} \cd \paren{1 - 2^{-n}} + 2^{-n}}
+$$ {#eq-sol-halving-payments-interval}
+
+Both ends [converge to](@mds:def-sequence-limit) $\tfrac{1}{2}$ as $n$ grows,
+so the expected total payment is half a dollar.
+Half a dollar is also the [infinite sum](@mds:def-infinite-sum) of the expected payments $2^{-\iobs} / 2$.
+Here the [expectation of](#def-expectation) an infinite sum is the infinite sum of the expectations.
+
+:::

@@ -1,0 +1,51 @@
+::: {#exm-doubling-sum}
+#### The two sides can differ when the expected absolute values have an infinite sum
+<!-- no-figure: the total is one number with probability 1, so there is nothing to plot -->
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n is a number of rounds. -->
+
+A player bets on [independent](#def-indpt) flips of a fair coin.
+The first stake is $1$ dollar.
+After each loss the player doubles the stake,
+and after the first win the player stops.
+Let $\Rvar_\iobs$ be the amount won in round $\iobs$,
+which is negative for a loss,
+and $0$ if the player stopped before round $\iobs$.
+
+The player reaches round $\iobs$ only by losing all $\iobs - 1$ earlier rounds,
+with [probability](#def-probability) $2^{-(\iobs - 1)}$.
+The stake is then $2^{\iobs - 1}$ dollars.
+A win and a loss of this stake have the same probability,
+so $\E{\Rvar_\iobs} = 0$.
+The [expectation of](#def-expectation) the [absolute value](@mds:def-absolute-value) is $1$ in every round:
+
+$$
+\ba
+\E{\abs{\Rvar_\iobs}}
+&= 2^{-(\iobs - 1)} \cd 2^{\iobs - 1}
+&& \text{(probability times stake)} \\
+&= 1
+&& \text{(multiply)}
+\ea
+$$ {#eq-exm-doubling-absolute}
+
+These [expectations](#def-expectation) have the [infinite sum](@mds:def-infinite-sum) $\infty$,
+so @thm-expectation-infinite-sum does not apply.
+
+The probability that no win ever comes is at most the probability $2^{-n}$ of $n$ losses,
+[for every](@mcs:def-universal-quantifier) $n$,
+so it is $0$.
+A win therefore comes at some time with probability $1$.
+If it comes in round $\iobs$,
+the player has lost $1 + 2 + \cdots + 2^{\iobs - 2} = 2^{\iobs - 1} - 1$ dollars before it,
+and wins $2^{\iobs - 1}$ dollars.
+So the total is $1$ dollar with probability $1$,
+and its expectation is $1$.
+The [sum](@mds:def-summation) of the expectations is $0$:
+
+$$
+\E{\sumover{\iobs = 1}^{\infty} \Rvar_\iobs}
+\ne \sumover{\iobs = 1}^{\infty} \E{\Rvar_\iobs}
+$$ {#eq-exm-doubling-sum}
+
+:::

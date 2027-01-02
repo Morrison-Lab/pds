@@ -22,5 +22,6 @@ $$ {#eq-exm-unbounded-stopping}
 because no number $n$ is at least as large as every value of $T$.
 No player has enough money for this strategy:
 after 20 losses the next stake is $2^{20}$ dollars, more than a million.
+@exm-doubling-sum adds up the same player's winnings round by round.
 
 :::

@@ -28,6 +28,26 @@ format:
 
 {{< include pds/_subfiles/_fubini-tonelli-expectations.qmd >}}
 
+# The expectation of an infinite sum {#sec-expectation-infinite-sum}
+
+{{< include pds/_subfiles/infinite-sums/_exr-halving-payments.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/infinite-sums/_sol-halving-payments.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/infinite-sums/_thm-expectation-infinite-sum.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/infinite-sums/_exm-forgotten-password.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/infinite-sums/_exm-doubling-sum.qmd >}}
+
 # Expectation of time-to-event variables
 
 <!-- No slidebreak here: the heading shares its slide with the thm-surv-mean div. -->
@@ -37,6 +57,22 @@ format:
 {{< slidebreak >}}
 
 {{< include pds/_subfiles/def-expectation/_exm-fubini-survfn.qmd >}}
+
+# The expectation of a count {#sec-expectation-count}
+
+{{< include pds/_subfiles/infinite-sums/_exr-count-tail-sum.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/infinite-sums/_sol-count-tail-sum.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/infinite-sums/_thm-mean-tail-sum.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/infinite-sums/_exm-smaller-of-two-dice.qmd >}}
 
 # References {.unnumbered}
 

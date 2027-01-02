@@ -1,0 +1,11 @@
+::: {#exr-halving-payments}
+#### Payments that halve with every flip
+<!-- no-figure: the answer is one number -->
+
+Flip a fair coin again and again, without end.
+Flip $\iobs$ pays $2^{-\iobs}$ dollars if it is heads,
+and nothing if it is tails.
+
+What is the [expectation of](#def-expectation) the total payment?
+
+:::

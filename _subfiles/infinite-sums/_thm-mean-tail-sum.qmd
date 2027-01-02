@@ -1,0 +1,65 @@
+::: {#thm-mean-tail-sum}
+#### The expectation of a count is the sum of the probabilities that it is at least 1, at least 2, and so on
+<!-- check-literal-math-letters: ignore-file -->
+<!-- N is the random variable, k is a positive integer, and n is a number of terms. -->
+
+Let $N$ be a [random variable](#def-random-variable) whose values are [nonnegative integers](@mcs:def-nonnegative-integers).
+$N$ has a defined [expectation](#def-expectation) [exactly when](@mcs:def-iff) the [probabilities](#def-probability) $\Prf{N \ge k}$ for $k = 1, 2, \ldots$ have a [sum](@mds:def-infinite-sum) less than infinity.
+The expectation $\E{N}$ is then the sum of the probabilities $\Prf{N \ge k}$:
+
+$$
+\E{N} = \sumover{k = 1}^{\infty} \Prf{N \ge k}
+$$ {#eq-mean-tail-sum}
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+The number $N$ is how many [positive integers](@mcs:def-positive-integer) $k$ are at most $N$:
+
+$$
+N = \sumover{k = 1}^{\infty} \indicp{N \ge k}
+$$ {#eq-mean-tail-sum-count}
+
+@thm-bernoulli-mean says that the [expectation of](#def-expectation) $\indicp{N \ge k}$ is $\Prf{N \ge k}$.
+
+**Suppose that the [sum](@mds:def-infinite-sum) of the [probabilities](#def-probability) is less than infinity.**
+The [indicators](@mds:def-predicate-indicator) are never negative,
+so each is its own [absolute value](@mds:def-absolute-value).
+Their [expectations](#def-expectation) are the probabilities $\Prf{N \ge k}$,
+so @thm-expectation-infinite-sum applies:
+
+$$
+\ba
+\E{N}
+&= \E{\sumover{k = 1}^{\infty} \indicp{N \ge k}}
+&& \text{(@eq-mean-tail-sum-count)} \\
+&= \sumover{k = 1}^{\infty} \E{\indicp{N \ge k}}
+&& \text{(@thm-expectation-infinite-sum)} \\
+&= \sumover{k = 1}^{\infty} \Prf{N \ge k}
+&& \text{(mean of an indicator)}
+\ea
+$$ {#eq-mean-tail-sum-proof}
+
+**Suppose that $N$ has a defined [expectation](#def-expectation).**
+Let $n$ be a positive integer.
+The first $n$ terms of the sum in @eq-mean-tail-sum-count add up to at most $N$.
+So @thm-expectation-monotone compares their expectations:
+
+$$
+\ba
+\sumover{k = 1}^{n} \Prf{N \ge k}
+&= \E{\sumover{k = 1}^{n} \indicp{N \ge k}}
+&& \text{(linearity)} \\
+&\le \E{N}
+&& \text{(compare the expectations)}
+\ea
+$$ {#eq-mean-tail-sum-partial}
+
+The right side is the same [for every](@mcs:def-universal-quantifier) $n$,
+so the sum of all the probabilities is at most $\E{N}$,
+and the first case gives @eq-mean-tail-sum.
+
+:::

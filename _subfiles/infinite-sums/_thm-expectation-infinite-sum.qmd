@@ -1,0 +1,65 @@
+::: {#thm-expectation-infinite-sum}
+#### The expectation of an infinite sum is the sum of the expectations when the expected absolute values have a finite sum
+<!-- check-literal-math-letters: ignore-file -->
+<!-- Y is the sum of the variables, and f is a function of a number and an outcome. -->
+
+Let $\Rvar_1, \Rvar_2, \ldots$ be [random variables](#def-random-variable) on one [sample space](#def-sample-space).
+They can depend on each other in any way.
+Suppose that the [expectations](#def-expectation) of their [absolute values](@mds:def-absolute-value) have a [sum](@mds:def-infinite-sum) less than infinity:
+
+$$
+\sumover{\iobs = 1}^{\infty} \E{\abs{\Rvar_\iobs}} < \infty
+$$ {#eq-expectation-infinite-sum-condition}
+
+Then the sum $Y \eqdef \sumover{\iobs = 1}^{\infty} \Rvar_\iobs$ of the variables [converges absolutely](@mds:def-absolutely-convergent) with [probability](#def-probability) $1$.
+Its [expectation](#def-expectation) $\E{Y}$ is the sum of the expectations $\E{\Rvar_\iobs}$
+[@billingsley1995probability, {Theorem 16.7, Corollary}]:
+
+$$
+\E{Y} = \sumover{\iobs = 1}^{\infty} \E{\Rvar_\iobs}
+$$ {#eq-expectation-infinite-sum}
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+Let $f(\iobs, \outcome) \eqdef \Rvar_\iobs(\outcome)$ for each [positive integer](@mcs:def-positive-integer) $\iobs$
+and each [outcome](#def-experiment-outcome) $\outcome$ in the [sample space](#def-sample-space) $\samplespace$.
+This [function](@mcs:def-function) is [measurable](@mds:def-measurable-function),
+because each $\Rvar_\iobs$ is.
+
+Two [integrals](@mds:def-integral) of $f$ have a meaning here:
+
+- The integral over $\iobs$ against [counting measure](@mds:def-counting-measure) is a [sum](@mds:def-infinite-sum) over $\iobs$.
+- The integral over $\outcome$ against the [probability measure](@mds:def-probability-measure) is an [expectation](#def-expectation)
+  [@billingsley1995probability, Section 21].
+
+Both [measures](@mds:def-measure) are [$\sigma$-finite](@mds:def-sigma-finite),
+because the positive integers are [countable](@mcs:def-countable-set) and $\samplespace$ has [probability](#def-probability) $1$.
+So @thm-fubini-tonelli-measure applies.
+Case (a), for the function $\abs{f}$, gives its integral over both variables:
+
+$$
+\ba
+&\int \abs{f(\iobs, \outcome)}\, \diffl(\text{counting measure} \otimes \Pr)
+\\&= \sumover{\iobs = 1}^{\infty} \E{\abs{\Rvar_\iobs}}
+&& \text{(Tonelli)}
+\\&< \infty
+&& \text{(@eq-expectation-infinite-sum-condition)}
+\ea
+$$ {#eq-expectation-infinite-sum-absolute}
+
+This integral is the same in the other order.
+So the sum of all $\abs{\Rvar_\iobs}$ has an expectation less than infinity.
+The sum itself is then less than infinity with probability $1$.
+The sum $Y$ therefore [converges absolutely](@mds:def-absolutely-convergent) with probability $1$.
+Its [absolute value](@mds:def-absolute-value) $\abs{Y}$ is at most the sum of all $\abs{\Rvar_\iobs}$,
+so $\E{Y}$ is defined.
+
+Case (b) of @thm-fubini-tonelli-measure holds for $f$ itself.
+It says that the two orders of [integration](@mds:def-integral) agree,
+which is @eq-expectation-infinite-sum.
+
+:::
