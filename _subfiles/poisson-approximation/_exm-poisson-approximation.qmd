@@ -1,0 +1,83 @@
+::: {#exm-poisson-approximation}
+#### The number of flipped bits in a message is close to a Poisson variable
+<!-- check-literal-math-letters: ignore-file -->
+<!-- S is the number of flipped bits, N is a Poisson variable, and A is a set of counts. -->
+
+Let $S$ be the number of flipped [bits](@mcs:def-binary-digit) in the message of @exr-flipped-bits.
+Its [mean](#def-expectation) is $1000 \cd \tfrac{1}{500} = 2$,
+so let $N \sim \Pois(2)$.
+@thm-poisson-approximation allows an error of at most $1000 \cd \paren{\tfrac{1}{500}}^2 = 0.004$,
+[for every](@mcs:def-universal-quantifier) [set](@mcs:def-set) $A$ of counts.
+
+For example,
+take $A = \set{0}$,
+the message that arrives with no flipped bit:
+
+$$
+\ba
+\Prf{S = 0} &= \paren{1 - \tfrac{1}{500}}^{1000} \approx 0.1351 \\
+\Prf{N = 0} &= \ef{-2} \approx 0.1353
+\ea
+$$ {#eq-exm-poisson-approximation}
+
+The error is about $0.0003$.
+@fig-poisson-approximation compares the other counts.
+
+:::{#fig-poisson-approximation}
+
+```{r}
+#| fig-alt: >-
+#|   Bars show the exact probabilities of 0 to 8 flipped bits, and a dot marks
+#|   the Poisson probability of each count. Every dot is at the top of its bar.
+#|   The bars rise from 0.14 at 0 to 0.27 at 1 and 2, then fall to almost 0
+#|   at 8.
+#| fig-width: 6
+#| fig-height: 3.5
+
+n_bits <- 1000
+flip_prob <- 1 / 500
+
+flip_counts <-
+  tibble::tibble(flipped = 0:8) |>
+  dplyr::mutate(
+    exact = stats::dbinom(
+      flipped,
+      size = n_bits,
+      prob = flip_prob
+    ),
+    poisson = stats::dpois(
+      flipped,
+      lambda = n_bits * flip_prob
+    )
+  )
+
+flipped_label <- "Number of flipped bits"
+flip_label <- "Probability"
+
+flips_plot <-
+  flip_counts |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = factor(flipped)) +
+  ggplot2::geom_col(
+    mapping = ggplot2::aes(y = exact),
+    fill = "grey75"
+  ) +
+  ggplot2::geom_point(
+    mapping = ggplot2::aes(y = poisson),
+    size = 2
+  ) +
+  ggplot2::labs(
+    x = flipped_label,
+    y = flip_label
+  )
+
+print(flips_plot)
+```
+
+[Probabilities](#def-probability) of the number of flipped [bits](@mcs:def-binary-digit) among 1000.
+The bars are exact,
+and the dots are the [Poisson](#def-poisson) probabilities with mean 2.
+
+:::
+
+:::

@@ -1,0 +1,23 @@
+::: {#sol-rare-event-count}
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is 0 or 1, and N is a Poisson count. -->
+
+$X$ is $1$ [exactly when](@mcs:def-iff) $N$ is not $0$:
+
+$$
+\ba
+\Prf{X = 1}
+&= 1 - \Prf{N = 0}
+&& \text{(complement)} \\
+&= 1 - \ef{-\frac{1}{10}}
+&& \text{(Poisson mass function)} \\
+&\approx 0.0952
+&& \text{(round)}
+\ea
+$$ {#eq-sol-rare-event-count}
+
+The [probability](#def-probability) is about $0.0952$.
+It is a little less than $\tfrac{1}{10}$,
+the [mean](#def-expectation) of $N$.
+
+:::

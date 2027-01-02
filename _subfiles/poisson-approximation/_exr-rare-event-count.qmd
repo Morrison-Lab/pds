@@ -1,0 +1,12 @@
+::: {#exr-rare-event-count}
+#### A rare event that copies a Poisson count
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is 0 or 1, and N is a Poisson count. -->
+
+Let $N$ have the [Poisson distribution](#def-poisson) with [mean](#def-expectation) $\tfrac{1}{10}$.
+Let $X$ be $0$ when $N = 0$,
+and let $X$ be $1$ when $N \ge 1$.
+
+What is the [probability](#def-probability) that $X = 1$?
+
+:::

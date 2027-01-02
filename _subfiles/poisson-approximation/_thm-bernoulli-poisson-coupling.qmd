@@ -1,0 +1,79 @@
+::: {#thm-bernoulli-poisson-coupling}
+#### A rare event and a Poisson count can be linked so that they rarely differ
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is a Bernoulli variable, N is a Poisson count, k is a value of N, and t is a variable of integration. -->
+
+Let $\prob \in (0, 1]$.
+The [distributions](#def-distribution) $\Ber(\prob)$ and $\Pois(\prob)$ have a [coupling](#def-coupling)
+whose two variables $X$ and $N$ differ with [probability](#def-probability) at most $\prob^2$
+[@billingsley1995probability, pp. 302-303]:
+
+$$
+\Prf{X \ne N} = \prob \, \paren{1 - \ef{-\prob}} \le \prob^2
+$$ {#eq-bernoulli-poisson-coupling}
+
+:::
+
+::: proof
+
+**The [coupling](#def-coupling).**
+Give these [probabilities](#def-probability) to the values of $X$ and $N$,
+where $k$ is any [positive integer](@mcs:def-positive-integer):
+
+$$
+\ba
+\Prf{X = 0, \ N = 0} &\eqdef 1 - \prob \\
+\Prf{X = 1, \ N = 0} &\eqdef \ef{-\prob} - (1 - \prob) \\
+\Prf{X = 0, \ N = k} &\eqdef 0 \\
+\Prf{X = 1, \ N = k} &\eqdef \frac{\prob^k \, \ef{-\prob}}{k!}
+\ea
+$$ {#eq-bernoulli-poisson-joint}
+
+**No probability is negative.**
+Only the second one, for $X = 1$ and $N = 0$, needs a reason.
+For $t \ge 0$,
+$\ef{-t}$ is at most $1$,
+so its [integral](@mds:def-integral) from $0$ to $\prob$ is at most $\prob$:
+
+$$
+\ba
+1 - \ef{-\prob}
+&= \int_0^{\prob} \ef{-t} \, \diffl t
+&& \text{(integrate)} \\
+&\le \prob
+&& \text{(} \ef{-t} \le 1 \text{)}
+\ea
+$$ {#eq-one-minus-exp-bound}
+
+So $\ef{-\prob}$ is at least $1 - \prob$,
+and the second probability is at least $0$.
+
+**The [distributions](#def-distribution) of $X$ and $N$.**
+Add the probabilities in @eq-bernoulli-poisson-joint that share a value:
+
+- For $N = 0$, the first two add up to $\ef{-\prob}$,
+  which is the [Poisson](#def-poisson) probability of $0$.
+- For $N = k$, the last two add up to the Poisson probability of $k$.
+- For $X = 0$, the first one and the zeros add up to $1 - \prob$.
+
+The Poisson probabilities add up to $1$,
+so $X = 1$ has the rest of the probability, $\prob$.
+
+**How often $X$ and $N$ differ.**
+They agree when both are $0$ or both are $1$:
+
+$$
+\ba
+\Prf{X \ne N}
+&= 1 - \Prf{X = 0, \ N = 0} - \Prf{X = 1, \ N = 1}
+&& \text{(complement)} \\
+&= 1 - (1 - \prob) - \prob \, \ef{-\prob}
+&& \text{(@eq-bernoulli-poisson-joint)} \\
+&= \prob \, \paren{1 - \ef{-\prob}}
+&& \text{(factor out } \prob \text{)} \\
+&\le \prob^2
+&& \text{(@eq-one-minus-exp-bound)}
+\ea
+$$ {#eq-prf-bernoulli-poisson-coupling}
+
+:::

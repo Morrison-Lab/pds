@@ -1,0 +1,72 @@
+::: {#thm-poisson-approximation}
+#### Le Cam's theorem: the number of independent rare events is close to a Poisson variable
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X with an index is a Bernoulli variable, S is their sum, N is a Poisson variable, A is a set of values, and i numbers the events. -->
+
+Let $\dsn{X}$ be [independent](#def-indpt) [random variables](#def-random-variable),
+where $X_i \sim \Ber(\prob_i)$ and $\prob_i \in (0, 1]$.
+Let $S \eqdef \sumin{X_i}$ be the number of the $n$ [events](#def-event) that happen.
+Let $N$ have the [Poisson distribution](#def-poisson) with the same [mean](#def-expectation), $\sumin{\prob_i}$.
+[For every](@mcs:def-universal-quantifier) [set](@mcs:def-set) $A$ of [non-negative integers](@mcs:def-nonnegative-integers),
+the [probabilities](#def-probability) that $S$ and $N$ are in $A$ differ by at most the [sum](@mds:def-summation) of the [squares](@mds:def-square) of the $n$ event probabilities
+[@wikipedia_le_cams_theorem]:
+
+$$\abs{\Prf{S \in A} - \Prf{N \in A}} \le \sumin{\prob_i^2}$$ {#eq-poisson-approximation} <!-- check-ball-neighborhoods: allow: the display bounds the error of an approximation, and no point has a neighborhood -->
+
+:::
+
+::: proof
+
+**Linked variables.**
+For each $i$,
+draw $X_i$ and $N_i$ together from the [coupling](#def-coupling) of $\Ber(\prob_i)$ and $\Pois(\prob_i)$ in @thm-bernoulli-poisson-coupling.
+Make the $n$ draws [independent](#def-indpt).
+Then $\dsn{X}$ have the same [joint distribution](#def-joint-distribution) as in the [theorem](@mcs:def-theorem),
+so their [sum](@mds:def-summation) $S$ has the same [distribution](#def-distribution) as in the theorem.
+
+Let $N \eqdef \sumin{N_i}$.
+The $n$ counts are independent,
+and $N_i$ has the [Poisson distribution](#def-poisson) with [mean](#def-expectation) $\prob_i$.
+Add the counts one at a time.
+By @thm-indpt-groups each count is independent of the sum before it,
+so by @thm-sum-pois each new sum has a Poisson distribution.
+The last one is $N$,
+and its mean is $\sumin{\prob_i}$.
+
+**How often $S$ and $N$ differ.**
+If $S$ and $N$ differ,
+then $X_i$ and $N_i$ differ for at least one $i$.
+The [union bound](#thm-countable-union-bound) takes a [sequence](@mcs:def-sequence) of [events](#def-event),
+so let every event after number $n$ be impossible.
+With @thm-prob-monotone,
+the union bound gives:
+
+$$
+\ba
+\Prf{S \ne N}
+&\le \sumin{\Prf{X_i \ne N_i}}
+&& \text{(union bound)} \\
+&\le \sumin{\prob_i^2}
+&& \text{(@eq-bernoulli-poisson-coupling)}
+\ea
+$$ {#eq-prf-poisson-approximation-differ}
+
+**One [set](@mcs:def-set) of values.**
+If $S$ is in $A$,
+then $N$ is in $A$ or the two differ,
+so the same two theorems give:
+
+$$
+\ba
+\Prf{S \in A}
+&\le \Prf{N \in A} + \Prf{S \ne N}
+&& \text{(union bound)} \\
+&\le \Prf{N \in A} + \sumin{\prob_i^2}
+&& \text{(@eq-prf-poisson-approximation-differ)}
+\ea
+$$ {#eq-prf-poisson-approximation-set}
+
+The same reasoning with $S$ and $N$ swapped shows that $\Prf{N \in A}$ is at most $\Prf{S \in A} + \sumin{\prob_i^2}$.
+So neither [probability](#def-probability) is more than $\sumin{\prob_i^2}$ above the other.
+
+:::

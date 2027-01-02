@@ -1,0 +1,98 @@
+::: {#exm-bernoulli-poisson-coupling}
+#### An event with probability one in ten passes for a Poisson count 99 times in 100
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is a Bernoulli variable, and N is a Poisson count. -->
+
+Let $\prob = \tfrac{1}{10}$.
+@fig-bernoulli-poisson-coupling shows the [coupling](#def-coupling) of @thm-bernoulli-poisson-coupling.
+Its two variables rarely differ:
+
+$$
+\ba
+\Prf{X \ne N}
+&= \tfrac{1}{10} \, \paren{1 - \ef{-\frac{1}{10}}}
+&& \text{(@eq-bernoulli-poisson-coupling)} \\
+&\approx 0.0095
+&& \text{(round)}
+\ea
+$$ {#eq-exm-bernoulli-poisson-coupling}
+
+This [probability](#def-probability) is below $\prob^2 = 0.01$.
+
+The variable $X$ of @exr-rare-event-count is $1$ a little too rarely.
+The coupling corrects it:
+when $N = 0$,
+$X$ is sometimes $1$.
+
+:::{#fig-bernoulli-poisson-coupling}
+
+```{r}
+#| fig-alt: >-
+#|   A table with two rows for the event and four columns for the Poisson count
+#|   from 0 to 3. In the row for 0, the count 0 has 0.9000 and the other counts
+#|   have 0. In the row for 1, the counts 0 to 3 have 0.0048, 0.0905, 0.0045,
+#|   and 0.0002.
+#| fig-width: 5.5
+#| fig-height: 2.6
+
+event_prob <- 0.1
+
+agree_colors <- c("grey90", "skyblue3")
+
+linked <-
+  tidyr::expand_grid(
+    event = 0:1,
+    count = 0:3
+  ) |>
+  dplyr::mutate(
+    poisson_prob = stats::dpois(
+      count,
+      lambda = event_prob
+    ),
+    joint_prob = dplyr::case_when(
+      event == 0 & count == 0 ~ 1 - event_prob,
+      event == 0 ~ 0,
+      count == 0 ~ poisson_prob - (1 - event_prob),
+      .default = poisson_prob
+    ),
+    cell = sprintf("%.4f", joint_prob),
+    agree = event == count,
+    event = factor(
+      event,
+      levels = c("1", "0")
+    )
+  )
+
+count_label <- "Poisson count (N)"
+event_label <- "Event (X)"
+
+linked_plot <-
+  linked |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = count,
+    y = event
+  ) +
+  ggplot2::geom_tile(
+    mapping = ggplot2::aes(fill = agree),
+    color = "white",
+    linewidth = 1
+  ) +
+  ggplot2::geom_text(mapping = ggplot2::aes(label = cell)) +
+  ggplot2::scale_fill_manual(values = agree_colors) +
+  ggplot2::labs(
+    x = count_label,
+    y = event_label
+  ) +
+  ggplot2::theme(legend.position = "none")
+
+print(linked_plot)
+```
+
+[Joint probabilities](#def-joint-pmf) of an [event](#def-event) with [probability](#def-probability) $\tfrac{1}{10}$ and its [Poisson](#def-poisson) count.
+The two variables agree in the two dark cells.
+Counts above 3 together have a probability below 0.00001.
+
+:::
+
+:::

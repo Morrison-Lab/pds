@@ -1,0 +1,15 @@
+::: {#exr-flipped-bits}
+#### A message with a few flipped bits
+
+A message has $1000$ [bits](@mcs:def-binary-digit).
+A noisy channel flips each bit with [probability](#def-probability) $\tfrac{1}{500}$,
+[independently](#def-indpt) of the others.
+Link each bit to a [Poisson](#def-poisson) count of its own,
+as in @thm-bernoulli-poisson-coupling:
+the count usually equals $1$ if the bit flips and $0$ if it does not.
+The $1000$ linked pairs are independent. <!-- check-term-links: allow: a pair here is a bit and its count, not an ordered pair -->
+
+Show that the number of flipped bits equals the [sum](@mds:def-summation) of the $1000$ counts
+with probability at least $0.996$.
+
+:::

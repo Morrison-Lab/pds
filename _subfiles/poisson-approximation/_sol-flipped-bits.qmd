@@ -1,0 +1,28 @@
+::: {#sol-flipped-bits}
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X with an index is 1 if that bit flips, N with an index is its Poisson count, and i numbers the bits. -->
+
+Let $X_i$ be $1$ if [bit](@mcs:def-binary-digit) $i$ flips and $0$ if it does not.
+Let $N_i$ be the [Poisson](#def-poisson) count of bit $i$.
+If the two [sums](@mds:def-summation) differ,
+then $X_i$ and $N_i$ differ for at least one $i$.
+The [union bound](#thm-countable-union-bound) takes a [sequence](@mcs:def-sequence) of [events](#def-event),
+so let every event after number $1000$ be impossible.
+With @thm-prob-monotone,
+the union bound gives:
+
+$$
+\ba
+\Prf{\sumto{i}{1000} X_i \ne \sumto{i}{1000} N_i}
+&\le \sumto{i}{1000} \Prf{X_i \ne N_i}
+&& \text{(union bound)} \\
+&\le 1000 \cd \paren{\tfrac{1}{500}}^2
+&& \text{(@eq-bernoulli-poisson-coupling)} \\
+&= 0.004
+&& \text{(multiply)}
+\ea
+$$ {#eq-sol-flipped-bits}
+
+So the two sums are equal with [probability](#def-probability) at least $1 - 0.004 = 0.996$.
+
+:::

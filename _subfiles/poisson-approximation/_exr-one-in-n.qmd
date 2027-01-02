@@ -1,0 +1,10 @@
+::: {#exr-one-in-n}
+#### A chance of one in a million, a million times
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n is the number of tries. -->
+
+An [event](#def-event) has [probability](#def-probability) $\tfrac{1}{n}$ on each of $n$ [independent](#def-indpt) tries.
+
+Use @thm-poisson-approximation to find the number that the probability of no event at all approaches as $n$ grows.
+
+:::
