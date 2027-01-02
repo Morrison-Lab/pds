@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 18:39:14 (PST)
+Last modified: 2027-01-01 19:10:28 (PST)
 
 A computer draws numbers that behave like [uniform](random-variables.llms.md#def-uniform) numbers between 0 and 1. This page turns such numbers into draws from any other [distribution](random-variables.llms.md#def-distribution). It also shows how draws from one distribution can estimate an [expectation](expectation.llms.md#def-expectation) under another.
 
@@ -256,7 +256,7 @@ A computer draws numbers that behave like [uniform](random-variables.llms.md#def
 > $${\mathbb{F}\mathopen{}\left({\mathbb{Q}\mathopen{}\left(p\right)\mathclose{}}\right)\mathclose{}} = p
 > \tag{10}$$
 >
-> For a positive number $h$, the [probability](probability-basics.llms.md#def-probability) ${\Pr\mathopen{}\left(X = x\right)\mathclose{}}$ is at most ${\mathbb{F}\mathopen{}\left(x\right)\mathclose{}} - {\mathbb{F}\mathopen{}\left(x - h\right)\mathclose{}}$. This [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) goes to $0$ with $h$, because the CDF has no jumps. So $X$ takes each single value $x$ with probability $0$:
+> For a positive number $h$, the [probability](probability-basics.llms.md#def-probability) ${\Pr\mathopen{}\left(X = x\right)\mathclose{}}$ is at most ${\mathbb{F}\mathopen{}\left(x\right)\mathclose{}} - {\mathbb{F}\mathopen{}\left(x - h\right)\mathclose{}}$, by [Theorem: An event has at least the probability of every event inside it](probability-basics.llms.md#thm-prob-monotone). This [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) goes to $0$ with $h$, because the CDF has no jumps. So $X$ takes each single value $x$ with probability $0$:
 >
 > $$\begin{aligned}
 > {\Pr\mathopen{}\left({\mathbb{F}\mathopen{}\left(X\right)\mathclose{}} < p\right)\mathclose{}}
@@ -271,7 +271,7 @@ A computer draws numbers that behave like [uniform](random-variables.llms.md#def
 > \end{aligned}
 > \tag{11}$$
 >
-> The [event](probability-basics.llms.md#def-event) ${\mathopen{}\left\{{\mathbb{F}\mathopen{}\left(X\right)\mathclose{}} \le p\right\}\mathclose{}}$ is at least as large as ${\mathopen{}\left\{{\mathbb{F}\mathopen{}\left(X\right)\mathclose{}} < p\right\}\mathclose{}}$. [For every](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) $u$ in $(p, 1)$:
+> The [event](probability-basics.llms.md#def-event) ${\mathopen{}\left\{{\mathbb{F}\mathopen{}\left(X\right)\mathclose{}} \le p\right\}\mathclose{}}$ contains the event ${\mathopen{}\left\{{\mathbb{F}\mathopen{}\left(X\right)\mathclose{}} < p\right\}\mathclose{}}$. [For every](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) $u$ in $(p, 1)$, the event ${\mathopen{}\left\{{\mathbb{F}\mathopen{}\left(X\right)\mathclose{}} < u\right\}\mathclose{}}$ contains both. So [Theorem: An event has at least the probability of every event inside it](probability-basics.llms.md#thm-prob-monotone) gives:
 >
 > $$\begin{aligned}
 > p

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 18:39:14 (PST)
+Last modified: 2027-01-01 19:10:28 (PST)
 
 # 1 Convergence in distribution
 
@@ -1154,7 +1154,7 @@ Last modified: 2027-01-01 18:39:14 (PST)
 >
 > The [CDF](cumulative-distributions.llms.md#def-cdf) of $X$ is $0$ below $c$ and $1$ from $c$ on, so $c$ is the only number where that CDF is not [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous). Take any other number $x$, and let $\varepsilon\stackrel{\text{def}}{=}\mathopen{}\left|x- c\right|\mathclose{}$, which is positive.
 >
-> *Below the constant.* Let $x< c$, so that $x= c- \varepsilon$. If $X_n \le x$, then $X_n$ is at least $\varepsilon$ away from $c$. Therefore:
+> *Below the constant.* Let $x< c$, so that $x= c- \varepsilon$. If $X_n \le x$, then $X_n$ is at least $\varepsilon$ away from $c$. So [Theorem: An event has at least the probability of every event inside it](probability-basics.llms.md#thm-prob-monotone) gives:
 >
 > $$\begin{aligned}
 > 0 \le {\Pr\mathopen{}\left(X_n \le x\right)\mathclose{}}
@@ -1165,7 +1165,7 @@ Last modified: 2027-01-01 18:39:14 (PST)
 > \end{aligned}
 > \tag{25}$$
 >
-> *Above the constant.* Let $x> c$, so that $x= c+ \varepsilon$. If $X_n > x$, then $X_n$ is again at least $\varepsilon$ away from $c$. Therefore:
+> *Above the constant.* Let $x> c$, so that $x= c+ \varepsilon$. If $X_n > x$, then $X_n$ is again at least $\varepsilon$ away from $c$. So [Theorem: An event has at least the probability of every event inside it](probability-basics.llms.md#thm-prob-monotone) gives:
 >
 > $$\begin{aligned}
 > 1 \ge {\Pr\mathopen{}\left(X_n \le x\right)\mathclose{}}
@@ -1346,7 +1346,7 @@ Last modified: 2027-01-01 18:39:14 (PST)
 
 > **NOTE:**
 >
-> *Proof*. Let $\varepsilon> 0$. The [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) $(c- \varepsilon, c+ \varepsilon)$ holds the numbers that are less than $\varepsilon$ away from $c$. It contains the smaller interval $(c- \varepsilon, c+ \frac{\varepsilon}{2}]$. Therefore:
+> *Proof*. Let $\varepsilon> 0$. The [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) $(c- \varepsilon, c+ \varepsilon)$ holds the numbers that are less than $\varepsilon$ away from $c$. It contains the smaller interval $(c- \varepsilon, c+ \frac{\varepsilon}{2}]$. So [Theorem: An event has at least the probability of every event inside it](probability-basics.llms.md#thm-prob-monotone) gives:
 >
 > $$\begin{aligned}
 > 1 &\ge {\Pr\mathopen{}\left(X_n \in (c- \varepsilon, c+ \varepsilon)\right)\mathclose{}}

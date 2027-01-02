@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 18:39:14 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 19:10:28 (PST)</p>
 </section><section class="slide level2"><p>A computer draws numbers that behave like <a href="random-variables.html#def-uniform">uniform</a> numbers between 0 and 1. This page turns such numbers into draws from any other <a href="random-variables.html#def-distribution">distribution</a>. It also shows how draws from one distribution can estimate an <a href="expectation.html#def-expectation">expectation</a> under another.</p>
 </section><section id="sec-simulate-quantile" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Turning a uniform number into any distribution</h2>
@@ -606,7 +606,7 @@ Figure&nbsp;2: Histogram of <span class="math inline">\(-{\operatorname{log}\mat
 <p><span id="eq-prf-cdf-uniform-quantile"><span class="math display">\[
 {\mathbb{F}\mathopen{}\left({\mathbb{Q}\mathopen{}\left(p\right)\mathclose{}}\right)\mathclose{}} = p
 \tag{10}\]</span></span></p>
-<p>For a positive number <span class="math inline">\(h\)</span>, the <a href="probability-basics.html#def-probability">probability</a> <span class="math inline">\({\Pr\mathopen{}\left(X = x\right)\mathclose{}}\)</span> is at most <span class="math inline">\({\mathbb{F}\mathopen{}\left(x\right)\mathclose{}} - {\mathbb{F}\mathopen{}\left(x - h\right)\mathclose{}}\)</span>. This <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference" class="cross-site-xref">difference</a> goes to <span class="math inline">\(0\)</span> with <span class="math inline">\(h\)</span>, because the CDF has no jumps. So <span class="math inline">\(X\)</span> takes each single value <span class="math inline">\(x\)</span> with probability <span class="math inline">\(0\)</span>:</p>
+<p>For a positive number <span class="math inline">\(h\)</span>, the <a href="probability-basics.html#def-probability">probability</a> <span class="math inline">\({\Pr\mathopen{}\left(X = x\right)\mathclose{}}\)</span> is at most <span class="math inline">\({\mathbb{F}\mathopen{}\left(x\right)\mathclose{}} - {\mathbb{F}\mathopen{}\left(x - h\right)\mathclose{}}\)</span>, by <a href="probability-basics.html#thm-prob-monotone">Theorem: An event has at least the probability of every event inside it</a>. This <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference" class="cross-site-xref">difference</a> goes to <span class="math inline">\(0\)</span> with <span class="math inline">\(h\)</span>, because the CDF has no jumps. So <span class="math inline">\(X\)</span> takes each single value <span class="math inline">\(x\)</span> with probability <span class="math inline">\(0\)</span>:</p>
 <p><span id="eq-prf-cdf-uniform"><span class="math display">\[
 \begin{aligned}
 {\Pr\mathopen{}\left({\mathbb{F}\mathopen{}\left(X\right)\mathclose{}} &lt; p\right)\mathclose{}}
@@ -620,7 +620,7 @@ Figure&nbsp;2: Histogram of <span class="math inline">\(-{\operatorname{log}\mat
 &amp;&amp; \text{(}\href{#eq-prf-cdf-uniform-quantile}{\text{Equation~10}}\text{)}
 \end{aligned}
 \tag{11}\]</span></span></p>
-<p>The <a href="probability-basics.html#def-event">event</a> <span class="math inline">\({\mathopen{}\left\{{\mathbb{F}\mathopen{}\left(X\right)\mathclose{}} \le p\right\}\mathclose{}}\)</span> is at least as large as <span class="math inline">\({\mathopen{}\left\{{\mathbb{F}\mathopen{}\left(X\right)\mathclose{}} &lt; p\right\}\mathclose{}}\)</span>. <a href="https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier" class="cross-site-xref">For every</a> <span class="math inline">\(u\)</span> in <span class="math inline">\((p, 1)\)</span>:</p>
+<p>The <a href="probability-basics.html#def-event">event</a> <span class="math inline">\({\mathopen{}\left\{{\mathbb{F}\mathopen{}\left(X\right)\mathclose{}} \le p\right\}\mathclose{}}\)</span> contains the event <span class="math inline">\({\mathopen{}\left\{{\mathbb{F}\mathopen{}\left(X\right)\mathclose{}} &lt; p\right\}\mathclose{}}\)</span>. <a href="https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier" class="cross-site-xref">For every</a> <span class="math inline">\(u\)</span> in <span class="math inline">\((p, 1)\)</span>, the event <span class="math inline">\({\mathopen{}\left\{{\mathbb{F}\mathopen{}\left(X\right)\mathclose{}} &lt; u\right\}\mathclose{}}\)</span> contains both. So <a href="probability-basics.html#thm-prob-monotone">Theorem: An event has at least the probability of every event inside it</a> gives:</p>
 <p><span id="eq-prf-cdf-uniform-squeeze"><span class="math display">\[
 \begin{aligned}
 p

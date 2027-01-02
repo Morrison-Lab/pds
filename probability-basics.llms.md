@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 18:39:14 (PST)
+Last modified: 2027-01-01 19:10:28 (PST)
 
 # 1 Defining probabilities
 
@@ -419,14 +419,222 @@ Last modified: 2027-01-01 18:39:14 (PST)
 
 > **NOTE:**
 >
-> **Definition 13 (Choosing at random)** Let $S$ be a [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) with a [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) $\mu$ such that $\mu(S) \in (0, \infty)$. To **choose an [element](https://morrison-lab.github.io/mcs/chapters/sets.html#def-element) of** $S$ at random is to run a [random experiment](#def-random-experiment) whose [sample space](#def-sample-space) is $S$ and whose [probability measure](#def-probability) is the [uniform distribution](random-variables.llms.md#def-uniform-set) on $S$:
+> **Exercise 1 (Compare one statement about Linda with two statements about her)** Linda is outspoken, and she studied philosophy. As a student, she cared deeply about social justice. Two descriptions of her present life are:
 >
-> $${\Pr\mathopen{}\left(\text{the chosen element is in } A\right)\mathclose{}} = \frac{\mu(A)}{\mu(S)}, \quad A \subseteq S.
-> \tag{10}$$
+> - Linda is a bank teller.
+> - Linda is a bank teller and is active in the feminist movement.
+>
+> Most people who were asked picked the second description as the more [probable](#def-probability) one [\[11\]](#ref-wikipedia_conjunction_fallacy).
+>
+> Can they be right?
 
 > **NOTE:**
 >
-> **Example 19 (Choosing at random from a finite set and from an interval)** For a [finite set](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) $S$, let $\mu(A) = \mathopen{}\left|A\right|\mathclose{}$ be the [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#exm-measure). Then $\Pr(A) = \mathopen{}\left|A\right|\mathclose{} / \mathopen{}\left|S\right|\mathclose{}$, so every [element](https://morrison-lab.github.io/mcs/chapters/sets.html#def-element) of $S$ has the same [probability](#def-probability) $1/\mathopen{}\left|S\right|\mathclose{}$.
+> *Solution 1*.
+>
+> No, they cannot be right. Let $T$ be the [event](#def-event) that Linda is a bank teller, and let $F$ be the event that she is active in the feminist movement. If the second description is true, then the first is true as well. The first also allows that Linda is a bank teller who is not active in the movement. The [events](#def-event) $T \cap F$ and $T \cap \neg F$ are [disjoint](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-disjoint-sets), and their [union](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union) is $T$. The [finite additivity of probability](#cor-probability-finitely-additive) gives:
+>
+> $$\begin{aligned}
+> {\Pr\mathopen{}\left(T\right)\mathclose{}}
+> &= {\Pr\mathopen{}\left((T \cap F) \cup (T \cap \neg F)\right)\mathclose{}}
+> && \text{(split } T \text{)} \\
+> &= {\Pr\mathopen{}\left(T \cap F\right)\mathclose{}} + {\Pr\mathopen{}\left(T \cap \neg F\right)\mathclose{}}
+> && \text{(finite additivity)} \\
+> &\ge {\Pr\mathopen{}\left(T \cap F\right)\mathclose{}}
+> && \text{(no probability is negative)}
+> \end{aligned}
+> \tag{10}$$
+>
+> The second description fits Linda better, but its [probability](#def-probability) is no larger.
+
+> **NOTE:**
+>
+> **Theorem 5 (An event has at least the probability of every event inside it)**
+>
+> Let $A$ and $B$ be [events](#def-event), and let $A$ be a [subset of](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-subset) $B$. The [probability](#def-probability) ${\Pr\mathopen{}\left(B\right)\mathclose{}}$ of the larger event is at least the probability ${\Pr\mathopen{}\left(A\right)\mathclose{}}$ of the smaller one [\[10\]](#ref-wikipedia_probability_axioms):
+>
+> $${\Pr\mathopen{}\left(B\right)\mathclose{}} \ge {\Pr\mathopen{}\left(A\right)\mathclose{}}
+> \tag{11}$$
+
+> **NOTE:**
+>
+> *Proof*. The [set difference](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-set-difference) $B \setminus A$ holds the [outcomes](#def-experiment-outcome) in $B$ that are not in $A$. It is the [intersection](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-intersection) $B \cap \neg A$ of two [events](#def-event), so [it is an event too](https://morrison-lab.github.io/mds/measures-sigma-algebras.html#thm-sigma-algebra-closure). It is [disjoint](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-disjoint-sets) from $A$, and its [union](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union) with $A$ is $B$. The [finite additivity of probability](#cor-probability-finitely-additive) gives:
+>
+> $$\begin{aligned}
+> {\Pr\mathopen{}\left(B\right)\mathclose{}}
+> &= {\Pr\mathopen{}\left(A \cup (B \setminus A)\right)\mathclose{}}
+> && \text{(split } B \text{)} \\
+> &= {\Pr\mathopen{}\left(A\right)\mathclose{}} + {\Pr\mathopen{}\left(B \setminus A\right)\mathclose{}}
+> && \text{(finite additivity)} \\
+> &\ge {\Pr\mathopen{}\left(A\right)\mathclose{}}
+> && \text{(no probability is negative)}
+> \end{aligned}
+> \tag{12}$$
+
+> **NOTE:**
+>
+> **Example 19 (A roll above 2 is at least as probable as a roll above 4)**
+>
+> Roll the fair die of [Example 17](#exm-probability). Let $A \stackrel{\text{def}}{=}{\mathopen{}\left\{5, 6\right\}\mathclose{}}$ be the [event](#def-event) that the roll is above $4$, and let $B \stackrel{\text{def}}{=}{\mathopen{}\left\{3, 4, 5, 6\right\}\mathclose{}}$ be the event that it is above $2$. Every roll above $4$ is also above $2$, so $A$ is a [subset of](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-subset) $B$.
+>
+> The [probabilities](#def-probability) are ${\Pr\mathopen{}\left(A\right)\mathclose{}} = \tfrac{2}{6}$ and ${\Pr\mathopen{}\left(B\right)\mathclose{}} = \tfrac{4}{6}$, in the order that [Theorem 5](#thm-prob-monotone) gives. The gap between them is the probability $\tfrac{2}{6}$ of $B \setminus A = {\mathopen{}\left\{3, 4\right\}\mathclose{}}$.
+
+> **NOTE:**
+>
+> **Exercise 2 (Count the rolls that are even or above 3)** Roll the fair die of [Example 17](#exm-probability).
+>
+> What is the [probability](#def-probability) that the roll is even, or above $3$, or both?
+
+> **NOTE:**
+>
+> *Solution 2*.
+>
+> Let $A \stackrel{\text{def}}{=}{\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$ be the [event](#def-event) that the roll is even, and let $B \stackrel{\text{def}}{=}{\mathopen{}\left\{4, 5, 6\right\}\mathclose{}}$ be the event that it is above $3$. At least one of them happens for the four rolls in ${\mathopen{}\left\{2, 4, 5, 6\right\}\mathclose{}}$, so the [probability](#def-probability) is $\tfrac{4}{6}$.
+>
+> The two probabilities add up to $\tfrac{3}{6} + \tfrac{3}{6} = 1$, which is too much. The rolls $4$ and $6$ are in both events, so that [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) counts them twice. Taking them away once gives the right answer:
+>
+> $$\begin{aligned}
+> {\Pr\mathopen{}\left(A\right)\mathclose{}} + {\Pr\mathopen{}\left(B\right)\mathclose{}} - {\Pr\mathopen{}\left({\mathopen{}\left\{4, 6\right\}\mathclose{}}\right)\mathclose{}}
+> &= \tfrac{3}{6} + \tfrac{3}{6} - \tfrac{2}{6}
+> && \text{(count the rolls)} \\
+> &= \tfrac{4}{6}
+> && \text{(subtract)}
+> \end{aligned}
+> \tag{13}$$
+
+> **NOTE:**
+>
+> **Theorem 6 (The addition rule: the probability of at least one of two events is the sum of their probabilities minus the probability of both)**
+>
+> Let $A$ and $B$ be [events](#def-event). The [probability](#def-probability) ${\Pr\mathopen{}\left(A \cup B\right)\mathclose{}}$ that at least one of them happens is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of their probabilities minus the probability ${\Pr\mathopen{}\left(A \cap B\right)\mathclose{}}$ that both happen [\[10\]](#ref-wikipedia_probability_axioms):
+>
+> $${\Pr\mathopen{}\left(A \cup B\right)\mathclose{}} = {\Pr\mathopen{}\left(A\right)\mathclose{}} + {\Pr\mathopen{}\left(B\right)\mathclose{}} - {\Pr\mathopen{}\left(A \cap B\right)\mathclose{}}
+> \tag{14}$$
+
+> **NOTE:**
+>
+> *Proof*. The [set difference](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-set-difference) $B \setminus A$ holds the [outcomes](#def-experiment-outcome) in $B$ that are not in $A$. It is the [intersection](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-intersection) $B \cap \neg A$ of two [events](#def-event), so [it is an event too](https://morrison-lab.github.io/mds/measures-sigma-algebras.html#thm-sigma-algebra-closure). For the same reason, $A \cap B$ is an event. The event $B \setminus A$ is [disjoint](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-disjoint-sets) from $A$ and from $A \cap B$. The [union](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union) of $B \setminus A$ with $A \cap B$ is $B$:
+>
+> $$\begin{aligned}
+> {\Pr\mathopen{}\left(B\right)\mathclose{}}
+> &= {\Pr\mathopen{}\left((A \cap B) \cup (B \setminus A)\right)\mathclose{}}
+> && \text{(split } B \text{)} \\
+> &= {\Pr\mathopen{}\left(A \cap B\right)\mathclose{}} + {\Pr\mathopen{}\left(B \setminus A\right)\mathclose{}}
+> && \text{(finite additivity)}
+> \end{aligned}
+> \tag{15}$$
+>
+> The union of $B \setminus A$ with $A$ is $A \cup B$:
+>
+> $$\begin{aligned}
+> {\Pr\mathopen{}\left(A \cup B\right)\mathclose{}}
+> &= {\Pr\mathopen{}\left(A \cup (B \setminus A)\right)\mathclose{}}
+> && \text{(split } A \cup B \text{)} \\
+> &= {\Pr\mathopen{}\left(A\right)\mathclose{}} + {\Pr\mathopen{}\left(B \setminus A\right)\mathclose{}}
+> && \text{(finite additivity)} \\
+> &= {\Pr\mathopen{}\left(A\right)\mathclose{}} + {\Pr\mathopen{}\left(B\right)\mathclose{}} - {\Pr\mathopen{}\left(A \cap B\right)\mathclose{}}
+> && \text{(}\href{#eq-prf-prob-union-split}{\text{Equation~15}}\text{)}
+> \end{aligned}
+> \tag{16}$$
+>
+> Both displays use the [finite additivity of probability](#cor-probability-finitely-additive).
+
+> **NOTE:**
+>
+> **Example 20 (Rolling at least one six with two dice)**
+>
+> Roll two fair dice. The $36$ [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) of rolls are equally [probable](#def-probability). Let $A$ be the [event](#def-event) that the first die shows a six, and let $B$ be the event that the second die does. [Figure 1](#fig-prob-union) shows the pairs in each event. By [Theorem 6](#thm-prob-union):
+>
+> $$\begin{aligned}
+> {\Pr\mathopen{}\left(A \cup B\right)\mathclose{}}
+> &= {\Pr\mathopen{}\left(A\right)\mathclose{}} + {\Pr\mathopen{}\left(B\right)\mathclose{}} - {\Pr\mathopen{}\left(A \cap B\right)\mathclose{}}
+> && \text{(addition rule)} \\
+> &= \tfrac{6}{36} + \tfrac{6}{36} - \tfrac{1}{36}
+> && \text{(count the pairs)} \\
+> &= \tfrac{11}{36}
+> && \text{(subtract)}
+> \end{aligned}
+> \tag{17}$$
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > die_faces <- as.character(1:6)
+> >
+> > six_groups <- c(
+> >   "first die only",
+> >   "second die only",
+> >   "both dice",
+> >   "neither die"
+> > )
+> >
+> > die_pairs <-
+> >   tidyr::expand_grid(
+> >     first = die_faces,
+> >     second = die_faces
+> >   ) |>
+> >   dplyr::mutate(
+> >     sixes = dplyr::case_when(
+> >       first == "6" & second == "6" ~ "both dice",
+> >       first == "6" ~ "first die only",
+> >       second == "6" ~ "second die only",
+> >       .default = "neither die"
+> >     ),
+> >     sixes = factor(
+> >       sixes,
+> >       levels = six_groups
+> >     )
+> >   )
+> >
+> > six_colors <- c(
+> >   "skyblue3",
+> >   "orange",
+> >   "seagreen3",
+> >   "grey90"
+> > )
+> > first_label <- "First die"
+> > second_label <- "Second die"
+> > six_label <- "Dice that show six"
+> >
+> > die_plot <-
+> >   die_pairs |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = first,
+> >     y = second,
+> >     fill = sixes
+> >   ) +
+> >   ggplot2::geom_tile(
+> >     color = "white",
+> >     linewidth = 1
+> >   ) +
+> >   ggplot2::scale_fill_manual(values = six_colors) +
+> >   ggplot2::labs(
+> >     x = first_label,
+> >     y = second_label,
+> >     fill = six_label
+> >   ) +
+> >   ggplot2::theme(legend.position = "bottom")
+> >
+> > print(die_plot)
+> > ```
+> >
+> > [![A grid of six columns for the first die and six rows for the second die. The column of first-die sixes and the row of second-die sixes are colored, with five cells each outside their shared cell. The shared cell, where both dice show six, has a third color. The other 25 cells are grey.](probability-basics_files/figure-html/unnamed-chunk-2-1.png)](probability-basics_files/figure-html/unnamed-chunk-2-1.png "Figure 1: The 36 pairs of rolls. The pair with two sixes is in both events, so adding the two probabilities counts it twice.")
+> >
+> > Figure 1: The 36 [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) of rolls. The pair with two sixes is in both [events](#def-event), so adding the two [probabilities](#def-probability) counts it twice.
+
+> **NOTE:**
+>
+> **Definition 13 (Choosing at random)** Let $S$ be a [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) with a [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) $\mu$ such that $\mu(S) \in (0, \infty)$. To **choose an [element](https://morrison-lab.github.io/mcs/chapters/sets.html#def-element) of** $S$ at random is to run a [random experiment](#def-random-experiment) whose [sample space](#def-sample-space) is $S$ and whose [probability measure](#def-probability) is the [uniform distribution](random-variables.llms.md#def-uniform-set) on $S$:
+>
+> $${\Pr\mathopen{}\left(\text{the chosen element is in } A\right)\mathclose{}} = \frac{\mu(A)}{\mu(S)}, \quad A \subseteq S.
+> \tag{18}$$
+
+> **NOTE:**
+>
+> **Example 21 (Choosing at random from a finite set and from an interval)** For a [finite set](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) $S$, let $\mu(A) = \mathopen{}\left|A\right|\mathclose{}$ be the [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#exm-measure). Then $\Pr(A) = \mathopen{}\left|A\right|\mathclose{} / \mathopen{}\left|S\right|\mathclose{}$, so every [element](https://morrison-lab.github.io/mcs/chapters/sets.html#def-element) of $S$ has the same [probability](#def-probability) $1/\mathopen{}\left|S\right|\mathclose{}$.
 >
 > For the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) $S = [0, 1]$, let $\mu(A)$ be the length of $A$. Then $\Pr(A)$ is the length of $A$, so the probability that the chosen number lies in $[0.2, 0.5]$ is $0.3$. The chosen number has the $\text{Uniform}(0, 1)$ distribution.
 >
@@ -434,7 +642,7 @@ Last modified: 2027-01-01 18:39:14 (PST)
 
 > **NOTE:**
 >
-> **Example 20 (Choosing a car at random from the Auto data)** The Auto data of [Example 7](#exm-random-experiment) have 392 car models. Let $S$ be the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of car models in the data. Choosing a car [at random](#def-random-choice) from $S$ ([Definition 13](#def-random-choice)), with the [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure), gives each car [probability](#def-probability) $1/\mathopen{}\left|S\right|\mathclose{}$, so the probability that the car has four cylinders is the [fraction](https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction) of cars with four cylinders:
+> **Example 22 (Choosing a car at random from the Auto data)** The Auto data of [Example 7](#exm-random-experiment) have 392 car models. Let $S$ be the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of car models in the data. Choosing a car [at random](#def-random-choice) from $S$ ([Definition 13](#def-random-choice)), with the [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure), gives each car [probability](#def-probability) $1/\mathopen{}\left|S\right|\mathclose{}$, so the probability that the car has four cylinders is the [fraction](https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction) of cars with four cylinders:
 >
 > ``` downlit
 > # read the local copy of the Auto data (one row per car model):
@@ -451,13 +659,13 @@ Last modified: 2027-01-01 18:39:14 (PST)
 
 > **NOTE:**
 >
-> **Definition 14 (Odds)** Let $A$ be an [event](#def-event) with [probability](#def-probability) $\mathbb{P}(A) \in (0, 1)$. The **odds** of $A$ are [\[11\]](#ref-wikipedia_odds)
+> **Definition 14 (Odds)** Let $A$ be an [event](#def-event) with [probability](#def-probability) $\mathbb{P}(A) \in (0, 1)$. The **odds** of $A$ are [\[12\]](#ref-wikipedia_odds)
 >
 > $$\omega\stackrel{\text{def}}{=}\frac{\mathbb{P}(A)}{1 - \mathbb{P}(A)} \in (0, \infty).$$
 
 > **NOTE:**
 >
-> **Example 21 (Odds that a car in the Auto data is American)** In the Auto data of [Example 7](#exm-random-experiment), let $A$ be the [event](#def-event) that a car [chosen at random](#def-random-choice) is American, which the data code as `origin == 1`. Its [probability](#def-probability) is the [fraction](https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction) of American cars, as in [Example 20](#exm-random-choice-auto), and its [odds](#def-odds) follow from [Definition 14](#def-odds):
+> **Example 23 (Odds that a car in the Auto data is American)** In the Auto data of [Example 7](#exm-random-experiment), let $A$ be the [event](#def-event) that a car [chosen at random](#def-random-choice) is American, which the data code as `origin == 1`. Its [probability](#def-probability) is the [fraction](https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction) of American cars, as in [Example 22](#exm-random-choice-auto), and its [odds](#def-odds) follow from [Definition 14](#def-odds):
 >
 > ``` downlit
 > auto <- read.csv("data/auto.csv")
@@ -493,9 +701,9 @@ Last modified: 2027-01-01 18:39:14 (PST)
 
 > **NOTE:**
 >
-> **Example 22 (The probability that a car in the Auto data is not American, from the odds)**
+> **Example 24 (The probability that a car in the Auto data is not American, from the odds)**
 >
-> For the [event](#def-event) $A$ of [Example 21](#exm-odds-auto), [Lemma 2](#lem-complement-from-odds) says that one over one plus the [odds](#def-odds) is the [probability](#def-probability) that the car is not American:
+> For the [event](#def-event) $A$ of [Example 23](#exm-odds-auto), [Lemma 2](#lem-complement-from-odds) says that one over one plus the [odds](#def-odds) is the [probability](#def-probability) that the car is not American:
 >
 > ``` downlit
 > odds_american <- p_american / (1 - p_american)
@@ -530,9 +738,9 @@ Last modified: 2027-01-01 18:39:14 (PST)
 
 > **NOTE:**
 >
-> **Example 23 (The probability that a car in the Auto data is American, from the odds)**
+> **Example 25 (The probability that a car in the Auto data is American, from the odds)**
 >
-> For the [event](#def-event) $A$ of [Example 21](#exm-odds-auto), [Lemma 3](#lem-prob-from-odds) says that the [odds](#def-odds) over one plus the odds is the [probability](#def-probability) that the car is American:
+> For the [event](#def-event) $A$ of [Example 23](#exm-odds-auto), [Lemma 3](#lem-prob-from-odds) says that the [odds](#def-odds) over one plus the odds is the [probability](#def-probability) that the car is American:
 >
 > ``` downlit
 > odds_american <- p_american / (1 - p_american)
@@ -545,13 +753,13 @@ Last modified: 2027-01-01 18:39:14 (PST)
 
 > **NOTE:**
 >
-> **Definition 15 (Log-odds (also called the logit))** The **log-odds**, also called the **logit**, of an [event](#def-event) $A$ with [probability](#def-probability) $\mathbb{P}(A) \in (0, 1)$ are the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of its [odds](#def-odds) [\[12\]](#ref-wikipedia_logit):
+> **Definition 15 (Log-odds (also called the logit))** The **log-odds**, also called the **logit**, of an [event](#def-event) $A$ with [probability](#def-probability) $\mathbb{P}(A) \in (0, 1)$ are the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of its [odds](#def-odds) [\[13\]](#ref-wikipedia_logit):
 >
 > $$\eta\stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{\omega\right\}\mathclose{}} = {\operatorname{log}\mathopen{}\left\{\frac{\mathbb{P}(A)}{1 - \mathbb{P}(A)}\right\}\mathclose{}} \in \mathbb{R}.$$
 
 > **NOTE:**
 >
-> **Example 24 (Log-odds that a car in the Auto data is American)** For the [event](#def-event) $A$ of [Example 21](#exm-odds-auto), the [log-odds](#def-log-odds) of [Definition 15](#def-log-odds) are:
+> **Example 26 (Log-odds that a car in the Auto data is American)** For the [event](#def-event) $A$ of [Example 23](#exm-odds-auto), the [log-odds](#def-log-odds) of [Definition 15](#def-log-odds) are:
 >
 > ``` downlit
 > log(p_american / (1 - p_american))
@@ -580,9 +788,9 @@ Last modified: 2027-01-01 18:39:14 (PST)
 
 > **NOTE:**
 >
-> **Example 25 (The exponential of minus the log-odds that a car in the Auto data is American)**
+> **Example 27 (The exponential of minus the log-odds that a car in the Auto data is American)**
 >
-> For the [event](#def-event) $A$ of [Example 21](#exm-odds-auto), [Lemma 4](#lem-exp-neg-log-odds) says that the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of minus the [log-odds](#def-log-odds) is one over the [odds](#def-odds):
+> For the [event](#def-event) $A$ of [Example 23](#exm-odds-auto), [Lemma 4](#lem-exp-neg-log-odds) says that the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of minus the [log-odds](#def-log-odds) is one over the [odds](#def-odds):
 >
 > ``` downlit
 > odds_american <- p_american / (1 - p_american)
@@ -595,7 +803,7 @@ Last modified: 2027-01-01 18:39:14 (PST)
 >
 > Both ways give 0.6.
 
-[Figure 1](#fig-prob-odds-log-odds) shows these conversions together. Its bottom left arrow is [Lemma 3](#lem-prob-from-odds), and its bottom right arrow undoes the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) in [Definition 15](#def-log-odds).
+[Figure 2](#fig-prob-odds-log-odds) shows these conversions together. Its bottom left arrow is [Lemma 3](#lem-prob-from-odds), and its bottom right arrow undoes the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) in [Definition 15](#def-log-odds).
 
 > **NOTE:**
 >
@@ -609,7 +817,7 @@ Last modified: 2027-01-01 18:39:14 (PST)
 > }^{{\operatorname{logit}\mathopen{}\left\{\pi\right\}\mathclose{}}}
 > \eta$$
 >
-> Figure 1: The [probability](#def-probability) $\pi= \mathbb{P}(A)$, [odds](#def-odds) $\omega$, and [log-odds](#def-log-odds) $\eta$ of an [event](#def-event) $A$. The upper arrows convert each quantity into the next, and the bottom arrows convert back. Composing the two upper arrows gives the [logit function](#def-log-odds), which takes $\pi$ to $\eta$. Composing the two bottom arrows gives the [expit](https://morrison-lab.github.io/mcs/chapters/functions.html#def-logistic-function), also called the [logistic function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-logistic-function), which takes $\eta$ back to $\pi$.
+> Figure 2: The [probability](#def-probability) $\pi= \mathbb{P}(A)$, [odds](#def-odds) $\omega$, and [log-odds](#def-log-odds) $\eta$ of an [event](#def-event) $A$. The upper arrows convert each quantity into the next, and the bottom arrows convert back. Composing the two upper arrows gives the [logit function](#def-log-odds), which takes $\pi$ to $\eta$. Composing the two bottom arrows gives the [expit](https://morrison-lab.github.io/mcs/chapters/functions.html#def-logistic-function), also called the [logistic function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-logistic-function), which takes $\eta$ back to $\pi$.
 
 # 3 Conditional probability
 
@@ -617,19 +825,19 @@ Last modified: 2027-01-01 18:39:14 (PST)
 >
 > **Definition 16 (Conditional probability)**
 >
-> Let $A$ and $B$ be [events](#def-event), where $B$ has a positive [probability](#def-probability). The **conditional probability** of $A$ given $B$, [denoted](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) ${{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}}$, is the probability of the [intersection](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-intersection) of $A$ and $B$ divided by the probability of $B$ [\[13\]](#ref-wiktionary_conditional_probability), [\[14\]](#ref-wikipedia_conditional_probability):
+> Let $A$ and $B$ be [events](#def-event), where $B$ has a positive [probability](#def-probability). The **conditional probability** of $A$ given $B$, [denoted](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) ${{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}}$, is the probability of the [intersection](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-intersection) of $A$ and $B$ divided by the probability of $B$ [\[14\]](#ref-wiktionary_conditional_probability), [\[15\]](#ref-wikipedia_conditional_probability):
 >
-> $${{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} \stackrel{\text{def}}{=}\frac{\Pr(A \cap B)}{\Pr(B)} \tag{11}$$
+> $${{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} \stackrel{\text{def}}{=}\frac{\Pr(A \cap B)}{\Pr(B)} \tag{19}$$
 
 > **NOTE:**
 >
 > *Remark*.
 >
-> Geometrically and computationally, [conditioning](#def-conditional-prob) on an [event](#def-event) $B$ can be viewed as *slicing* the [sample space](#def-sample-space) to retain only the [outcomes](#def-experiment-outcome) compatible with $B$, and then *renormalizing* the remaining [probabilities](#def-probability) (dividing by $\Pr(B)$) so that they [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) to 1 [\[15, Sec. 2.7.4\]](#ref-ross-probsim).
+> Geometrically and computationally, [conditioning](#def-conditional-prob) on an [event](#def-event) $B$ can be viewed as *slicing* the [sample space](#def-sample-space) to retain only the [outcomes](#def-experiment-outcome) compatible with $B$, and then *renormalizing* the remaining [probabilities](#def-probability) (dividing by $\Pr(B)$) so that they [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) to 1 [\[16, Sec. 2.7.4\]](#ref-ross-probsim).
 
 > **NOTE:**
 >
-> **Example 26 (Rolling a six, given an even roll)**
+> **Example 28 (Rolling a six, given an even roll)**
 >
 > Roll the fair die of [Example 17](#exm-probability). Let $A = {\mathopen{}\left\{6\right\}\mathclose{}}$ be the [event](#def-event) of a six, and let $B = {\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$ be the event of an even roll. Their [intersection](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-intersection) is $A \cap B = {\mathopen{}\left\{6\right\}\mathclose{}}$, so the [conditional probability](#def-conditional-prob) of a six given an even roll is:
 >
@@ -642,9 +850,9 @@ Last modified: 2027-01-01 18:39:14 (PST)
 > &= \frac{1}{3}
 > && \text{(simplify)}
 > \end{aligned}
-> \tag{12}$$
+> \tag{20}$$
 >
-> [Figure 2](#fig-conditional-prob-die) shows the [probability](#def-probability) of each number, for any roll and given an even roll.
+> [Figure 3](#fig-conditional-prob-die) shows the [probability](#def-probability) of each number, for any roll and given an even roll.
 >
 > > **NOTE:**
 > >
@@ -676,17 +884,17 @@ Last modified: 2027-01-01 18:39:14 (PST)
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![Two bar charts of probability against the roll, from 1 to 6. For any roll, all six bars have height 1/6. Given an even roll, the bars at 2, 4 and 6 have height 1/3, and the odd rolls have probability 0.](probability-basics_files/figure-html/unnamed-chunk-8-1.png)](probability-basics_files/figure-html/unnamed-chunk-8-1.png "Figure 2: Probability of each roll of a fair die, for any roll and given an even roll. Given an even roll, the odd numbers have probability 0, and the probability of each even number grows from 1/6 to 1/3.")
+> > [![Two bar charts of probability against the roll, from 1 to 6. For any roll, all six bars have height 1/6. Given an even roll, the bars at 2, 4 and 6 have height 1/3, and the odd rolls have probability 0.](probability-basics_files/figure-html/unnamed-chunk-9-1.png)](probability-basics_files/figure-html/unnamed-chunk-9-1.png "Figure 3: Probability of each roll of a fair die, for any roll and given an even roll. Given an even roll, the odd numbers have probability 0, and the probability of each even number grows from 1/6 to 1/3.")
 > >
-> > Figure 2: [Probability](#def-probability) of each roll of a fair die, for any roll and given an even roll. Given an even roll, the [odd](https://morrison-lab.github.io/mcs/chapters/sets.html#def-odd) numbers have probability $0$, and the probability of each even number grows from $1/6$ to $1/3$.
+> > Figure 3: [Probability](#def-probability) of each roll of a fair die, for any roll and given an even roll. Given an even roll, the [odd](https://morrison-lab.github.io/mcs/chapters/sets.html#def-odd) numbers have probability $0$, and the probability of each even number grows from $1/6$ to $1/3$.
 
 > **NOTE:**
 >
-> **Theorem 5 (Law of conditional probability: the probability of an intersection is a conditional probability times a probability)**
+> **Theorem 7 (Law of conditional probability: the probability of an intersection is a conditional probability times a probability)**
 >
 > Let $A$ and $B$ be [events](#def-event), where $B$ has a positive [probability](#def-probability). The probability of their [intersection](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-intersection) is the [conditional probability](#def-conditional-prob) of $A$ given $B$, times the probability of $B$:
 >
-> $$\Pr(A \cap B) = {{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} \cdot\Pr(B) \tag{13}$$
+> $$\Pr(A \cap B) = {{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} \cdot\Pr(B) \tag{21}$$
 >
 > This law is also called the probability chain rule and the general product rule.
 
@@ -698,15 +906,15 @@ Last modified: 2027-01-01 18:39:14 (PST)
 > {{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} &= \frac{\Pr(A \cap B)}{\Pr(B)} && \text{(definition of conditional probability)}
 > \\ \Pr(A \cap B) &= {{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} \cdot\Pr(B) && \text{(multiply both sides by } \Pr(B) \text{)}
 > \end{aligned}
-> \tag{14}$$
+> \tag{22}$$
 
 > **NOTE:**
 >
-> **Example 27 (Applying the law of conditional probability)**
+> **Example 29 (Applying the law of conditional probability)**
 >
 > Suppose 30% of adults exercise regularly, and 60% of the adults who exercise regularly have low blood pressure. Choose an adult [at random](#def-random-choice). Let $E$ be the [event](#def-event) that this adult exercises regularly, and let $L$ be the event that this adult has low blood pressure. The two given [probabilities](#def-probability) are:
 >
-> $$\Pr(E) = 0.30, \qquad {{\Pr\mathopen{}\left(L \mid E\right)\mathclose{}}} = 0.60 \tag{15}$$
+> $$\Pr(E) = 0.30, \qquad {{\Pr\mathopen{}\left(L \mid E\right)\mathclose{}}} = 0.60 \tag{23}$$
 >
 > [The probability of an intersection is a conditional probability times a probability](#thm-law-conditional-prob), so the probability that this adult both exercises regularly and has low blood pressure is:
 >
@@ -718,9 +926,9 @@ Last modified: 2027-01-01 18:39:14 (PST)
 > &= 0.18
 > && \text{(multiply)}
 > \end{aligned}
-> \tag{16}$$
+> \tag{24}$$
 >
-> [Figure 3](#fig-law-conditional-prob) draws this product as an area.
+> [Figure 4](#fig-law-conditional-prob) draws this product as an area.
 >
 > > **NOTE:**
 > >
@@ -759,23 +967,23 @@ Last modified: 2027-01-01 18:39:14 (PST)
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![A unit square that stands for all adults. A strip on the left, 0.3 wide and as high as the square, stands for the adults who exercise regularly. The lower 0.6 of this strip, with area 0.18, stands for those who also have low blood pressure.](probability-basics_files/figure-html/unnamed-chunk-9-1.png)](probability-basics_files/figure-html/unnamed-chunk-9-1.png "Figure 3: All adults together have area 1. The medium and dark parts together are the adults who exercise regularly. The dark rectangle is 0.30 wide and 0.60 high, so its area is the probability 0.18 of both events.")
+> > [![A unit square that stands for all adults. A strip on the left, 0.3 wide and as high as the square, stands for the adults who exercise regularly. The lower 0.6 of this strip, with area 0.18, stands for those who also have low blood pressure.](probability-basics_files/figure-html/unnamed-chunk-10-1.png)](probability-basics_files/figure-html/unnamed-chunk-10-1.png "Figure 4: All adults together have area 1. The medium and dark parts together are the adults who exercise regularly. The dark rectangle is 0.30 wide and 0.60 high, so its area is the probability 0.18 of both events.")
 > >
-> > Figure 3: All adults together have area 1. The medium and dark parts together are the adults who exercise regularly. The dark rectangle is $0.30$ wide and $0.60$ high, so its area is the [probability](#def-probability) $0.18$ of both [events](#def-event).
+> > Figure 4: All adults together have area 1. The medium and dark parts together are the adults who exercise regularly. The dark rectangle is $0.30$ wide and $0.60$ high, so its area is the [probability](#def-probability) $0.18$ of both [events](#def-event).
 
 > **NOTE:**
 >
-> **Theorem 6 (Chain rule for several events: the probability of an intersection is a product of conditional probabilities)**
+> **Theorem 8 (Chain rule for several events: the probability of an intersection is a product of conditional probabilities)**
 >
 > Let $A_1, \dots, A_n$ be [events](#def-event) for which $A_1 \cap \dots \cap A_{n-1}$ has a positive [probability](#def-probability). The probability $\Pr(A_1 \cap \dots \cap A_n)$ that all $n$ events [occur](#def-occurs) is the probability of the first event, times the [conditional probability](#def-conditional-prob) of each later event given all the events before it:
 >
 > $$\Pr(A_1 \cap \dots \cap A_n)
 > = \Pr(A_1) \prod_{i=2}^{n} {{\Pr\mathopen{}\left(A_i \mid A_1 \cap \dots \cap A_{i-1}\right)\mathclose{}}}
-> \tag{17}$$
+> \tag{25}$$
 
 > **NOTE:**
 >
-> *Proof*. For $n = 2$, the [statement](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-proposition) is [Theorem 5](#thm-law-conditional-prob). Suppose it holds for $n - 1$ [events](#def-event), and let $B = A_1 \cap \dots \cap A_{n-1}$. Then $\Pr(B) > 0$, so [Theorem 5](#thm-law-conditional-prob) applies to $A_n$ and $B$:
+> *Proof*. For $n = 2$, the [statement](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-proposition) is [Theorem 7](#thm-law-conditional-prob). Suppose it holds for $n - 1$ [events](#def-event), and let $B = A_1 \cap \dots \cap A_{n-1}$. Then $\Pr(B) > 0$, so [Theorem 7](#thm-law-conditional-prob) applies to $A_n$ and $B$:
 >
 > $$\begin{aligned}
 > \Pr(A_1 \cap \dots \cap A_n)
@@ -784,15 +992,15 @@ Last modified: 2027-01-01 18:39:14 (PST)
 > \\ &= {{\Pr\mathopen{}\left(A_n \mid B\right)\mathclose{}}} \cdot\Pr(B)
 > && \text{(law of conditional probability)}
 > \end{aligned}
-> \tag{18}$$
+> \tag{26}$$
 >
 > Each [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) $A_1 \cap \dots \cap A_{i-1}$ with $i \le n - 1$ contains $B$, so its [probability](#def-probability) is at least $\Pr(B) > 0$, and the statement for $n - 1$ events expands $\Pr(B)$.
 
 > **NOTE:**
 >
-> **Example 28 (Three hearts in a row)**
+> **Example 30 (Three hearts in a row)**
 >
-> Deal three cards, without replacement, from a shuffled standard deck of 52 cards, 13 of which are hearts. Let $A_i$ be the [event](#def-event) that card $i$ is a heart. After $i - 1$ hearts have been dealt, $13 - (i - 1)$ of the remaining $52 - (i - 1)$ cards are hearts, so by [Theorem 6](#thm-chain-rule-events):
+> Deal three cards, without replacement, from a shuffled standard deck of 52 cards, 13 of which are hearts. Let $A_i$ be the [event](#def-event) that card $i$ is a heart. After $i - 1$ hearts have been dealt, $13 - (i - 1)$ of the remaining $52 - (i - 1)$ cards are hearts, so by [Theorem 8](#thm-chain-rule-events):
 >
 > $$\begin{aligned}
 > &\Pr(A_1 \cap A_2 \cap A_3) \\
@@ -805,15 +1013,15 @@ Last modified: 2027-01-01 18:39:14 (PST)
 > \\ &\approx 0.0129
 > && \text{(divide)}
 > \end{aligned}
-> \tag{19}$$
+> \tag{27}$$
 
 > **NOTE:**
 >
-> **Theorem 7 (Law of total probability)**
+> **Theorem 9 (Law of total probability)**
 >
-> If $B_1, B_2, \ldots$ is a [partition](#def-partition) of the [sample space](#def-sample-space), then the [probability](#def-probability) $\Pr(A)$ of any [event](#def-event) $A$ is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the probabilities $\Pr(A \cap B_i)$ [\[16\]](#ref-wikipedia_law_of_total_probability):
+> If $B_1, B_2, \ldots$ is a [partition](#def-partition) of the [sample space](#def-sample-space), then the [probability](#def-probability) $\Pr(A)$ of any [event](#def-event) $A$ is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the probabilities $\Pr(A \cap B_i)$ [\[17\]](#ref-wikipedia_law_of_total_probability):
 >
-> $$\Pr(A) = \sum_{i=1}^{\infty} \Pr(A \cap B_i) \tag{20}$$
+> $$\Pr(A) = \sum_{i=1}^{\infty} \Pr(A \cap B_i) \tag{28}$$
 
 > **NOTE:**
 >
@@ -824,38 +1032,38 @@ Last modified: 2027-01-01 18:39:14 (PST)
 > &= {\Pr\mathopen{}\left(\bigcup_{i=1}^{\infty} (A \cap B_i)\right)\mathclose{}} && \text{(the union is } A \text{)}
 > \\&= \sum_{i=1}^{\infty} \Pr(A \cap B_i) && \text{(countable additivity)}
 > \end{aligned}
-> \tag{21}$$
+> \tag{29}$$
 
 > **NOTE:**
 >
-> **Theorem 8 (Law of total probability: the probability of an event is a weighted sum of conditional probabilities)**
+> **Theorem 10 (Law of total probability: the probability of an event is a weighted sum of conditional probabilities)**
 >
 > Let $A$ be an [event](#def-event), and let $B_1, B_2, \ldots$ be a [partition of](#def-partition) the [sample space](#def-sample-space), with [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) or infinitely many parts, whose events each have a positive [probability](#def-probability). The probability of $A$ is the [sum](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-infinite-sum) of its [conditional probabilities](#def-conditional-prob) given the parts, each times the probability of its part:
 >
-> $$\Pr(A) = \sum_{i} {{\Pr\mathopen{}\left(A \mid B_i\right)\mathclose{}}} \cdot\Pr(B_i) \tag{22}$$
+> $$\Pr(A) = \sum_{i} {{\Pr\mathopen{}\left(A \mid B_i\right)\mathclose{}}} \cdot\Pr(B_i) \tag{30}$$
 
 > **NOTE:**
 >
-> *Proof*. [Theorem 7](#thm-total-prob) needs infinitely many parts. If there are only [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set), follow them with empty [events](#def-event). Each empty event adds $\Pr(A \cap \emptyset) = 0$, so the [sum](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-infinite-sum) below runs over the given parts only. Every given part $B_i$ has a positive [probability](#def-probability), so [Theorem 5](#thm-law-conditional-prob) applies to its summand:
+> *Proof*. [Theorem 9](#thm-total-prob) needs infinitely many parts. If there are only [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set), follow them with empty [events](#def-event). Each empty event adds $\Pr(A \cap \emptyset) = 0$, so the [sum](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-infinite-sum) below runs over the given parts only. Every given part $B_i$ has a positive [probability](#def-probability), so [Theorem 7](#thm-law-conditional-prob) applies to its summand:
 >
 > $$\begin{aligned}
 > \Pr(A)
 > &= \sum_{i} \Pr(A \cap B_i) && \text{(law of total probability)}
 > \\&= \sum_{i} {{\Pr\mathopen{}\left(A \mid B_i\right)\mathclose{}}} \cdot\Pr(B_i) && \text{(law of conditional probability)}
 > \end{aligned}
-> \tag{23}$$
+> \tag{31}$$
 
 > **NOTE:**
 >
-> **Theorem 9 (Bayes’ theorem: reversing a conditional probability multiplies it by a ratio of probabilities)**
+> **Theorem 11 (Bayes’ theorem: reversing a conditional probability multiplies it by a ratio of probabilities)**
 >
-> Let $A$ and $B$ be [events](#def-event) that both have a positive [probability](#def-probability). The [conditional probability](#def-conditional-prob) of $A$ given $B$ is the conditional probability of $B$ given $A$, times the probability of $A$, divided by the probability of $B$ [\[17\]](#ref-wikipedia_bayes_theorem):
+> Let $A$ and $B$ be [events](#def-event) that both have a positive [probability](#def-probability). The [conditional probability](#def-conditional-prob) of $A$ given $B$ is the conditional probability of $B$ given $A$, times the probability of $A$, divided by the probability of $B$ [\[18\]](#ref-wikipedia_bayes_theorem):
 >
-> $${{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} = \frac{{{\Pr\mathopen{}\left(B \mid A\right)\mathclose{}}} \cdot\Pr(A)}{\Pr(B)} \tag{24}$$
+> $${{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} = \frac{{{\Pr\mathopen{}\left(B \mid A\right)\mathclose{}}} \cdot\Pr(A)}{\Pr(B)} \tag{32}$$
 
 > **NOTE:**
 >
-> *Proof*. Start from [Definition 16](#def-conditional-prob), and apply [Theorem 5](#thm-law-conditional-prob) to the [numerator](https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator):
+> *Proof*. Start from [Definition 16](#def-conditional-prob), and apply [Theorem 7](#thm-law-conditional-prob) to the [numerator](https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator):
 >
 > $$\begin{aligned}
 > {{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}}
@@ -866,17 +1074,17 @@ Last modified: 2027-01-01 18:39:14 (PST)
 > &= \frac{{{\Pr\mathopen{}\left(B \mid A\right)\mathclose{}}} \cdot\Pr(A)}{\Pr(B)}
 > && \text{(law of conditional probability)}
 > \end{aligned}
-> \tag{25}$$
+> \tag{33}$$
 
 > **NOTE:**
 >
-> **Example 29 (Positive predictive value of a medical test)**
+> **Example 31 (Positive predictive value of a medical test)**
 >
 > A test for a disease is positive for 99% of the people who have the disease (its sensitivity), and negative for 99% of the people who do not (its specificity). Of all people, 7% have the disease (its prevalence).
 >
 > Choose a person [at random](#def-random-choice). Let $D$ be the [event](#def-event) that the person has the disease, let ${+}$ be the event that the test is positive, and let ${-}= \neg {+}$ be the event that the test is negative. The given [probabilities](#def-probability) are:
 >
-> $${{\Pr\mathopen{}\left({+} \mid D\right)\mathclose{}}} = 0.99, \qquad {{\Pr\mathopen{}\left({-} \mid\neg D\right)\mathclose{}}} = 0.99, \qquad \Pr(D) = 0.07 \tag{26}$$
+> $${{\Pr\mathopen{}\left({+} \mid D\right)\mathclose{}}} = 0.99, \qquad {{\Pr\mathopen{}\left({-} \mid\neg D\right)\mathclose{}}} = 0.99, \qquad \Pr(D) = 0.07 \tag{34}$$
 >
 > Every test is either positive or negative, so the [conditional probabilities](#def-conditional-prob) of ${+}$ and ${-}$ given $\neg D$ add to 1. The conditional probability of a positive test given no disease is therefore:
 >
@@ -889,9 +1097,9 @@ Last modified: 2027-01-01 18:39:14 (PST)
 > &= 0.01
 > && \text{(subtract)}
 > \end{aligned}
-> \tag{27}$$
+> \tag{35}$$
 >
-> [Theorem 8](#thm-total-prob-conditional) gives the probability of a positive test, because $D$ and $\neg D$ are a [partition of](#def-partition) the [sample space](#def-sample-space):
+> [Theorem 10](#thm-total-prob-conditional) gives the probability of a positive test, because $D$ and $\neg D$ are a [partition of](#def-partition) the [sample space](#def-sample-space):
 >
 > $$\begin{aligned}
 > &\Pr({+}) \\
@@ -904,9 +1112,9 @@ Last modified: 2027-01-01 18:39:14 (PST)
 > &= 0.0786
 > && \text{(add)}
 > \end{aligned}
-> \tag{28}$$
+> \tag{36}$$
 >
-> [Theorem 9](#thm-bayes) then gives the conditional probability of the disease given a positive test:
+> [Theorem 11](#thm-bayes) then gives the conditional probability of the disease given a positive test:
 >
 > $$\begin{aligned}
 > {{\Pr\mathopen{}\left(D \mid{+}\right)\mathclose{}}}
@@ -919,9 +1127,9 @@ Last modified: 2027-01-01 18:39:14 (PST)
 > &\approx 0.88
 > && \text{(divide)}
 > \end{aligned}
-> \tag{29}$$
+> \tag{37}$$
 >
-> The test is right for 99% of the people in each group, but only about 88% of the people who test positive have the disease, because few people have it. [Figure 4](#fig-exm-bayes) shows the same numbers as counts.
+> The test is right for 99% of the people in each group, but only about 88% of the people who test positive have the disease, because few people have it. [Figure 5](#fig-exm-bayes) shows the same numbers as counts.
 >
 > > **NOTE:**
 > >
@@ -952,31 +1160,31 @@ Last modified: 2027-01-01 18:39:14 (PST)
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![Bar chart of the number of positive tests among 10,000 people, by disease status. The bar for people with the disease reaches 693, and the bar for people without it reaches 93.](probability-basics_files/figure-html/unnamed-chunk-10-1.png)](probability-basics_files/figure-html/unnamed-chunk-10-1.png "Figure 4: Positive tests among 10,000 people, when every percentage of the example holds exactly. The people with the disease are 693 of the 786 who test positive, which is about 88%.")
+> > [![Bar chart of the number of positive tests among 10,000 people, by disease status. The bar for people with the disease reaches 693, and the bar for people without it reaches 93.](probability-basics_files/figure-html/unnamed-chunk-11-1.png)](probability-basics_files/figure-html/unnamed-chunk-11-1.png "Figure 5: Positive tests among 10,000 people, when every percentage of the example holds exactly. The people with the disease are 693 of the 786 who test positive, which is about 88%.")
 > >
-> > Figure 4: Positive tests among 10,000 people, when every percentage of the example holds exactly. The people with the disease are $693$ of the $786$ who test positive, which is about 88%.
+> > Figure 5: Positive tests among 10,000 people, when every percentage of the example holds exactly. The people with the disease are $693$ of the $786$ who test positive, which is about 88%.
 
 > **NOTE:**
 >
 > **Definition 17 (Prior probability)**
 >
-> Let $A$ and $B$ be [events](#def-event), where $B$ is evidence about whether $A$ [occurs](#def-occurs). The **prior probability** of $A$, or **prior**, is the [probability](#def-probability) of $A$ before the evidence is taken into account [\[18\]](#ref-wiktionary_prior_probability), [\[19\]](#ref-wikipedia_prior_probability):
+> Let $A$ and $B$ be [events](#def-event), where $B$ is evidence about whether $A$ [occurs](#def-occurs). The **prior probability** of $A$, or **prior**, is the [probability](#def-probability) of $A$ before the evidence is taken into account [\[19\]](#ref-wiktionary_prior_probability), [\[20\]](#ref-wikipedia_prior_probability):
 >
-> $$\text{prior probability of } A \stackrel{\text{def}}{=}\Pr(A) \tag{30}$$
+> $$\text{prior probability of } A \stackrel{\text{def}}{=}\Pr(A) \tag{38}$$
 
 > **NOTE:**
 >
 > **Definition 18 (Posterior probability)**
 >
-> Let $A$ and $B$ be [events](#def-event), where $B$ is evidence about whether $A$ [occurs](#def-occurs) and has a positive [probability](#def-probability). The **posterior probability** of $A$, or **posterior**, is the [conditional probability](#def-conditional-prob) of $A$ given the evidence [\[20\]](#ref-wiktionary_posterior_probability), [\[21\]](#ref-wikipedia_posterior_probability):
+> Let $A$ and $B$ be [events](#def-event), where $B$ is evidence about whether $A$ [occurs](#def-occurs) and has a positive [probability](#def-probability). The **posterior probability** of $A$, or **posterior**, is the [conditional probability](#def-conditional-prob) of $A$ given the evidence [\[21\]](#ref-wiktionary_posterior_probability), [\[22\]](#ref-wikipedia_posterior_probability):
 >
-> $$\text{posterior probability of } A \stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} \tag{31}$$
+> $$\text{posterior probability of } A \stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} \tag{39}$$
 
 > **NOTE:**
 >
-> **Example 30 (The probability of disease before and after a test)**
+> **Example 32 (The probability of disease before and after a test)**
 >
-> In [Example 29](#exm-bayes), the [event](#def-event) $D$ is that a person has the disease, and a positive or a negative test is the evidence. The [prior probability](#def-prior-probability) of the disease is its prevalence, $\Pr(D) = 0.07$. The [posterior probability](#def-posterior-probability) depends on the test. After a positive test, it is ${{\Pr\mathopen{}\left(D \mid{+}\right)\mathclose{}}} \approx 0.88$. After a negative test, it is:
+> In [Example 31](#exm-bayes), the [event](#def-event) $D$ is that a person has the disease, and a positive or a negative test is the evidence. The [prior probability](#def-prior-probability) of the disease is its prevalence, $\Pr(D) = 0.07$. The [posterior probability](#def-posterior-probability) depends on the test. After a positive test, it is ${{\Pr\mathopen{}\left(D \mid{+}\right)\mathclose{}}} \approx 0.88$. After a negative test, it is:
 >
 > $$\begin{aligned}
 > {{\Pr\mathopen{}\left(D \mid{-}\right)\mathclose{}}}
@@ -989,9 +1197,9 @@ Last modified: 2027-01-01 18:39:14 (PST)
 > &\approx 0.0008
 > && \text{(divide)}
 > \end{aligned}
-> \tag{32}$$
+> \tag{40}$$
 >
-> A positive test raises the [probability](#def-probability) of the disease from 7% to about 88%, and a negative test reduces it to less than 0.1%. [Figure 5](#fig-prior-posterior) compares the three probabilities.
+> A positive test raises the [probability](#def-probability) of the disease from 7% to about 88%, and a negative test reduces it to less than 0.1%. [Figure 6](#fig-prior-posterior) compares the three probabilities.
 >
 > > **NOTE:**
 > >
@@ -1028,13 +1236,13 @@ Last modified: 2027-01-01 18:39:14 (PST)
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![Bar chart of the probability of the disease. The bar before the test reaches 0.07, the bar after a positive test reaches 0.88, and the bar after a negative test is too short to see, at 0.0008.](probability-basics_files/figure-html/unnamed-chunk-11-1.png)](probability-basics_files/figure-html/unnamed-chunk-11-1.png "Figure 5: Prior probability and posterior probabilities of the disease in Example 29.")
+> > [![Bar chart of the probability of the disease. The bar before the test reaches 0.07, the bar after a positive test reaches 0.88, and the bar after a negative test is too short to see, at 0.0008.](probability-basics_files/figure-html/unnamed-chunk-12-1.png)](probability-basics_files/figure-html/unnamed-chunk-12-1.png "Figure 6: Prior probability and posterior probabilities of the disease in Example 31.")
 > >
-> > Figure 5: [Prior probability](#def-prior-probability) and [posterior probabilities](#def-posterior-probability) of the disease in [Example 29](#exm-bayes).
+> > Figure 6: [Prior probability](#def-prior-probability) and [posterior probabilities](#def-posterior-probability) of the disease in [Example 31](#exm-bayes).
 
 > **NOTE:**
 >
-> **Exercise 1 (Turn a conditional around)**
+> **Exercise 3 (Turn a conditional around)**
 >
 > Let $A$ and $B$ be [events](#def-event) that both have a positive [probability](#def-probability). [Definition 16](#def-conditional-prob) writes ${{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}}$ with the probability $\Pr(A \cap B)$. The [conditional probability](#def-conditional-prob) ${{\Pr\mathopen{}\left(B \mid A\right)\mathclose{}}}$ contains it too.
 >
@@ -1042,7 +1250,7 @@ Last modified: 2027-01-01 18:39:14 (PST)
 
 > **NOTE:**
 >
-> *Solution 1*.
+> *Solution 3*.
 >
 > Multiply both sides of [Definition 16](#def-conditional-prob) by $\Pr(B)$, and do the same with $A$ and $B$ swapped:
 >
@@ -1055,38 +1263,38 @@ Last modified: 2027-01-01 18:39:14 (PST)
 > &= {{\Pr\mathopen{}\left(B \mid A\right)\mathclose{}}} \cdot\Pr(A)
 > && \text{(definition, times } \Pr(A) \text{)}
 > \end{aligned}
-> \tag{33}$$
+> \tag{41}$$
 >
 > Dividing both sides by $\Pr(B)$ gives [Bayes’ theorem](#thm-bayes):
 >
-> $${{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} = \frac{{{\Pr\mathopen{}\left(B \mid A\right)\mathclose{}}} \cdot\Pr(A)}{\Pr(B)} \tag{34}$$
+> $${{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} = \frac{{{\Pr\mathopen{}\left(B \mid A\right)\mathclose{}}} \cdot\Pr(A)}{\Pr(B)} \tag{42}$$
 >
 > The two [conditional probabilities](#def-conditional-prob) exist because $\Pr(A)$ and $\Pr(B)$ are positive, and the solution uses no other assumption.
 >
-> When $B$ is evidence about $A$, each factor has a name [\[22\]](#ref-hutchinson2024data471):
+> When $B$ is evidence about $A$, each factor has a name [\[23\]](#ref-hutchinson2024data471):
 >
 > - ${{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}}$ is the [posterior probability](#def-posterior-probability) of $A$.
 > - ${{\Pr\mathopen{}\left(B \mid A\right)\mathclose{}}}$ is called the likelihood of the evidence $B$ given $A$.
 > - $\Pr(A)$ is the [prior probability](#def-prior-probability) of $A$.
 > - $\Pr(B)$ is the [probability](#def-probability) of the evidence.
 >
-> [Equation 34](#eq-bayes) also shows how the [posterior](#def-posterior-probability) changes when one factor changes and the others stay fixed. A larger [prior](#def-prior-probability) or a larger likelihood raises the posterior, and a larger probability of the evidence reduces it.
+> [Equation 42](#eq-bayes) also shows how the [posterior](#def-posterior-probability) changes when one factor changes and the others stay fixed. A larger [prior](#def-prior-probability) or a larger likelihood raises the posterior, and a larger probability of the evidence reduces it.
 
 > **NOTE:**
 >
-> **Exercise 2 (A test that is right 99% of the time)** A screening test for a disease is positive for $99\%$ of people who have it and negative for $99\%$ of people who do not. One person in a thousand has the disease.
+> **Exercise 4 (A test that is right 99% of the time)** A screening test for a disease is positive for $99\%$ of people who have it and negative for $99\%$ of people who do not. One person in a thousand has the disease.
 >
-> A randomly screened person tests positive. What is the [probability](#def-probability) that they have the disease? Guess first, then compute it with [Equation 34](#eq-bayes).
+> A randomly screened person tests positive. What is the [probability](#def-probability) that they have the disease? Guess first, then compute it with [Equation 42](#eq-bayes).
 
 > **NOTE:**
 >
-> *Solution 2*.
+> *Solution 4*.
 >
 > Let $S$ be the [event](#def-event) that the person has the disease, and let ${+}$ be the event that the test is positive. The three given numbers are:
 >
-> $${{\Pr\mathopen{}\left({+} \mid S\right)\mathclose{}}} = 0.99, \qquad {{\Pr\mathopen{}\left({+} \mid\neg S\right)\mathclose{}}} = 0.01, \qquad \Pr(S) = 0.001 \tag{35}$$
+> $${{\Pr\mathopen{}\left({+} \mid S\right)\mathclose{}}} = 0.99, \qquad {{\Pr\mathopen{}\left({+} \mid\neg S\right)\mathclose{}}} = 0.01, \qquad \Pr(S) = 0.001 \tag{43}$$
 >
-> [Equation 34](#eq-bayes) needs the [probability](#def-probability) $\Pr({+})$ of a positive test. [Theorem 8](#thm-total-prob-conditional) gives it, with one part for the people who have the disease and one for the people who do not:
+> [Equation 42](#eq-bayes) needs the [probability](#def-probability) $\Pr({+})$ of a positive test. [Theorem 10](#thm-total-prob-conditional) gives it, with one part for the people who have the disease and one for the people who do not:
 >
 > $$\begin{aligned}
 > &\Pr({+})
@@ -1100,7 +1308,7 @@ Last modified: 2027-01-01 18:39:14 (PST)
 > &= 0.01098
 > && \text{(add)}
 > \end{aligned}
-> \tag{36}$$
+> \tag{44}$$
 >
 > The [conditional probability](#def-conditional-prob) of the disease given a positive test is then:
 >
@@ -1113,11 +1321,11 @@ Last modified: 2027-01-01 18:39:14 (PST)
 > &\approx 0.0902
 > && \text{(divide)}
 > \end{aligned}
-> \tag{37}$$
+> \tag{45}$$
 >
 > About **9%**, not the 99% most people guess.
 >
-> The reason is the **base rate** [\[23\]](#ref-wikipedia_base_rate_fallacy). Out of $100{,}000$ people screened, about $100$ have the disease and $99$ of them test positive, while $99{,}900$ do not have it and about $999$ of them test positive anyway. The false positives outnumber the true positives ten to one, because there are a thousand times more people available to produce them.
+> The reason is the **base rate** [\[24\]](#ref-wikipedia_base_rate_fallacy). Out of $100{,}000$ people screened, about $100$ have the disease and $99$ of them test positive, while $99{,}900$ do not have it and about $999$ of them test positive anyway. The false positives outnumber the true positives ten to one, because there are a thousand times more people available to produce them.
 >
 > The base rate is fundamental to evaluating screening tests and binary classifiers, and it illustrates why raw accuracy can be misleading on rare events.
 
@@ -1195,11 +1403,11 @@ brFP = (brN - brSick) * (1 - brSpec)
 > })
 > ```
 >
-> Figure 6: The chance of disease after a positive test, as counts out of 100,000 people screened and as a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of the prevalence.
+> Figure 7: The chance of disease after a positive test, as counts out of 100,000 people screened and as a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of the prevalence.
 
 > **TIP:**
 >
-> Hutchinson’s [Probability Refresher](https://facultyweb.cs.wwu.edu/~hutchib2/video_lectures/data371/#probability_refresher) (27 min) covers conditional distributions, the law of total probability, the chain rule of probability, and Bayes’ rule [\[24\]](#ref-hutchinson_wwu_ml_videos). The login for the video site is posted [on Canvas](https://wwu.instructure.com/courses/1906010/modules#module_3922392).
+> Hutchinson’s [Probability Refresher](https://facultyweb.cs.wwu.edu/~hutchib2/video_lectures/data371/#probability_refresher) (27 min) covers conditional distributions, the law of total probability, the chain rule of probability, and Bayes’ rule [\[25\]](#ref-hutchinson_wwu_ml_videos). The login for the video site is posted [on Canvas](https://wwu.instructure.com/courses/1906010/modules#module_3922392).
 
 > **TIP:**
 >
@@ -1207,25 +1415,25 @@ brFP = (brN - brSick) * (1 - brSpec)
 
 > **NOTE:**
 >
-> 5MinuteAI’s five-minute videos follow the same course [\[25\]](#ref-fiveminuteai_probstat): [introduction to discrete probability](https://www.youtube.com/watch?v=LfdTIvLfdtA) and [conditional probability](https://www.youtube.com/watch?v=c-yB3q7zYlU).
+> 5MinuteAI’s five-minute videos follow the same course [\[26\]](#ref-fiveminuteai_probstat): [introduction to discrete probability](https://www.youtube.com/watch?v=LfdTIvLfdtA) and [conditional probability](https://www.youtube.com/watch?v=c-yB3q7zYlU).
 
 > **TIP:**
 >
-> Lange’s textbook [\[26\]](#ref-lange2024applied) reviews [probability](#def-probability) and [expectation](expectation.llms.md#def-expectation) in Section 1.2 and [conditional probability](#def-conditional-prob) in Section 1.3.
+> Lange’s textbook [\[27\]](#ref-lange2024applied) reviews [probability](#def-probability) and [expectation](expectation.llms.md#def-expectation) in Section 1.2 and [conditional probability](#def-conditional-prob) in Section 1.3.
 
 # 4 Further reading
 
 > **TIP:**
 >
-> Evans and Rosenthal’s free textbook [\[27\]](#ref-evans2010probability) covers [probability](#def-probability) models, [conditional probability](#def-conditional-prob) and independence in Chapter 1.
+> Evans and Rosenthal’s free textbook [\[28\]](#ref-evans2010probability) covers [probability](#def-probability) models, [conditional probability](#def-conditional-prob) and independence in Chapter 1.
 
 > **TIP:**
 >
-> Deisenroth et al. [\[28\]](#ref-deisenroth2020mml) covers the [probability](#def-probability) that machine learning uses in Chapter 6, from the [sample space](#def-sample-space) and [Bayes’ theorem](#thm-bayes) to the [Gaussian distribution](random-variables.llms.md#def-normal). Its authors keep [a free PDF](https://mml-book.github.io/book/mml-book.pdf) online.
+> Deisenroth et al. [\[29\]](#ref-deisenroth2020mml) covers the [probability](#def-probability) that machine learning uses in Chapter 6, from the [sample space](#def-sample-space) and [Bayes’ theorem](#thm-bayes) to the [Gaussian distribution](random-variables.llms.md#def-normal). Its authors keep [a free PDF](https://mml-book.github.io/book/mml-book.pdf) online.
 
 > **TIP:**
 >
-> Silver [\[29\]](#ref-silver2012signal), a book for a general audience, uses [Bayes’ theorem](#thm-bayes) to update forecasts in many fields as new [evidence](#sol-bayes) arrives.
+> Silver [\[30\]](#ref-silver2012signal), a book for a general audience, uses [Bayes’ theorem](#thm-bayes) to update forecasts in many fields as new [evidence](#sol-bayes) arrives.
 
 > **TIP:**
 >
@@ -1301,77 +1509,81 @@ Wikipedia contributors, “Probability axioms — Wikipedia, the free encycloped
 
 \[11\]
 
-Wikipedia contributors, “Odds — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Odds>
+Wikipedia contributors, “Conjunction fallacy — Wikipedia, the free encyclopedia.” 2027. Available: <https://en.wikipedia.org/wiki/Conjunction_fallacy>
 
 \[12\]
 
-Wikipedia contributors, “Logit — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Logit>
+Wikipedia contributors, “Odds — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Odds>
 
 \[13\]
 
-Wiktionary contributors, “Conditional probability — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/conditional_probability>
+Wikipedia contributors, “Logit — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Logit>
 
 \[14\]
 
-Wikipedia contributors, “Conditional probability — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Conditional_probability>
+Wiktionary contributors, “Conditional probability — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/conditional_probability>
 
 \[15\]
 
-K. Ross, “An introduction to probability and simulation.” Bookdown, 2022. Available: <https://bookdown.org/kevin_davisross/probsim-book/>
+Wikipedia contributors, “Conditional probability — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Conditional_probability>
 
 \[16\]
 
-Wikipedia contributors, “Law of total probability — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Law_of_total_probability>
+K. Ross, “An introduction to probability and simulation.” Bookdown, 2022. Available: <https://bookdown.org/kevin_davisross/probsim-book/>
 
 \[17\]
 
-Wikipedia contributors, “Bayes’ theorem — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Bayes%27_theorem>
+Wikipedia contributors, “Law of total probability — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Law_of_total_probability>
 
 \[18\]
 
-Wiktionary contributors, “Prior probability — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/prior_probability>
+Wikipedia contributors, “Bayes’ theorem — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Bayes%27_theorem>
 
 \[19\]
 
-Wikipedia contributors, “Prior probability — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Prior_probability>
+Wiktionary contributors, “Prior probability — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/prior_probability>
 
 \[20\]
 
-Wiktionary contributors, “Posterior probability — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/posterior_probability>
+Wikipedia contributors, “Prior probability — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Prior_probability>
 
 \[21\]
 
-Wikipedia contributors, “Posterior probability — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Posterior_probability>
+Wiktionary contributors, “Posterior probability — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/posterior_probability>
 
 \[22\]
 
-B. Hutchinson, “DATA 471/571: Machine learning.” Western Washington University, 2024.
+Wikipedia contributors, “Posterior probability — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Posterior_probability>
 
 \[23\]
 
-Wikipedia contributors, “Base rate fallacy — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Base_rate_fallacy>
+B. Hutchinson, “DATA 471/571: Machine learning.” Western Washington University, 2024.
 
 \[24\]
 
-B. Hutchinson, “DATA 471/571 (machine learning) and CSCI 481/581 (deep learning) video lectures.” Western Washington University. Accessed: Sep. 28, 2026. \[Online\]. Available: <https://facultyweb.cs.wwu.edu/~hutchib2/video_lectures/data371/>
+Wikipedia contributors, “Base rate fallacy — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Base_rate_fallacy>
 
 \[25\]
 
-5MinuteAI, “Probability & statistics.” Video playlist on YouTube. Accessed: Oct. 12, 2026. \[Online\]. Available: <https://www.youtube.com/playlist?list=PLeB45KifGiuHesi4PALNZSYZFhViVGQJK>
+B. Hutchinson, “DATA 471/571 (machine learning) and CSCI 481/581 (deep learning) video lectures.” Western Washington University. Accessed: Sep. 28, 2026. \[Online\]. Available: <https://facultyweb.cs.wwu.edu/~hutchib2/video_lectures/data371/>
 
 \[26\]
 
-K. Lange, *Applied probability*, 3rd ed. in Springer texts in statistics. Springer, 2024. doi: [10.1007/978-1-0716-4172-9](https://doi.org/10.1007/978-1-0716-4172-9).
+5MinuteAI, “Probability & statistics.” Video playlist on YouTube. Accessed: Oct. 12, 2026. \[Online\]. Available: <https://www.youtube.com/playlist?list=PLeB45KifGiuHesi4PALNZSYZFhViVGQJK>
 
 \[27\]
 
-M. J. Evans and J. S. Rosenthal, *Probability and statistics: The science of uncertainty*, 2nd ed. Freeman, 2010. Available: <https://utstat.utoronto.ca/mikevans/jeffrosenthal/>
+K. Lange, *Applied probability*, 3rd ed. in Springer texts in statistics. Springer, 2024. doi: [10.1007/978-1-0716-4172-9](https://doi.org/10.1007/978-1-0716-4172-9).
 
 \[28\]
 
-M. P. Deisenroth, A. A. Faisal, and C. S. Ong, *Mathematics for machine learning*. Cambridge University Press, 2020. doi: [10.1017/9781108679930](https://doi.org/10.1017/9781108679930).
+M. J. Evans and J. S. Rosenthal, *Probability and statistics: The science of uncertainty*, 2nd ed. Freeman, 2010. Available: <https://utstat.utoronto.ca/mikevans/jeffrosenthal/>
 
 \[29\]
+
+M. P. Deisenroth, A. A. Faisal, and C. S. Ong, *Mathematics for machine learning*. Cambridge University Press, 2020. doi: [10.1017/9781108679930](https://doi.org/10.1017/9781108679930).
+
+\[30\]
 
 N. Silver, *The signal and the noise: Why so many predictions fail—but some don’t*. Penguin Press, 2012. Available: <https://www.penguinrandomhouse.com/books/305826/the-signal-and-the-noise-by-nate-silver/>
 

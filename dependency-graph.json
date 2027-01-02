@@ -4323,7 +4323,7 @@
    "kind": "def",
    "title": "Conditional probability",
    "external": false,
-   "position": 28
+   "position": 30
   },
   {
    "id": "pds/probability-basics#def-event",
@@ -4363,7 +4363,7 @@
    "kind": "def",
    "title": "Log-odds (also called the logit)",
    "external": false,
-   "position": 26
+   "position": 28
   },
   {
    "id": "pds/probability-basics#def-mutually-exclusive",
@@ -4393,7 +4393,7 @@
    "kind": "def",
    "title": "Odds",
    "external": false,
-   "position": 23
+   "position": 25
   },
   {
    "id": "pds/probability-basics#def-partition",
@@ -4413,7 +4413,7 @@
    "kind": "def",
    "title": "Posterior probability",
    "external": false,
-   "position": 35
+   "position": 37
   },
   {
    "id": "pds/probability-basics#def-prior-probability",
@@ -4423,7 +4423,7 @@
    "kind": "def",
    "title": "Prior probability",
    "external": false,
-   "position": 34
+   "position": 36
   },
   {
    "id": "pds/probability-basics#def-probability",
@@ -4453,7 +4453,7 @@
    "kind": "def",
    "title": "Choosing at random",
    "external": false,
-   "position": 22
+   "position": 24
   },
   {
    "id": "pds/probability-basics#def-random-experiment",
@@ -4493,7 +4493,7 @@
    "kind": "lem",
    "title": "One over one plus the odds is the complement probability",
    "external": false,
-   "position": 24
+   "position": 26
   },
   {
    "id": "pds/probability-basics#lem-exp-neg-log-odds",
@@ -4503,7 +4503,7 @@
    "kind": "lem",
    "title": "The exponential of minus the log-odds is one over the odds",
    "external": false,
-   "position": 27
+   "position": 29
   },
   {
    "id": "pds/probability-basics#lem-prob-from-odds",
@@ -4513,7 +4513,7 @@
    "kind": "lem",
    "title": "The odds over one plus the odds is the probability",
    "external": false,
-   "position": 25
+   "position": 27
   },
   {
    "id": "pds/probability-basics#lem-sample-space-event",
@@ -4553,7 +4553,7 @@
    "kind": "thm",
    "title": "Bayes' theorem: reversing a conditional probability multiplies it by a ratio of probabilities",
    "external": false,
-   "position": 33
+   "position": 35
   },
   {
    "id": "pds/probability-basics#thm-chain-rule-events",
@@ -4563,7 +4563,7 @@
    "kind": "thm",
    "title": "Chain rule for several events: the probability of an intersection is a product of conditional probabilities",
    "external": false,
-   "position": 30
+   "position": 32
   },
   {
    "id": "pds/probability-basics#thm-continuity-probability",
@@ -4593,7 +4593,17 @@
    "kind": "thm",
    "title": "Law of conditional probability: the probability of an intersection is a conditional probability times a probability",
    "external": false,
-   "position": 29
+   "position": 31
+  },
+  {
+   "id": "pds/probability-basics#thm-prob-monotone",
+   "site": "pds",
+   "page": "probability-basics",
+   "div": "thm-prob-monotone",
+   "kind": "thm",
+   "title": "An event has at least the probability of every event inside it",
+   "external": false,
+   "position": 22
   },
   {
    "id": "pds/probability-basics#thm-prob-subset",
@@ -4606,6 +4616,16 @@
    "position": 18
   },
   {
+   "id": "pds/probability-basics#thm-prob-union",
+   "site": "pds",
+   "page": "probability-basics",
+   "div": "thm-prob-union",
+   "kind": "thm",
+   "title": "The addition rule: the probability of at least one of two events is the sum of their probabilities minus the probability of both",
+   "external": false,
+   "position": 23
+  },
+  {
    "id": "pds/probability-basics#thm-total-prob",
    "site": "pds",
    "page": "probability-basics",
@@ -4613,7 +4633,7 @@
    "kind": "thm",
    "title": "Law of total probability",
    "external": false,
-   "position": 31
+   "position": 33
   },
   {
    "id": "pds/probability-basics#thm-total-prob-1",
@@ -4633,7 +4653,7 @@
    "kind": "thm",
    "title": "Law of total probability: the probability of an event is a weighted sum of conditional probabilities",
    "external": false,
-   "position": 32
+   "position": 34
   },
   {
    "id": "pds/random-variables#def-bernoulli",
@@ -6294,10 +6314,6 @@
   [
    "pds/cumulative-distributions#thm-cdf-properties",
    "pds/probability-basics#cor-p-neg0"
-  ],
-  [
-   "pds/cumulative-distributions#thm-cdf-properties",
-   "pds/probability-basics#cor-probability-finitely-additive"
   ],
   [
    "pds/cumulative-distributions#thm-cdf-properties",
@@ -9192,6 +9208,22 @@
    "pds/probability-basics#def-probability"
   ],
   [
+   "pds/probability-basics#thm-prob-monotone",
+   "pds/probability-basics#cor-probability-finitely-additive"
+  ],
+  [
+   "pds/probability-basics#thm-prob-monotone",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "pds/probability-basics#thm-prob-monotone",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "pds/probability-basics#thm-prob-monotone",
+   "pds/probability-basics#def-probability"
+  ],
+  [
    "pds/probability-basics#thm-prob-subset",
    "pds/probability-basics#def-event"
   ],
@@ -9201,6 +9233,22 @@
   ],
   [
    "pds/probability-basics#thm-prob-subset",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/probability-basics#thm-prob-union",
+   "pds/probability-basics#cor-probability-finitely-additive"
+  ],
+  [
+   "pds/probability-basics#thm-prob-union",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "pds/probability-basics#thm-prob-union",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "pds/probability-basics#thm-prob-union",
    "pds/probability-basics#def-probability"
   ],
   [

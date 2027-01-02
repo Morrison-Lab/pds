@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 18:39:14 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 19:10:28 (PST)</p>
 </section><section id="sec-absolutely-continuous-functions" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Absolutely continuous functions</h2>
 
@@ -505,7 +505,7 @@ G(-1) + \int_{-1}^{x} G'(t)\,dt
 <span id="cb1-11"><a aria-label="11"></a></span>
 <span id="cb1-12"><a aria-label="12"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">5</span>, <span class="fl">3.5</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
 <span id="cb1-13"><a aria-label="13"></a>ax.plot(t_cf, height_cf, color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
-<span id="cb1-14"><a aria-label="14"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7fc68dd482d0&gt;]</span></span>
+<span id="cb1-14"><a aria-label="14"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7f2be80182d0&gt;]</span></span>
 <span id="cb1-15"><a aria-label="15"></a>ax.set_xlabel(<span class="st">"input, t"</span>)</span>
 <span id="cb1-16"><a aria-label="16"></a><span class="co">#&gt; Text(0.5, 0, 'input, t')</span></span>
 <span id="cb1-17"><a aria-label="17"></a>ax.set_ylabel(<span class="st">"Cantor function, C(t)"</span>)</span>
@@ -588,7 +588,7 @@ C(0) + \int_0^1 C'(t)\,dt
 <p>Here, <span class="math inline">\(\mathbb{f}\)</span> is a density in the sense of the <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral">Lebesgue integral</a> <span class="citation" data-cites="billingsley1995probability"><a href="#/references" role="doc-biblioref" onclick="">[1, p. 414]</a></span>.</p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span><em><span class="math inline">\(X\)</span> is a <a href="./random-variables.html#def-continuous-rv">continuous random variable</a>.</em> Fix a <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers">real number</a> <span class="math inline">\(x\)</span> and a number <span class="math inline">\(\varepsilon&gt; 0\)</span>. Let <span class="math inline">\(\delta\)</span> be the number that <a href="#/def-absolutely-continuous-function" class="quarto-xref">Definition&nbsp;1</a> gives for <span class="math inline">\(\varepsilon\)</span> and <span class="math inline">\(\mathbb{F}\)</span> on <span class="math inline">\(\mathopen{}\left[x- 1, x\right]\mathclose{}\)</span>. Choose <span class="math inline">\(\Delta&gt; 0\)</span> less than both <span class="math inline">\(\delta\)</span> and 1. Then:</p>
+<p><span class="proof-title"><em>Proof</em>. </span><em><span class="math inline">\(X\)</span> is a <a href="./random-variables.html#def-continuous-rv">continuous random variable</a>.</em> Fix a <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers">real number</a> <span class="math inline">\(x\)</span> and a number <span class="math inline">\(\varepsilon&gt; 0\)</span>. Let <span class="math inline">\(\delta\)</span> be the number that <a href="#/def-absolutely-continuous-function" class="quarto-xref">Definition&nbsp;1</a> gives for <span class="math inline">\(\varepsilon\)</span> and <span class="math inline">\(\mathbb{F}\)</span> on <span class="math inline">\(\mathopen{}\left[x- 1, x\right]\mathclose{}\)</span>. Choose <span class="math inline">\(\Delta&gt; 0\)</span> less than both <span class="math inline">\(\delta\)</span> and 1. The <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval" class="cross-site-xref">interval</a> <span class="math inline">\((x- \Delta, x]\)</span> contains <span class="math inline">\(x\)</span>, so <a href="probability-basics.html#thm-prob-monotone">Theorem: An event has at least the probability of every event inside it</a> gives:</p>
 <p><span id="eq-cor-cdf-absolutely-continuous-point"><span class="math display">\[
 \begin{aligned}
 {\Pr\mathopen{}\left(X= x\right)\mathclose{}}
@@ -689,17 +689,17 @@ C(0) + \int_0^1 C'(t)\,dt
 <span id="cb3-8"><a aria-label="8"></a>fig, (top, bottom) <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">1</span>, figsize<span class="op">=</span>(<span class="dv">5</span>, <span class="fl">4.5</span>), sharex<span class="op">=</span><span class="va">True</span>,</span>
 <span id="cb3-9"><a aria-label="9"></a>                                  layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
 <span id="cb3-10"><a aria-label="10"></a>top.plot(before_ac, [<span class="dv">0</span>, <span class="dv">0</span>], color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
-<span id="cb3-11"><a aria-label="11"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7fc68dd9f750&gt;]</span></span>
+<span id="cb3-11"><a aria-label="11"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7f2be816b750&gt;]</span></span>
 <span id="cb3-12"><a aria-label="12"></a>top.plot(after_ac, <span class="dv">1</span> <span class="op">-</span> slope_ac, color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
-<span id="cb3-13"><a aria-label="13"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7fc68dd9f890&gt;]</span></span>
+<span id="cb3-13"><a aria-label="13"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7f2be816b890&gt;]</span></span>
 <span id="cb3-14"><a aria-label="14"></a>top.set_ylabel(<span class="st">"CDF, F(t)"</span>)</span>
 <span id="cb3-15"><a aria-label="15"></a><span class="co">#&gt; Text(0, 0.5, 'CDF, F(t)')</span></span>
 <span id="cb3-16"><a aria-label="16"></a>bottom.plot(before_ac, [<span class="dv">0</span>, <span class="dv">0</span>], color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
-<span id="cb3-17"><a aria-label="17"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7fc68dd9f9d0&gt;]</span></span>
+<span id="cb3-17"><a aria-label="17"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7f2be816b9d0&gt;]</span></span>
 <span id="cb3-18"><a aria-label="18"></a>bottom.plot(after_ac, slope_ac, color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
-<span id="cb3-19"><a aria-label="19"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7fc68dd9fb10&gt;]</span></span>
+<span id="cb3-19"><a aria-label="19"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7f2be816bb10&gt;]</span></span>
 <span id="cb3-20"><a aria-label="20"></a>bottom.plot([<span class="dv">0</span>, <span class="dv">0</span>], [<span class="dv">0</span>, <span class="dv">1</span>], <span class="st">"o"</span>, color<span class="op">=</span><span class="st">"#0072B2"</span>, markerfacecolor<span class="op">=</span><span class="st">"white"</span>)</span>
-<span id="cb3-21"><a aria-label="21"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7fc68dd9fc50&gt;]</span></span>
+<span id="cb3-21"><a aria-label="21"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7f2be816bc50&gt;]</span></span>
 <span id="cb3-22"><a aria-label="22"></a>bottom.set_ylabel(<span class="st">"derivative, F'(t)"</span>)</span>
 <span id="cb3-23"><a aria-label="23"></a><span class="co">#&gt; Text(0, 0.5, "derivative, F'(t)")</span></span>
 <span id="cb3-24"><a aria-label="24"></a>bottom.set_xlabel(<span class="st">"time, t"</span>)</span>

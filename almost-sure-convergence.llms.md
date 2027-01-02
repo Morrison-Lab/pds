@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 18:39:14 (PST)
+Last modified: 2027-01-01 19:10:28 (PST)
 
 The [weak law](limit-theorems.llms.md#thm-wlln) is about one large number of draws at a time: the [sample mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) is close to the [population mean](expectation.llms.md#def-expectation) with high [probability](probability-basics.llms.md#def-probability). This page asks about one whole [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of draws: does the sample mean settle at the population mean and stay there?
 
@@ -180,7 +180,7 @@ The [weak law](limit-theorems.llms.md#thm-wlln) is about one large number of dra
 > *Proof*. Let $B_n$ be the [event](probability-basics.llms.md#def-event) that $A_n$ happens and none of $A_1, \ldots, A_{n - 1}$ does.
 >
 > - An [outcome](probability-basics.llms.md#def-experiment-outcome) in at least one $A_n$ is in exactly one $B_n$, the one with the smallest such $n$. So the $B_n$ are [pairwise disjoint](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-pairwise-disjoint), and they have the same [union](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-indexed-union) as the $A_n$.
-> - Each $B_n$ is a [subset of](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-subset) $A_n$, so its [probability](probability-basics.llms.md#def-probability) ${\Pr\mathopen{}\left(B_n\right)\mathclose{}}$ is at most ${\Pr\mathopen{}\left(A_n\right)\mathclose{}}$.
+> - Each $B_n$ is a [subset of](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-subset) $A_n$, so its [probability](probability-basics.llms.md#def-probability) ${\Pr\mathopen{}\left(B_n\right)\mathclose{}}$ is at most ${\Pr\mathopen{}\left(A_n\right)\mathclose{}}$, by [Theorem: An event has at least the probability of every event inside it](probability-basics.llms.md#thm-prob-monotone).
 >
 > These facts and [countable additivity](probability-basics.llms.md#thm-kolmogorov-axioms) give:
 >
@@ -229,7 +229,7 @@ The [weak law](limit-theorems.llms.md#thm-wlln) is about one large number of dra
 >
 > Flip a fair coin again and again, with each flip [independent](independence.llms.md#def-indpt) of the others. Let $A_n$ be the [event](probability-basics.llms.md#def-event) that flip $n$ lands heads.
 >
-> Let $m$ be a positive whole number. If no flip from flip $m$ on lands heads, then the $k$ flips from flip $m$ on are all tails, [for every](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) $k$:
+> Let $m$ be a positive whole number. If no flip from flip $m$ on lands heads, then the $k$ flips from flip $m$ on are all tails, [for every](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) $k$. The flips are [independent](independence.llms.md#def-indpt), so these $k$ flips are all tails with [probability](probability-basics.llms.md#def-probability) $2^{-k}$. So [Theorem: An event has at least the probability of every event inside it](probability-basics.llms.md#thm-prob-monotone) gives:
 >
 > $${\Pr\mathopen{}\left(\text{no heads from flip } m \text{ on}\right)\mathclose{}} \le 2^{-k}
 > \tag{9}$$
@@ -309,7 +309,7 @@ The [weak law](limit-theorems.llms.md#thm-wlln) is about one large number of dra
 
 > **NOTE:**
 >
-> *Proof*. Let $m$ be a positive whole number. An [outcome](probability-basics.llms.md#def-experiment-outcome) in infinitely many of the $A_n$ is in some $A_n$ with $n \ge m$:
+> *Proof*. Let $m$ be a positive whole number. An [outcome](probability-basics.llms.md#def-experiment-outcome) in infinitely many of the $A_n$ is in some $A_n$ with $n \ge m$, so [Theorem: An event has at least the probability of every event inside it](probability-basics.llms.md#thm-prob-monotone) applies:
 >
 > $$\begin{aligned}
 > &{\Pr\mathopen{}\left(A_n \text{ infinitely often}\right)\mathclose{}} \\
@@ -402,7 +402,7 @@ The [weak law](limit-theorems.llms.md#thm-wlln) is about one large number of dra
 > $${\Pr\mathopen{}\left(B\right)\mathclose{}} = 0
 > \tag{15}$$
 >
-> The events $A_n \setminus B$ also shrink as $n$ grows, and no outcome is in all of them. [Continuity of probability](probability-basics.llms.md#thm-continuity-probability) shows that the [probability](probability-basics.llms.md#def-probability) ${\Pr\mathopen{}\left(A_n \setminus B\right)\mathclose{}}$ [converges to](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit) $0$. Then:
+> The events $A_n \setminus B$ also shrink as $n$ grows, and no outcome is in all of them. [Continuity of probability](probability-basics.llms.md#thm-continuity-probability) shows that the [probability](probability-basics.llms.md#def-probability) ${\Pr\mathopen{}\left(A_n \setminus B\right)\mathclose{}}$ [converges to](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit) $0$. The event $\mathopen{}\left|X_n - c\right|\mathclose{} \ge \varepsilon$ is a [subset of](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-subset) $A_n$, so [Theorem: An event has at least the probability of every event inside it](probability-basics.llms.md#thm-prob-monotone) applies:
 >
 > $$\begin{aligned}
 > {\Pr\mathopen{}\left(\mathopen{}\left|X_n - c\right|\mathclose{} \ge \varepsilon\right)\mathclose{}}
@@ -577,7 +577,7 @@ The [weak law](limit-theorems.llms.md#thm-wlln) is about one large number of dra
 >
 > Consider an [outcome](probability-basics.llms.md#def-experiment-outcome) in none of the $B_k$. Let $\varepsilon$ be a positive number, and choose $k$ with $\frac{1}{k} \le \varepsilon$. Only [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) of the $X_n$ are at least $\frac{1}{k}$ away from $c$. So all the $X_n$ from some $n$ on are less than $\varepsilon$ away from $c$. The same is true [for every](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) positive $\varepsilon$, so the $X_n$ [converge to](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit) $c$ for this outcome.
 >
-> The $X_n$ therefore fail to converge to $c$ only for outcomes in at least one $B_k$:
+> The $X_n$ therefore fail to converge to $c$ only for outcomes in at least one $B_k$, so [Theorem: An event has at least the probability of every event inside it](probability-basics.llms.md#thm-prob-monotone) applies:
 >
 > $$\begin{aligned}
 > 1 - {\Pr\mathopen{}\left(\lim_{n \to \infty} X_n = c\right)\mathclose{}}

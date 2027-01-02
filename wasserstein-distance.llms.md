@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 18:39:14 (PST)
+Last modified: 2027-01-01 19:10:28 (PST)
 
 # 1 Couplings
 
@@ -91,7 +91,7 @@ The [total variation distance](divergences.llms.md#def-tv-distance) compares two
 >
 > *Solution 1*.
 >
-> Let $X$ be the flip of the fair coin, and let $Y$ be the flip of the biased coin, with heads as $1$ and tails as $0$. The flips agree if both are heads or both are tails. Both are heads only if the fair coin is, and both are tails only if the biased coin is. An [event](probability-basics.llms.md#def-event) that contains another is at least as probable, by [Corollary: Probability measures are finitely additive](probability-basics.llms.md#cor-probability-finitely-additive):
+> Let $X$ be the flip of the fair coin, and let $Y$ be the flip of the biased coin, with heads as $1$ and tails as $0$. The flips agree if both are heads or both are tails. Both are heads only if the fair coin is, and both are tails only if the biased coin is. An [event](probability-basics.llms.md#def-event) that contains another is at least as probable, by [Theorem: An event has at least the probability of every event inside it](probability-basics.llms.md#thm-prob-monotone):
 >
 > $$\begin{aligned}
 > {\Pr\mathopen{}\left(X = Y\right)\mathclose{}}
@@ -119,7 +119,7 @@ The [total variation distance](divergences.llms.md#def-tv-distance) compares two
 
 > **NOTE:**
 >
-> *Proof*. Let $A$ be any [subset of](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-subset) ${\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}$. If $X$ is in $A$ and $Y$ is not, then $X$ and $Y$ differ. If one [event](probability-basics.llms.md#def-event) is inside another, the larger event is the smaller one plus a part that does not overlap it. [Corollary: Probability measures are finitely additive](probability-basics.llms.md#cor-probability-finitely-additive) then makes the larger event at least as probable:
+> *Proof*. Let $A$ be any [subset of](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-subset) ${\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}$. If $X$ is in $A$ and $Y$ is not, then $X$ and $Y$ differ. An [event](probability-basics.llms.md#def-event) that contains another is at least as probable, by [Theorem: An event has at least the probability of every event inside it](probability-basics.llms.md#thm-prob-monotone):
 >
 > $$\begin{aligned}
 > {\Pr\mathopen{}\left(X \in A\right)\mathclose{}}

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 18:39:14 (PST)
+Last modified: 2027-01-01 19:10:28 (PST)
 
 # 1 Absolutely continuous functions
 
@@ -169,7 +169,7 @@ Last modified: 2027-01-01 18:39:14 (PST)
 > >
 > > fig, ax = plt.subplots(figsize=(5, 3.5), layout="constrained")
 > > ax.plot(t_cf, height_cf, color="#0072B2")
-> > #> [<matplotlib.lines.Line2D object at 0x7fc68dd482d0>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f2be80182d0>]
 > > ax.set_xlabel("input, t")
 > > #> Text(0.5, 0, 'input, t')
 > > ax.set_ylabel("Cantor function, C(t)")
@@ -237,7 +237,7 @@ Last modified: 2027-01-01 18:39:14 (PST)
 
 > **NOTE:**
 >
-> *Proof*. $X$ is a [continuous random variable](random-variables.llms.md#def-continuous-rv). Fix a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $x$ and a number $\varepsilon> 0$. Let $\delta$ be the number that [Definition 1](#def-absolutely-continuous-function) gives for $\varepsilon$ and $\mathbb{F}$ on $\mathopen{}\left[x- 1, x\right]\mathclose{}$. Choose $\Delta> 0$ less than both $\delta$ and 1. Then:
+> *Proof*. $X$ is a [continuous random variable](random-variables.llms.md#def-continuous-rv). Fix a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $x$ and a number $\varepsilon> 0$. Let $\delta$ be the number that [Definition 1](#def-absolutely-continuous-function) gives for $\varepsilon$ and $\mathbb{F}$ on $\mathopen{}\left[x- 1, x\right]\mathclose{}$. Choose $\Delta> 0$ less than both $\delta$ and 1. The [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) $(x- \Delta, x]$ contains $x$, so [Theorem: An event has at least the probability of every event inside it](probability-basics.llms.md#thm-prob-monotone) gives:
 >
 > $$\begin{aligned}
 > {\Pr\mathopen{}\left(X= x\right)\mathclose{}}
@@ -358,17 +358,17 @@ Last modified: 2027-01-01 18:39:14 (PST)
 > > fig, (top, bottom) = plt.subplots(2, 1, figsize=(5, 4.5), sharex=True,
 > >                                   layout="constrained")
 > > top.plot(before_ac, [0, 0], color="#0072B2")
-> > #> [<matplotlib.lines.Line2D object at 0x7fc68dd9f750>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f2be816b750>]
 > > top.plot(after_ac, 1 - slope_ac, color="#0072B2")
-> > #> [<matplotlib.lines.Line2D object at 0x7fc68dd9f890>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f2be816b890>]
 > > top.set_ylabel("CDF, F(t)")
 > > #> Text(0, 0.5, 'CDF, F(t)')
 > > bottom.plot(before_ac, [0, 0], color="#0072B2")
-> > #> [<matplotlib.lines.Line2D object at 0x7fc68dd9f9d0>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f2be816b9d0>]
 > > bottom.plot(after_ac, slope_ac, color="#0072B2")
-> > #> [<matplotlib.lines.Line2D object at 0x7fc68dd9fb10>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f2be816bb10>]
 > > bottom.plot([0, 0], [0, 1], "o", color="#0072B2", markerfacecolor="white")
-> > #> [<matplotlib.lines.Line2D object at 0x7fc68dd9fc50>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f2be816bc50>]
 > > bottom.set_ylabel("derivative, F'(t)")
 > > #> Text(0, 0.5, "derivative, F'(t)")
 > > bottom.set_xlabel("time, t")

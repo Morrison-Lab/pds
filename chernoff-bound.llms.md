@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 18:39:14 (PST)
+Last modified: 2027-01-01 19:10:28 (PST)
 
 # 1 One variable
 
@@ -412,7 +412,7 @@ Last modified: 2027-01-01 18:39:14 (PST)
 > $$\mathbb{P}(T = k) \ge \frac{1}{n + 1}
 > \tag{25}$$
 >
-> Then:
+> If $S = k$, then the share of successes is $a$. So [Theorem: An event has at least the probability of every event inside it](probability-basics.llms.md#thm-prob-monotone) gives:
 >
 > $$\begin{aligned}
 > {\Pr\mathopen{}\left({{\bar{X}}_{n}} \ge a\right)\mathclose{}}

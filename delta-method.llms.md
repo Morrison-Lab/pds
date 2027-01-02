@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 18:39:14 (PST)
+Last modified: 2027-01-01 19:10:28 (PST)
 
 The [central limit theorem](limit-theorems.llms.md#thm-clt) describes the error of a [sample mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean). The delta method describes the error of a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of that mean, such as the [log-odds](probability-basics.llms.md#def-log-odds) of an estimated [probability](probability-basics.llms.md#def-probability).
 
@@ -224,7 +224,7 @@ The [central limit theorem](limit-theorems.llms.md#thm-clt) describes the error 
 > \quad \text{for every } t \in (\theta- \delta, \theta+ \delta)
 > \tag{18}$$
 >
-> If $h(X_n)$ is at least $\varepsilon$ away from $0$, then $X_n$ is therefore outside that [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval):
+> If $h(X_n)$ is at least $\varepsilon$ away from $0$, then $X_n$ is therefore outside that [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval), so [Theorem: An event has at least the probability of every event inside it](probability-basics.llms.md#thm-prob-monotone) gives:
 >
 > $$\begin{aligned}
 > {\Pr\mathopen{}\left(\mathopen{}\left|h(X_n)\right|\mathclose{} \ge \varepsilon\right)\mathclose{}}

@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 18:39:14 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 19:10:28 (PST)</p>
 </section><section id="sec-convergence-in-distribution" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Convergence in distribution</h2>
 
@@ -1542,7 +1542,7 @@ Figure&nbsp;7: Running average of the fuel economy of cars drawn at random, with
 <!-- check-literal-math-letters: ignore-file -->
 <!-- n is the position in the sequence. -->
 <p>The <a href="cumulative-distributions.html#def-cdf">CDF</a> of <span class="math inline">\(X\)</span> is <span class="math inline">\(0\)</span> below <span class="math inline">\(c\)</span> and <span class="math inline">\(1\)</span> from <span class="math inline">\(c\)</span> on, so <span class="math inline">\(c\)</span> is the only number where that CDF is not <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous" class="cross-site-xref">continuous</a>. Take any other number <span class="math inline">\(x\)</span>, and let <span class="math inline">\(\varepsilon\stackrel{\text{def}}{=}\mathopen{}\left|x- c\right|\mathclose{}\)</span>, which is positive.</p>
-<p><em>Below the constant.</em> Let <span class="math inline">\(x&lt; c\)</span>, so that <span class="math inline">\(x= c- \varepsilon\)</span>. If <span class="math inline">\(X_n \le x\)</span>, then <span class="math inline">\(X_n\)</span> is at least <span class="math inline">\(\varepsilon\)</span> away from <span class="math inline">\(c\)</span>. Therefore:</p>
+<p><em>Below the constant.</em> Let <span class="math inline">\(x&lt; c\)</span>, so that <span class="math inline">\(x= c- \varepsilon\)</span>. If <span class="math inline">\(X_n \le x\)</span>, then <span class="math inline">\(X_n\)</span> is at least <span class="math inline">\(\varepsilon\)</span> away from <span class="math inline">\(c\)</span>. So <a href="probability-basics.html#thm-prob-monotone">Theorem: An event has at least the probability of every event inside it</a> gives:</p>
 <p><span id="eq-in-probability-in-distribution-below"><span class="math display">\[
 \begin{aligned}
 0 \le {\Pr\mathopen{}\left(X_n \le x\right)\mathclose{}}
@@ -1552,7 +1552,7 @@ Figure&nbsp;7: Running average of the fuel economy of cars drawn at random, with
 &amp;&amp; \text{(convergence in probability)}
 \end{aligned}
 \tag{25}\]</span></span></p>
-<p><em>Above the constant.</em> Let <span class="math inline">\(x&gt; c\)</span>, so that <span class="math inline">\(x= c+ \varepsilon\)</span>. If <span class="math inline">\(X_n &gt; x\)</span>, then <span class="math inline">\(X_n\)</span> is again at least <span class="math inline">\(\varepsilon\)</span> away from <span class="math inline">\(c\)</span>. Therefore:</p>
+<p><em>Above the constant.</em> Let <span class="math inline">\(x&gt; c\)</span>, so that <span class="math inline">\(x= c+ \varepsilon\)</span>. If <span class="math inline">\(X_n &gt; x\)</span>, then <span class="math inline">\(X_n\)</span> is again at least <span class="math inline">\(\varepsilon\)</span> away from <span class="math inline">\(c\)</span>. So <a href="probability-basics.html#thm-prob-monotone">Theorem: An event has at least the probability of every event inside it</a> gives:</p>
 <p><span id="eq-in-probability-in-distribution-above"><span class="math display">\[
 \begin{aligned}
 1 \ge {\Pr\mathopen{}\left(X_n \le x\right)\mathclose{}}
@@ -1726,7 +1726,7 @@ Figure&nbsp;8: CDFs of the share of eight-cylinder cars in n draws, with the sha
 \tag{32}\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(\varepsilon&gt; 0\)</span>. The <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval" class="cross-site-xref">interval</a> <span class="math inline">\((c- \varepsilon, c+ \varepsilon)\)</span> holds the numbers that are less than <span class="math inline">\(\varepsilon\)</span> away from <span class="math inline">\(c\)</span>. It contains the smaller interval <span class="math inline">\((c- \varepsilon, c+ \frac{\varepsilon}{2}]\)</span>. Therefore:</p>
+<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(\varepsilon&gt; 0\)</span>. The <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval" class="cross-site-xref">interval</a> <span class="math inline">\((c- \varepsilon, c+ \varepsilon)\)</span> holds the numbers that are less than <span class="math inline">\(\varepsilon\)</span> away from <span class="math inline">\(c\)</span>. It contains the smaller interval <span class="math inline">\((c- \varepsilon, c+ \frac{\varepsilon}{2}]\)</span>. So <a href="probability-basics.html#thm-prob-monotone">Theorem: An event has at least the probability of every event inside it</a> gives:</p>
 <p><span id="eq-in-distribution-in-probability-interval"><span class="math display">\[
 \begin{aligned}
 1 &amp;\ge {\Pr\mathopen{}\left(X_n \in (c- \varepsilon, c+ \varepsilon)\right)\mathclose{}}

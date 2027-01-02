@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 18:39:14 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 19:10:28 (PST)</p>
 </section><section id="sec-couplings" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Couplings</h2>
 
@@ -435,7 +435,7 @@ Figure&nbsp;1: Two couplings of the fair coin and the biased coin. Each cell sho
 <p><span class="proof-title"><em>Solution 1</em>. </span></p>
 <!-- check-literal-math-letters: ignore-file -->
 <!-- X is the flip of the fair coin, and Y is the flip of the biased coin. -->
-<p>Let <span class="math inline">\(X\)</span> be the flip of the fair coin, and let <span class="math inline">\(Y\)</span> be the flip of the biased coin, with heads as <span class="math inline">\(1\)</span> and tails as <span class="math inline">\(0\)</span>. The flips agree if both are heads or both are tails. Both are heads only if the fair coin is, and both are tails only if the biased coin is. An <a href="probability-basics.html#def-event">event</a> that contains another is at least as probable, by <a href="probability-basics.html#cor-probability-finitely-additive">Corollary: Probability measures are finitely additive</a>:</p>
+<p>Let <span class="math inline">\(X\)</span> be the flip of the fair coin, and let <span class="math inline">\(Y\)</span> be the flip of the biased coin, with heads as <span class="math inline">\(1\)</span> and tails as <span class="math inline">\(0\)</span>. The flips agree if both are heads or both are tails. Both are heads only if the fair coin is, and both are tails only if the biased coin is. An <a href="probability-basics.html#def-event">event</a> that contains another is at least as probable, by <a href="probability-basics.html#thm-prob-monotone">Theorem: An event has at least the probability of every event inside it</a>:</p>
 <p><span id="eq-sol-coupling-agree"><span class="math display">\[
 \begin{aligned}
 {\Pr\mathopen{}\left(X = Y\right)\mathclose{}}
@@ -461,7 +461,7 @@ Figure&nbsp;1: Two couplings of the fair coin and the biased coin. Each cell sho
 \tag{3}\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(A\)</span> be any <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-subset" class="cross-site-xref">subset of</a> <span class="math inline">\({\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}\)</span>. If <span class="math inline">\(X\)</span> is in <span class="math inline">\(A\)</span> and <span class="math inline">\(Y\)</span> is not, then <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> differ. If one <a href="probability-basics.html#def-event">event</a> is inside another, the larger event is the smaller one plus a part that does not overlap it. <a href="probability-basics.html#cor-probability-finitely-additive">Corollary: Probability measures are finitely additive</a> then makes the larger event at least as probable:</p>
+<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(A\)</span> be any <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-subset" class="cross-site-xref">subset of</a> <span class="math inline">\({\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}\)</span>. If <span class="math inline">\(X\)</span> is in <span class="math inline">\(A\)</span> and <span class="math inline">\(Y\)</span> is not, then <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> differ. An <a href="probability-basics.html#def-event">event</a> that contains another is at least as probable, by <a href="probability-basics.html#thm-prob-monotone">Theorem: An event has at least the probability of every event inside it</a>:</p>
 <p><span id="eq-prf-coupling-inequality"><span class="math display">\[
 \begin{aligned}
 {\Pr\mathopen{}\left(X \in A\right)\mathclose{}}
