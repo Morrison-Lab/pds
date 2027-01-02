@@ -1,0 +1,36 @@
+::: {#exm-random-coin-sequence}
+#### Four tosses of a coin with a uniform probability of heads
+<!-- check-literal-math-letters: ignore-file -->
+<!-- B is the beta function, and n and k are the numbers of tosses and heads. -->
+<!-- no-figure: the answer is one number -->
+
+Let the [probability](#def-probability) of heads have the [uniform distribution](#def-uniform) on $[0, 1]$,
+which is $\dBetaf{1, 1}$.
+Toss the coin four times.
+The tosses $1, 1, 0, 1$ have $k = 3$ heads among $n = 4$ tosses.
+@thm-random-coin-sequence gives their probability,
+and @thm-beta-function-gamma gives the values of the [beta function](#def-beta-function) $B$.
+The [gamma function](@mds:def-gamma-function) at a [positive integer](@mcs:def-positive-integer) is a [factorial](@mds:exm-gamma-factorial):
+
+$$
+\ba
+&\Pr(X_1 = 1, X_2 = 1, X_3 = 0, X_4 = 1) \\
+&= \frac{B(4, 2)}{B(1, 1)}
+&& \text{(} k = 3,\, n = 4 \text{)} \\
+&= B(4, 2)
+&& \text{(} B(1, 1) = 1 \text{)} \\
+&= \frac{\gammafn(4) \, \gammafn(2)}{\gammafn(6)}
+&& \text{(gamma functions)} \\
+&= \frac{3! \cd 1!}{5!}
+&& \text{(factorials)} \\
+&= \frac{6 \cd 1}{120}
+&& \text{(multiply out)} \\
+&= \frac{1}{20}
+&& \text{(divide)}
+\ea
+$$ {#eq-exm-random-coin-sequence}
+
+Every other order of three heads and one tail has the same probability.
+A fair coin gives each [sequence](@mcs:def-finite-sequence) of four tosses the probability $\frac{1}{16}$ instead.
+
+:::

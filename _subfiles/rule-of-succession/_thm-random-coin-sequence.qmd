@@ -1,0 +1,44 @@
+::: {#thm-random-coin-sequence}
+#### The probability of a sequence of tosses is a ratio of two values of the beta function
+<!-- check-literal-math-letters: ignore-file -->
+<!-- Q is the random probability of heads, q is a value of it, X with an index is a toss, x with an index is its value, A is a set of values of Q, B is the beta function, n is the number of tosses, and k is the number of heads. -->
+
+Let $Q \sim \dBetaf{\shape, \shapeb}$ have a [beta distribution](#def-beta-dist) with [density](#def-pdf) $\pdf$.
+Let $X_1, X_2, \ldots$ be tosses of a coin,
+with $X_i = 1$ for heads and $X_i = 0$ for tails.
+Let the tosses be [conditionally independent given](#def-cind-continuous) $Q$,
+and let each be heads with [probability](#def-probability) $q$ if $Q = q$.
+In symbols, [for every](@mcs:def-universal-quantifier) [finite sequence](@mcs:def-finite-sequence) $\dsn{x}$ with $k$ heads and $n - k$ tails,
+and for every [interval](@mcs:def-interval) $A \subseteq (0, 1)$,
+assume that:
+
+$$
+\Pr(\dsvn{X}{x}, Q \in A) = \int_A q^k (1 - q)^{n - k} \, \pdf(q) \, \diffl q
+$$ {#eq-random-coin-joint}
+
+Then the probability $\Pr(\dsvn{X}{x})$ of the [sequence](@mcs:def-finite-sequence) is a [ratio](@mds:def-ratio) of two values of the [beta function](#def-beta-function) $B$:
+
+$$
+\Pr(\dsvn{X}{x}) = \frac{B(\shape + k, \shapeb + n - k)}{B(\shape, \shapeb)}
+$$ {#eq-random-coin-sequence}
+
+:::
+
+::: proof
+
+The value of $Q$ is in $(0, 1)$ with [probability](#def-probability) $1$.
+So put $A = (0, 1)$ in @eq-random-coin-joint:
+
+$$
+\ba
+&\Pr(\dsvn{X}{x}) \\
+&= \int_0^1 q^k (1 - q)^{n - k} \, \pdf(q) \, \diffl q
+&& \text{(} A = (0, 1) \text{)} \\
+&= \frac{1}{B(\shape, \shapeb)} \int_0^1 q^{\shape + k - 1} (1 - q)^{\shapeb + n - k - 1} \, \diffl q
+&& \text{(@eq-def-beta-dist)} \\
+&= \frac{B(\shape + k, \shapeb + n - k)}{B(\shape, \shapeb)}
+&& \text{(@eq-def-beta-function)}
+\ea
+$$ {#eq-random-coin-sequence-proof}
+
+:::

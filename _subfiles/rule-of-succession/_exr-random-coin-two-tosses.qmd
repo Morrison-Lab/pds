@@ -1,0 +1,16 @@
+::: {#exr-random-coin-two-tosses}
+#### Predicting the second toss of an unknown coin
+<!-- check-literal-math-letters: ignore-file -->
+<!-- Q is the random probability of heads, and q is a value of it. -->
+<!-- no-figure: the answer is one number -->
+
+Let $Q$ have the [uniform distribution](#def-uniform) on $[0, 1]$.
+A coin lands heads with [probability](#def-probability) $Q$.
+It is tossed twice.
+If $Q = q$,
+then each toss is heads with probability $q$,
+and both are heads with probability $q^2$.
+
+Find the [conditional probability](#def-conditional-prob) that the second toss is heads, given that the first is heads.
+
+:::

@@ -1,0 +1,24 @@
+::: {#cor-rule-of-succession-uniform}
+#### A uniform probability of heads adds one to the count of heads and one to the count of tails
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X with an index is a toss, x with an index is its value, n is the number of tosses, and k is the number of heads. -->
+
+Let $X_1, X_2, \ldots$ be tosses of a coin as in @thm-random-coin-sequence,
+with a [probability](#def-probability) of heads $Q$ that has the [uniform distribution](#def-uniform) on $[0, 1]$.
+Let the first $n$ tosses be $\dsn{x}$, with $k$ heads.
+The [conditional probability](#def-conditional-prob) that the next toss is heads is $k + 1$ divided by $n + 2$
+[@wikipedia_rule_of_succession]:
+
+$$
+\condPr{X_{n + 1} = 1}{\dsvn{X}{x}} = \frac{k + 1}{n + 2}
+$$ {#eq-rule-of-succession-uniform}
+
+:::
+
+::: proof
+
+The [uniform distribution](#def-uniform) on $[0, 1]$ is the [beta distribution](#def-beta-dist) $\dBetaf{1, 1}$,
+as @exm-beta-dist shows.
+Put $\shape = 1$ and $\shapeb = 1$ in @eq-rule-of-succession.
+
+:::
