@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-02 01:07:24 (PST)
+Last modified: 2027-01-02 02:29:23 (PST)
 
 A [Markov chain](markov-chains.llms.md#def-markov-chain) that starts in a [stationary distribution](markov-chains.llms.md#def-stationary-distribution) [keeps it](markov-chains.llms.md#cor-stationary-stays). A chain that starts anywhere else can approach the stationary distribution. The [transition matrix](markov-chains.llms.md#def-transition-matrix) says how fast.
 

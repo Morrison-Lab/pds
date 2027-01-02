@@ -79,6 +79,10 @@
     {
      "page": "martingales",
      "title": "Martingales"
+    },
+    {
+     "page": "random-walks",
+     "title": "Random walks"
     }
    ]
   },
@@ -6533,6 +6537,116 @@
    "title": "Random vector",
    "external": false,
    "position": 0
+  },
+  {
+   "id": "pds/random-walks#def-random-walk",
+   "site": "pds",
+   "page": "random-walks",
+   "div": "def-random-walk",
+   "kind": "def",
+   "title": "Random walk",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "pds/random-walks#def-simple-random-walk",
+   "site": "pds",
+   "page": "random-walks",
+   "div": "def-simple-random-walk",
+   "kind": "def",
+   "title": "Simple random walk",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "pds/random-walks#thm-fair-walk-levels",
+   "site": "pds",
+   "page": "random-walks",
+   "div": "thm-fair-walk-levels",
+   "kind": "thm",
+   "title": "With equal chances up and down, the probability of reaching a level first is the distance to the other level divided by the distance between the two",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "pds/random-walks#thm-fair-walk-reaches",
+   "site": "pds",
+   "page": "random-walks",
+   "div": "thm-fair-walk-reaches",
+   "kind": "thm",
+   "title": "With equal chances up and down, a simple random walk reaches every level with probability 1",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "pds/random-walks#thm-fair-walk-time",
+   "site": "pds",
+   "page": "random-walks",
+   "div": "thm-fair-walk-time",
+   "kind": "thm",
+   "title": "With equal chances up and down, the expected time to reach one of two levels is the product of their distances from the start",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "pds/random-walks#thm-fair-walk-waits",
+   "site": "pds",
+   "page": "random-walks",
+   "div": "thm-fair-walk-waits",
+   "kind": "thm",
+   "title": "With equal chances up and down, the time to reach one given level has no expectation",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "pds/random-walks#thm-odds-martingale",
+   "site": "pds",
+   "page": "random-walks",
+   "div": "thm-odds-martingale",
+   "kind": "thm",
+   "title": "The odds of a move down, raised to the position of a simple random walk, are a martingale",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "pds/random-walks#thm-unfair-walk-levels",
+   "site": "pds",
+   "page": "random-walks",
+   "div": "thm-unfair-walk-levels",
+   "kind": "thm",
+   "title": "With unequal chances up and down, powers of the odds of a move down give the probability of reaching a level first",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "pds/random-walks#thm-unfair-walk-reaches",
+   "site": "pds",
+   "page": "random-walks",
+   "div": "thm-unfair-walk-reaches",
+   "kind": "thm",
+   "title": "If a move down is more likely, the probability of ever reaching a level is the odds of a move up raised to the level",
+   "external": false,
+   "position": 10
+  },
+  {
+   "id": "pds/random-walks#thm-unfair-walk-time",
+   "site": "pds",
+   "page": "random-walks",
+   "div": "thm-unfair-walk-time",
+   "kind": "thm",
+   "title": "With unequal chances up and down, the expected time to reach one of two levels is the expected final position divided by the expected move",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "pds/random-walks#thm-walk-leaves",
+   "site": "pds",
+   "page": "random-walks",
+   "div": "thm-walk-leaves",
+   "kind": "thm",
+   "title": "The expected time for a simple random walk to reach one of two levels is less than infinity",
+   "external": false,
+   "position": 2
   },
   {
    "id": "pds/simulation#cor-importance-renyi",
@@ -19935,6 +20049,258 @@
   [
    "pds/random-vectors#def-random-vector",
    "pds/random-variables#def-random-variable"
+  ],
+  [
+   "pds/random-walks#def-random-walk",
+   "mcs/functions#def-sequence"
+  ],
+  [
+   "pds/random-walks#def-random-walk",
+   "mcs/predicates-quantifiers#def-universal-quantifier"
+  ],
+  [
+   "pds/random-walks#def-random-walk",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "pds/random-walks#def-random-walk",
+   "pds/independence#def-iid"
+  ],
+  [
+   "pds/random-walks#def-random-walk",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "pds/random-walks#def-simple-random-walk",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/random-walks#def-simple-random-walk",
+   "pds/random-walks#def-random-walk"
+  ],
+  [
+   "pds/random-walks#thm-fair-walk-levels",
+   "mcs/sets#def-positive-integer"
+  ],
+  [
+   "pds/random-walks#thm-fair-walk-levels",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/random-walks#thm-fair-walk-levels",
+   "pds/martingales#def-stopping-time"
+  ],
+  [
+   "pds/random-walks#thm-fair-walk-levels",
+   "pds/martingales#thm-wald"
+  ],
+  [
+   "pds/random-walks#thm-fair-walk-levels",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/random-walks#thm-fair-walk-levels",
+   "pds/random-walks#def-simple-random-walk"
+  ],
+  [
+   "pds/random-walks#thm-fair-walk-levels",
+   "pds/random-walks#thm-walk-leaves"
+  ],
+  [
+   "pds/random-walks#thm-fair-walk-reaches",
+   "mcs/sets#def-positive-integer"
+  ],
+  [
+   "pds/random-walks#thm-fair-walk-reaches",
+   "mds/algebra-polynomials#def-sequence-limit"
+  ],
+  [
+   "pds/random-walks#thm-fair-walk-reaches",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "pds/random-walks#thm-fair-walk-reaches",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/random-walks#thm-fair-walk-reaches",
+   "pds/probability-basics#thm-prob-monotone"
+  ],
+  [
+   "pds/random-walks#thm-fair-walk-reaches",
+   "pds/random-walks#def-simple-random-walk"
+  ],
+  [
+   "pds/random-walks#thm-fair-walk-reaches",
+   "pds/random-walks#thm-fair-walk-levels"
+  ],
+  [
+   "pds/random-walks#thm-fair-walk-time",
+   "mcs/sets#def-positive-integer"
+  ],
+  [
+   "pds/random-walks#thm-fair-walk-time",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/random-walks#thm-fair-walk-time",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/random-walks#thm-fair-walk-time",
+   "pds/random-walks#def-simple-random-walk"
+  ],
+  [
+   "pds/random-walks#thm-fair-walk-waits",
+   "mcs/sets#def-positive-integer"
+  ],
+  [
+   "pds/random-walks#thm-fair-walk-waits",
+   "mds/algebra-polynomials#def-infinite-sum"
+  ],
+  [
+   "pds/random-walks#thm-fair-walk-waits",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/random-walks#thm-fair-walk-waits",
+   "pds/fubini-tonelli#thm-mean-tail-sum"
+  ],
+  [
+   "pds/random-walks#thm-fair-walk-waits",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "pds/random-walks#thm-fair-walk-waits",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/random-walks#thm-fair-walk-waits",
+   "pds/probability-basics#thm-prob-monotone"
+  ],
+  [
+   "pds/random-walks#thm-fair-walk-waits",
+   "pds/random-walks#def-simple-random-walk"
+  ],
+  [
+   "pds/random-walks#thm-fair-walk-waits",
+   "pds/random-walks#thm-fair-walk-reaches"
+  ],
+  [
+   "pds/random-walks#thm-fair-walk-waits",
+   "pds/random-walks#thm-fair-walk-time"
+  ],
+  [
+   "pds/random-walks#thm-odds-martingale",
+   "mds/algebra-basics#def-power"
+  ],
+  [
+   "pds/random-walks#thm-odds-martingale",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/random-walks#thm-odds-martingale",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "pds/random-walks#thm-odds-martingale",
+   "pds/martingales#def-martingale"
+  ],
+  [
+   "pds/random-walks#thm-odds-martingale",
+   "pds/probability-basics#def-odds"
+  ],
+  [
+   "pds/random-walks#thm-odds-martingale",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/random-walks#thm-odds-martingale",
+   "pds/random-walks#def-simple-random-walk"
+  ],
+  [
+   "pds/random-walks#thm-unfair-walk-levels",
+   "mcs/sets#def-positive-integer"
+  ],
+  [
+   "pds/random-walks#thm-unfair-walk-levels",
+   "pds/probability-basics#def-odds"
+  ],
+  [
+   "pds/random-walks#thm-unfair-walk-levels",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/random-walks#thm-unfair-walk-levels",
+   "pds/random-walks#def-simple-random-walk"
+  ],
+  [
+   "pds/random-walks#thm-unfair-walk-reaches",
+   "mcs/sets#def-positive-integer"
+  ],
+  [
+   "pds/random-walks#thm-unfair-walk-reaches",
+   "mds/algebra-basics#def-power"
+  ],
+  [
+   "pds/random-walks#thm-unfair-walk-reaches",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "pds/random-walks#thm-unfair-walk-reaches",
+   "pds/probability-basics#def-odds"
+  ],
+  [
+   "pds/random-walks#thm-unfair-walk-reaches",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/random-walks#thm-unfair-walk-reaches",
+   "pds/random-walks#def-simple-random-walk"
+  ],
+  [
+   "pds/random-walks#thm-unfair-walk-time",
+   "mcs/sets#def-positive-integer"
+  ],
+  [
+   "pds/random-walks#thm-unfair-walk-time",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/random-walks#thm-unfair-walk-time",
+   "pds/martingales#def-stopping-time"
+  ],
+  [
+   "pds/random-walks#thm-unfair-walk-time",
+   "pds/martingales#thm-wald"
+  ],
+  [
+   "pds/random-walks#thm-unfair-walk-time",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/random-walks#thm-unfair-walk-time",
+   "pds/random-walks#def-simple-random-walk"
+  ],
+  [
+   "pds/random-walks#thm-unfair-walk-time",
+   "pds/random-walks#thm-walk-leaves"
+  ],
+  [
+   "pds/random-walks#thm-walk-leaves",
+   "mcs/sets#def-positive-integer"
+  ],
+  [
+   "pds/random-walks#thm-walk-leaves",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/random-walks#thm-walk-leaves",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/random-walks#thm-walk-leaves",
+   "pds/random-walks#def-simple-random-walk"
   ],
   [
    "pds/simulation#cor-importance-renyi",

@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-02 01:07:24 (PST)
+Last modified: 2027-01-02 02:29:23 (PST)
 
 # Welcome
 
@@ -27,6 +27,7 @@ These notes collect the probability that data science courses assume. Some key r
 - [Conditional expectation](conditional-expectation.llms.md): the [conditional expectation](conditional-expectation.llms.md#def-cond-expectation) given a value, the [conditional expectation function](conditional-expectation.llms.md#def-cond-expectation-function), and their properties
 - [Fubini–Tonelli for expectations](fubini-tonelli.llms.md): the Fubini–Tonelli theorem, the law of iterated expectations, the [expectation of an infinite sum](fubini-tonelli.llms.md#thm-expectation-infinite-sum), and expectations of time-to-event variables and [counts](fubini-tonelli.llms.md#thm-mean-tail-sum)
 - [Martingales](martingales.llms.md): the [definition](martingales.llms.md#def-martingale), its [constant mean](martingales.llms.md#thm-martingale-mean), the [Doob martingale](martingales.llms.md#def-doob-martingale) of a variable, the [optional stopping theorem](martingales.llms.md#thm-optional-stopping), [Ville’s inequality](martingales.llms.md#thm-ville), and [Wald’s identity](martingales.llms.md#thm-wald)
+- [Random walks](random-walks.llms.md): the [definition](random-walks.llms.md#def-random-walk), [which of two levels](random-walks.llms.md#thm-fair-walk-levels) it reaches first, [how long that takes](random-walks.llms.md#thm-fair-walk-time), and the probability that it [ever reaches a level](random-walks.llms.md#thm-unfair-walk-reaches)
 - [Surprisal and entropy](entropy.llms.md): [surprisal](entropy.llms.md#def-surprisal) and [entropy](entropy.llms.md#def-entropy)
 - [Cross-entropy and Kullback-Leibler divergence](cross-entropy.llms.md): [cross-entropy](cross-entropy.llms.md#def-cross-entropy) and [KL divergence](cross-entropy.llms.md#def-kl-divergence)
 - [Divergences](divergences.llms.md): [Jensen-Shannon divergence](divergences.llms.md#def-js-divergence) and [total variation distance](divergences.llms.md#def-tv-distance)
