@@ -164,6 +164,10 @@
      "title": "Sums of independent random variables"
     },
     {
+     "page": "largest-smallest",
+     "title": "The largest and the smallest of independent variables"
+    },
+    {
      "page": "chaos",
      "title": "Chaos and probability"
     },
@@ -3240,6 +3244,46 @@
    "title": "Not every pair of continuous random variables has a joint density",
    "external": false,
    "position": 7
+  },
+  {
+   "id": "pds/largest-smallest#thm-cdf-largest",
+   "site": "pds",
+   "page": "largest-smallest",
+   "div": "thm-cdf-largest",
+   "kind": "thm",
+   "title": "The CDF of the largest of independent variables is the product of their CDFs",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "pds/largest-smallest#thm-first-exponential",
+   "site": "pds",
+   "page": "largest-smallest",
+   "div": "thm-first-exponential",
+   "kind": "thm",
+   "title": "An exponential time comes first with probability equal to its share of the two rates",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "pds/largest-smallest#thm-smallest-exponential",
+   "site": "pds",
+   "page": "largest-smallest",
+   "div": "thm-smallest-exponential",
+   "kind": "thm",
+   "title": "The smallest of independent exponential variables is exponential",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "pds/largest-smallest#thm-survival-smallest",
+   "site": "pds",
+   "page": "largest-smallest",
+   "div": "thm-survival-smallest",
+   "kind": "thm",
+   "title": "The survival function of the smallest of independent variables is the product of their survival functions",
+   "external": false,
+   "position": 1
   },
   {
    "id": "pds/limit-theorems#cor-clt-in-distribution",
@@ -7576,6 +7620,10 @@
   [
    "pds/joint-conditional#thm-no-joint-density-diagonal",
    "pds/joint-conditional#def-joint-pdf"
+  ],
+  [
+   "pds/largest-smallest#thm-smallest-exponential",
+   "pds/largest-smallest#thm-survival-smallest"
   ],
   [
    "pds/limit-theorems#cor-clt-in-distribution",

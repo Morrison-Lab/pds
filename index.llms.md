@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 16:41:29 (PST)
+Last modified: 2027-01-01 17:21:42 (PST)
 
 # Welcome
 
@@ -43,6 +43,7 @@ These notes collect the probability that data science courses assume. Some key r
 - [Geometric distribution](geometric-distribution.llms.md): the [definition](geometric-distribution.llms.md#def-geometric-dist), its [memoryless property](geometric-distribution.llms.md#thm-geometric-memoryless), its [mean](geometric-distribution.llms.md#thm-geometric-mean), and its [entropy](geometric-distribution.llms.md#thm-geometric-entropy)
 - [Beta distribution](beta-distribution.llms.md): the [definition](beta-distribution.llms.md#def-beta-dist), its [mean](beta-distribution.llms.md#thm-beta-mean), and its [variance](beta-distribution.llms.md#thm-beta-variance)
 - [Sums of independent random variables](sums.llms.md): the [PMF](sums.llms.md#thm-pmf-sum) and the [density](sums.llms.md#thm-density-sum) of a sum, the [convolution](sums.llms.md#def-convolution) of two functions, and sums of [Gaussian](sums.llms.md#thm-gaussian-sum) and [gamma](sums.llms.md#thm-gamma-sum) variables
+- [The largest and the smallest of independent variables](largest-smallest.llms.md): the [CDF of the largest](largest-smallest.llms.md#thm-cdf-largest), the [survival function of the smallest](largest-smallest.llms.md#thm-survival-smallest), the [smallest of several exponential times](largest-smallest.llms.md#thm-smallest-exponential), and [which of two comes first](largest-smallest.llms.md#thm-first-exponential)
 - [Chaos and probability](chaos.llms.md): the [doubling map](chaos.llms.md#def-doubling-map), [sensitive dependence on the start](chaos.llms.md#def-sensitive-dependence), and [how a rule without chance gives coin flips](chaos.llms.md#thm-doubling-coin-flips)
 - [Mixture distributions](mixture-distributions.llms.md): the [mixture of densities](mixture-distributions.llms.md#def-mixture), its [mean](mixture-distributions.llms.md#thm-mixture-mean), and the [negative binomial distribution](mixture-distributions.llms.md#def-nb)
 - [Multivariate Gaussian distribution](multivariate-gaussian.llms.md): [Mahalanobis distance](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis), and [conditional](joint-conditional.llms.md#def-cond-density) and [marginal distributions](joint-conditional.llms.md#def-marginal)
